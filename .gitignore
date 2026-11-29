@@ -8,3 +8,9 @@ Thumbs.db
 data/05_주차장/raw/*.csv
 !data/05_주차장/raw/*_SAMPLE*.csv
 data/*/raw/*.xlsx
+
+# 인증키 (어느 폴더에 있든 제외)
+.env
+
+# 9번 TourAPI 소개글 캐시
+**/overview_cache_*.json
