@@ -168,7 +168,9 @@ h3{font-family:var(--display);font-size:15px;margin:0 0 8px}
 .clist button{display:flex;justify-content:space-between;align-items:center;gap:10px;width:100%;text-align:left;background:none;border:0;border-top:1px solid var(--line);padding:14px;font:500 15px var(--body);color:var(--fg);cursor:pointer}
 .clist button:first-child{border-top:0}
 .clist button:hover,.clist button:focus-visible{background:color-mix(in srgb,var(--brand) 6%,transparent)}
-.clist button span{min-width:0;overflow:hidden;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-height:1.35}
+.clist button span{min-width:0}
+.clist button span b{font-weight:500;overflow:hidden;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-height:1.35}
+.clist button span small{display:block;margin-top:2px;font-size:12.5px;font-weight:400;color:var(--muted)}
 .clist button em{font-style:normal;color:var(--muted);flex:none;font-size:13px}
 /* notice */
 .notice{background:var(--bad-soft);border:1px solid color-mix(in srgb,var(--bad) 40%,transparent);border-radius:14px;padding:12px 14px;display:flex;gap:10px}
@@ -1176,11 +1178,20 @@ function faqHTML(){
 function viewChats(){
   // 아직 열려 있는 게시판(오늘, 다가오는 공연)을 위에, 닫힌 지난 공연은 아래에
   const list = [...SHOWS].sort((a,b) => (boardClosed(a) - boardClosed(b)) || (a.date + a.start).localeCompare(b.date + b.start));
+  // 같은 이름·같은 공연장의 공연(여러 회차)은 한 줄로. 게시판은 회차(날짜)마다 따로라서
+  // 줄에는 첫 회차~마지막 회차 날짜, 누르면 위 정렬에서 맨 앞인 회차 = 열려 있는 가장 가까운 회차(다 닫혔으면 가장 최근 회차)를 보여 줌
+  const seen = new Map();
+  list.forEach(s => { const k = String(s.title && s.title.ko || L(s.title)).replace(/\s+/g, " ").trim() + "|" + s.venue;
+    const g = seen.get(k);
+    if (!g) seen.set(k, { s, a:s.date, b:s.date });
+    else { if (s.date < g.a) g.a = s.date; if (s.date > g.b) g.b = s.date;
+           if (boardClosed(g.s) && boardClosed(s)) g.s = s; } });   // 다 닫힌 공연은 가장 최근 회차
+  const rows = [...seen.values()];
   // 자주 묻는 질문: 평소엔 한 줄로 접혀 있고, 누르면 질문 목록, 질문을 누르면 답이 펼쳐짐
   return `
   ${faqHTML()}
   <div><h2>${t().chatsH}</h2><p class="sub">${t().chatsSub}</p></div>
-  <div class="clist">${list.map(s => `<button data-chat="${esc(s.id)}"><span>${esc(L(s.title))}</span><em aria-hidden="true">${boardClosed(s) ? "" : t().chatPeople(boardPosts(s).filter(m => !m.reported).length) + " "}›</em></button>`).join("")}</div>`;
+  <div class="clist">${rows.map(({ s, a, b }) => `<button data-chat="${esc(s.id)}"><span><b>${esc(L(s.title))}</b><small>${a === b ? dayLabel(a) : `${dayLabel(a)} ~ ${dayLabel(b)}`}</small></span><em aria-hidden="true">${boardClosed(s) ? "" : t().chatPeople(boardPosts(s).filter(m => !m.reported).length) + " "}›</em></button>`).join("")}</div>`;
 }
 function viewChat(){
   const s = show(), nd = nextDay(s.date), closed = boardClosed(s), wc = state.writeCat;
