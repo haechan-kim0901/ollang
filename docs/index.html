@@ -1112,8 +1112,7 @@ function crowdCard(){
   const c = CROWD, fc = (c.forecast || []).slice(0, 6);
   const tag = c.sample ? `<span class="tag ex">${t().exData}</span>` : `<span class="live">${t().live}</span>`;
   let stamp = t().srcCrowdSample;
-  if (!c.sample && c.fetched_at){ const [ymd, hm] = c.fetched_at.split(" "), [, mo, da] = ymd.split("-").map(Number); stamp = `${t().srcCrowd}, ${t().crowdAt(mo, da, hm)}`; }
-  const msg = state.lang === "ko" && c.message ? c.message : t().crowdMsg[c.level] || "";
+  if (!c.sample && c.fetched_at){ const [ymd, hm] = c.fetched_at.split(" "), [, mo, da] = ymd.split("-").map(Number); stamp = t().crowdAt(mo, da, hm); }  const msg = state.lang === "ko" && c.message ? c.message : t().crowdMsg[c.level] || "";
   return `
     <div class="sc wide crowd" style="cursor:default">
       <div class="hd"><span>${t().crowdT} ${tag}</span></div>
