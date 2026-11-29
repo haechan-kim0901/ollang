@@ -1745,7 +1745,8 @@ function loadParkPOI(){
     PARK_TOILETS = facilities.filter(row => row.type === "facility_restroom" && PARK_TOILET_EXTRA[row.poi_id])
       .map(row => ({ ...toPlace(row, "toilet"), desc:PARK_TOILET_EXTRA[row.poi_id] }));
     mergeToilets();
-    const amens = facilities.filter(row => ["facility_vending_machine","facility_smoking_area"].includes(row.type)).map(row => toPlace(row, "amenity"));
+    const amens = facilities.filter(row => ["facility_vending_machine","facility_smoking_area"].includes(row.type))
+      .map(row => ({ ...toPlace(row, "amenity"), desc:{} }));   // "2021년 편의시설 위치자료… 운영 여부 미확인" 설명은 보여 주지 않음
     FUN = fun.filter(hasMapCoords);   // 좌표가 없는 볼거리/놀거리는 지도에 못 찍으므로 목록에서도 뺌
     AMENS = amens.filter(hasMapCoords);   // 편의시설도 좌표 없는 곳은 뺌
     PARK_POI_STATUS = "ready";
@@ -1874,7 +1875,7 @@ function mapInfoHTML(){
     ? `https://map.kakao.com/link/to/${encodeURIComponent(nm)},${p.lat},${p.lon}`
     : `https://www.google.com/maps/dir/?api=1&destination=${p.lat},${p.lon}&travelmode=walking`) : "";
   return `<span class="sw" style="background:${TYPE_COLOR[p.type]}"></span>
-    <div style="min-width:0"><b>${esc(nm)}</b>${extra}<p style="margin:4px 0 0;font-size:14px">${esc(mapL(p.desc))}</p>${p.poi && !hasMapCoords(p) ? `<p class="sub" style="margin:4px 0 0">${mapT().missing}</p>` : ""}${dist}
+    <div style="min-width:0"><b>${esc(nm)}</b>${extra}${mapL(p.desc) ? `<p style="margin:4px 0 0;font-size:14px">${esc(mapL(p.desc))}</p>` : ""}${p.poi && !hasMapCoords(p) ? `<p class="sub" style="margin:4px 0 0">${mapT().missing}</p>` : ""}${dist}
     ${link ? `<a class="dirs" href="${link}" target="_blank" rel="noopener">${mapT().dirs}</a>` : ""}</div>`;
 }
 function viewMap(){
