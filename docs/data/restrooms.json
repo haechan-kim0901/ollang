@@ -1,0 +1,521 @@
+{
+ "_about": "scripts/build_restrooms.py 가 data/02_공중화장실/processed/ 의 CSV 로 만든 파일. 직접 고치지 말고 CSV 를 고치세요.",
+ "source": "02_restroom_261129.csv",
+ "updated": "2026-11-29 17:49",
+ "sample": false,
+ "restrooms": [
+  {
+   "id": "WC_001",
+   "lat": 37.521084,
+   "lon": 127.120994,
+   "name": {
+    "ko": "올림픽공원-토성(옥외화장실)",
+    "en": "Olympic Park, Mongchon Fortress (outdoor)",
+    "ja": "オリンピック公園 夢村土城（屋外）",
+    "zh": "奥林匹克公园 梦村土城（户外）"
+   },
+   "desc": {
+    "ko": "올림픽공원 개방 시간 | 장애인 화장실, 기저귀 교환대, 비상벨",
+    "en": "Park opening hours | accessible, diaper table, emergency bell",
+    "ja": "公園の開園時間 | 多機能トイレ, おむつ台, 非常ベル",
+    "zh": "公园开放时间 | 无障碍, 尿布台, 紧急铃"
+   },
+   "open_type": "공공개방",
+   "tel": "02-2180-3603"
+  },
+  {
+   "id": "WC_002",
+   "lat": 37.518278,
+   "lon": 127.123072,
+   "name": {
+    "ko": "올림픽공원-장자목(옥외화장실)",
+    "en": "Olympic Park, Jangjamok (outdoor)",
+    "ja": "オリンピック公園 長者木（屋外）",
+    "zh": "奥林匹克公园 长者木（户外）"
+   },
+   "desc": {
+    "ko": "올림픽공원 개방 시간 | 장애인 화장실, 비상벨",
+    "en": "Park opening hours | accessible, emergency bell",
+    "ja": "公園の開園時間 | 多機能トイレ, 非常ベル",
+    "zh": "公园开放时间 | 无障碍, 紧急铃"
+   },
+   "open_type": "공공개방",
+   "tel": "02-2180-3603"
+  },
+  {
+   "id": "WC_003",
+   "lat": 37.520214,
+   "lon": 127.125745,
+   "name": {
+    "ko": "올림픽공원-88호수(옥외화장실)",
+    "en": "Olympic Park, 88 Lake (outdoor)",
+    "ja": "オリンピック公園 88湖（屋外）",
+    "zh": "奥林匹克公园 88湖（户外）"
+   },
+   "desc": {
+    "ko": "올림픽공원 개방 시간 | 장애인 화장실, 기저귀 교환대, 비상벨",
+    "en": "Park opening hours | accessible, diaper table, emergency bell",
+    "ja": "公園の開園時間 | 多機能トイレ, おむつ台, 非常ベル",
+    "zh": "公园开放时间 | 无障碍, 尿布台, 紧急铃"
+   },
+   "open_type": "공공개방",
+   "tel": "02-2180-3603"
+  },
+  {
+   "id": "WC_004",
+   "lat": 37.516892,
+   "lon": 127.121409,
+   "name": {
+    "ko": "올림픽공원-지구촌(옥외화장실)",
+    "en": "Olympic Park, Global Village (outdoor)",
+    "ja": "オリンピック公園 地球村（屋外）",
+    "zh": "奥林匹克公园 地球村（户外）"
+   },
+   "desc": {
+    "ko": "올림픽공원 개방 시간 | 장애인 화장실, 기저귀 교환대, 비상벨",
+    "en": "Park opening hours | accessible, diaper table, emergency bell",
+    "ja": "公園の開園時間 | 多機能トイレ, おむつ台, 非常ベル",
+    "zh": "公园开放时间 | 无障碍, 尿布台, 紧急铃"
+   },
+   "open_type": "공공개방",
+   "tel": "02-2180-3603"
+  },
+  {
+   "id": "WC_005",
+   "lat": 37.52389,
+   "lon": 127.124308,
+   "name": {
+    "ko": "올림픽공원-서울백제어린이박물관",
+    "en": "Olympic Park, Seoul Baekje Children's Museum",
+    "ja": "オリンピック公園 ソウル百済子ども博物館",
+    "zh": "奥林匹克公园 首尔百济儿童博物馆"
+   },
+   "desc": {
+    "ko": "09:00~19:00 | 장애인 화장실, 기저귀 교환대, 비상벨",
+    "en": "09:00~19:00 | accessible, diaper table, emergency bell",
+    "ja": "09:00~19:00 | 多機能トイレ, おむつ台, 非常ベル",
+    "zh": "09:00~19:00 | 无障碍, 尿布台, 紧急铃"
+   },
+   "open_type": "공공개방",
+   "tel": "02-2152-5850"
+  },
+  {
+   "id": "WC_006",
+   "lat": 37.524401,
+   "lon": 127.123239,
+   "name": {
+    "ko": "올림픽공원-피크닉장(옥외화장실)",
+    "en": "Olympic Park, Picnic Area (outdoor)",
+    "ja": "オリンピック公園 ピクニック場（屋外）",
+    "zh": "奥林匹克公园 野餐区（户外）"
+   },
+   "desc": {
+    "ko": "올림픽공원 개방 시간 | 기저귀 교환대, 비상벨",
+    "en": "Park opening hours | diaper table, emergency bell",
+    "ja": "公園の開園時間 | おむつ台, 非常ベル",
+    "zh": "公园开放时间 | 尿布台, 紧急铃"
+   },
+   "open_type": "공공개방",
+   "tel": "02-2180-3603"
+  },
+  {
+   "id": "WC_007",
+   "lat": 37.516911,
+   "lon": 127.118156,
+   "name": {
+    "ko": "올림픽공원-소마미술관",
+    "en": "Olympic Park, SOMA Museum of Art",
+    "ja": "オリンピック公園 SOMA美術館",
+    "zh": "奥林匹克公园 SOMA美术馆"
+   },
+   "desc": {
+    "ko": "올림픽공원 개방 시간 | 장애인 화장실, 비상벨",
+    "en": "Park opening hours | accessible, emergency bell",
+    "ja": "公園の開園時間 | 多機能トイレ, 非常ベル",
+    "zh": "公园开放时间 | 无障碍, 紧急铃"
+   },
+   "open_type": "공공개방",
+   "tel": "02-2180-3603"
+  },
+  {
+   "id": "WC_008",
+   "lat": 37.519064,
+   "lon": 127.116034,
+   "name": {
+    "ko": "올림픽공원-평화의광장A-1동(옥외화장실)",
+    "en": "Olympic Park, Peace Plaza A-1 (outdoor)",
+    "ja": "オリンピック公園 平和の広場A-1棟（屋外）",
+    "zh": "奥林匹克公园 和平广场A-1栋（户外）"
+   },
+   "desc": {
+    "ko": "올림픽공원 개방 시간 | 장애인 화장실, 비상벨",
+    "en": "Park opening hours | accessible, emergency bell",
+    "ja": "公園の開園時間 | 多機能トイレ, 非常ベル",
+    "zh": "公园开放时间 | 无障碍, 紧急铃"
+   },
+   "open_type": "공공개방",
+   "tel": "02-2180-3603"
+  },
+  {
+   "id": "WC_009",
+   "lat": 37.524437,
+   "lon": 127.118203,
+   "name": {
+    "ko": "송파구여성축구장 화장실",
+    "en": "Songpa Women's Football Field",
+    "ja": "松坡区女子サッカー場",
+    "zh": "松坡区女子足球场"
+   },
+   "desc": {
+    "ko": "08:00~22:00 | 장애인 화장실",
+    "en": "08:00~22:00 | accessible",
+    "ja": "08:00~22:00 | 多機能トイレ",
+    "zh": "08:00~22:00 | 无障碍"
+   },
+   "open_type": "공공개방",
+   "tel": "02-2147-5134"
+  },
+  {
+   "id": "WC_010",
+   "lat": 37.518082,
+   "lon": 127.116415,
+   "name": {
+    "ko": "올림픽공원-평화의광장A-2동(옥외화장실)",
+    "en": "Olympic Park, Peace Plaza A-2 (outdoor)",
+    "ja": "オリンピック公園 平和の広場A-2棟（屋外）",
+    "zh": "奥林匹克公园 和平广场A-2栋（户外）"
+   },
+   "desc": {
+    "ko": "올림픽공원 개방 시간 | 장애인 화장실, 비상벨",
+    "en": "Park opening hours | accessible, emergency bell",
+    "ja": "公園の開園時間 | 多機能トイレ, 非常ベル",
+    "zh": "公园开放时间 | 无障碍, 紧急铃"
+   },
+   "open_type": "공공개방",
+   "tel": "02-2180-3603"
+  },
+  {
+   "id": "WC_011",
+   "lat": 37.522684,
+   "lon": 127.126949,
+   "name": {
+    "ko": "올림픽공원-북2문(옥외화장실)",
+    "en": "Olympic Park, North Gate 2 (outdoor)",
+    "ja": "オリンピック公園 北2門（屋外）",
+    "zh": "奥林匹克公园 北2门（户外）"
+   },
+   "desc": {
+    "ko": "올림픽공원 개방 시간 | 장애인 화장실, 기저귀 교환대, 비상벨",
+    "en": "Park opening hours | accessible, diaper table, emergency bell",
+    "ja": "公園の開園時間 | 多機能トイレ, おむつ台, 非常ベル",
+    "zh": "公园开放时间 | 无障碍, 尿布台, 紧急铃"
+   },
+   "open_type": "공공개방",
+   "tel": "02-2180-3603"
+  },
+  {
+   "id": "WC_012",
+   "lat": 37.515429,
+   "lon": 127.120801,
+   "name": {
+    "ko": "올림픽공원-한성백제박물관",
+    "en": "Olympic Park, Seoul Baekje Museum",
+    "ja": "オリンピック公園 漢城百済博物館",
+    "zh": "奥林匹克公园 汉城百济博物馆"
+   },
+   "desc": {
+    "ko": "09:00~19:00 | 장애인 화장실, 기저귀 교환대, 비상벨",
+    "en": "09:00~19:00 | accessible, diaper table, emergency bell",
+    "ja": "09:00~19:00 | 多機能トイレ, おむつ台, 非常ベル",
+    "zh": "09:00~19:00 | 无障碍, 尿布台, 紧急铃"
+   },
+   "open_type": "공공개방",
+   "tel": "2152-5850"
+  },
+  {
+   "id": "WC_013",
+   "lat": 37.514997,
+   "lon": 127.122217,
+   "name": {
+    "ko": "올림픽공원-만남의광장A-2동(옥외화장실)",
+    "en": "Olympic Park, Meeting Plaza A-2 (outdoor)",
+    "ja": "オリンピック公園 出会いの広場A-2棟（屋外）",
+    "zh": "奥林匹克公园 相遇广场A-2栋（户外）"
+   },
+   "desc": {
+    "ko": "올림픽공원 개방 시간 | 장애인 화장실, 기저귀 교환대, 비상벨",
+    "en": "Park opening hours | accessible, diaper table, emergency bell",
+    "ja": "公園の開園時間 | 多機能トイレ, おむつ台, 非常ベル",
+    "zh": "公园开放时间 | 无障碍, 尿布台, 紧急铃"
+   },
+   "open_type": "공공개방",
+   "tel": "02-2180-3603"
+  },
+  {
+   "id": "WC_014",
+   "lat": 37.514986,
+   "lon": 127.122219,
+   "name": {
+    "ko": "올림픽공원-남2문(옥외화장실)",
+    "en": "Olympic Park, South Gate 2 (outdoor)",
+    "ja": "オリンピック公園 南2門（屋外）",
+    "zh": "奥林匹克公园 南2门（户外）"
+   },
+   "desc": {
+    "ko": "올림픽공원 개방 시간 | 장애인 화장실, 비상벨",
+    "en": "Park opening hours | accessible, emergency bell",
+    "ja": "公園の開園時間 | 多機能トイレ, 非常ベル",
+    "zh": "公园开放时间 | 无障碍, 紧急铃"
+   },
+   "open_type": "공공개방",
+   "tel": "02-2180-3603"
+  },
+  {
+   "id": "WC_015",
+   "lat": 37.526434,
+   "lon": 127.120072,
+   "name": {
+    "ko": "성내유수지체육시설공원",
+    "en": "Seongnae Reservoir Sports Park",
+    "ja": "城内遊水池体育施設公園",
+    "zh": "城内蓄水池体育设施公园"
+   },
+   "desc": {
+    "ko": "24시간 | 장애인 화장실, 기저귀 교환대, 비상벨",
+    "en": "Open 24 hours | accessible, diaper table, emergency bell",
+    "ja": "24時間 | 多機能トイレ, おむつ台, 非常ベル",
+    "zh": "24小时 | 无障碍, 尿布台, 紧急铃"
+   },
+   "open_type": "공공개방",
+   "tel": "02-3425-5864"
+  },
+  {
+   "id": "WC_016",
+   "lat": 37.527012,
+   "lon": 127.118062,
+   "name": {
+    "ko": "진양주유소",
+    "en": "Jinyang Gas Station",
+    "ja": "ジニャンガソリンスタンド",
+    "zh": "晋阳加油站"
+   },
+   "desc": {
+    "ko": "24시간",
+    "en": "Open 24 hours",
+    "ja": "24時間",
+    "zh": "24小时"
+   },
+   "open_type": "민간개방",
+   "tel": "02-477-1906"
+  },
+  {
+   "id": "WC_017",
+   "lat": 37.51443,
+   "lon": 127.125404,
+   "name": {
+    "ko": "올림픽공원-P1(옥외화장실)",
+    "en": "Olympic Park, P1 Parking (outdoor)",
+    "ja": "オリンピック公園 P1駐車場（屋外）",
+    "zh": "奥林匹克公园 P1停车场（户外）"
+   },
+   "desc": {
+    "ko": "올림픽공원 개방 시간 | 장애인 화장실, 기저귀 교환대, 비상벨",
+    "en": "Park opening hours | accessible, diaper table, emergency bell",
+    "ja": "公園の開園時間 | 多機能トイレ, おむつ台, 非常ベル",
+    "zh": "公园开放时间 | 无障碍, 尿布台, 紧急铃"
+   },
+   "open_type": "공공개방",
+   "tel": "02-2180-3603"
+  },
+  {
+   "id": "WC_018",
+   "lat": 37.516454,
+   "lon": 127.11432,
+   "name": {
+    "ko": "아트홀제이(금복빌딩)",
+    "en": "Art Hall J (Geumbok Bldg)",
+    "ja": "アートホールJ（クムボクビル）",
+    "zh": "Art Hall J（金福大厦）"
+   },
+   "desc": {
+    "ko": "05:00~22:00 | 장애인 화장실, 기저귀 교환대",
+    "en": "05:00~22:00 | accessible, diaper table",
+    "ja": "05:00~22:00 | 多機能トイレ, おむつ台",
+    "zh": "05:00~22:00 | 无障碍, 尿布台"
+   },
+   "open_type": "민간개방",
+   "tel": "02-425-3211"
+  },
+  {
+   "id": "WC_019",
+   "lat": 37.515531,
+   "lon": 127.114999,
+   "name": {
+    "ko": "올림픽파크리움",
+    "en": "Olympic Parkrium",
+    "ja": "オリンピックパークリウム",
+    "zh": "奥林匹克Parkrium"
+   },
+   "desc": {
+    "ko": "06:00~22:30 | 장애인 화장실, 비상벨",
+    "en": "06:00~22:30 | accessible, emergency bell",
+    "ja": "06:00~22:30 | 多機能トイレ, 非常ベル",
+    "zh": "06:00~22:30 | 无障碍, 紧急铃"
+   },
+   "open_type": "민간개방",
+   "tel": "02-422-0077"
+  },
+  {
+   "id": "WC_020",
+   "lat": 37.520163,
+   "lon": 127.112233,
+   "name": {
+    "ko": "잠실4동주민센터 화장실",
+    "en": "Jamsil 4-dong Community Center",
+    "ja": "蚕室4洞住民センター",
+    "zh": "蚕室4洞居民中心"
+   },
+   "desc": {
+    "ko": "평일 09:00~18:00 | 장애인 화장실, 기저귀 교환대",
+    "en": "Weekdays 09:00~18:00 | accessible, diaper table",
+    "ja": "平日 09:00~18:00 | 多機能トイレ, おむつ台",
+    "zh": "工作日 09:00~18:00 | 无障碍, 尿布台"
+   },
+   "open_type": "공공개방",
+   "tel": "02-2147-4690"
+  },
+  {
+   "id": "WC_021",
+   "lat": 37.517624,
+   "lon": 127.11243,
+   "name": {
+    "ko": "8호선 몽촌토성역(개찰구 밖)",
+    "en": "Mongchontoseong Stn, Line 8 (outside gates)",
+    "ja": "8号線 夢村土城駅（改札外）",
+    "zh": "8号线 梦村土城站（检票口外）"
+   },
+   "desc": {
+    "ko": "지하철 운행 시간 | 장애인 화장실, 기저귀 교환대, 비상벨",
+    "en": "Subway operating hours | accessible, diaper table, emergency bell",
+    "ja": "地下鉄の運行時間 | 多機能トイレ, おむつ台, 非常ベル",
+    "zh": "地铁运营时间 | 无障碍, 尿布台, 紧急铃"
+   },
+   "open_type": "공공개방",
+   "tel": "02-6311-8131"
+  },
+  {
+   "id": "WC_022",
+   "lat": 37.526331,
+   "lon": 127.114085,
+   "name": {
+    "ko": "잠실세무서",
+    "en": "Jamsil Tax Office",
+    "ja": "蚕室税務署",
+    "zh": "蚕室税务署"
+   },
+   "desc": {
+    "ko": "09:00~18:00 | 장애인 화장실",
+    "en": "09:00~18:00 | accessible",
+    "ja": "09:00~18:00 | 多機能トイレ",
+    "zh": "09:00~18:00 | 无障碍"
+   },
+   "open_type": "공공개방",
+   "tel": "02-2055-9246"
+  },
+  {
+   "id": "WC_023",
+   "lat": 37.514013,
+   "lon": 127.127545,
+   "name": {
+    "ko": "올림픽공원-장미(옥외화장실)",
+    "en": "Olympic Park, Rose Garden (outdoor)",
+    "ja": "オリンピック公園 バラ園（屋外）",
+    "zh": "奥林匹克公园 玫瑰园（户外）"
+   },
+   "desc": {
+    "ko": "올림픽공원 개방 시간 | 장애인 화장실, 기저귀 교환대, 비상벨",
+    "en": "Park opening hours | accessible, diaper table, emergency bell",
+    "ja": "公園の開園時間 | 多機能トイレ, おむつ台, 非常ベル",
+    "zh": "公园开放时间 | 无障碍, 尿布台, 紧急铃"
+   },
+   "open_type": "공공개방",
+   "tel": "02-2180-3603"
+  },
+  {
+   "id": "WC_024",
+   "lat": 37.516103,
+   "lon": 127.130843,
+   "name": {
+    "ko": "5호선 올림픽공원역(개찰구 안, 밖)",
+    "en": "Olympic Park Stn, Line 5 (inside and outside gates)",
+    "ja": "5号線 オリンピック公園駅（改札内外）",
+    "zh": "5号线 奥林匹克公园站（检票口内外）"
+   },
+   "desc": {
+    "ko": "지하철 운행 시간 | 장애인 화장실, 기저귀 교환대, 비상벨",
+    "en": "Subway operating hours | accessible, diaper table, emergency bell",
+    "ja": "地下鉄の運行時間 | 多機能トイレ, おむつ台, 非常ベル",
+    "zh": "地铁运营时间 | 无障碍, 尿布台, 紧急铃"
+   },
+   "open_type": "공공개방",
+   "tel": "02-6311-5551"
+  },
+  {
+   "id": "WC_025",
+   "lat": 37.526613,
+   "lon": 127.11334,
+   "name": {
+    "ko": "송파세무서",
+    "en": "Songpa Tax Office",
+    "ja": "松坡税務署",
+    "zh": "松坡税务署"
+   },
+   "desc": {
+    "ko": "09:00~18:00",
+    "en": "09:00~18:00",
+    "ja": "09:00~18:00",
+    "zh": "09:00~18:00"
+   },
+   "open_type": "공공개방",
+   "tel": "02-2224-9245"
+  },
+  {
+   "id": "WC_026",
+   "lat": 37.529405,
+   "lon": 127.1204,
+   "name": {
+    "ko": "하나로성내점",
+    "en": "Hanaro Mart Seongnae",
+    "ja": "ハナロマート城内店",
+    "zh": "Hanaro超市城内店"
+   },
+   "desc": {
+    "ko": "09:00~21:00",
+    "en": "09:00~21:00",
+    "ja": "09:00~21:00",
+    "zh": "09:00~21:00"
+   },
+   "open_type": "공공개방",
+   "tel": "02-2224-8120"
+  },
+  {
+   "id": "WC_027",
+   "lat": 37.528638,
+   "lon": 127.126363,
+   "name": {
+    "ko": "강동구의회",
+    "en": "Gangdong-gu Council",
+    "ja": "江東区議会",
+    "zh": "江东区议会"
+   },
+   "desc": {
+    "ko": "09:00~18:00",
+    "en": "09:00~18:00",
+    "ja": "09:00~18:00",
+    "zh": "09:00~18:00"
+   },
+   "open_type": "공공개방",
+   "tel": "02-3425-7365"
+  }
+ ]
+}
