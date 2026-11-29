@@ -168,7 +168,9 @@ h3{font-family:var(--display);font-size:15px;margin:0 0 8px}
 .clist button{display:flex;justify-content:space-between;align-items:center;gap:10px;width:100%;text-align:left;background:none;border:0;border-top:1px solid var(--line);padding:14px;font:500 15px var(--body);color:var(--fg);cursor:pointer}
 .clist button:first-child{border-top:0}
 .clist button:hover,.clist button:focus-visible{background:color-mix(in srgb,var(--brand) 6%,transparent)}
-.clist button span{min-width:0;overflow:hidden;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-height:1.35}
+.clist button span{min-width:0}
+.clist button span b{font-weight:500;overflow:hidden;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-height:1.35}
+.clist button span small{display:block;margin-top:2px;font-size:12.5px;font-weight:400;color:var(--muted)}
 .clist button em{font-style:normal;color:var(--muted);flex:none;font-size:13px}
 /* notice */
 .notice{background:var(--bad-soft);border:1px solid color-mix(in srgb,var(--bad) 40%,transparent);border-radius:14px;padding:12px 14px;display:flex;gap:10px}
@@ -590,7 +592,7 @@ const T = {
     crowdPp:(a,b)=>`추정 ${fmtMan(a)}~${fmtMan(b)}명`, crowdNext:"앞으로 예상", crowdAt:(m,d,hm)=>`${m}월 ${d}일 ${hm} 기준`, crowdStale:"1시간 넘게 갱신되지 않아 실제와 다를 수 있어요",
     srcCrowd:"서울시 실시간 인구데이터 (올림픽공원)", srcCrowdSample:"샘플 값 (서울시 인증키 등록 전)",
     commT:"커뮤니티", faqH:"자주 묻는 질문", faqSub:"올림픽공원 자주 묻는 질문 중 공연 날 많이 찾는 것부터 보여 드려요. 질문을 누르면 답이 펼쳐져요.", faqNote:"출처: 한국체육산업개발 올림픽공원 자주 묻는 질문. 입장, 재입장 규칙은 공연마다 다르니 예매처와 주최 측 공지를 확인하세요.", faqMore:(n)=>`질문 ${n}개 모두 보기`, faqLess:"공연 날 질문만 보기", faqOld:(d)=>`${d} 등록된 안내라 지금과 다를 수 있어요.`, faqGo:(tab)=>`${tab} 탭 보기`,
-    chatT:"현장 제보", chatsH:"공연별 현장 제보", chatsSub:"제보 게시판을 볼 공연을 고르세요.", chatOpen:"게시판 보기", chatPeople:(n)=>`글 ${n}개`, chatMe:"나",
+    chatT:"현장 제보", chatsH:"공연별 현장 제보", chatsSub:"제보 게시판을 볼 공연을 고르세요.", chatOpen:"게시판 보기", chatPeople:(n)=>`글 ${n}개`, moreDates:(n)=>`외 ${n}회`, chatMe:"나",
     cats:{all:"전체", line:"입장", goods:"굿즈", lost:"분실물", transit:"교통", etc:"기타"},
     chatRoomSub:"같은 공연을 보는 관객끼리 입장, 굿즈, 분실물, 교통 등 현장 상황을 알려 줘요.", chatChange:"공연 바꾸기",
     wrH:"제보 쓰기", wrCat:"말머리 고르기", chatPh:"지금 현장 상황을 알려 주세요", chatSend:"올리기", wrHint:(n)=>`${n}/200`,
@@ -669,7 +671,7 @@ const T = {
     crowdPp:(a,b)=>`Est. ${a.toLocaleString("en-US")} to ${b.toLocaleString("en-US")} people`, crowdNext:"Coming hours", crowdAt:(m,d,hm)=>`As of ${m}/${d} ${hm}`, crowdStale:"Not updated for over an hour, may be out of date",
     srcCrowd:"Seoul real-time population data (Olympic Park)", srcCrowdSample:"Sample values (before Seoul API key is added)",
     commT:"Community", faqH:"FAQ", faqSub:"Olympic Park FAQ, starting with what fans ask most on show days. Tap a question to see the answer.", faqNote:"Source: Olympic Park official FAQ. Entry and re-entry rules differ by show, so check the ticketing site and organizer notices.", faqMore:(n)=>`See all ${n} questions`, faqLess:"Show-day questions only", faqOld:(d)=>`Posted on ${d}, so it may be out of date.`, faqGo:(tab)=>`Open ${tab}`,
-    chatT:"On-site reports", chatsH:"On-site reports by show", chatsSub:"Pick a show to see its report board.", chatOpen:"Open board", chatPeople:(n)=>`${n} post${n===1?"":"s"}`, chatMe:"Me",
+    chatT:"On-site reports", chatsH:"On-site reports by show", chatsSub:"Pick a show to see its report board.", chatOpen:"Open board", chatPeople:(n)=>`${n} post${n===1?"":"s"}`, moreDates:(n)=>`+${n} more date${n===1?"":"s"}`, chatMe:"Me",
     cats:{all:"All", line:"Entry", goods:"Merch", lost:"Lost & found", transit:"Getting here", etc:"Other"},
     chatRoomSub:"Fans at the same show post updates on entry, merch, lost items, transport and more.", chatChange:"Change show",
     wrH:"Post a report", wrCat:"Pick a topic", chatPh:"What is happening on site right now?", chatSend:"Post", wrHint:(n)=>`${n}/200`,
@@ -748,7 +750,7 @@ const T = {
     crowdPp:(a,b)=>`推定 ${a.toLocaleString("ja-JP")}〜${b.toLocaleString("ja-JP")}人`, crowdNext:"今後の予想", crowdAt:(m,d,hm)=>`${m}月${d}日 ${hm} 時点`, crowdStale:"1時間以上更新されておらず、実際と異なる場合があります",
     srcCrowd:"ソウル市リアルタイム都市データ（オリンピック公園）", srcCrowdSample:"サンプル値（ソウル市APIキー登録前）",
     commT:"コミュニティ", faqH:"よくある質問", faqSub:"オリンピック公園のよくある質問を、公演日によく聞かれる順に表示します。質問を押すと答えが開きます。", faqNote:"出典: オリンピック公園公式のよくある質問。日本語訳はまだないため英語で表示しています。入場、再入場のルールは公演ごとに異なるので、チケットサイトと主催者のお知らせを確認してください。", faqMore:(n)=>`${n}件すべて見る`, faqLess:"公演日の質問だけ見る", faqOld:(d)=>`${d}登録の案内のため、現在と異なる場合があります。`, faqGo:(tab)=>`${tab}タブを見る`,
-    chatT:"現地レポート", chatsH:"公演別 現地レポート", chatsSub:"公演を選ぶとその掲示板が開きます。", chatOpen:"掲示板を開く", chatPeople:(n)=>`投稿 ${n}件`, chatMe:"自分",
+    chatT:"現地レポート", chatsH:"公演別 現地レポート", chatsSub:"公演を選ぶとその掲示板が開きます。", chatOpen:"掲示板を開く", chatPeople:(n)=>`投稿 ${n}件`, moreDates:(n)=>`ほか${n}回`, chatMe:"自分",
     cats:{all:"すべて", line:"入場", goods:"グッズ", lost:"落とし物", transit:"交通", etc:"その他"},
     chatRoomSub:"同じ公演のファンが入場・グッズ・落とし物・交通などの情報を共有します。", chatChange:"公演を変更",
     wrH:"レポートを書く", wrCat:"トピックを選択", chatPh:"今、現地はどんな様子ですか？", chatSend:"投稿", wrHint:(n)=>`${n}/200`,
@@ -827,7 +829,7 @@ const T = {
     crowdPp:(a,b)=>`预计 ${a.toLocaleString("zh-CN")}～${b.toLocaleString("zh-CN")} 人`, crowdNext:"未来预计", crowdAt:(m,d,hm)=>`截至 ${m}月${d}日 ${hm}`, crowdStale:"已超过1小时未更新，可能与实际不符",
     srcCrowd:"首尔市实时城市数据（奥林匹克公园）", srcCrowdSample:"示例数据（尚未登记首尔市 API 密钥）",
     commT:"社区", faqH:"常见问题", faqSub:"奥林匹克公园常见问题，按演出当天观众最常问的顺序显示。点击问题即可展开答案。", faqNote:"来源：奥林匹克公园官方常见问题。暂无中文翻译，以英文显示。入场、再入场规定因演出而异，请确认购票平台和主办方公告。", faqMore:(n)=>`查看全部 ${n} 个问题`, faqLess:"只看演出当天的问题", faqOld:(d)=>`此说明登记于 ${d}，可能与现在不同。`, faqGo:(tab)=>`查看${tab}`,
-    chatT:"现场动态", chatsH:"各演出现场动态", chatsSub:"选择演出即可打开对应的留言板。", chatOpen:"打开留言板", chatPeople:(n)=>`${n} 条`, chatMe:"我",
+    chatT:"现场动态", chatsH:"各演出现场动态", chatsSub:"选择演出即可打开对应的留言板。", chatOpen:"打开留言板", chatPeople:(n)=>`${n} 条`, moreDates:(n)=>`另有${n}场`, chatMe:"我",
     cats:{all:"全部", line:"入场", goods:"周边", lost:"失物", transit:"交通", etc:"其他"},
     chatRoomSub:"同场演出的粉丝在这里分享入场、周边、失物、交通等信息。", chatChange:"更换演出",
     wrH:"发布动态", wrCat:"选择话题", chatPh:"现场现在情况怎么样？", chatSend:"发布", wrHint:(n)=>`${n}/200`,
@@ -1176,11 +1178,19 @@ function faqHTML(){
 function viewChats(){
   // 아직 열려 있는 게시판(오늘, 다가오는 공연)을 위에, 닫힌 지난 공연은 아래에
   const list = [...SHOWS].sort((a,b) => (boardClosed(a) - boardClosed(b)) || (a.date + a.start).localeCompare(b.date + b.start));
+  // 같은 이름·같은 공연장의 공연(여러 회차)은 한 줄로. 게시판은 회차(날짜)마다 따로라서
+  // 위 정렬에서 맨 앞인 회차 = 열려 있는 가장 가까운 회차(다 닫혔으면 가장 최근 회차)를 보여 줌
+  const seen = new Map();
+  list.forEach(s => { const k = String(s.title && s.title.ko || L(s.title)).replace(/\s+/g, " ").trim() + "|" + s.venue;
+    const g = seen.get(k);
+    if (!g) seen.set(k, { s, n:0 });
+    else { g.n++; if (boardClosed(g.s) && boardClosed(s)) g.s = s; } });   // 다 닫힌 공연은 가장 최근 회차
+  const rows = [...seen.values()];
   // 자주 묻는 질문: 평소엔 한 줄로 접혀 있고, 누르면 질문 목록, 질문을 누르면 답이 펼쳐짐
   return `
   ${faqHTML()}
   <div><h2>${t().chatsH}</h2><p class="sub">${t().chatsSub}</p></div>
-  <div class="clist">${list.map(s => `<button data-chat="${esc(s.id)}"><span>${esc(L(s.title))}</span><em aria-hidden="true">${boardClosed(s) ? "" : t().chatPeople(boardPosts(s).filter(m => !m.reported).length) + " "}›</em></button>`).join("")}</div>`;
+  <div class="clist">${rows.map(({ s, n }) => `<button data-chat="${esc(s.id)}"><span><b>${esc(L(s.title))}</b><small>${dayLabel(s.date)}${n ? ` · ${t().moreDates(n)}` : ""}</small></span><em aria-hidden="true">${boardClosed(s) ? "" : t().chatPeople(boardPosts(s).filter(m => !m.reported).length) + " "}›</em></button>`).join("")}</div>`;
 }
 function viewChat(){
   const s = show(), nd = nextDay(s.date), closed = boardClosed(s), wc = state.writeCat;
