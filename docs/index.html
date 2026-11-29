@@ -528,7 +528,7 @@ const BOARD_POOL = [
   ["lost", "Hana", "Lost a small black pouch with a lip balm inside near the restroom."],
   ["line", "월요일싫어", "입장 줄에서 음식 먹으면 안 된대요. 미리 먹고 오세요"],
   ["goods", "문어", "오늘 굿즈 카드 결제 단말기 잠깐 멈췄다가 다시 됐어요"],
-  ["transit", "Wang", "从潜室站坐地铁8号线到梦村土城站，再走10分钟就到了。"],
+  ["transit", "Wang", "从蚕室站坐地铁8号线到梦村土城站，再走10分钟就到了。"],
   ["etc", "녹차라떼", "공연장 안에 물 반입은 투명 페트병만 된대요"],
   ["lost", "코코넛", "검은색 응원봉 스트랩 주웠어요. 안내소에 맡겼어요"],
   ["line", "파란하늘", "휠체어석 입장은 따로 먼저 시작했어요. 스태프 안내 따라가세요"],
@@ -546,6 +546,111 @@ const BOARD_POOL = [
   ["transit", "밤산책", "끝나고 바로 나가면 역 입구가 막혀요. 10분만 쉬었다 가세요"],
   ["etc", "Hui", "场馆旁边有自动售货机，饮料种类很多。"],
   ["lost", "솜사탕", "아이 모자(노란색) 잃어버렸어요. 보신 분 안내소에 알려 주세요"]
+];
+// 샘플 글 번역 [일본어, 중국어, 영어] (BOARD_POOL 과 같은 순서). 각 언어 화면에서는 이 번역으로 보여 줌 (한국어 화면은 원래 글)
+const BOARD_POOL_TR = [
+  ["{v}の入場待機用フェンスの設置が始まりました。まだ列は短いです", "{v}入场排队的围栏开始搭了，现在队伍还很短", "The entry queue fence at {v} is going up. The line is still short"],
+  ["{v}前のグッズ列は今200mくらいです。1時間は待ちそう", "{v}前面的周边队伍现在大约200米，估计要等1个小时", "The merch line in front of {v} is about 200 m now. Probably an hour's wait"],
+  ["オリンピック公園駅3番出口はとても混んでいます。4番出口の方がずっと早かったです", "奥林匹克公园站3号出口人很多，走4号出口快多了", "Olympic Park Stn Exit 3 is packed. Exit 4 was much quicker for me."],
+  ["オリンピック公園駅3番出口はかなり混雑。夢村土城駅から歩く方が空いています", "奥林匹克公园站3号出口特别挤，从梦村土城站走过来更顺畅", "Olympic Park Stn Exit 3 is really crowded. Walking from Mongchontoseong Stn is less congested"],
+  ["{v}前のベンチで青いペンライトを拾いました。公園の案内所に預けました", "在{v}前面的长椅上捡到一支蓝色应援棒，已交给公园咨询处", "Found a blue light stick on a bench in front of {v}. Left it at the park info desk"],
+  ["入場列は{v}正門左側の案内板から並びます。今50mくらい", "入场队伍从{v}正门左侧的指示牌开始排，现在大约50米", "The entry line starts at the sign to the left of the {v} main gate. About 50 m now"],
+  ["ゲート横のコンビニは冷たい水が売り切れです。ボトルを持参してください！", "门口旁边的便利店冰水卖完了，记得自带水瓶！", "The convenience store by the gate is out of cold water. Bring a bottle!"],
+  ["ゲート付近で黒いカードケースを拾いました。案内所に届けました", "在入口附近捡到一个黑色卡包，已交给咨询处", "Found a black card wallet near the gate. Handed it to the info desk."],
+  ["グッズ列がかなり短くなりました。今来れば20分くらいで買えそうです", "周边队伍短了很多，现在来大概20分钟就能买到", "The merch line got much shorter. If you come now it should take about 20 min"],
+  ["本人確認の列と入場の列は別です。先にチケットを受け取ってから来てください", "身份确认和入场是分开排的队，请先取票再过来", "ID check and the entry line are separate. Pick up your ticket first"],
+  ["ペンライトはもう売り切れ、スローガンはまだ残っています", "应援棒已经卖完了，应援手幅还有", "Light sticks are already sold out, but slogan towels are still available"],
+  ["3412番バスのオリンピック公園停留所で降りると{v}まで10分です", "坐3412路公交在奥林匹克公园站下车，走到{v}要10分钟", "Get off bus 3412 at the Olympic Park stop and it's a 10-min walk to {v}"],
+  ["平和の門広場にフードトラックが4台来ています。トッポッキの列が一番短いです", "和平之门广场来了4辆餐车，炒年糕那家排队最短", "There are 4 food trucks at the Peace Gate plaza. The tteokbokki line is the shortest"],
+  ["男子トイレ前で茶色のカードケースを見つけました。近くのスタッフに渡しました", "在男洗手间门口看到一个棕色卡包，已交给附近的工作人员", "Saw a brown card wallet in front of the men's restroom. Gave it to a nearby staff member"],
+  ["今着きましたが、入場列が{v}の裏の駐車場の方まで続いています", "刚到，入场队伍已经排到{v}后面的停车场那边了", "Just arrived, and the entry line stretches to the parking lot behind {v}"],
+  ["グッズの列は40分くらい並びました。さっきより少し短くなりました", "周边队伍大概排了40分钟，现在比刚才短一些了。", "I waited about 40 min in the merch line. It's a bit shorter now than before."],
+  ["オリンピック公園駅は混んでいます。夢村土城駅から歩くと楽でした。", "奥林匹克公园站很挤，从梦村土城站走过来比较轻松。", "Olympic Park Stn is crowded. Walking from Mongchontoseong Stn was easier."],
+  ["公園のトイレは{v}付近より出会いの広場の方がずっと空いています", "公园的洗手间比起{v}附近，相会广场那边人少得多", "The park restrooms near the Meeting Plaza are much less crowded than those near {v}"],
+  ["開場は開演1時間前です。列は左側のフェンスから始まります", "开演前1小时开门，队伍从左边的围栏开始排", "Gates open 1 hour before showtime. Queue starts at the left fence."],
+  ["カード決済の列が現金の列の2倍長いです。現金がある人は右の列へ", "刷卡的队伍比现金的长一倍，有现金的话去右边排", "The card payment line is twice as long as the cash line. If you have cash, use the right line"],
+  ["スマホを拾った方いませんか？白いケースにキーホルダーが付いています", "有没有人捡到手机？白色手机壳，上面挂着钥匙扣", "Did anyone find a phone? White case with a keyring attached"],
+  ["平和の門前のソウル公共自転車（タルンイ）の駐輪場、空きが多いです", "和平之门前的首尔公共自行车停车点还有很多空位", "Plenty of free spots at the Seoul public bike (Ttareungyi) rack in front of the Peace Gate"],
+  ["9号線側のコインロッカーにまだ空きがあります。大きな荷物はそこに預けてください", "9号线那边的储物柜还有空位，大件行李可以放那里", "The lockers on the Line 9 side still have space. Leave big bags there"],
+  ["座席エリアごとに入場ゲートが違います。チケットに書かれたゲート番号を必ず確認してください", "不同座位区的入场口不一样，一定要看票上写的入口号", "Each seating section has its own entry gate. Check the gate number on your ticket"],
+  ["ブースのペンライトは売り切れですが、オンライン受け取りの列はすぐ進みます", "摊位的应援棒卖完了，但网上预订的取货队伍很快", "Light sticks are sold out at the booth, but the online pickup line is quick."],
+  ["終演後は5号線方面がとても混みます。9号線の漢城百済駅も検討してみてください", "散场后5号线方向特别挤，也可以考虑9号线汉城百济站", "After the show the Line 5 platforms get packed. Consider Hanseong Baekje Stn on Line 9"],
+  ["公園内のカフェは30分待ちです。駅の近くで買ってくる方が早いです", "公园里的咖啡店要等30分钟，在地铁站附近买更快", "The café in the park has a 30-min wait. Faster to grab something near the station"],
+  ["黒いバケットハットをなくしました。見かけた方は案内所に預けていただけると助かります", "我丢了一顶黑色渔夫帽，看到的朋友麻烦交给咨询处，谢谢", "Lost a black bucket hat. If you see it, please leave it at the info desk. Thanks!"],
+  ["入場が始まりました！列がどんどん進んでいます", "开始入场了！队伍走得很快", "Entry has started! The line is moving fast"],
+  ["グッズブースは今ほとんど列がありません。すぐ買えます", "周边摊位现在几乎不用排队，马上就能买", "Hardly any line at the merch booth right now. You can buy straight away"],
+  ["タクシーは公園の中に入れません。南2門の前で降りて歩いてください", "出租车不能开进公园，请在南2门前下车步行过来", "Taxis can't enter the park. Get off at South Gate 2 and walk in"],
+  ["喫煙所は駐車場の横です。待機列での喫煙はやめてください。", "吸烟区在停车场旁边，请不要在排队区域吸烟。", "The smoking area is next to the parking lot. Please don't smoke in the queue."],
+  ["子どもの運動靴を片方拾いました。出入口横のスタッフブースにあります", "捡到一只儿童运动鞋，放在出入口旁边的工作人员台", "Found one child's sneaker. It's at the staff booth next to the entrance"],
+  ["手荷物検査があるので入場が少し遅れています。大きなバッグは避けてください", "有行李安检，入场稍微慢一点，尽量别带大包", "There's a bag check, so entry is a bit slow. Avoid bringing big bags"],
+  ["スローガンは2サイズあって、大きい方はほぼ売り切れです", "应援手幅有两种尺寸，大的快卖完了", "Slogan towels come in two sizes, and the large one is almost gone"],
+  ["5号線オリンピック公園駅3番出口から会場まで徒歩約7分です。", "从5号线奥林匹克公园站3号出口步行到场馆约7分钟。", "It's about a 7-min walk from Exit 3 of Olympic Park Stn (Line 5) to the venue."],
+  ["日が沈んだら急に寒くなりました。上着を必ず持ってきてください", "太阳一落山突然变冷了，一定要带外套", "It got cold suddenly after sunset. Be sure to bring a jacket"],
+  ["入口付近でシルバーのピアスをなくしました。見つけた方はスタッフに伝えてください", "在入口附近丢了一只银耳环，如果有人捡到请告诉工作人员", "Lost a silver earring near the entrance. Please let staff know if you find it."],
+  ["指定席は並ばなくて大丈夫です。スタンディングだけ番号順に入場します", "有座位号的不用排队，只有站票按号码顺序入场", "Reserved seats don't need to queue. Only standing tickets enter in number order"],
+  ["TシャツのLサイズは売り切れです。MとXLはまだあります", "T恤L码卖完了，M码和XL码还有", "T-shirts in L are sold out. M and XL are still available"],
+  ["東2門駐車場はほぼ満車です。地下鉄で来るのがおすすめです", "东2门停车场快满了，建议坐地铁来", "The East Gate 2 parking lot is almost full. Taking the subway is recommended"],
+  ["入口の近くに無料の給水所があります。ボトルを持ってくると便利です。", "入口附近有免费饮水处，带水瓶来很方便。", "There's a free water station near the entrance. Bringing a bottle helps."],
+  ["ピンクの応援うちわを2つ拾いました。案内所に預けておきます", "捡到两把粉色应援扇子，我会交给咨询处", "Found two pink cheering fans. I'll leave them at the info desk"],
+  ["スタンディング1〜500番の集合が始まりました。番号を確認して並んでください", "站票1~500号开始集合了，请确认号码排队", "Standing numbers 1–500 are gathering now. Check your number and line up"],
+  ["ポスターセットは1人2つまでしか買えません", "海报套装每人限购2套", "Poster sets are limited to 2 per person"],
+  ["終演後は夢村土城駅の方へ行くと並ばずに済みます", "散场后往梦村土城站方向走，排队会少一些", "After the show, heading toward Mongchontoseong Stn means less queuing"],
+  ["{v}周辺のベンチは埋まっています。芝生広場の方が休みやすいです", "{v}附近的长椅都坐满了，草坪广场那边更适合休息", "The benches around {v} are full. The lawn area is better for resting"],
+  ["グッズブース付近で学生証を拾いました。案内所に届けました", "在周边摊位附近捡到一张学生证，已交给咨询处", "Found a student ID card near the merch booth. Gave it to the info desk."],
+  ["再入場はできないそうです。トイレは先に済ませておいてください", "听说不能再次入场，请提前去洗手间", "They say no re-entry. Use the restroom beforehand"],
+  ["グッズブースは2か所あって、奥のブースの方がずっと列が短いです", "周边摊位有两个，后面那个排队短得多", "There are two merch booths, and the one at the back has a much shorter line"],
+  ["地下鉄9号線オリンピック公園駅の出口は人が多いので、早めの出発がおすすめです。", "地铁9号线奥林匹克公园站出口人很多，建议提前出发。", "The exits at Olympic Park Stn (Line 9) are crowded, so leave early."],
+  ["フォトゾーンの列は10分くらいです。暗くなる前に撮るのがおすすめ", "拍照区排队大约10分钟，建议天黑前拍", "The photo zone line is about 10 min. Best to take photos before dark"],
+  ["AirPodsのケースを拾った方、連絡お願いします。グレーのケースです", "捡到AirPods耳机盒的朋友请联系我，是灰色的盒子", "If you found an AirPods case, please let me know. It's a gray case"],
+  ["開演30分前ですが、まだ入場列が長いです。急いでください", "离开演还有30分钟，入场队伍还很长，请抓紧", "30 min to showtime and the entry line is still long. Hurry!"],
+  ["無料配布ブースができました。ステッカーをもらいに行ってみてください", "开了免费赠送摊位，可以去领贴纸", "A free giveaway booth just opened. Go grab some stickers"],
+  ["オリンピック路方面は車がひどく渋滞しています。公共交通の方がずっと早いです", "奥林匹克路方向堵得很厉害，坐公共交通快多了", "Traffic toward Olympic-ro is terrible. Public transport is much faster"],
+  ["コンビニにカイロが入荷しました。寒がりの方は参考にどうぞ", "便利店到了暖宝宝，怕冷的朋友可以去买", "The convenience store now has hand warmers. Good to know if you get cold easily"],
+  ["3番ゲート付近でペンライトの電池カバーを拾いました", "在3号入口附近捡到一个应援棒电池盖", "Found a light stick battery cover near Gate 3."],
+  ["モバイルチケットの画面を最大の明るさにしておくと入場が早いです", "把电子票的手机屏幕亮度调到最高，入场会更快", "Turn your mobile ticket screen to full brightness for faster entry"],
+  ["グッズの現地受け取りの列は、オンライン予約番号順に呼ばれます", "周边现场取货按网上预约号码顺序叫号", "Merch pickup is called in order of online reservation numbers"],
+  ["夢村土城駅1番出口を出ると平和の門まですぐです", "从梦村土城站1号出口出来，到和平之门很近", "From Exit 1 of Mongchontoseong Stn it's a short walk to the Peace Gate"],
+  ["車いす席の方は別の入口に案内されます。スタッフの方が親切です", "轮椅席的观众会被引导到专用入口，工作人员很热情", "Wheelchair seating guests are guided to a separate entrance. The staff are very kind"],
+  ["黒い長傘を忘れた方、チケット売り場の前に立てかけておきました", "有人落下一把黑色长伞，我把它放在售票处前面了", "To whoever left a black long umbrella: I stood it in front of the ticket office"],
+  ["スタンディングエリアの列が今は早く進んでいます。入場まで15分でした", "站票区的队伍现在走得很快，我15分钟就进场了", "Standing area queue is moving fast now. Took me 15 min to get in."],
+  ["限定キーホルダーは今日の分がすべて売り切れたそうです", "限量钥匙扣今天的已经全部卖完了", "The limited-edition keyrings are sold out for today"],
+  ["終演後はバス停の列が長いです。1つ先の停留所まで歩いて乗る方が早いです", "散场后公交站排队很长，走一站再坐更快", "After the show the bus stop line is long. Walking one stop and boarding there is faster"],
+  ["公園内は自転車やキックボードがよく通ります。子どもの手をしっかりつないでください", "公园里自行车和滑板车很多，请牵好孩子的手", "Lots of bikes and scooters in the park. Keep hold of your kids' hands"],
+  ["青い財布の持ち主が見つかりました！ありがとうございます", "蓝色钱包找到主人了！谢谢大家", "The owner of the blue wallet has been found! Thank you"],
+  ["前方エリアの入場が終わって、今は2階席の入場中です", "前排区域已经入场完毕，现在是二楼入场", "Front sections have finished entering. Now the 2nd floor is going in"],
+  ["グッズ売り場は現金とカードどちらも使えます。", "周边摊位现金和刷卡都可以用。", "The merch booth takes both cash and cards."],
+  ["江東方面へ行くなら、夢村土城駅が便利です。", "如果去江东方向，梦村土城站比较方便。", "If you're heading toward Gangdong, Mongchontoseong Stn is convenient."],
+  ["{v}の中は思ったより暑いです。上着を脱げるよう軽めの服装で来てください", "{v}里面比想象的热，穿得轻便一点，方便脱外套", "It's warmer inside {v} than you'd expect. Dress in light layers"],
+  ["スタンディングBエリアは右側の階段の方に別に並びます", "站票B区在右边楼梯那边单独排队", "Standing Zone B lines up separately by the stairs on the right"],
+  ["グッズブースではショッピングバッグをもらえません。バッグを持ってきてください", "周边摊位不提供购物袋，请自带包", "The merch booth doesn't give out shopping bags. Bring your own bag"],
+  ["340番バスでオリンピック公園で降りて、8分歩きました", "坐340路公交在奥林匹克公园下车，走了8分钟", "Took the 340 bus, got off at Olympic Park and walked 8 minutes."],
+  ["公園の正門側のコンビニは列が長く、南門側のコンビニは空いています", "公园正门那边的便利店排长队，南门那边的人很少", "The convenience store by the park's main gate has a long line; the one by the South Gate is quiet"],
+  ["紙のチケットを落とした方いますか？入口のスタッフに渡しました", "有人掉了纸质门票吗？已交给入口的工作人员", "Did someone drop a printed ticket? I gave it to the staff at the entrance"],
+  ["チケット確認の列は2つに分かれています。左の方が少し早く進みます", "验票队伍分成两条，左边那条稍微快一点", "The ticket check splits into two lines. The left one moves a bit faster"],
+  ["CDとフォトブックはメインブースの奥にある2つ目のブースで売っています", "CD和写真集在主摊位后面的第二个摊位卖", "CD and photo books are at the second booth behind the main one."],
+  ["会社から直行しましたが、8号線の夢村土城駅が一番空いていました", "我下班直接过来的，8号线梦村土城站人最少", "Came straight from work. Mongchontoseong Stn on Line 8 was the least crowded"],
+  ["公園内には照明が暗い道があります。終演後は大通りを歩いてください", "公园里有些路灯光比较暗，散场后请走大路", "Some paths in the park are dimly lit. Use the main roads after the show"],
+  ["トイレ付近でリップクリームが入った黒い小さなポーチをなくしました", "在洗手间附近丢了一个黑色小包，里面有一支润唇膏", "Lost a small black pouch with a lip balm inside near the restroom."],
+  ["入場列での飲食は禁止だそうです。先に食べてから来てください", "听说排队时不能吃东西，请提前吃好再来", "They say no eating in the entry line. Eat before you come"],
+  ["今日グッズのカード決済端末が一時止まりましたが、もう復旧しました", "今天周边的刷卡机一度停了，现在已经恢复了", "The merch card terminal stopped for a while today but it's working again"],
+  ["蚕室駅から地下鉄8号線で夢村土城駅まで行き、10分歩けば着きました。", "从蚕室站坐地铁8号线到梦村土城站，再走10分钟就到了。", "From Jamsil Stn I took Line 8 to Mongchontoseong Stn and walked 10 min."],
+  ["会場内に持ち込める水は透明なペットボトルだけだそうです", "听说场馆里只能带透明塑料瓶装的水", "They say only clear plastic water bottles are allowed inside the venue"],
+  ["黒いペンライトのストラップを拾いました。案内所に預けました", "捡到一根黑色应援棒挂绳，已交给咨询处", "Found a black light stick strap. Left it at the info desk"],
+  ["車いす席の入場は別で先に始まりました。スタッフの案内に従ってください", "轮椅席已经先单独入场了，请跟着工作人员的指引", "Wheelchair seating entry started early and separately. Follow the staff's directions"],
+  ["グッズの列は今30分くらいです。", "周边队伍现在大约30分钟。", "The merch line is about 30 min right now."],
+  ["終演後は南2門側のタクシー乗り場の方が空いています", "散场后南2门那边的出租车上车点人比较少", "After the show the taxi stand near South Gate 2 is less crowded"],
+  ["公園の芝生で待っている人が多いです。レジャーシートがあると便利です", "很多人在公园草坪上等，带块野餐垫会很方便", "Lots of people waiting on the park lawn. A picnic mat comes in handy"],
+  ["2番ゲート付近で赤いキーホルダー付きの鍵を拾いました", "在2号入口附近捡到一串挂着红色钥匙扣的钥匙", "Found a set of keys with a red keychain near Gate 2."],
+  ["開演1時間前から客席への入場が始まるそうです", "听说开演前1小时开始进场入座", "They say seating opens 1 hour before the show"],
+  ["グッズ引換券をもらった方は左の専用窓口へ行ってください", "拿到周边兑换券的朋友请去左边的专用窗口", "If you have a merch voucher, go to the separate window on the left"],
+  ["5号線芳荑駅から歩くと15分くらいかかります。散歩がてら悪くないです", "从5号线芳荑站走过来大约15分钟，当散步也不错", "It's about a 15-min walk from Bangi Stn (Line 5). Nice as a stroll"],
+  ["会場内にロッカーはありません。荷物は駅のロッカーに預けてください", "场馆里没有储物柜，行李请存在地铁站的储物柜", "There are no lockers inside the venue. Use the station lockers for your bags"],
+  ["メガネケースを拾いました。グレーで中にメガネ拭きが入っています", "捡到一个眼镜盒，灰色的，里面有眼镜布", "Found a glasses case. It's gray with a cleaning cloth inside"],
+  ["手荷物検査に時間がかかります。前に着いたらバッグを開けておいてください", "行李安检比较慢，排到前面时请把包打开", "Bag check takes a while. Keep your bag open when you reach the front."],
+  ["グッズは締め切りの30分前に列を締め切るそうです", "听说周边在结束前30分钟就停止排队", "They stop the merch line 30 min before closing"],
+  ["終演後すぐに出ると駅の入口が混みます。10分だけ休んでから出ましょう", "散场后马上走的话地铁站入口会很堵，休息10分钟再走吧", "If you leave right after the show the station entrance gets jammed. Rest 10 min first"],
+  ["会場の横に自動販売機があって、飲み物の種類が豊富です。", "场馆旁边有自动售货机，饮料种类很多。", "There are vending machines next to the venue with lots of drinks."],
+  ["子どもの帽子（黄色）をなくしました。見かけた方は案内所に知らせてください", "丢了一顶黄色儿童帽，看到的朋友请告诉咨询处", "Lost a child's yellow hat. If you see it, please tell the info desk"]
 ];
 // 공연(PF 번호)마다 글 개수 4~9개와 글을 정해 둠. 같은 공연은 언제 열어도 같은 글이 나오도록 공연 번호로 정하는 난수 사용
 function seedRng(str){ let h = 2166136261; for (const c of str){ h ^= c.charCodeAt(0); h = Math.imul(h, 16777619); }
@@ -566,7 +671,8 @@ function seedPosts(s){
   const [hh, mm] = String(s.start || "18:00").split(":").map(Number);
   let m = hh * 60 + mm - 180;
   return idx.map((k, i) => { m += 6 + Math.floor(r() * 14); const [cat, nick, text] = BOARD_POOL[k];
-    return { id:"seed" + k, seed:true, time:`${String(Math.floor(m / 60)).padStart(2, "0")}:${String(m % 60).padStart(2, "0")}`, cat, nick, text:text.replaceAll("{v}", L(place(s.venue).name)) }; });
+    const tr = BOARD_POOL_TR[k], li = { ja:0, zh:1, en:2 }[state.lang], txt = tr && li != null ? tr[li] : text;
+    return { id:"seed" + k, seed:true, time:`${String(Math.floor(m / 60)).padStart(2, "0")}:${String(m % 60).padStart(2, "0")}`, cat, nick, text:txt.replaceAll("{v}", L(place(s.venue).name)) }; });
 }
 // 닉네임: 직접 쓴 이름은 이 기기에 기억(다음 글에 미리 채움). 비워 두면 기기마다 정해지는 자동 번호(관객1234 등)
 const NICK_MAX = 12;
@@ -716,7 +822,7 @@ const T = {
     crowdMsg:{"여유":"사람이 많지 않아 편하게 이동할 수 있어요.","보통":"사람이 조금 있지만 이동에 큰 불편은 없어요.","약간 붐빔":"사람이 몰리기 시작했어요. 역 출구와 입장 줄이 붐빌 수 있어요.","붐빔":"매우 붐벼요. 몽촌토성역 등 다른 길로 오고, 일행과 만날 곳을 미리 정하세요."},
     crowdPp:(a,b)=>`추정 ${fmtMan(a)}~${fmtMan(b)}명`, crowdNext:"앞으로 예상", crowdAt:(m,d,hm)=>`${m}월 ${d}일 ${hm} 기준`, crowdStale:"1시간 넘게 갱신되지 않아 실제와 다를 수 있어요",
     srcCrowd:"서울시 실시간 인구데이터 (올림픽공원)", srcCrowdSample:"샘플 값 (서울시 인증키 등록 전)",
-    commT:"커뮤니티", faqH:"자주 묻는 질문", faqSub:"올림픽공원 자주 묻는 질문 중 공연 날 많이 찾는 것부터 보여 드려요. 질문을 누르면 답이 펼쳐져요.", faqNote:"출처: 한국체육산업개발 올림픽공원 자주 묻는 질문. 입장, 재입장 규칙은 공연마다 다르니 예매처와 주최 측 공지를 확인하세요.", faqMore:(n)=>`질문 ${n}개 모두 보기`, faqLess:"공연 날 질문만 보기", faqOld:(d)=>`${d} 등록된 안내라 지금과 다를 수 있어요.`, faqGo:(tab)=>`${tab} 탭 보기`,
+    commT:"커뮤니티", faqH:"자주 묻는 질문", faqSub:"올림픽공원 자주 묻는 질문 중 공연 날 많이 찾는 것부터 보여 드려요. 질문을 누르면 답이 펼쳐져요.", faqNote:"입장, 재입장 규칙은 공연마다 다르니 예매처와 주최 측 공지를 확인하세요.", faqMore:(n)=>`질문 ${n}개 모두 보기`, faqLess:"공연 날 질문만 보기", faqOld:(d)=>`${d} 등록된 안내라 지금과 다를 수 있어요.`, faqGo:(tab)=>`${tab} 탭 보기`,
     chatT:"현장 제보", chatsH:"공연별 현장 제보", chatsSub:"제보 게시판을 볼 공연을 고르세요.", chatOpen:"게시판 보기", chatPeople:(n)=>`글 ${n}개`, chatMe:"나",
     cats:{all:"전체", line:"입장", goods:"굿즈", lost:"분실물", transit:"교통", etc:"기타"},
     chatRoomSub:"같은 공연을 보는 관객끼리 입장, 굿즈, 분실물, 교통 등 현장 상황을 알려 줘요.", chatChange:"공연 바꾸기",
@@ -795,7 +901,7 @@ const T = {
     crowdMsg:{"여유":"Not many people around. Easy to move.","보통":"Some people around, but moving is easy.","약간 붐빔":"Crowds are building. Station exits and entry lines may be busy.","붐빔":"Very crowded. Try another route such as Mongchontoseong Stn and set a meeting spot with your group."},
     crowdPp:(a,b)=>`Est. ${a.toLocaleString("en-US")} to ${b.toLocaleString("en-US")} people`, crowdNext:"Coming hours", crowdAt:(m,d,hm)=>`As of ${m}/${d} ${hm}`, crowdStale:"Not updated for over an hour, may be out of date",
     srcCrowd:"Seoul real-time population data (Olympic Park)", srcCrowdSample:"Sample values (before Seoul API key is added)",
-    commT:"Community", faqH:"FAQ", faqSub:"Olympic Park FAQ, starting with what fans ask most on show days. Tap a question to see the answer.", faqNote:"Source: Olympic Park official FAQ. Entry and re-entry rules differ by show, so check the ticketing site and organizer notices.", faqMore:(n)=>`See all ${n} questions`, faqLess:"Show-day questions only", faqOld:(d)=>`Posted on ${d}, so it may be out of date.`, faqGo:(tab)=>`Open ${tab}`,
+    commT:"Community", faqH:"FAQ", faqSub:"Olympic Park FAQ, starting with what fans ask most on show days. Tap a question to see the answer.", faqNote:"Entry and re-entry rules differ by show, so check the ticketing site and organizer notices.", faqMore:(n)=>`See all ${n} questions`, faqLess:"Show-day questions only", faqOld:(d)=>`Posted on ${d}, so it may be out of date.`, faqGo:(tab)=>`Open ${tab}`,
     chatT:"On-site reports", chatsH:"On-site reports by show", chatsSub:"Pick a show to see its report board.", chatOpen:"Open board", chatPeople:(n)=>`${n} post${n===1?"":"s"}`, chatMe:"Me",
     cats:{all:"All", line:"Entry", goods:"Merch", lost:"Lost & found", transit:"Getting here", etc:"Other"},
     chatRoomSub:"Fans at the same show post updates on entry, merch, lost items, transport and more.", chatChange:"Change show",
@@ -874,7 +980,7 @@ const T = {
     crowdMsg:{"여유":"人が少なく、移動しやすいです。","보통":"人はいますが、移動に支障はありません。","약간 붐빔":"混み始めています。駅の出口や入場列が混雑する可能性があります。","붐빔":"とても混雑しています。夢村土城駅など別ルートを使い、同行者と待ち合わせ場所を決めておきましょう。"},
     crowdPp:(a,b)=>`推定 ${a.toLocaleString("ja-JP")}〜${b.toLocaleString("ja-JP")}人`, crowdNext:"今後の予想", crowdAt:(m,d,hm)=>`${m}月${d}日 ${hm} 時点`, crowdStale:"1時間以上更新されておらず、実際と異なる場合があります",
     srcCrowd:"ソウル市リアルタイム都市データ（オリンピック公園）", srcCrowdSample:"サンプル値（ソウル市APIキー登録前）",
-    commT:"コミュニティ", faqH:"よくある質問", faqSub:"オリンピック公園のよくある質問を、公演日によく聞かれる順に表示します。質問を押すと答えが開きます。", faqNote:"出典: オリンピック公園公式のよくある質問。日本語訳はまだないため英語で表示しています。入場、再入場のルールは公演ごとに異なるので、チケットサイトと主催者のお知らせを確認してください。", faqMore:(n)=>`${n}件すべて見る`, faqLess:"公演日の質問だけ見る", faqOld:(d)=>`${d}登録の案内のため、現在と異なる場合があります。`, faqGo:(tab)=>`${tab}タブを見る`,
+    commT:"コミュニティ", faqH:"よくある質問", faqSub:"オリンピック公園のよくある質問を、公演日によく聞かれる順に表示します。質問を押すと答えが開きます。", faqNote:"入場、再入場のルールは公演ごとに異なるので、チケットサイトと主催者のお知らせを確認してください。", faqMore:(n)=>`${n}件すべて見る`, faqLess:"公演日の質問だけ見る", faqOld:(d)=>`${d}登録の案内のため、現在と異なる場合があります。`, faqGo:(tab)=>`${tab}タブを見る`,
     chatT:"現地レポート", chatsH:"公演別 現地レポート", chatsSub:"公演を選ぶとその掲示板が開きます。", chatOpen:"掲示板を開く", chatPeople:(n)=>`投稿 ${n}件`, chatMe:"自分",
     cats:{all:"すべて", line:"入場", goods:"グッズ", lost:"落とし物", transit:"交通", etc:"その他"},
     chatRoomSub:"同じ公演のファンが入場・グッズ・落とし物・交通などの情報を共有します。", chatChange:"公演を変更",
@@ -953,7 +1059,7 @@ const T = {
     crowdMsg:{"여유":"人不多，走动方便。","보통":"有一些人，但走动不受影响。","약간 붐빔":"人渐渐多起来，地铁站出口和入场队伍可能拥挤。","붐빔":"非常拥挤。建议改走梦村土城站等其他路线，并和同伴约好集合地点。"},
     crowdPp:(a,b)=>`预计 ${a.toLocaleString("zh-CN")}～${b.toLocaleString("zh-CN")} 人`, crowdNext:"未来预计", crowdAt:(m,d,hm)=>`截至 ${m}月${d}日 ${hm}`, crowdStale:"已超过1小时未更新，可能与实际不符",
     srcCrowd:"首尔市实时城市数据（奥林匹克公园）", srcCrowdSample:"示例数据（尚未登记首尔市 API 密钥）",
-    commT:"社区", faqH:"常见问题", faqSub:"奥林匹克公园常见问题，按演出当天观众最常问的顺序显示。点击问题即可展开答案。", faqNote:"来源：奥林匹克公园官方常见问题。暂无中文翻译，以英文显示。入场、再入场规定因演出而异，请确认购票平台和主办方公告。", faqMore:(n)=>`查看全部 ${n} 个问题`, faqLess:"只看演出当天的问题", faqOld:(d)=>`此说明登记于 ${d}，可能与现在不同。`, faqGo:(tab)=>`查看${tab}`,
+    commT:"社区", faqH:"常见问题", faqSub:"奥林匹克公园常见问题，按演出当天观众最常问的顺序显示。点击问题即可展开答案。", faqNote:"入场、再入场规定因演出而异，请确认购票平台和主办方公告。", faqMore:(n)=>`查看全部 ${n} 个问题`, faqLess:"只看演出当天的问题", faqOld:(d)=>`此说明登记于 ${d}，可能与现在不同。`, faqGo:(tab)=>`查看${tab}`,
     chatT:"现场动态", chatsH:"各演出现场动态", chatsSub:"选择演出即可打开对应的留言板。", chatOpen:"打开留言板", chatPeople:(n)=>`${n} 条`, chatMe:"我",
     cats:{all:"全部", line:"入场", goods:"周边", lost:"失物", transit:"交通", etc:"其他"},
     chatRoomSub:"同场演出的粉丝在这里分享入场、周边、失物、交通等信息。", chatChange:"更换演出",
@@ -1142,7 +1248,6 @@ function wxCard(compact){
       <div class="wxh">${hs.map(h => `<div class="${h.pty ? "rain" : ""}">${h.time.slice(0,2)}${hSuf(true)}<span aria-hidden="true">${wxIcon(h.sky, h.pty)}</span><b>${Math.round(h.temp)}°</b>${h.rain_mm ? `${h.rain_mm < 1 ? "~1" : h.rain_mm}mm` : "&nbsp;"}</div>`).join("")}</div></div>` : ""}
     <div><div class="sub" style="margin:2px 0 4px;font-size:12.5px">${t().wxHintH}</div><ul>${hints.map(x => `<li>${x}</li>`).join("")}</ul></div>
     <p class="sub" style="margin:0;font-size:12px">${t().wxSub}</p>
-    <div class="src" style="margin-top:0">${WEATHER.sample ? t().srcWxSample : t().srcWx}</div>
   </div>`;
 }
 function go(v){ if (location.hash.slice(1) === v) render(); else location.hash = v; }
@@ -1580,7 +1685,7 @@ function viewLocker(){
   <h3 style="margin:4px 0 0">${t().lkAll}</h3>
   ${lockersSorted().map(card).join("")}
   <div class="tip">${t().lkTip}</div>
-  <div class="src" style="margin-top:0">${LOCKERS_SAMPLE ? t().srcLocker : t().srcLockerLive}</div>`;
+  `;   // 출처 문구는 화면에서 뺌
 }
 
 /* ===== 화면 4: 현장 지도 (Leaflet + OpenStreetMap, 키 없이 무료) =====
@@ -1591,20 +1696,20 @@ const mapLang = () => state.lang;
 const mapL = (o) => o[mapLang()] || o.en || o.ko || "";
 const hasMapCoords = (p) => Number.isFinite(p.lat) && Number.isFinite(p.lon) && Math.abs(p.lat) <= 90 && Math.abs(p.lon) <= 180;
 const POI_MAP_TEXT = {
-  ko:{ availN:(n)=>`사용\u00a0가능\u00a0${n}칸`, language:"지도 언어", missing:"위치정보 없음", loading:"공원 장소 정보를 불러오는 중입니다.", error:"공원 장소 정보를 불러오지 못했습니다. 새로고침해 주세요.",
+  ko:{ zoomIn:"확대", zoomOut:"축소", availN:(n)=>`사용\u00a0가능\u00a0${n}칸`, language:"지도 언어", missing:"위치정보 없음", loading:"공원 장소 정보를 불러오는 중입니다.", error:"공원 장소 정보를 불러오지 못했습니다. 새로고침해 주세요.",
     count:(n)=>`${n}곳`, coverage:(n,m)=>`선택한 공원 장소 ${n}곳 중 좌표가 있는 ${m}곳을 지도에 표시합니다. 위치정보가 없는 장소도 아래 목록에서 설명을 확인할 수 있습니다.`,
     srcMap:"지도: OpenStreetMap. 보관함: 행정안전부 공영 물품보관함 실시간 정보. 공연장, 역, 주차장 위치는 팀이 정리한 좌표. 화장실: 서울시 공중화장실 정보. 볼거리/놀거리, 편의시설: park_poi 제공 자료. 시설의 현재 운영 여부는 원본 설명을 확인하세요. 보관함 테두리 색은 빈 칸 상태" },
-  en:{ availN:(n)=>`${n}\u00a0available`, language:"Map language", missing:"Location unavailable", loading:"Loading park places.", error:"Park places could not be loaded. Please refresh.",
+  en:{ zoomIn:"Zoom in", zoomOut:"Zoom out", availN:(n)=>`${n}\u00a0available`, language:"Map language", missing:"Location unavailable", loading:"Loading park places.", error:"Park places could not be loaded. Please refresh.",
     count:(n)=>`${n} places`, coverage:(n,m)=>`${m} of ${n} selected park places have coordinates and appear on the map. Places without coordinates are also available in the lists below.`,
     srcMap:"Map: OpenStreetMap. Lockers: Ministry of the Interior public locker real-time data. Venue, station and parking positions set by our team. Restrooms: Seoul public restroom data. Things to do and facilities: supplied park_poi data. See the original descriptions for current availability. Locker outline color shows free space" },
-  ja:{ availN:(n)=>`利用可能\u00a0${n}個`, language:"地図の言語", missing:"位置情報なし", loading:"公園の場所情報を読み込み中です。", error:"場所情報を読み込めませんでした。再読み込みしてください。", count:(n)=>`${n}か所`,
+  ja:{ zoomIn:"拡大", zoomOut:"縮小", availN:(n)=>`利用可能\u00a0${n}個`, language:"地図の言語", missing:"位置情報なし", loading:"公園の場所情報を読み込み中です。", error:"場所情報を読み込めませんでした。再読み込みしてください。", count:(n)=>`${n}か所`,
     coverage:(n,m)=>`選択した公園の場所${n}か所のうち、座標のある${m}か所を地図に表示します。座標のない場所も下の一覧で説明を確認できます。`,
     mapH:"現地マップ", mapSub:"公演会場を中心に表示しています。種類を選び、アイコンを押してください。", mapSubNo:"表示したい種類を選び、アイコンを押してください。", mapPick:"公演を選ぶと会場を基準に表示します。", pickBtn:"公演を選ぶ",
     filters:{venue:"公演会場",station:"地下鉄",parking:"駐車場",locker:"ロッカー",toilet:"トイレ",fun:"見どころ／遊びどころ",amenity:"便利な施設"}, mapHint:"上のボタンで表示したい場所を選んでください。複数選択できます。",
     nearLk:"会場から最寄りのロッカー", nearWc:"会場から最寄りのトイレ", noLk:"現在空きロッカーはありません", walk:(m)=>`徒歩約${m}分`, walkS:(m)=>`${m}分`, fromVenue:(d,m)=>`公演会場から約${d}、徒歩約${m}分`, fromStn:(d,m)=>`オリンピック公園駅から約${d}、徒歩約${m}分`, dirs:"Google マップで経路を検索 ›",
     mapFail:"地図を読み込めませんでした。接続を確認して再読み込みしてください。", hlLk:"空きロッカー", hlWc:"トイレ", myVenue:"選択した会場", emptyN:(n)=>`空き${n}個`, mapNote:"徒歩時間は直線距離からの概算です。",
     srcMap:"地図：OpenStreetMap。ロッカー：韓国内務安全部のリアルタイム情報。会場・駅・駐車場：チームが整理した座標。トイレ：ソウル市 公衆トイレ情報。見どころ・便利な施設：提供された park_poi データ。現在の利用可否は元の説明をご確認ください。ロッカーの枠色は空き状況を示します。" },
-  zh:{ availN:(n)=>`可用\u00a0${n}格`, language:"地图语言", missing:"暂无位置信息", loading:"正在加载公园地点信息。", error:"无法加载地点信息，请刷新。", count:(n)=>`${n}处`,
+  zh:{ zoomIn:"放大", zoomOut:"缩小", availN:(n)=>`可用\u00a0${n}格`, language:"地图语言", missing:"暂无位置信息", loading:"正在加载公园地点信息。", error:"无法加载地点信息，请刷新。", count:(n)=>`${n}处`,
     coverage:(n,m)=>`已选公园地点共${n}处，其中有坐标的${m}处显示在地图上。无坐标的地点也可在下方列表中查看说明。`,
     mapH:"现场地图", mapSub:"以您的演出场馆为中心显示。请选择类别并点击图标。", mapSubNo:"请选择要显示的类别并点击图标。", mapPick:"选择演出后将以场馆为基准显示。", pickBtn:"选择演出",
     filters:{venue:"演出场馆",station:"地铁",parking:"停车场",locker:"储物柜",toilet:"洗手间",fun:"景点／游玩",amenity:"便利设施"}, mapHint:"点击上方按钮选择要显示的地点，可同时选择多个类别。",
@@ -1689,7 +1794,8 @@ function pinIcon(p, o){
 function mountMap(){
   const el = document.getElementById("lmap"); if (!el) return;
   if (!window.L || !window.L.map){ el.innerHTML = `<p class="sub" style="padding:16px">${mapT().mapFail}</p>`; return; }
-  MAP = window.L.map(el, { zoomControl:true });
+  MAP = window.L.map(el, { zoomControl:false });
+  window.L.control.zoom({ zoomInTitle:mapT().zoomIn, zoomOutTitle:mapT().zoomOut }).addTo(MAP);   // 확대/축소 버튼 이름도 화면 언어로
   const th = document.documentElement.dataset.theme, dark = th ? th === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
   // 배경 지도: OpenStreetMap (키 없이 무료, 한국 지도가 자세함). 타일이 계속 안 오면 OSM 프랑스 서버(HOT 스타일)로 바꿈
   if (dark) el.classList.add("lmap-dark");
@@ -1747,7 +1853,7 @@ function updateMapInfo(){
 function mapNearHTML(){
   if (!hasShow()) return "";
   const { lk, wc } = mapHighlights();
-  const btn = (h, lab, empty) => h ? `<button data-place="${h.p.id}" aria-pressed="${state.place === h.p.id}"><small>${lab}</small><b>${esc(mapL(h.p.name))}</b><em>${mapT().walk(walkMin(h.d))}${h.p.type === "locker" ? `, ${mapT().availN(lkSum(h.p.locker).empty)}` : ""}</em></button>`
+  const btn = (h, lab, empty) => h ? `<button data-place="${h.p.id}" aria-pressed="${state.place === h.p.id}"><small>${lab}</small><b>${esc(h.p.type === "toilet" ? mapL(h.p.name).replace(/^(화장실|Restroom|トイレ|卫生间)\s*·\s*/, "") : mapL(h.p.name))}</b><em>${mapT().walk(walkMin(h.d))}${h.p.type === "locker" ? `, ${mapT().availN(lkSum(h.p.locker).empty)}` : ""}</em></button>`
     : `<button disabled><small>${lab}</small><b>${empty}</b></button>`;
   return btn(lk, mapT().nearLk, mapT().noLk) + btn(wc, mapT().nearWc, "-");
 }
@@ -1777,7 +1883,7 @@ function viewMap(){
   <div class="card info" id="mapinfo" lang="${mapLang()}">${mapInfoHTML()}</div>
   <div id="mappoi" lang="${mapLang()}">${mapPOIHTML()}</div>
   <p class="sub">${mapT().mapNote}</p>
-  <div class="src" style="margin-top:0">${mapT().srcMap}</div>`;
+  `;   // 출처 문구는 화면에서 뺌
 }
 
 /* ===== 렌더 ===== */
