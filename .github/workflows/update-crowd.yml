@@ -1,5 +1,6 @@
 # 올림픽공원 인구 밀집도 자동 갱신
-# 15분마다 scripts/update_crowd.py 를 실행해 docs/data/crowd.json 을 새로 만들고,
+# 15분마다 scripts/export_citydata.py(정한솔, 서울시 실시간 도시데이터)를 실행해 docs/data/crowd.json(인구 밀집도)과
+# docs/data/citydata.json(지하철·버스·도로 통제 등)을 새로 만들고,
 # 팀 확인용 CSV(data/08_인구밀집도/ 폴더: 전처리 전 raw/, 전처리 후 processed/crowd_*.csv)도 함께 저장하고,
 # 바뀐 내용이 있으면 main 에 커밋합니다. 그러면 GitHub Pages 데모에 1~2분 뒤 반영됩니다.
 # 인증키는 저장소 Settings > Secrets and variables > Actions 의 SEOUL_API_KEY (서울 열린데이터광장 키) 에서 읽습니다.
@@ -30,14 +31,18 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: 인구 밀집도 받기
+      - name: 필요한 라이브러리 설치
+        run: pip install requests
+
+      - name: 도시데이터 받기 (인구 밀집도 + 대중교통)
         env:
           SEOUL_API_KEY: ${{ secrets.SEOUL_API_KEY }}
-        run: python scripts/update_crowd.py
+        run: python scripts/export_citydata.py
 
       - name: 바뀌었으면 커밋
         run: |
           git add docs/data/crowd.json "data/08_인구밀집도"
+          if [ -f docs/data/citydata.json ]; then git add docs/data/citydata.json; fi
           if git diff --cached --quiet; then
             echo "변경 없음"
             exit 0
