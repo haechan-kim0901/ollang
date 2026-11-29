@@ -1853,7 +1853,7 @@ function updateMapInfo(){
 function mapNearHTML(){
   if (!hasShow()) return "";
   const { lk, wc } = mapHighlights();
-  const btn = (h, lab, empty) => h ? `<button data-place="${h.p.id}" aria-pressed="${state.place === h.p.id}"><small>${lab}</small><b>${esc(mapL(h.p.name))}</b><em>${mapT().walk(walkMin(h.d))}${h.p.type === "locker" ? `, ${mapT().availN(lkSum(h.p.locker).empty)}` : ""}</em></button>`
+  const btn = (h, lab, empty) => h ? `<button data-place="${h.p.id}" aria-pressed="${state.place === h.p.id}"><small>${lab}</small><b>${esc(h.p.type === "toilet" ? mapL(h.p.name).replace(/^(화장실|Restroom|トイレ|卫生间)\s*·\s*/, "") : mapL(h.p.name))}</b><em>${mapT().walk(walkMin(h.d))}${h.p.type === "locker" ? `, ${mapT().availN(lkSum(h.p.locker).empty)}` : ""}</em></button>`
     : `<button disabled><small>${lab}</small><b>${empty}</b></button>`;
   return btn(lk, mapT().nearLk, mapT().noLk) + btn(wc, mapT().nearWc, "-");
 }
