@@ -40,11 +40,12 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .top{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--top-bg);color:var(--top-ink);
   padding-block:12px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));
   display:flex;align-items:center;gap:10px}
-.top h1{font-family:var(--display);font-size:18px;font-weight:700;margin:0;flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.top h1{font-family:var(--display);font-size:clamp(15px,4.4vw,18px);line-height:1.25;font-weight:700;margin:0;flex:1;min-width:0;overflow:hidden;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;word-break:keep-all;overflow-wrap:anywhere}
 .back{background:none;border:0;color:inherit;font-size:20px;padding:0 4px;cursor:pointer;line-height:1}
-.lang{display:flex;border:1.5px solid #fff;border-radius:999px;overflow:hidden;background:var(--top-bg)}
-.lang button{background:none;border:0;color:inherit;font:700 12px var(--body);padding:5px 9px;cursor:pointer;white-space:nowrap}
-.lang button[aria-pressed="true"]{background:#fff;color:var(--top-ink);border-radius:999px}
+.lang{position:relative;flex:none;display:flex;align-items:center}
+.lang select{appearance:none;-webkit-appearance:none;background:transparent;color:inherit;border:1.5px solid currentColor;border-radius:999px;font:700 12px var(--body);padding:5px 24px 5px 10px;cursor:pointer;max-width:92px}
+.lang select option{color:#111;background:#fff}
+.lang::after{content:"";position:absolute;right:10px;top:50%;width:6px;height:6px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:translateY(-70%) rotate(45deg);pointer-events:none}
 .mtnote{background:var(--accent-soft);color:var(--fg);font-size:12px;padding-block:6px;
   padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;flex-wrap:wrap;gap:2px 8px}
 main{padding-block:16px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:16px}
@@ -63,6 +64,7 @@ h3{font-family:var(--display);font-size:15px;margin:0 0 8px}
 .poster{width:84px;min-height:112px;flex:none;word-break:keep-all;border-radius:10px;display:flex;align-items:flex-end;padding:8px;color:#fff;font:700 11px var(--display);line-height:1.2;position:relative;overflow:hidden}
 .poster img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .poster.has-img span{display:none}
+.poster span{overflow-wrap:anywhere}
 .show .meta{min-width:0;display:flex;flex-direction:column;gap:2px;padding-block:2px}
 .show .t{font-weight:700;font-size:16px;line-height:1.35;margin-bottom:auto;padding-bottom:6px}
 .show .v,.show .d{font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
@@ -141,7 +143,7 @@ h3{font-family:var(--display);font-size:15px;margin:0 0 8px}
 .clist button{display:flex;justify-content:space-between;align-items:center;gap:10px;width:100%;text-align:left;background:none;border:0;border-top:1px solid var(--line);padding:14px;font:500 15px var(--body);color:var(--fg);cursor:pointer}
 .clist button:first-child{border-top:0}
 .clist button:hover,.clist button:focus-visible{background:color-mix(in srgb,var(--brand) 6%,transparent)}
-.clist button span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.clist button span{min-width:0;overflow:hidden;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-height:1.35}
 .clist button em{font-style:normal;color:var(--muted);flex:none;font-size:13px}
 /* notice */
 .notice{background:var(--bad-soft);border:1px solid color-mix(in srgb,var(--bad) 40%,transparent);border-radius:14px;padding:12px 14px;display:flex;gap:10px}
@@ -212,7 +214,7 @@ input[type=range]{width:100%;accent-color:var(--brand)}
 .near button{display:flex;flex-direction:column;gap:2px;text-align:left;border:1px solid var(--line);background:var(--card);color:var(--fg);border-radius:12px;padding:10px 12px;font:13px var(--body);cursor:pointer;min-width:0}
 .near button[aria-pressed="true"]{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent) inset}
 .near small{color:var(--muted);font-size:12px}
-.near b{font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.near b{font-size:14px;overflow:hidden;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-height:1.3}
 .near em{font-style:normal;font-size:12.5px;color:var(--brand);font-weight:700}
 .dirs{display:inline-block;margin-top:8px;font-size:13.5px;font-weight:700;color:var(--brand)}
 .leaflet-container a{color:var(--brand)}
@@ -317,7 +319,7 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-off
     <button class="back" id="back" aria-label="back" hidden>‹</button>
     <h1 id="title"></h1>
     <div class="lang" role="group" aria-label="Language">
-      <button id="lang-ko" data-l="ko" lang="ko">한</button><button id="lang-en" data-l="en" lang="en">EN</button><button id="lang-ja" data-l="ja" lang="ja">日本語</button><button id="lang-zh" data-l="zh" lang="zh-CN">中文</button>
+      <select id="lang-sel" aria-label="언어 / Language / 言語 / 语言"><option value="ko" lang="ko">한국어</option><option value="en" lang="en">English</option><option value="ja" lang="ja">日本語</option><option value="zh" lang="zh-CN">中文</option></select>
     </div>
   </header>
   <div class="mtnote" id="mtnote" hidden></div>
@@ -509,7 +511,7 @@ const feelAt = () => (WEATHER.fetched_at || "").split(" ")[1] || "";
 const PLACES = [
   { id:"dome", lat:37.51940, lon:127.12700, type:"venue", name:{ko:"KSPO DOME",en:"KSPO DOME",ja:"KSPO DOME",zh:"KSPO DOME"}, desc:{ko:"올림픽공원역 3번 출구에서 도보 약 7분",en:"About 7 min walk from Olympic Park Stn Exit 3"} },
   { id:"hall", lat:37.51630, lon:127.12800, type:"venue", name:{ko:"올림픽홀",en:"Olympic Hall",ja:"オリンピックホール",zh:"奥林匹克大厅"}, desc:{ko:"올림픽공원역 3번 출구에서 도보 약 5분",en:"About 5 min walk from Olympic Park Stn Exit 3"} },
-  { id:"arena", lat:37.51960, lon:127.12960, type:"venue", name:{ko:"핸드볼경기장",en:"Handball Arena",ja:"ticketLINK LIVE ARENA（ハンドボール競技場）",zh:"ticketLINK LIVE ARENA（手球馆）"}, desc:{ko:"올림픽공원역 3번 출구 바로 앞",en:"Right outside Olympic Park Stn Exit 3"} },
+  { id:"arena", lat:37.51960, lon:127.12960, type:"venue", name:{ko:"핸드볼경기장",en:"Handball Arena",ja:"ticketLINK LIVE ARENA（ハンドボール競技場）",zh:"ticketLINK LIVE ARENA（手球馆）"}, short:{ja:"ハンドボール競技場",zh:"手球馆"}, desc:{ko:"올림픽공원역 3번 출구 바로 앞",en:"Right outside Olympic Park Stn Exit 3"} },
   { id:"lawn", lat:37.52150, lon:127.12030, type:"lawn", name:{ko:"88잔디마당",en:"88 Lawn",ja:"88芝生広場",zh:"88草坪广场"}, desc:{ko:"개방 06:00~22:00, 그늘 적음. 오늘 팔찌 배부처",en:"Open 06:00 to 22:00, little shade. Today's wristband pickup"} },
   { id:"st-m", lat:37.51740, lon:127.11270, type:"station", name:{ko:"몽촌토성역 (8호선)",en:"Mongchontoseong Stn (Line 8)",ja:"夢村土城駅（8号線）",zh:"梦村土城站（8号线）"}, desc:{ko:"1번 출구, 평화의문 방향",en:"Exit 1, toward Peace Gate"} },
   { id:"st-o", lat:37.51620, lon:127.13050, type:"station", name:{ko:"올림픽공원역 (5, 9호선)",en:"Olympic Park Stn (Line 5, 9)",ja:"オリンピック公園駅（5・9号線）",zh:"奥林匹克公园站（5、9号线）"}, desc:{ko:"3번 출구, 공연장과 가장 가까움",en:"Exit 3, closest to the venues"} },
@@ -862,6 +864,8 @@ if (!LANGS.includes(state.lang)) state.lang = "ko";
 const t = () => T[state.lang] || T.ko;
 // 데이터의 {ko, en} 값: 일본어·중국어 값이 없으면 영어 → 한국어 순으로 대신 보여 줌
 const L = (o) => o == null ? "" : (o[state.lang] ?? o.en ?? o.ko);
+// 좁은 자리(필터 칩, 포스터 대체 글자)용 짧은 장소 이름. short 가 없으면 원래 이름
+const shortName = (p) => p ? ((p.short && p.short[state.lang]) || L(p.name)) : "";
 // 시간 뒤에 붙는 글자 (그래프 눈금 등). wx=true 면 영어는 ":00"
 const hSuf = (wx) => ({ ko:"시", ja:"時", zh:"点" })[state.lang] ?? (wx ? ":00" : "");
 // 고른 공연. 안 골랐으면 null (대시보드는 '먼저 공연을 골라 주세요' 안내, 지도는 올림픽공원역 기준)
@@ -1006,7 +1010,7 @@ function showListHTML(){
   let last = "", out = "";
   list.forEach(s => {
     if (s.date !== last){ last = s.date; out += `<div class="dayhd">${s.date === NOW.date ? `<span class="tag today">${t().today}</span>` : ""}${dayLabel(s.date)}</div>`; }
-    const vn = L(place(s.venue).name);
+    const vn = shortName(place(s.venue));
     out += `
     <button class="card show" data-show="${esc(s.id)}">
       ${posterHTML(s, vn)}
@@ -1039,7 +1043,7 @@ function viewHome(){
       <input type="search" id="q" value="${esc(state.q)}" placeholder="${t().searchPh}" aria-label="${t().searchLab}" autocomplete="off" enterkeyhint="search">
       <button class="x" id="q-x" aria-label="${t().clear}" ${state.q ? "" : "hidden"}>×</button>
     </div>
-    <div class="chips scroll">${venues.map(v => `<button class="chip" data-venue="${v}" aria-pressed="${state.venue===v}">${v === "all" ? t().allVenues : L(place(v).name)}<small>${cnt(v)}</small></button>`).join("")}</div>
+    <div class="chips scroll">${venues.map(v => `<button class="chip" data-venue="${v}" aria-pressed="${state.venue===v}">${v === "all" ? t().allVenues : shortName(place(v))}<small>${cnt(v)}</small></button>`).join("")}</div>
     <div class="rescount" id="rescount" aria-live="polite"></div>
   </div>
   <div class="showlist" id="showlist"></div>`;
@@ -1186,7 +1190,7 @@ function viewNoShow(){
     <button class="btn-main" data-pick="dash">${t().pickBtn}</button>
   </div>
   ${today.length ? `<div><div class="dayhd">${isToday ? `${t().todayRec}<span class="tag ex">${t().today}</span>` : `${t().nextRec}<span class="tag ex">${dayLabel(nextDate)}</span>`}</div>
-    <div class="showlist">${today.map(s => { const vn = L(place(s.venue).name); return `
+    <div class="showlist">${today.map(s => { const vn = shortName(place(s.venue)); return `
     <button class="card show" data-show="${esc(s.id)}">
       ${posterHTML(s, vn)}
       <div class="meta">
@@ -1557,7 +1561,7 @@ function render(){
   document.getElementById("back").hidden = v === "home";
   // 일본어, 중국어일 때만 "기계 번역 포함" 안내 띠를 보여 줌
   const mt = document.getElementById("mtnote"); mt.textContent = t().mtNote || ""; mt.hidden = !t().mtNote;
-  LANGS.forEach(l => document.getElementById("lang-"+l).setAttribute("aria-pressed", state.lang === l));
+  const ls = document.getElementById("lang-sel"); if (ls) ls.value = state.lang;
   document.getElementById("tabs").innerHTML = VIEWS.map((x,i) =>
     `<a href="#${x}" ${x===v||PARENT[v]===x?'aria-current="page"':""}><svg viewBox="0 0 24 24" aria-hidden="true">${ICONS[i]}</svg>${t().tabs[i]}</a>`).join("");
   if (MAP){ try { MAP.remove(); } catch(e){} MAP = null; }
@@ -1597,6 +1601,9 @@ document.addEventListener("keydown", e => {
 document.addEventListener("input", e => { if (e.target.id === "q"){ state.q = e.target.value; updateList(); } });
 document.addEventListener("keydown", e => { if (e.target.id === "q" && e.key === "Enter") e.target.blur(); });
 addEventListener("resize", () => document.documentElement.style.setProperty("--toph", document.querySelector(".top").offsetHeight + "px"));
+document.addEventListener("change", e => {
+  if (e.target.id === "lang-sel" && LANGS.includes(e.target.value)){ state.lang = e.target.value; store.set("lang", state.lang); render(); }
+});
 addEventListener("hashchange", () => { render(); scrollTo(0, 0); });
 // 제보 쓰기: 말머리를 고르고 글자가 있을 때만 올리기 버튼 켜기
 document.addEventListener("input", e => { if (e.target.id === "chat-in") updateSend(); });
