@@ -2,7 +2,7 @@
 
 - **담당**: 김해찬
 - **출처**: 행정안전부 한국지역정보개발원 공영 물품보관함 현황 실시간 정보 (`locker_info_v2`, `locker_detail_info_v2`, `locker_realtime_use_v2`)
-- **갱신**: 자동, GitHub Actions 15분마다 (`scripts/update_lockers.py`)
+- **갱신**: 자동, GitHub Actions 30분마다 (`scripts/update_lockers.py`)
 - **샘플 여부**: 진짜 데이터
 
 | 폴더 | 들어가는 것 |

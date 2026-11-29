@@ -1,5 +1,5 @@
 # 물품보관함 빈 칸 자동 갱신
-# 15분마다 scripts/update_lockers.py 를 실행해 docs/data/lockers.json 을 새로 만들고,
+# 30분마다 scripts/update_lockers.py 를 실행해 docs/data/lockers.json 을 새로 만들고,
 # 팀 확인용 CSV(data/04_물품보관함/ 폴더: 전처리 전 raw/, 전처리 후 processed/lockers_olympicpark.csv)도 함께 저장하고,
 # 바뀐 내용이 있으면 main 에 커밋합니다. 그러면 GitHub Pages 데모에 1~2분 뒤 반영됩니다.
 # 인증키는 저장소 Settings > Secrets and variables > Actions 의 DATA_GO_KR_KEY 에서 읽습니다.
@@ -8,7 +8,7 @@ name: 물품보관함 자동 갱신
 
 on:
   schedule:
-    - cron: "*/15 * * * *"   # 15분마다 (GitHub 사정으로 몇 분 늦어질 수 있음)
+    - cron: "0,30 * * * *"   # 30분마다 (매시 0분, 30분) (GitHub 사정으로 몇 분 늦어질 수 있음)
   workflow_dispatch:
 
 permissions:

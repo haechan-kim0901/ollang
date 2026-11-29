@@ -1,6 +1,6 @@
 """물품보관함 실시간 빈 칸을 받아 docs/data/lockers.json 을 새로 만드는 스크립트.
 
-GitHub Actions 가 15분마다 실행합니다 (.github/workflows/update-lockers.yml).
+GitHub Actions 가 30분마다 실행합니다 (.github/workflows/update-lockers.yml).
 하는 일은 notebooks/02_lockers_api.ipynb 와 같습니다.
   1. 공영 물품보관함 API 3개(위치, 요금, 실시간 빈 칸) 받기
   2. 올림픽공원 중심 1.5km 안 보관함만 고르기
@@ -47,14 +47,14 @@ VENUES = {
 }
 NEAR_M = 600
 
-# 데모 지도는 개략도라서, 공원 옆 역은 지도 위 역 표시 옆에 고정하고 먼 역은 방향에 맞춰 가장자리에
-KNOWN = {
-    "올림픽공원": (318, 160, "Olympic Park Stn"),
-    "몽촌토성": (58, 124, "Mongchontoseong Stn"),
-    "한성백제": (126, 270, "Hanseong Baekje Stn"),
-    "강동구청": (None, None, "Gangdong-gu Office Stn"),
-    "송파나루": (None, None, "Songpanaru Stn"),
-    "방이": (None, None, "Bangi Stn"),
+# 역 이름이 들어간 보관함에 붙일 영어 이름 (영어 화면용)
+KNOWN_EN = {
+    "올림픽공원": "Olympic Park Stn",
+    "몽촌토성": "Mongchontoseong Stn",
+    "한성백제": "Hanseong Baekje Stn",
+    "강동구청": "Gangdong-gu Office Stn",
+    "송파나루": "Songpanaru Stn",
+    "방이": "Bangi Stn",
 }
 
 
@@ -119,25 +119,14 @@ def hhmm(v):
     return f"{v[:2]}:{v[2:4]}" if len(v) >= 4 else ""
 
 
-def edge_xy(lat, lon):
-    dx = (lon - CENTER_LON) * 88000
-    dy = (CENTER_LAT - lat) * 111000
-    if dx == 0 and dy == 0:
-        return 180, 150
-    t = min((164 / abs(dx)) if dx else 1e9, (134 / abs(dy)) if dy else 1e9)
-    return round(180 + dx * t), round(150 + dy * t)
-
-
-def place_of(name, lat, lon):
+def name_en_of(name):
+    """보관함 이름에 역 이름이 있으면 영어 이름으로, 없으면 한국어 이름 그대로."""
     line = re.match(r"^(\d)호선", name)
     suffix = f" (Line {line.group(1)})" if line else ""
-    for k, (x, y, en) in KNOWN.items():
+    for k, en in KNOWN_EN.items():
         if k in name:
-            if x is None:
-                x, y = edge_xy(lat, lon)
-            return x, y, en + suffix
-    x, y = edge_xy(lat, lon)
-    return x, y, name
+            return en + suffix
+    return name
 
 
 def build(info, detail, realtime):
@@ -169,11 +158,11 @@ def build(info, detail, realtime):
             continue
         latest = max(latest, str(rt.get("totDt") or ""))
         name = str(r.get("stlckRprsPstnNm") or sid)
-        x, y, name_en = place_of(name, lat, lon)
+        name_en = name_en_of(name)
         spot = str(r.get("stlckDtlPstnNm") or "")
         open_, close = hhmm(r.get("wkdyOperBgngTm")), hhmm(r.get("wkdyOperEndTm"))
         lockers.append({
-            "id": sid, "x": x, "y": y, "lat": lat, "lon": lon, "dist_m": d,
+            "id": sid, "lat": lat, "lon": lon, "dist_m": d,
             "near": [v for v, (vl, vo) in VENUES.items() if dist_m(lat, lon, vl, vo) <= NEAR_M],
             "op": True,
             "hours": f"{open_}~{close}" if open_ else "",
@@ -183,19 +172,12 @@ def build(info, detail, realtime):
             "sizes": sizes,
         })
 
-    seen = {}
-    for k in lockers:  # 같은 역 보관함은 지도에서 겹치지 않게 옆으로
-        n = seen.get((k["x"], k["y"]), 0)
-        seen[(k["x"], k["y"])] = n + 1
-        if n:
-            k["x"] = max(14, k["x"] - 22 * n)
-
     if len(latest) >= 12:
         stamp = datetime.strptime(latest[:12], "%Y%m%d%H%M")
     else:
         stamp = datetime.now(KST).replace(tzinfo=None)
     return {
-        "_설명": "scripts/update_lockers.py 가 공영 물품보관함 실시간 API 를 받아 자동 생성 (GitHub Actions 15분마다). total 은 API 에 없어 비움.",
+        "_설명": "scripts/update_lockers.py 가 공영 물품보관함 실시간 API 를 받아 자동 생성 (GitHub Actions 30분마다). total 은 API 에 없어 비움.",
         "sample": False,
         "source": "행정안전부 한국지역정보개발원_(전국 통합데이터) 공영 물품보관함 현황 실시간 정보 (공공데이터포털)",
         "fetched_at": stamp.strftime("%Y-%m-%d %H:%M"),

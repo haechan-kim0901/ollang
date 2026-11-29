@@ -16,8 +16,8 @@ olpark-onestop-guide/
 │  ├─ index.html              ← 화면 전체가 들어 있는 파일 하나 (HTML, CSS, JS)
 │  └─ data/
 │     ├─ parking_entry.json   ← 노트북이 만든 주차 입차 평균 (지금은 샘플 값)
-│     ├─ lockers.json         ← 물품보관함 크기별 빈 칸 수 (15분마다 자동 갱신)
-│     └─ weather.json         ← 올림픽공원 실시간 날씨 (15분마다 자동 갱신)
+│     ├─ lockers.json         ← 물품보관함 크기별 빈 칸 수 (30분마다 자동 갱신)
+│     └─ weather.json         ← 올림픽공원 실시간 날씨 (30분마다 자동 갱신)
 ├─ notebooks/
 │  ├─ 01_preprocess_parking.ipynb  ← 주차 전처리 노트북 (Colab)
 │  ├─ 02_lockers_api.ipynb         ← 물품보관함 처리 과정 보기 (실행 결과 저장돼 있음)
@@ -49,7 +49,7 @@ olpark-onestop-guide/
 | 인구 밀집도 (`CROWD`) | **자동 갱신 준비 완료** (값은 샘플) | Secret `SEOUL_API_KEY` 를 등록하면 Actions 가 15분마다 `docs/data/crowd.json` 생성. `data/08_인구밀집도/README.md` 참고 |
 | 실시간 주차 (`LOTS`) | 샘플 | 실시간 주차 API 를 `fetch` 로 호출 |
 | 물품보관함 (`LOCKERS`) | **JSON 연결 완료** (값은 샘플) | `docs/data/lockers.json` 의 `empty`(빈 칸), `total`(전체 칸) 숫자만 고치면 화면이 바뀜. 실시간 API 가 생기면 같은 형식으로 변환 |
-| 실시간 날씨 (`WEATHER`) | **자동 갱신** (기상청 API) | GitHub Actions 가 15분마다 `docs/data/weather.json` 생성. 아래 '실시간 날씨' 참고 |
+| 실시간 날씨 (`WEATHER`) | **자동 갱신** (기상청 API) | GitHub Actions 가 30분마다 `docs/data/weather.json` 생성. 아래 '실시간 날씨' 참고 |
 | 체감온도 시간대 그래프 (`FEELS`) | 샘플 (2025 재생 모드) | 발표용 시연 값 그대로 사용 |
 | 지도 (`PLACES`) | 고정 좌표 | 그대로 사용 |
 
@@ -137,7 +137,7 @@ JSON 까지 반영된 화면은 아래 4번 GitHub Pages 링크에서 확인하�
 직접 돌려 보려면 [Colab 에서 바로 열기](https://colab.research.google.com/github/haechan-kim0901/olpark-onestop-guide/blob/main/notebooks/02_lockers_api.ipynb) → **런타임 → 모두 실행** ("Google 이 만들지 않은 노트북" 경고는 무시하고 실행).
 - 기본 `MODE = "saved"`: Actions 가 올려 둔 최근 원본으로 실행, **인증키 필요 없음**
 - `MODE = "live"`: 지금 API 를 부름. 인증키는 환경 변수 `DATA_GO_KR_KEY` 에서 읽고, 없으면 입력 칸이 뜸 (화면, 파일 어디에도 남지 않음)
-- 화면 값은 Actions 가 15분마다 자동으로 바꾸므로, 파일을 직접 올릴 필요는 없습니다
+- 화면 값은 Actions 가 30분마다 자동으로 바꾸므로, 파일을 직접 올릴 필요는 없습니다
 
 > **인증키를 `index.html`, GitHub, 노션, 단톡방에 넣지 마세요.** GitHub Pages 는 소스가 공개라서 키가 그대로 노출됩니다. 그래서 화면은 키 없이 JSON 만 읽습니다. 발표 직전에 노트북을 한 번 더 돌리면 최신 값이 됩니다.
 
@@ -145,9 +145,9 @@ JSON 까지 반영된 화면은 아래 4번 GitHub Pages 링크에서 확인하�
 - 2026-11-23 실제 실행 결과: 올림픽공원 1.5km 안 7곳 (올림픽공원역 5호선, 9호선, 몽촌토성, 한성백제, 강동구청, 송파나루, 방이). 공원 밖 먼 역은 지도 가장자리에 방향만 맞춰 표시
 - 공원 안 임시 보관함(KSPO DOME 앞, 88잔디마당)은 샘플에만 있는 가상 예시
 
-### 자동 갱신 (GitHub Actions, 15분마다)
+### 자동 갱신 (GitHub Actions, 30분마다)
 
-`.github/workflows/update-lockers.yml` 이 15분마다 `scripts/update_lockers.py` 를 실행해 `docs/data/lockers.json` 을 새로 만들고 main 에 커밋합니다. 노트북 02 와 같은 전처리를 합니다 (노트북 3단계에서 두 결과가 같은지 확인). 데모 화면은 5분마다 이 파일을 다시 읽고, 카드에 "마지막 갱신" 시각을 보여 줍니다. 1시간 넘게 갱신이 없으면 빨간 글씨로 알려 줍니다.
+`.github/workflows/update-lockers.yml` 이 30분마다 `scripts/update_lockers.py` 를 실행해 `docs/data/lockers.json` 을 새로 만들고 main 에 커밋합니다. 노트북 02 와 같은 전처리를 합니다 (노트북 3단계에서 두 결과가 같은지 확인). 데모 화면은 5분마다 이 파일을 다시 읽고, 카드에 "마지막 갱신" 시각을 보여 줍니다. 1시간 넘게 갱신이 없으면 빨간 글씨로 알려 줍니다.
 
 **처음 한 번만: 인증키 등록**
 1. 저장소 **Settings → Secrets and variables → Actions → New repository secret**
@@ -157,7 +157,7 @@ JSON 까지 반영된 화면은 아래 4번 GitHub Pages 링크에서 확인하�
 참고
 - GitHub 사정으로 실행이 몇 분 늦거나 가끔 건너뛸 수 있습니다
 - 저장소에 60일 동안 활동이 없으면 GitHub 가 예약 실행을 멈춥니다 (Actions 탭에서 다시 켜기)
-- 15분마다 "보관함 빈 칸 자동 갱신" 커밋이 쌓이는 것은 정상입니다
+- 30분마다 "보관함 빈 칸 자동 갱신" 커밋이 쌓이는 것은 정상입니다
 - 멈추고 싶으면 Actions 탭 → 이 워크플로 → `...` → **Disable workflow**
 
 ## 실시간 날씨 (대시보드, 대기 안전 화면)
@@ -176,7 +176,7 @@ JSON 까지 반영된 화면은 아래 4번 GitHub Pages 링크에서 확인하�
 
 - 위치: 올림픽공원(위도 37.5207, 경도 127.1214) → 기상청 격자 **nx 62, ny 126** (송파구 방이동). 스크립트가 직접 계산
 - 체감온도: 10월~4월은 기상청 바람냉각 공식, 5월~9월은 기상청 여름철 공식으로 계산
-- `.github/workflows/update-weather.yml` 이 15분마다 `scripts/update_weather.py` 실행 → `docs/data/weather.json` 저장 → 바뀌었으면 main 에 커밋. 기상청 자료가 한 시간에 한 번 바뀌어 커밋도 보통 한 시간에 하나
+- `.github/workflows/update-weather.yml` 이 30분마다 `scripts/update_weather.py` 실행 → `docs/data/weather.json` 저장 → 바뀌었으면 main 에 커밋. 기상청 자료가 한 시간에 한 번 바뀌어 커밋도 보통 한 시간에 하나
 - 인증키는 보관함과 같은 `DATA_GO_KR_KEY` Secret 을 그대로 씁니다 (공공데이터포털 인증키는 계정마다 하나)
 - 화면은 5분마다 파일을 다시 읽고, 관측 시각이 2시간 넘게 지나면 빨간 글씨로 알려 줌. 파일이 아직 없으면 '예시' 표시와 함께 샘플 값
 - **처리 과정 보기**: `notebooks/03_weather_api.ipynb` ([Colab 에서 열기](https://colab.research.google.com/github/haechan-kim0901/olpark-onestop-guide/blob/main/notebooks/03_weather_api.ipynb)). 격자 변환, 발표 시각 고르기, 세로 표를 시각별 표로, 강수량 글자를 숫자로, 체감온도, 안정성 점검을 단계별로 보여 줌. 실행 결과가 저장돼 있어 GitHub 에서 바로 읽을 수 있고, 기본 `saved` 모드는 인증키 없이 돌아감

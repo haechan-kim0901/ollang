@@ -401,7 +401,7 @@ const LOTS = [
 ];
 
 // 올림픽공원 실시간 날씨 (기상청 초단기실황, 초단기예보)
-// data/weather.json 이 있으면 그 값으로 바뀜 (GitHub Actions 15분마다, scripts/update_weather.py). 아래는 파일이 없을 때 보이는 샘플
+// data/weather.json 이 있으면 그 값으로 바뀜 (GitHub Actions 30분마다, scripts/update_weather.py). 아래는 파일이 없을 때 보이는 샘플
 let WEATHER = { sample:true, fetched_at:"", now:{ temp:4.1, feels:1.6, humidity:58, wind_ms:2.8, rain_1h_mm:0, pty:0, sky:3 },
   hours:[ {time:"17:00",temp:3.6,feels:1.0,sky:3,pty:0,rain_mm:0}, {time:"18:00",temp:2.8,feels:0.1,sky:4,pty:0,rain_mm:0},
           {time:"19:00",temp:2.2,feels:-0.7,sky:4,pty:1,rain_mm:0.5}, {time:"20:00",temp:1.9,feels:-1.1,sky:4,pty:1,rain_mm:1},
@@ -413,19 +413,19 @@ let LOCKERS_UPDATED = "16:02";
 let LOCKERS_FETCHED = "";    // "2026-11-23 10:20" 형식, 실제 데이터일 때만
 let LOCKERS_SAMPLE = true;   // lockers.json 의 "sample": false 이면 실제 API 값으로 표시
 let LOCKERS = [
-  { id:"lk-st-o", lat:37.51665, lon:127.13070, x:318, y:160, near:["dome","hall","arena"], op:true, hours:"05:30~24:00",
+  { id:"lk-st-o", lat:37.51665, lon:127.13070, near:["dome","hall","arena"], op:true, hours:"05:30~24:00",
     name:{ko:"올림픽공원역 보관함",en:"Olympic Park Stn Lockers"},
     spot:{ko:"지하 1층 대합실, 3번 출구 방향",en:"B1 concourse, toward Exit 3"},
     sizes:{ S:{total:24, empty:3}, M:{total:12, empty:0}, L:{total:6, empty:1} } },
-  { id:"lk-dome", lat:37.51880, lon:127.12610, x:212, y:200, near:["dome","hall"], op:true, hours:"14:00~22:00",
+  { id:"lk-dome", lat:37.51880, lon:127.12610, near:["dome","hall"], op:true, hours:"14:00~22:00",
     name:{ko:"KSPO DOME 앞 임시 보관함",en:"KSPO DOME Pop-up Lockers"},
     spot:{ko:"공연일에만 운영, 매표소 왼쪽",en:"Show days only, left of the box office"},
     sizes:{ S:{total:40, empty:11}, M:{total:20, empty:6}, L:{total:10, empty:2} } },
-  { id:"lk-lawn", lat:37.52120, lon:127.11940, x:146, y:84, near:["lawn"], op:true, hours:"12:00~22:30",
+  { id:"lk-lawn", lat:37.52120, lon:127.11940, near:["lawn"], op:true, hours:"12:00~22:30",
     name:{ko:"88잔디마당 입구 보관함",en:"88 Lawn Entrance Lockers"},
     spot:{ko:"야외 공연일 운영, 팔찌 배부처 옆",en:"Outdoor show days, next to wristband pickup"},
     sizes:{ S:{total:30, empty:0}, M:{total:16, empty:2}, L:{total:8, empty:0} } },
-  { id:"lk-st-m", lat:37.51766, lon:127.11275, x:58, y:124, near:[], op:true, hours:"05:30~24:00",
+  { id:"lk-st-m", lat:37.51766, lon:127.11275, near:[], op:true, hours:"05:30~24:00",
     name:{ko:"몽촌토성역 보관함",en:"Mongchontoseong Stn Lockers"},
     spot:{ko:"지하 1층, 1번 출구 방향",en:"B1, toward Exit 1"},
     sizes:{ S:{total:16, empty:9}, M:{total:8, empty:5}, L:{total:4, empty:2} } }
@@ -434,18 +434,18 @@ let LOCKERS = [
 // 기상청 단기예보 체감온도 (14~21시, 샘플 값)
 const FEELS = { 14:33.8, 15:34.6, 16:34.1, 17:33.2, 18:32.1, 19:30.4, 20:29.1, 21:28.0 };
 
-// 현장 지도 고정 좌표 (개략도 좌표계 360x300)
+// 현장 지도 고정 위치 (위도, 경도)
 const PLACES = [
-  { id:"dome", lat:37.51940, lon:127.12700, type:"venue", x:252, y:196, ly:-18, name:{ko:"KSPO DOME",en:"KSPO DOME"}, desc:{ko:"올림픽공원역 3번 출구에서 도보 약 7분",en:"About 7 min walk from Olympic Park Stn Exit 3"} },
-  { id:"hall", lat:37.51630, lon:127.12800, type:"venue", x:222, y:238, ly:-16, name:{ko:"올림픽홀",en:"Olympic Hall"}, desc:{ko:"올림픽공원역 3번 출구에서 도보 약 5분",en:"About 5 min walk from Olympic Park Stn Exit 3"} },
-  { id:"arena", lat:37.51960, lon:127.12960, type:"venue", x:292, y:220, name:{ko:"핸드볼경기장",en:"Handball Arena"}, desc:{ko:"올림픽공원역 3번 출구 바로 앞",en:"Right outside Olympic Park Stn Exit 3"} },
-  { id:"lawn", lat:37.52150, lon:127.12030, type:"lawn", x:178, y:104, name:{ko:"88잔디마당",en:"88 Lawn"}, desc:{ko:"개방 06:00~22:00, 그늘 적음. 오늘 팔찌 배부처",en:"Open 06:00 to 22:00, little shade. Today's wristband pickup"} },
-  { id:"st-m", lat:37.51740, lon:127.11270, type:"station", x:30, y:150, name:{ko:"몽촌토성역 (8호선)",en:"Mongchontoseong Stn (Line 8)"}, desc:{ko:"1번 출구, 평화의문 방향",en:"Exit 1, toward Peace Gate"} },
-  { id:"st-o", lat:37.51620, lon:127.13050, type:"station", x:334, y:182, name:{ko:"올림픽공원역 (5, 9호선)",en:"Olympic Park Stn (Line 5, 9)"}, desc:{ko:"3번 출구, 공연장과 가장 가까움",en:"Exit 3, closest to the venues"} },
-  { id:"st-h", lat:37.51650, lon:127.11620, type:"station", x:110, y:282, name:{ko:"한성백제역 (9호선)",en:"Hanseong Baekje Stn (Line 9)"}, desc:{ko:"1번 출구, 남1문 방향",en:"Exit 1, toward South Gate 1"} },
-  { id:"p-e2", lat:37.52160, lon:127.13450, type:"parking", x:330, y:118, lot:"e2", name:{ko:"동2문 주차장",en:"East Gate 2 Lot"}, desc:{ko:"공연장과 가깝지만 가장 먼저 참",en:"Closest to venues, fills first"} },
-  { id:"p-s2", lat:37.51490, lon:127.12400, type:"parking", x:190, y:278, lot:"s2", name:{ko:"남2문 주차장",en:"South Gate 2 Lot"}, desc:{ko:"규모가 가장 큼",en:"Largest lot"} },
-  { id:"p-n2", lat:37.52430, lon:127.12150, type:"parking", x:206, y:26, lot:"n2", name:{ko:"북2문 주차장",en:"North Gate 2 Lot"}, desc:{ko:"공연장까지 도보 약 15분, 여유가 많음",en:"About 15 min walk to venues, usually spaces left"} }
+  { id:"dome", lat:37.51940, lon:127.12700, type:"venue", name:{ko:"KSPO DOME",en:"KSPO DOME"}, desc:{ko:"올림픽공원역 3번 출구에서 도보 약 7분",en:"About 7 min walk from Olympic Park Stn Exit 3"} },
+  { id:"hall", lat:37.51630, lon:127.12800, type:"venue", name:{ko:"올림픽홀",en:"Olympic Hall"}, desc:{ko:"올림픽공원역 3번 출구에서 도보 약 5분",en:"About 5 min walk from Olympic Park Stn Exit 3"} },
+  { id:"arena", lat:37.51960, lon:127.12960, type:"venue", name:{ko:"핸드볼경기장",en:"Handball Arena"}, desc:{ko:"올림픽공원역 3번 출구 바로 앞",en:"Right outside Olympic Park Stn Exit 3"} },
+  { id:"lawn", lat:37.52150, lon:127.12030, type:"lawn", name:{ko:"88잔디마당",en:"88 Lawn"}, desc:{ko:"개방 06:00~22:00, 그늘 적음. 오늘 팔찌 배부처",en:"Open 06:00 to 22:00, little shade. Today's wristband pickup"} },
+  { id:"st-m", lat:37.51740, lon:127.11270, type:"station", name:{ko:"몽촌토성역 (8호선)",en:"Mongchontoseong Stn (Line 8)"}, desc:{ko:"1번 출구, 평화의문 방향",en:"Exit 1, toward Peace Gate"} },
+  { id:"st-o", lat:37.51620, lon:127.13050, type:"station", name:{ko:"올림픽공원역 (5, 9호선)",en:"Olympic Park Stn (Line 5, 9)"}, desc:{ko:"3번 출구, 공연장과 가장 가까움",en:"Exit 3, closest to the venues"} },
+  { id:"st-h", lat:37.51650, lon:127.11620, type:"station", name:{ko:"한성백제역 (9호선)",en:"Hanseong Baekje Stn (Line 9)"}, desc:{ko:"1번 출구, 남1문 방향",en:"Exit 1, toward South Gate 1"} },
+  { id:"p-e2", lat:37.52160, lon:127.13450, type:"parking", lot:"e2", name:{ko:"동2문 주차장",en:"East Gate 2 Lot"}, desc:{ko:"공연장과 가깝지만 가장 먼저 참",en:"Closest to venues, fills first"} },
+  { id:"p-s2", lat:37.51490, lon:127.12400, type:"parking", lot:"s2", name:{ko:"남2문 주차장",en:"South Gate 2 Lot"}, desc:{ko:"규모가 가장 큼",en:"Largest lot"} },
+  { id:"p-n2", lat:37.52430, lon:127.12150, type:"parking", lot:"n2", name:{ko:"북2문 주차장",en:"North Gate 2 Lot"}, desc:{ko:"공연장까지 도보 약 15분, 여유가 많음",en:"About 15 min walk to venues, usually spaces left"} }
 ];
 // 공중화장실: 아직 샘플 위치 (소영님 공중화장실 CSV 가 들어오면 그 위도, 경도로 바꿈)
 const TOILETS_SAMPLE = true;
@@ -531,7 +531,7 @@ const T = {
     size:{S:"소형",M:"중형",L:"대형"}, sizeHint:{S:"가방, 겉옷",M:"백팩, 쇼핑백",L:"캐리어"},
     emptyN:(n)=>`빈 칸 ${n}`, lkSt:{ok:"여유",warn:"얼마 안 남음",bad:"만석",off:"운영 안 함"},
     recH:"내 공연장에서 가장 가까운 빈 보관함", recNone:"근처 보관함이 모두 찼습니다. 역 보관함을 이용하세요.",
-    hoursLab:"운영", feeLab:"요금 보기", live:"실시간", lastUpd:(m,d,hm)=>`마지막 갱신 ${m}월 ${d}일 ${hm}`, staleMsg:"1시간 넘게 갱신되지 않아 실제와 다를 수 있어요", lkNear:"근처", lkAll:"전체 보관함",
+    hoursLab:"운영", feeLab:"요금 보기", live:"실시간", lastUpd:(m,d,hm)=>`마지막 갱신 ${m}월 ${d}일 ${hm}`, staleMsg:"1시간 30분 넘게 갱신되지 않아 실제와 다를 수 있어요", lkNear:"근처", lkAll:"전체 보관함",
     srcLockerLive:"데이터: 행정안전부 한국지역정보개발원 '(전국 통합데이터) 공영 물품보관함 현황 실시간 정보' (공공데이터포털). 표시된 시각 기준 빈 칸 수이며, 전체 칸 수는 제공되지 않습니다.",
     lkTip:"공연 1~2시간 전부터 보관함이 빠르게 찹니다. 큰 짐은 역 보관함에 먼저 맡기고 오시면 편합니다.",
     replayH:"아래는 2025년 공연일 재생 값 (발표용 시연)", wxT:"지금 올림픽공원 날씨", wxSub:"기상청 실시간 관측과 6시간 예보입니다. 위의 공연 정보는 2025년 재생 모드이고, 날씨는 오늘 실제 값입니다.",
@@ -604,7 +604,7 @@ const T = {
     size:{S:"Small",M:"Medium",L:"Large"}, sizeHint:{S:"Bag, jacket",M:"Backpack",L:"Suitcase"},
     emptyN:(n)=>`${n} free`, lkSt:{ok:"Spaces",warn:"Few left",bad:"Full",off:"Closed"},
     recH:"Closest lockers with space", recNone:"Lockers near your venue are full. Try the station lockers.",
-    hoursLab:"Open", feeLab:"See fees", live:"LIVE", lastUpd:(m,d,hm)=>`Last updated ${m}/${d} ${hm}`, staleMsg:"Not updated for over an hour, may be out of date", lkNear:"Near", lkAll:"All lockers",
+    hoursLab:"Open", feeLab:"See fees", live:"LIVE", lastUpd:(m,d,hm)=>`Last updated ${m}/${d} ${hm}`, staleMsg:"Not updated for over 90 minutes, may be out of date", lkNear:"Near", lkAll:"All lockers",
     srcLockerLive:"Data: Ministry of the Interior and Safety / KLID nationwide public locker real-time API (data.go.kr). Free counts as of the time shown; total compartments are not provided.",
     lkTip:"Lockers fill up fast 1 to 2 hours before the show. Drop big bags at the station lockers first.",
     replayH:"Below: replay of a 2025 show day (presentation demo)", wxT:"Olympic Park weather now", wxSub:"Live observations and a 6-hour forecast from KMA. The show info above replays a 2025 show day, but this weather is today's real data.",
@@ -651,14 +651,14 @@ const hasTotal = (z) => z.total != null;
 const lkSum = (k) => Object.values(k.sizes).reduce((a,z) => ({ total: a.total == null || !hasTotal(z) ? null : a.total + z.total, empty:a.empty+z.empty }), {total:0, empty:0});
 function sizeState(z){ return z.empty === 0 ? "bad" : (hasTotal(z) ? z.empty / z.total < .15 : z.empty <= 3) ? "warn" : "ok"; }
 function lockerState(k){ return k.op === false ? "off" : sizeState(lkSum(k)); }
-// 마지막 갱신 문구: 실제 데이터면 "실시간 · " 없이 "마지막 갱신 11월 23일 10:20", 1시간 넘게 지났으면 경고
+// 마지막 갱신 문구: 실제 데이터면 "실시간 · " 없이 "마지막 갱신 11월 23일 10:20", 1시간 30분 넘게 지났으면 경고
 function lkStampMins(){ if (!LOCKERS_FETCHED) return null; const d = new Date(LOCKERS_FETCHED.replace(" ","T")+":00+09:00"); return isNaN(d) ? null : Math.round((Date.now()-d)/60000); }
 function lkStamp(){
   if (LOCKERS_SAMPLE || !LOCKERS_FETCHED) return `${t().updated} ${LOCKERS_UPDATED}`;
   const [ymd, hm] = LOCKERS_FETCHED.split(" "), [, mo, da] = ymd.split("-").map(Number);
   return t().lastUpd(mo, da, hm);
 }
-const lkStale = () => { const m = lkStampMins(); return !LOCKERS_SAMPLE && m != null && m > 60; };
+const lkStale = () => { const m = lkStampMins(); return !LOCKERS_SAMPLE && m != null && m > 90; };
 const lkPill = (st) => st === "off" ? `<span class="pill" style="background:var(--line);color:var(--muted)">${t().lkSt.off}</span>` : pill(st, t().lkSt[st]);
 // 내 공연장 근처에서 빈 칸이 있는 보관함을 먼저, 없으면 아무 곳이나 빈 칸 많은 순
 function lockersSorted(){
@@ -1287,17 +1287,17 @@ document.addEventListener("submit", e => { if (e.target.id === "composer"){ e.pr
 
 /* ===== JSON 데이터 불러오기 =====
    data/parking_entry.json : Colab 전처리 결과 (주차 그래프)
-   data/lockers.json       : 물품보관함 현황 (GitHub Actions 15분마다 실시간 API 로 갱신)
-   data/weather.json       : 올림픽공원 실시간 날씨 (GitHub Actions 15분마다 기상청 API 로 갱신)
+   data/lockers.json       : 물품보관함 현황 (GitHub Actions 30분마다 실시간 API 로 갱신)
+   data/weather.json       : 올림픽공원 실시간 날씨 (GitHub Actions 30분마다 기상청 API 로 갱신)
    data/crowd.json         : 올림픽공원 인구 밀집도 (GitHub Actions 15분마다 서울시 실시간 인구데이터로 갱신)
    data/shows.json         : 공연 목록 (data/01_공연정보 CSV 를 올리면 GitHub Actions 가 변환)
    파일이 없거나 PC에서 index.html 을 그냥 더블클릭해 연 경우(file://)에는 위 샘플 값 그대로 보임. */
 const getJSON = (url) => fetch(url + "?t=" + Date.now(), { cache:"no-store" }).then(r => r.ok ? r.json() : Promise.reject());
-// 보관함은 GitHub Actions 가 15분마다 새 파일을 올림. 화면을 열어 둔 사람도 5분마다 새 값을 받아 다시 그림
+// 보관함은 GitHub Actions 가 30분마다 새 파일을 올림. 화면을 열어 둔 사람도 5분마다 새 값을 받아 다시 그림
 function loadLockers(){
   return getJSON("data/lockers.json").then(d => { if (Array.isArray(d.lockers) && d.lockers.length){ LOCKERS = d.lockers; if (d.updated) LOCKERS_UPDATED = d.updated; LOCKERS_FETCHED = String(d.fetched_at || "").replace(/^(\d{4})(\d{2})(\d{2}) /, "$1-$2-$3 "); LOCKERS_SAMPLE = d.sample !== false; } });
 }
-// 날씨: GitHub Actions 가 15분마다 docs/data/weather.json 을 갱신 (scripts/update_weather.py)
+// 날씨: GitHub Actions 가 30분마다 docs/data/weather.json 을 갱신 (scripts/update_weather.py)
 function loadWeather(){
   return getJSON("data/weather.json").then(d => { if (d.now && typeof d.now.temp === "number"){ WEATHER = { ...d, hours: Array.isArray(d.hours) ? d.hours : [], sample: d.sample !== false }; } });
 }
