@@ -303,9 +303,10 @@ nav.tabs a[aria-current="page"]{color:var(--brand);font-weight:700}
 .strip i.cur{outline:2px solid var(--fg);outline-offset:1px}
 .striplab{display:flex;justify-content:space-between;font-size:10.5px;color:var(--muted);font-variant-numeric:tabular-nums}
 .mini{display:flex;flex-direction:column;gap:6px}
-.mini div{display:grid;grid-template-columns:44px 1fr 32px;gap:6px;align-items:center;font-size:11.5px;font-variant-numeric:tabular-nums}
+.mini div{display:grid;grid-template-columns:44px 1fr auto;gap:6px;align-items:center;font-size:11.5px;font-variant-numeric:tabular-nums}
 .mini span.b{height:6px;border-radius:3px;background:var(--line);overflow:hidden}
 .mini span.b i{display:block;height:100%}
+.mini div>span:last-child{white-space:nowrap;text-align:right}
 .route{display:flex;flex-direction:column;gap:6px;font-size:13px}
 .route div{display:flex;gap:8px;align-items:center}
 .route .n{width:20px;height:20px;border-radius:50%;flex:none;display:grid;place-items:center;font-size:11px;font-weight:700;color:var(--card)}
@@ -617,8 +618,13 @@ const T = {
     dayKind:{big_off:"대형 공연이 있는 휴일", big_wd:"대형 공연이 있는 평일", mid:"중소형 공연일", noshow_off:"공연 없는 휴일", noshow_wd:"공연 없는 평일", show_off:"공연이 있는 휴일", show_wd:"공연이 있는 평일", show:"공연일", off:"공연 없는 휴일", none:"공연 없는 날"},
     dayIs:(d,k)=>`오늘은 ${d}이에요. 그래프는 <b>${k}</b> 평균이에요.`,
     peak:(h,v)=>`${h}시에 가장 많이 들어와요 (시간당 평균 ${v}대).`,
-    liveH:"실시간 주차현황", predH:"주차장 혼잡 예상", asOf:(hm)=>`${hm} 기준`, updated:"업데이트", cars:"대", of:"/", st:{ok:"원활",warn:"혼잡",bad:"만차"}, parkTotal:"3개 주차장 합계", gateEst:(n)=>`약 ${n}대 (추정)`, noPark:"주차 예상 값을 불러오지 못했어요.",
-    tip:"동2문과 남2문은 16시 이후 빠르게 찹니다. 지하철 5, 9호선 올림픽공원역 3번 출구를 이용하면 공연장까지 도보 5~7분입니다.",
+    liveH:"실시간 주차현황", predH:"주차장 혼잡 예상", asOf:(hm)=>`${hm} 기준`, updated:"업데이트", cars:"대", of:"/", st:{ok:"원활",warn:"혼잡",bad:"만차"}, parkTotal:"3개 주차장 합계", parkMiniH:"주차 혼잡 예상", approx:(n)=>`약 ${n}대`, gateEst:(n)=>`약 ${n}대 (추정)`, noPark:"주차 예상 값을 불러오지 못했어요.",
+    tip:"지하철 5, 9호선 올림픽공원역 3번 출구를 이용하면 공연장까지 도보 5~7분입니다.",
+    tipUp:(hm,l)=>`${hm}쯤 3개 주차장 합계가 '${l}' 수준이 될 것으로 예상돼요.`,
+    tipDown:(hm,l)=>`${hm}쯤부터 '${l}' 수준으로 내려갈 것으로 예상돼요.`,
+    tipPeak:(hm,n)=>`앞으로 6시간 중 ${hm}쯤 가장 붐벼요 (약 ${n}대).`,
+    tipCalm:"앞으로 6시간은 지금보다 붐비지 않을 것으로 예상돼요.",
+    tipGate:(g)=>` 지금은 ${g}이 상대적으로 여유 있어요.`,
     safeH:"날씨와 대기 안전", safeSub:"야외에서 기다리는 동안의 더위, 추위 위험을 알려 드립니다.",
     feels:"체감온도", nowAt:(hm)=>`${hm} 관측`, nowLab:"지금", hourly:"앞으로 6시간 등급",
     grade:{ok:"안전",warn:"주의",bad:"경고",danger:"위험"},
@@ -691,8 +697,13 @@ const T = {
     dayKind:{big_off:"weekend/holiday with a big show", big_wd:"weekday with a big show", mid:"day with a mid-size show", noshow_off:"weekend/holiday with no show", noshow_wd:"weekday with no show", show_off:"weekend/holiday with a show", show_wd:"weekday with a show", show:"show day", off:"weekend/holiday with no show", none:"day with no show"},
     dayIs:(d,k)=>`Today is ${d}. The chart shows the average for a <b>${k}</b>.`,
     peak:(h,v)=>`Most cars arrive at ${h}:00 (avg ${v} per hour).`,
-    liveH:"Live parking status", predH:"Expected parking crowding", asOf:(hm)=>`as of ${hm}`, updated:"Updated", cars:"", of:"/", st:{ok:"Smooth",warn:"Busy",bad:"Full"}, parkTotal:"3 lots total", gateEst:(n)=>`about ${n} cars (estimate)`, noPark:"Could not load the parking estimate.",
-    tip:"East Gate 2 and South Gate 2 fill fast after 16:00. Take Subway Line 5 or 9 to Olympic Park Station, Exit 3: a 5 to 7 minute walk to the venues.",
+    liveH:"Live parking status", predH:"Expected parking crowding", asOf:(hm)=>`as of ${hm}`, updated:"Updated", cars:"", of:"/", st:{ok:"Smooth",warn:"Busy",bad:"Full"}, parkTotal:"3 lots total", parkMiniH:"Parking (expected)", approx:(n)=>`~${n}`, gateEst:(n)=>`about ${n} cars (estimate)`, noPark:"Could not load the parking estimate.",
+    tip:"Take Subway Line 5 or 9 to Olympic Park Station, Exit 3: about a 5-7 minute walk to the venues.",
+    tipUp:(hm,l)=>`The 3 lots are expected to reach '${l}' around ${hm}.`,
+    tipDown:(hm,l)=>`Expected to ease to '${l}' from around ${hm}.`,
+    tipPeak:(hm,n)=>`Busiest in the next 6 hours around ${hm} (about ${n} cars).`,
+    tipCalm:"The next 6 hours are not expected to get busier than now.",
+    tipGate:(g)=>` ${g} has relatively more room right now.`,
     safeH:"Weather and wait safety", safeSub:"Heat and cold risk while you wait outdoors.",
     feels:"Feels like", nowAt:(hm)=>`observed ${hm}`, nowLab:"Now", hourly:"Next 6 hours",
     grade:{ok:"Safe",warn:"Caution",bad:"Warning",danger:"Danger"},
@@ -765,8 +776,13 @@ const T = {
     dayKind:{big_off:"大型公演がある休日", big_wd:"大型公演がある平日", mid:"中小規模公演の日", noshow_off:"公演のない休日", noshow_wd:"公演のない平日", show_off:"公演がある休日", show_wd:"公演がある平日", show:"公演日", off:"公演のない休日", none:"公演のない日"},
     dayIs:(d,k)=>`今日は${d}です。グラフは<b>${k}</b>の平均です。`,
     peak:(h,v)=>`${h}時の入庫が最も多いです（1時間あたり平均${v}台）。`,
-    liveH:"リアルタイム駐車状況", predH:"駐車場の混雑予想", asOf:(hm)=>`${hm} 時点`, updated:"更新", cars:"台", of:"/", st:{ok:"スムーズ",warn:"混雑",bad:"満車"}, parkTotal:"駐車場3か所の合計", gateEst:(n)=>`約${n}台（推定）`, noPark:"駐車予想を読み込めませんでした。",
-    tip:"東2門と南2門は16時以降すぐに埋まります。地下鉄5号線・9号線のオリンピック公園駅3番出口から会場まで徒歩5〜7分です。",
+    liveH:"リアルタイム駐車状況", predH:"駐車場の混雑予想", asOf:(hm)=>`${hm} 時点`, updated:"更新", cars:"台", of:"/", st:{ok:"スムーズ",warn:"混雑",bad:"満車"}, parkTotal:"駐車場3か所の合計", parkMiniH:"駐車場の混雑予想", approx:(n)=>`約${n}台`, gateEst:(n)=>`約${n}台（推定）`, noPark:"駐車予想を読み込めませんでした。",
+    tip:"地下鉄5号線・9号線のオリンピック公園駅3番出口から会場まで徒歩5〜7分です。",
+    tipUp:(hm,l)=>`${hm}頃、駐車場3か所の合計が「${l}」になる見込みです。`,
+    tipDown:(hm,l)=>`${hm}頃から「${l}」に下がる見込みです。`,
+    tipPeak:(hm,n)=>`今後6時間では${hm}頃が最も混みます（約${n}台）。`,
+    tipCalm:"今後6時間は今より混まない見込みです。",
+    tipGate:(g)=>`今は${g}が比較的空いています。`,
     safeH:"天気と待機の安全", safeSub:"屋外で待つ間の暑さ・寒さのリスクをお知らせします。",
     feels:"体感温度", nowAt:(hm)=>`${hm} 観測`, nowLab:"現在", hourly:"今後6時間",
     grade:{ok:"安全",warn:"注意",bad:"警戒",danger:"危険"},
@@ -839,8 +855,13 @@ const T = {
     dayKind:{big_off:"有大型演出的休息日", big_wd:"有大型演出的工作日", mid:"中小型演出日", noshow_off:"没有演出的休息日", noshow_wd:"没有演出的工作日", show_off:"有演出的休息日", show_wd:"有演出的工作日", show:"演出日", off:"没有演出的休息日", none:"没有演出的日子"},
     dayIs:(d,k)=>`今天是${d}。图表为<b>${k}</b>的平均值。`,
     peak:(h,v)=>`${h}点入场车辆最多（每小时平均${v}辆）。`,
-    liveH:"实时停车状况", predH:"停车场拥挤预测", asOf:(hm)=>`${hm} 时`, updated:"更新", cars:"辆", of:"/", st:{ok:"畅通",warn:"拥挤",bad:"满位"}, parkTotal:"3个停车场合计", gateEst:(n)=>`约${n}辆（估算）`, noPark:"无法加载停车预测。",
-    tip:"东2门和南2门停车场16点后很快停满。乘坐地铁5号线或9号线到奥林匹克公园站3号出口，步行5～7分钟即可到达场馆。",
+    liveH:"实时停车状况", predH:"停车场拥挤预测", asOf:(hm)=>`${hm} 时`, updated:"更新", cars:"辆", of:"/", st:{ok:"畅通",warn:"拥挤",bad:"满位"}, parkTotal:"3个停车场合计", parkMiniH:"停车拥挤预测", approx:(n)=>`约${n}辆`, gateEst:(n)=>`约${n}辆（估算）`, noPark:"无法加载停车预测。",
+    tip:"乘坐地铁5号线或9号线到奥林匹克公园站3号出口，步行5~7分钟可到场馆。",
+    tipUp:(hm,l)=>`预计${hm}左右3个停车场合计将达到“${l}”。`,
+    tipDown:(hm,l)=>`预计${hm}左右起降至“${l}”。`,
+    tipPeak:(hm,n)=>`未来6小时内${hm}左右最拥挤（约${n}辆）。`,
+    tipCalm:"预计未来6小时不会比现在更拥挤。",
+    tipGate:(g)=>`目前${g}相对宽松。`,
     safeH:"天气与等候安全", safeSub:"提示在户外等候时的高温和寒冷风险。",
     feels:"体感温度", nowAt:(hm)=>`${hm} 观测`, nowLab:"现在", hourly:"未来6小时",
     grade:{ok:"安全",warn:"注意",bad:"警戒",danger:"危险"},
@@ -1275,8 +1296,8 @@ function viewDash(){
 
   <div class="stat">
     <button class="sc" data-go="parking">
-      <div class="hd"><span>${t().park}</span><em>›</em></div>
-      <div class="mini">${parkNow() ? LOTS.map(l=>{const i=lotInfo(l);return `<div><span>${t().lotShort[l.id]}</span><span class="b"><i style="width:${i.r}%;background:${GC[i.s]}"></i></span><span>${i.n}${t().cars}</span></div>`}).join("") : `<div class="sub">${t().noPark}</div>`}</div>
+      <div class="hd"><span>${t().parkMiniH}</span><em>›</em></div>
+      <div class="mini">${parkNow() ? LOTS.map(l=>{const i=lotInfo(l);return `<div><span>${t().lotShort[l.id]}</span><span class="b"><i style="width:${i.r}%;background:${GC[i.s]}"></i></span><span>${t().approx(i.n)}</span></div>`}).join("") : `<div class="sub">${t().noPark}</div>`}</div>
     </button>
     ${(() => { const k = recLocker(); return `
     <button class="sc lkmini" data-go="locker">
@@ -1329,7 +1350,7 @@ function viewParking(){
   <div class="card">
     ${parkCard()}
   </div>
-  <div class="tip">${t().tip}</div>`;
+  <div class="tip">${parkTip()}${t().tip}</div>`;
 }
 
 // 주차 카드: 3문권역 합계(공식 안내 용량 대비) + 문별 추정
@@ -1345,6 +1366,21 @@ function parkCard(){
   return head
     + row(t().parkTotal, pt.lv, r, `${pt.e.toLocaleString()}${t().cars} ${t().of} ${cap.toLocaleString()}${t().cars}  (${Math.round(pt.e / cap * 100)}%)`)
     + LOTS.map(l => { const i = lotInfo(l); return row(L(l.name), i.s, i.r, t().gateEst(i.n.toLocaleString())); }).join("");
+}
+
+// 주차 안내 문구: parking_live.json 의 앞으로 6시간 예측으로 만듦 (등급이 바뀌는 시각, 없으면 가장 붐비는 시각)
+//   + 지금 문별 등급이 갈리면 가장 여유 있는 문. 예측이 없으면 빈 문자열 (대중교통 안내만 나옴)
+function parkTip(){
+  const pt = parkNow(); if (!pt) return "";
+  const ps = PARK.points, i0 = ps.indexOf(pt), win = ps.slice(i0, i0 + 37), rank = { ok:0, warn:1, bad:2 };
+  const ch = win.find(x => x.lv !== pt.lv), hm = (x) => x.t.slice(11);
+  let msg;
+  if (ch) msg = rank[ch.lv] > rank[pt.lv] ? t().tipUp(hm(ch), t().st[ch.lv]) : t().tipDown(hm(ch), t().st[ch.lv]);
+  else { const pk = win.reduce((a, x) => x.e > a.e ? x : a, pt);
+         msg = pk.e > pt.e * 1.05 ? t().tipPeak(hm(pk), pk.e.toLocaleString()) : t().tipCalm; }
+  const info = LOTS.map(l => ({ l, ...lotInfo(l) })), lo = info.reduce((a, x) => rank[x.s] < rank[a.s] ? x : a);
+  if (info.some(x => rank[x.s] > rank[lo.s])) msg += t().tipGate(L(lo.l.name));
+  return msg + (["ja","zh"].includes(state.lang) ? "" : " ");
 }
 
 /* ===== 화면 3: 대기 안전 등급 ===== */
