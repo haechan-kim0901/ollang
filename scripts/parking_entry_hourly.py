@@ -1,6 +1,7 @@
 # -*- coding: utf-8 -*-
 """
-올림픽공원 시간대별 평균 입차 대수 (공연일 / 공연 없는 날, 평일·휴일 따로)  — v2
+올림픽공원 시간대별 평균 입차 대수 (공연일 / 공연 없는 날, 평일·휴일 따로)  — v3
+  v3: 앱 그래프용 '공연 있는 휴일(show_off) / 공연 있는 평일(show_wd)' 추가
 
 왜 이렇게 계산하나 (2025 원본 2,411,225건을 직접 점검한 결과)
   · 8·9월: 날마다 기록은 있지만 하루 약 2,100건으로 평소(약 9,600건)의 22%뿐 → 일부만 뽑힌 표본이라 통째로 뺌
@@ -94,7 +95,18 @@ GROUPS = {
     "mid":        "중소형 공연일",
     "noshow_off": "공연 없는 휴일",
     "noshow_wd":  "공연 없는 평일",
+    # 앱 그래프용: 공연장 크기와 관계없이 '공연이 있는 날' 전체를 휴일/평일로 나눈 평균
+    "show_off":   "공연 있는 휴일",
+    "show_wd":    "공연 있는 평일",
 }
+
+
+def group_index(used, key):
+    """구분 key 에 해당하는 날짜. show_off/show_wd 는 대형+중소형 공연일을 휴일/평일로 나눔"""
+    if key in ("show_off", "show_wd"):
+        off = used["휴일"] if key == "show_off" else ~used["휴일"]
+        return used.index[(used["공연"] != "없음") & off]
+    return used.index[used["구분"] == key]
 
 
 # ───────────────────── 1. 원본 읽기 ─────────────────────
@@ -224,7 +236,7 @@ def classify(day, sch):
     d["구분이름"] = d["구분"].map({**GROUPS, "myeongjeol": "명절"})
     used = d[d["사용"]]
     print("\n[평균에 쓴 날 구분]")
-    print(used["구분이름"].value_counts().reindex(list(GROUPS.values())).fillna(0).astype(int).to_string())
+    print(pd.Series({name: len(group_index(used, key)) for key, name in GROUPS.items()}).to_string())
     return d
 
 
@@ -241,7 +253,7 @@ def summarize(t, day):
     used = day[day["사용"]]
     rows, series = [], {}
     for key, name in GROUPS.items():
-        idx = used.index[used["구분"] == key]
+        idx = group_index(used, key)
         m = t.loc[idx].to_numpy(dtype=float)
         n = len(idx)
         mean = m.mean(axis=0) if n else np.full(24, np.nan)
