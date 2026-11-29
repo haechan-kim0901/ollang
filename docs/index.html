@@ -1745,9 +1745,11 @@ function loadParkPOI(){
     PARK_TOILETS = facilities.filter(row => row.type === "facility_restroom" && PARK_TOILET_EXTRA[row.poi_id])
       .map(row => ({ ...toPlace(row, "toilet"), desc:PARK_TOILET_EXTRA[row.poi_id] }));
     mergeToilets();
-    const amens = facilities.filter(row => ["facility_vending_machine","facility_smoking_area"].includes(row.type)).map(row => toPlace(row, "amenity"));
+    const amens = facilities.filter(row => ["facility_vending_machine","facility_smoking_area"].includes(row.type))
+      .map(row => ({ ...toPlace(row, "amenity"), desc:{} }));   // "2021년 편의시설 위치자료… 운영 여부 미확인" 설명은 보여 주지 않음
     FUN = fun.filter(hasMapCoords);   // 좌표가 없는 볼거리/놀거리는 지도에 못 찍으므로 목록에서도 뺌
-    AMENS = amens; PARK_POI_STATUS = "ready";
+    AMENS = amens.filter(hasMapCoords);   // 편의시설도 좌표 없는 곳은 뺌
+    PARK_POI_STATUS = "ready";
   }).catch(error => { PARK_POI_STATUS = "error"; throw error; });
 }
 // 화장실: data/02_공중화장실 CSV를 scripts/build_restrooms.py가 docs/data/restrooms.json으로 바꿈 (서울시 공중화장실 정보)
@@ -1818,8 +1820,11 @@ function drawMarkers(fit){
   const hlMap = new Map(hls.map(h => [h.p.id, h]));
   hls.forEach(h => LF.polyline([[v.lat, v.lon], [h.p.lat, h.p.lon]], { color:cssVar("--accent"), weight:3, dashArray:"2 7", lineCap:"round", opacity:.95, interactive:false }).addTo(MAP_LAYER));
   // 볼거리/놀거리 목록에서 하나를 고르면 그 곳만 남기고 다른 볼거리/놀거리 아이콘은 숨김 (다시 누르면 모두 보임)
+  // 편의시설도 같음: 목록에서 하나를 고르면 다른 편의시설 아이콘은 숨김
   const selFun = state.place && FUN.some(f => f.id === state.place) ? state.place : null;
-  const shown = allPlaces().filter(p => hasMapCoords(p) && (vis(p) || p.id === mineId) && !(selFun && p.type === "fun" && p.id !== selFun));
+  const selAmen = state.place && AMENS.some(f => f.id === state.place) ? state.place : null;
+  const shown = allPlaces().filter(p => hasMapCoords(p) && (vis(p) || p.id === mineId)
+    && !(selFun && p.type === "fun" && p.id !== selFun) && !(selAmen && p.type === "amenity" && p.id !== selAmen));
   shown.forEach(p => {
     const mine = p.id === mineId, h = hlMap.get(p.id), sel = state.place === p.id;
     const short = mapL(p.name).replace(/ \(.*\)/, "");
@@ -1870,7 +1875,7 @@ function mapInfoHTML(){
     ? `https://map.kakao.com/link/to/${encodeURIComponent(nm)},${p.lat},${p.lon}`
     : `https://www.google.com/maps/dir/?api=1&destination=${p.lat},${p.lon}&travelmode=walking`) : "";
   return `<span class="sw" style="background:${TYPE_COLOR[p.type]}"></span>
-    <div style="min-width:0"><b>${esc(nm)}</b>${extra}<p style="margin:4px 0 0;font-size:14px">${esc(mapL(p.desc))}</p>${p.poi && !hasMapCoords(p) ? `<p class="sub" style="margin:4px 0 0">${mapT().missing}</p>` : ""}${dist}
+    <div style="min-width:0"><b>${esc(nm)}</b>${extra}${mapL(p.desc) ? `<p style="margin:4px 0 0;font-size:14px">${esc(mapL(p.desc))}</p>` : ""}${p.poi && !hasMapCoords(p) ? `<p class="sub" style="margin:4px 0 0">${mapT().missing}</p>` : ""}${dist}
     ${link ? `<a class="dirs" href="${link}" target="_blank" rel="noopener">${mapT().dirs}</a>` : ""}</div>`;
 }
 function viewMap(){
