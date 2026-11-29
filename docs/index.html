@@ -516,12 +516,11 @@ const T = {
     srcChart:"데이터: 한국체육산업개발 '차량입출차, 공연, 날씨정보 등 연계 데이터' 2025년 기준으로 계산 (현재 화면은 샘플 값)",
     srcLive:"데이터: 한국체육산업개발 실시간 주차현황 API (현재 화면은 샘플 응답). 장기주차 차량 때문에 실제와 차이가 날 수 있습니다.",
     safeH:"날씨와 대기 안전", safeSub:"야외에서 기다리는 동안의 더위, 추위 위험을 알려 드립니다.",
-    feels:"체감온도", nowAt:(hm)=>`${hm} 관측`, nowLab:"지금", tryLab:"슬라이더로 바꾼 값", hourly:"앞으로 6시간 등급",
+    feels:"체감온도", nowAt:(hm)=>`${hm} 관측`, nowLab:"지금", hourly:"앞으로 6시간 등급",
     grade:{ok:"안전",warn:"주의",bad:"경고"},
     gradeMsg:{ok:"야외 대기에 큰 위험이 없습니다.",warn:"30분마다 그늘에서 쉬고 물을 자주 마시세요.",bad:"야외 대기를 줄이세요. 그늘, 실내에서 기다리다 입장 시각에 맞춰 이동하세요."},
     prepH:"준비물", prep:{ok:["편한 신발","보조배터리"],warn:["물 500ml 이상","모자, 양산","보조배터리"],bad:["물 1L 이상","모자, 양산, 휴대용 선풍기","쿨링 타월","보조배터리"]},
     rulesH:"등급 기준 (체감온도)", rules:[["안전","31도 미만, -5도 초과"],["주의","31도 이상 33도 미만, 또는 -5도 이하"],["경고","33도 이상(폭염주의보 기준), 또는 -10도 이하"]],
-    tryH:"체감온도를 바꿔 보기", tryNote:"발표용 시연 기능입니다. 슬라이더를 움직이면 등급과 준비물이 바뀝니다.", reset:"실제 값으로",
     srcSafe:"데이터: 기상청 단기예보 조회서비스 초단기실황, 초단기예보로 계산한 체감온도 (위 날씨 카드와 같은 값). 등급 기준은 팀이 정한 규칙입니다.",
     mapH:"현장 지도", mapSub:"내 공연장을 가운데에 두었어요. 보고 싶은 종류를 버튼으로 켜고 아이콘을 눌러 보세요.",
     filters:{venue:"공연장",station:"역",parking:"주차장",locker:"보관함",toilet:"화장실",fun:"볼거리/놀거리",amenity:"편의시설"}, mapHint:"위 버튼을 눌러 보고 싶은 것을 지도에 켜 보세요. 여러 개를 같이 켤 수 있어요.",
@@ -589,12 +588,11 @@ const T = {
     srcChart:"Data: KSPO 'vehicle entry, show and weather linked dataset', computed for 2025 (sample values shown)",
     srcLive:"Data: KSPO real-time parking API (sample response shown). Long-stay vehicles can skew the counts.",
     safeH:"Weather and wait safety", safeSub:"Heat and cold risk while you wait outdoors.",
-    feels:"Feels like", nowAt:(hm)=>`observed ${hm}`, nowLab:"Now", tryLab:"set by the slider", hourly:"Next 6 hours",
+    feels:"Feels like", nowAt:(hm)=>`observed ${hm}`, nowLab:"Now", hourly:"Next 6 hours",
     grade:{ok:"Safe",warn:"Caution",bad:"Warning"},
     gradeMsg:{ok:"No major risk for waiting outdoors.",warn:"Rest in the shade every 30 minutes and drink water often.",bad:"Limit outdoor waiting. Stay in shade or indoors and come back at door time."},
     prepH:"What to bring", prep:{ok:["Comfortable shoes","Power bank"],warn:["500 ml+ water","Hat or parasol","Power bank"],bad:["1 L+ water","Hat, parasol, handheld fan","Cooling towel","Power bank"]},
     rulesH:"Levels (feels-like temperature)", rules:[["Safe","Below 31°C and above -5°C"],["Caution","31°C to under 33°C, or -5°C and below"],["Warning","33°C and above (heat advisory level), or -10°C and below"]],
-    tryH:"Try another temperature", tryNote:"Presentation demo. Move the slider to see the level and checklist change.", reset:"Back to live value",
     srcSafe:"Data: feels-like temperature from KMA ultra-short-term observations and forecast (same as the weather card above). Levels are our team's rule.",
     mapH:"Site map", mapSub:"Your venue is in the middle. Turn on what you want to see with the buttons, then tap an icon.",
     filters:{venue:"Venues",station:"Stations",parking:"Parking",locker:"Lockers",toilet:"Restrooms",fun:"Things to do",amenity:"Facilities"}, mapHint:"Tap the buttons above to show places on the map. You can turn on several at once.",
@@ -631,7 +629,7 @@ const T = {
 const store = { get(k,d){ try{ return localStorage.getItem(k) ?? d }catch(e){ return d } }, set(k,v){ try{ localStorage.setItem(k,v) }catch(e){} } };
 // 고른 공연은 이번 방문 동안만 기억(sessionStorage). 새로 열면 공연을 안 고른 상태에서 시작
 const pick = { get(){ try{ return sessionStorage.getItem("show") }catch(e){ return null } }, set(v){ try{ sessionStorage.setItem("show", v) }catch(e){} } };
-const state = { lang: store.get("lang","ko"), show: pick.get(), temp:null, on:new Set(), place:null, q:"", venue:"all" };
+const state = { lang: store.get("lang","ko"), show: pick.get(), on:new Set(), place:null, q:"", venue:"all" };
 const VIEWS = ["home","dash","chats","parking","map"];   // 아래 탭에 보이는 화면
 const SUBVIEWS = ["locker","safety","chat"];      // 탭 없이 들어가는 화면. 아래 탭은 부모 탭에 불이 들어옴
 const PARENT = { locker:"dash", safety:"dash", chat:"chats" };   // chat = 공연 하나의 제보 게시판, chats = 제보 탭(공연 제목 목록)
@@ -1043,14 +1041,14 @@ function viewParking(){
 
 /* ===== 화면 3: 대기 안전 등급 ===== */
 function viewSafety(){
-  const fc = feelNow(), c = state.temp ?? fc, g = gradeOf(c);
+  const c = feelNow(), g = gradeOf(c);
   return `
   <div><h2>${t().safeH}</h2><p class="sub">${t().safeSub}</p></div>
   ${wxCard(false)}
   <div class="card" style="border-color:${GC[g]}">
     <div class="big">
       <div class="temp">${c.toFixed(1)}<small>°C</small></div>
-      <div><div class="sub" style="margin:0 0 4px">${t().feels}, ${state.temp != null ? t().tryLab : feelAt() ? t().nowAt(feelAt()) : t().wxSampleNote}</div>${pill(g, t().grade[g])}</div>
+      <div><div class="sub" style="margin:0 0 4px">${t().feels}, ${feelAt() ? t().nowAt(feelAt()) : t().wxSampleNote}</div>${pill(g, t().grade[g])}</div>
     </div>
     <p style="margin:10px 0 0">${t().gradeMsg[g]}</p>
   </div>
@@ -1060,13 +1058,6 @@ function viewSafety(){
       <div class="${G[gg]} ${i===0?"cur":""}">${h.time ?? t().nowLab}<b>${Math.round(h.v)}°</b></div>`; }).join("")}</div>
   </div>
   <div class="card"><h3>${t().prepH}</h3><ul class="prep">${t().prep[g].map(x => `<li>${x}</li>`).join("")}</ul></div>
-  <div class="card">
-    <h3>${t().tryH}</h3>
-    <label class="sub" for="temp-range" style="display:block;margin:0 0 6px">${t().tryNote}</label>
-    <input type="range" id="temp-range" min="-15" max="38" step="0.5" value="${c}">
-    <div style="display:flex;justify-content:space-between;font-size:12px;color:var(--muted)"><span>-15°</span><span>38°</span></div>
-    <button class="chip" id="temp-reset" style="margin-top:8px">${t().reset}</button>
-  </div>
   <div class="card">
     <h3>${t().rulesH}</h3>
     <table class="rules">${t().rules.map((r,i) => `<tr><td>${pill(["ok","warn","bad"][i], r[0])}</td><td>${r[1]}</td></tr>`).join("")}</table>
@@ -1247,12 +1238,10 @@ function render(){
   document.documentElement.style.setProperty("--toph", document.querySelector(".top").offsetHeight + "px");
   if (v === "home") updateList();
   if (v === "map") mountMap();
-  const r = document.getElementById("temp-range");
-  if (r) r.oninput = e => { state.temp = parseFloat(e.target.value); const y = scrollY; render(); scrollTo(0,y); document.getElementById("temp-range").focus(); };
 }
 
 document.addEventListener("click", e => {
-  const el = e.target.closest("[data-goplace],[data-show],[data-pick],[data-go],[data-filter],[data-place],[data-l],[data-venue],[data-reset],[data-rep],[data-unrep],[data-del],[data-chat],[data-bcat],[data-wcat],#q-x,#back,#temp-reset");
+  const el = e.target.closest("[data-goplace],[data-show],[data-pick],[data-go],[data-filter],[data-place],[data-l],[data-venue],[data-reset],[data-rep],[data-unrep],[data-del],[data-chat],[data-bcat],[data-wcat],#q-x,#back");
   if (!el) return;
   if (el.dataset.goplace){ state.place = el.dataset.goplace; const gp = place(state.place); if (gp) state.on.add(groupOf(gp.type)); go("map"); }
   else if (el.dataset.show){ const back = state.pickFor === "map" ? "map" : "dash"; state.pickFor = null; state.show = el.dataset.show; state.place = null; pick.set(state.show); go(back); }
@@ -1271,7 +1260,6 @@ document.addEventListener("click", e => {
   else if (el.dataset.place){ if (MAP) selectPlace(el.dataset.place); else { state.place = el.dataset.place; render(); } }
   else if (el.dataset.l){ state.lang = el.dataset.l; store.set("lang", state.lang); render(); }
   else if (el.id === "back"){ const v = currentView(); go(v === "dash" ? "home" : v === "chat" ? (state.chatFrom || "chats") : "dash"); }
-  else if (el.id === "temp-reset"){ state.temp = null; render(); }
 });
 document.addEventListener("keydown", e => {
   const g = e.target.closest && e.target.closest(".mk");
@@ -1302,7 +1290,7 @@ function loadLockers(){
 function loadWeather(){
   return getJSON("data/weather.json").then(d => { if (d.now && typeof d.now.temp === "number"){ WEATHER = { ...d, hours: Array.isArray(d.hours) ? d.hours : [], sample: d.sample !== false }; } });
 }
-setInterval(() => { loadWeather().then(() => { if (["dash","safety"].includes(currentView()) && !document.activeElement?.matches("#temp-range")){ const y = scrollY; render(); scrollTo(0, y); } }).catch(() => {}); }, 5 * 60 * 1000);
+setInterval(() => { loadWeather().then(() => { if (["dash","safety"].includes(currentView())){ const y = scrollY; render(); scrollTo(0, y); } }).catch(() => {}); }, 5 * 60 * 1000);
 setInterval(() => { loadLockers().then(() => { if (MAP){ drawMarkers(false); updateMapInfo(); } else if (["dash","locker"].includes(currentView())){ const y = scrollY; render(); scrollTo(0, y); } }).catch(() => {}); }, 5 * 60 * 1000);
 // 인구 밀집도: GitHub Actions 가 15분마다 docs/data/crowd.json 을 갱신 (scripts/update_crowd.py)
 function loadCrowd(){
