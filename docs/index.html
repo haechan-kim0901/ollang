@@ -716,7 +716,7 @@ const T = {
     crowdMsg:{"여유":"사람이 많지 않아 편하게 이동할 수 있어요.","보통":"사람이 조금 있지만 이동에 큰 불편은 없어요.","약간 붐빔":"사람이 몰리기 시작했어요. 역 출구와 입장 줄이 붐빌 수 있어요.","붐빔":"매우 붐벼요. 몽촌토성역 등 다른 길로 오고, 일행과 만날 곳을 미리 정하세요."},
     crowdPp:(a,b)=>`추정 ${fmtMan(a)}~${fmtMan(b)}명`, crowdNext:"앞으로 예상", crowdAt:(m,d,hm)=>`${m}월 ${d}일 ${hm} 기준`, crowdStale:"1시간 넘게 갱신되지 않아 실제와 다를 수 있어요",
     srcCrowd:"서울시 실시간 인구데이터 (올림픽공원)", srcCrowdSample:"샘플 값 (서울시 인증키 등록 전)",
-    commT:"커뮤니티", faqH:"자주 묻는 질문", faqSub:"올림픽공원 자주 묻는 질문 중 공연 날 많이 찾는 것부터 보여 드려요. 질문을 누르면 답이 펼쳐져요.", faqNote:"출처: 한국체육산업개발 올림픽공원 자주 묻는 질문. 입장, 재입장 규칙은 공연마다 다르니 예매처와 주최 측 공지를 확인하세요.", faqMore:(n)=>`질문 ${n}개 모두 보기`, faqLess:"공연 날 질문만 보기", faqOld:(d)=>`${d} 등록된 안내라 지금과 다를 수 있어요.`, faqGo:(tab)=>`${tab} 탭 보기`,
+    commT:"커뮤니티", faqH:"자주 묻는 질문", faqSub:"올림픽공원 자주 묻는 질문 중 공연 날 많이 찾는 것부터 보여 드려요. 질문을 누르면 답이 펼쳐져요.", faqNote:"입장, 재입장 규칙은 공연마다 다르니 예매처와 주최 측 공지를 확인하세요.", faqMore:(n)=>`질문 ${n}개 모두 보기`, faqLess:"공연 날 질문만 보기", faqOld:(d)=>`${d} 등록된 안내라 지금과 다를 수 있어요.`, faqGo:(tab)=>`${tab} 탭 보기`,
     chatT:"현장 제보", chatsH:"공연별 현장 제보", chatsSub:"제보 게시판을 볼 공연을 고르세요.", chatOpen:"게시판 보기", chatPeople:(n)=>`글 ${n}개`, chatMe:"나",
     cats:{all:"전체", line:"입장", goods:"굿즈", lost:"분실물", transit:"교통", etc:"기타"},
     chatRoomSub:"같은 공연을 보는 관객끼리 입장, 굿즈, 분실물, 교통 등 현장 상황을 알려 줘요.", chatChange:"공연 바꾸기",
@@ -795,7 +795,7 @@ const T = {
     crowdMsg:{"여유":"Not many people around. Easy to move.","보통":"Some people around, but moving is easy.","약간 붐빔":"Crowds are building. Station exits and entry lines may be busy.","붐빔":"Very crowded. Try another route such as Mongchontoseong Stn and set a meeting spot with your group."},
     crowdPp:(a,b)=>`Est. ${a.toLocaleString("en-US")} to ${b.toLocaleString("en-US")} people`, crowdNext:"Coming hours", crowdAt:(m,d,hm)=>`As of ${m}/${d} ${hm}`, crowdStale:"Not updated for over an hour, may be out of date",
     srcCrowd:"Seoul real-time population data (Olympic Park)", srcCrowdSample:"Sample values (before Seoul API key is added)",
-    commT:"Community", faqH:"FAQ", faqSub:"Olympic Park FAQ, starting with what fans ask most on show days. Tap a question to see the answer.", faqNote:"Source: Olympic Park official FAQ. Entry and re-entry rules differ by show, so check the ticketing site and organizer notices.", faqMore:(n)=>`See all ${n} questions`, faqLess:"Show-day questions only", faqOld:(d)=>`Posted on ${d}, so it may be out of date.`, faqGo:(tab)=>`Open ${tab}`,
+    commT:"Community", faqH:"FAQ", faqSub:"Olympic Park FAQ, starting with what fans ask most on show days. Tap a question to see the answer.", faqNote:"Entry and re-entry rules differ by show, so check the ticketing site and organizer notices.", faqMore:(n)=>`See all ${n} questions`, faqLess:"Show-day questions only", faqOld:(d)=>`Posted on ${d}, so it may be out of date.`, faqGo:(tab)=>`Open ${tab}`,
     chatT:"On-site reports", chatsH:"On-site reports by show", chatsSub:"Pick a show to see its report board.", chatOpen:"Open board", chatPeople:(n)=>`${n} post${n===1?"":"s"}`, chatMe:"Me",
     cats:{all:"All", line:"Entry", goods:"Merch", lost:"Lost & found", transit:"Getting here", etc:"Other"},
     chatRoomSub:"Fans at the same show post updates on entry, merch, lost items, transport and more.", chatChange:"Change show",
@@ -874,7 +874,7 @@ const T = {
     crowdMsg:{"여유":"人が少なく、移動しやすいです。","보통":"人はいますが、移動に支障はありません。","약간 붐빔":"混み始めています。駅の出口や入場列が混雑する可能性があります。","붐빔":"とても混雑しています。夢村土城駅など別ルートを使い、同行者と待ち合わせ場所を決めておきましょう。"},
     crowdPp:(a,b)=>`推定 ${a.toLocaleString("ja-JP")}〜${b.toLocaleString("ja-JP")}人`, crowdNext:"今後の予想", crowdAt:(m,d,hm)=>`${m}月${d}日 ${hm} 時点`, crowdStale:"1時間以上更新されておらず、実際と異なる場合があります",
     srcCrowd:"ソウル市リアルタイム都市データ（オリンピック公園）", srcCrowdSample:"サンプル値（ソウル市APIキー登録前）",
-    commT:"コミュニティ", faqH:"よくある質問", faqSub:"オリンピック公園のよくある質問を、公演日によく聞かれる順に表示します。質問を押すと答えが開きます。", faqNote:"出典: オリンピック公園公式のよくある質問。日本語訳はまだないため英語で表示しています。入場、再入場のルールは公演ごとに異なるので、チケットサイトと主催者のお知らせを確認してください。", faqMore:(n)=>`${n}件すべて見る`, faqLess:"公演日の質問だけ見る", faqOld:(d)=>`${d}登録の案内のため、現在と異なる場合があります。`, faqGo:(tab)=>`${tab}タブを見る`,
+    commT:"コミュニティ", faqH:"よくある質問", faqSub:"オリンピック公園のよくある質問を、公演日によく聞かれる順に表示します。質問を押すと答えが開きます。", faqNote:"入場、再入場のルールは公演ごとに異なるので、チケットサイトと主催者のお知らせを確認してください。", faqMore:(n)=>`${n}件すべて見る`, faqLess:"公演日の質問だけ見る", faqOld:(d)=>`${d}登録の案内のため、現在と異なる場合があります。`, faqGo:(tab)=>`${tab}タブを見る`,
     chatT:"現地レポート", chatsH:"公演別 現地レポート", chatsSub:"公演を選ぶとその掲示板が開きます。", chatOpen:"掲示板を開く", chatPeople:(n)=>`投稿 ${n}件`, chatMe:"自分",
     cats:{all:"すべて", line:"入場", goods:"グッズ", lost:"落とし物", transit:"交通", etc:"その他"},
     chatRoomSub:"同じ公演のファンが入場・グッズ・落とし物・交通などの情報を共有します。", chatChange:"公演を変更",
@@ -953,7 +953,7 @@ const T = {
     crowdMsg:{"여유":"人不多，走动方便。","보통":"有一些人，但走动不受影响。","약간 붐빔":"人渐渐多起来，地铁站出口和入场队伍可能拥挤。","붐빔":"非常拥挤。建议改走梦村土城站等其他路线，并和同伴约好集合地点。"},
     crowdPp:(a,b)=>`预计 ${a.toLocaleString("zh-CN")}～${b.toLocaleString("zh-CN")} 人`, crowdNext:"未来预计", crowdAt:(m,d,hm)=>`截至 ${m}月${d}日 ${hm}`, crowdStale:"已超过1小时未更新，可能与实际不符",
     srcCrowd:"首尔市实时城市数据（奥林匹克公园）", srcCrowdSample:"示例数据（尚未登记首尔市 API 密钥）",
-    commT:"社区", faqH:"常见问题", faqSub:"奥林匹克公园常见问题，按演出当天观众最常问的顺序显示。点击问题即可展开答案。", faqNote:"来源：奥林匹克公园官方常见问题。暂无中文翻译，以英文显示。入场、再入场规定因演出而异，请确认购票平台和主办方公告。", faqMore:(n)=>`查看全部 ${n} 个问题`, faqLess:"只看演出当天的问题", faqOld:(d)=>`此说明登记于 ${d}，可能与现在不同。`, faqGo:(tab)=>`查看${tab}`,
+    commT:"社区", faqH:"常见问题", faqSub:"奥林匹克公园常见问题，按演出当天观众最常问的顺序显示。点击问题即可展开答案。", faqNote:"入场、再入场规定因演出而异，请确认购票平台和主办方公告。", faqMore:(n)=>`查看全部 ${n} 个问题`, faqLess:"只看演出当天的问题", faqOld:(d)=>`此说明登记于 ${d}，可能与现在不同。`, faqGo:(tab)=>`查看${tab}`,
     chatT:"现场动态", chatsH:"各演出现场动态", chatsSub:"选择演出即可打开对应的留言板。", chatOpen:"打开留言板", chatPeople:(n)=>`${n} 条`, chatMe:"我",
     cats:{all:"全部", line:"入场", goods:"周边", lost:"失物", transit:"交通", etc:"其他"},
     chatRoomSub:"同场演出的粉丝在这里分享入场、周边、失物、交通等信息。", chatChange:"更换演出",
@@ -1295,6 +1295,7 @@ function faqHTML(){
   return `<details class="faqbox"${state.faqOpen ? " open" : ""}><summary><span>${t().faqH}<small>${t().faqSub}</small></span><em>${FAQ.length}</em></summary>
     <div class="faq">${list.map(f => `<details><summary><span><b class="qmark">Q.</b> ${esc(pickL(f.q))}</span></summary><div class="ans"><p>${esc(pickL(f.a))}</p>${f.check ? `<div class="old">${t().faqOld(esc(f.date))}</div>` : ""}</div></details>`).join("")}</div>
     ${more}
+    <p class="faqnote">${t().faqNote}</p>
   </details>`;
 }
 function viewChats(){
