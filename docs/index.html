@@ -587,7 +587,7 @@ const T = {
     parkH:"주차장 혼잡 안내", parkSub:"지난해 오늘 같은 날에는 몇 시에 차가 몰렸을까요?",
     chartH:"시간대별 평균 입차 대수",
     dayKind:{big_off:"대형 공연이 있는 휴일", big_wd:"대형 공연이 있는 평일", mid:"중소형 공연일", noshow_off:"공연 없는 휴일", noshow_wd:"공연 없는 평일", show:"공연일", off:"공연 없는 휴일", none:"공연 없는 날"},
-    dayIs:(d,k)=>`오늘은 ${d}, <b>${k}</b>이에요.`,
+    dayIs:(d)=>`오늘은 ${d}이에요.`,
     peak:(h,v)=>`${h}시에 가장 많이 들어와요 (시간당 평균 ${v}대).`,
     liveH:"실시간 주차현황", updated:"업데이트", cars:"대", of:"/", st:{ok:"여유",warn:"혼잡",bad:"만차 임박"},
     tip:"동2문과 남2문은 16시 이후 빠르게 찹니다. 지하철 5, 9호선 올림픽공원역 3번 출구를 이용하면 공연장까지 도보 5~7분입니다.",
@@ -663,7 +663,7 @@ const T = {
     parkH:"Parking crowding", parkSub:"When did cars pile in on days like today last year?",
     chartH:"Average cars entering per hour",
     dayKind:{big_off:"weekend/holiday with a big show", big_wd:"weekday with a big show", mid:"day with a mid-size show", noshow_off:"weekend/holiday with no show", noshow_wd:"weekday with no show", show:"show day", off:"weekend/holiday with no show", none:"day with no show"},
-    dayIs:(d,k)=>`Today is ${d}, a <b>${k}</b>.`,
+    dayIs:(d)=>`Today is ${d}.`,
     peak:(h,v)=>`Most cars arrive at ${h}:00 (avg ${v} per hour).`,
     liveH:"Live parking status", updated:"Updated", cars:"", of:"/", st:{ok:"Spaces",warn:"Busy",bad:"Almost full"},
     tip:"East Gate 2 and South Gate 2 fill fast after 16:00. Take Subway Line 5 or 9 to Olympic Park Station, Exit 3: a 5 to 7 minute walk to the venues.",
@@ -739,7 +739,7 @@ const T = {
     parkH:"駐車場の混雑案内", parkSub:"昨年、今日のような日は何時に車が集中したでしょうか？",
     chartH:"時間帯別の平均入庫台数",
     dayKind:{big_off:"大型公演がある休日", big_wd:"大型公演がある平日", mid:"中小規模公演の日", noshow_off:"公演のない休日", noshow_wd:"公演のない平日", show:"公演日", off:"公演のない休日", none:"公演のない日"},
-    dayIs:(d,k)=>`今日は${d}、<b>${k}</b>です。`,
+    dayIs:(d)=>`今日は${d}です。`,
     peak:(h,v)=>`${h}時の入庫が最も多いです（1時間あたり平均${v}台）。`,
     liveH:"リアルタイム駐車状況", updated:"更新", cars:"台", of:"/", st:{ok:"空きあり",warn:"混雑",bad:"満車間近"},
     tip:"東2門と南2門は16時以降すぐに埋まります。地下鉄5号線・9号線のオリンピック公園駅3番出口から会場まで徒歩5〜7分です。",
@@ -815,7 +815,7 @@ const T = {
     parkH:"停车场拥挤指南", parkSub:"去年像今天这样的日子，几点车最多？",
     chartH:"各时段平均入场车辆",
     dayKind:{big_off:"有大型演出的休息日", big_wd:"有大型演出的工作日", mid:"中小型演出日", noshow_off:"没有演出的休息日", noshow_wd:"没有演出的工作日", show:"演出日", off:"没有演出的休息日", none:"没有演出的日子"},
-    dayIs:(d,k)=>`今天是${d}，属于<b>${k}</b>。`,
+    dayIs:(d)=>`今天是${d}。`,
     peak:(h,v)=>`${h}点入场车辆最多（每小时平均${v}辆）。`,
     liveH:"实时停车状况", updated:"更新", cars:"辆", of:"/", st:{ok:"有空位",warn:"拥挤",bad:"即将满位"},
     tip:"东2门和南2门停车场16点后很快停满。乘坐地铁5号线或9号线到奥林匹克公园站3号出口，步行5～7分钟即可到达场馆。",
@@ -1286,13 +1286,13 @@ function chartSVG(){
   return `<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="${t().chartH}">${g}</svg>`;
 }
 function viewParking(){
-  const e = entrySeries(), { k, main } = e, kn = t().dayKind[k];
+  const { main } = entrySeries();
   const peakI = main.indexOf(Math.max(...main));
   return `
   <div><h2>${t().parkH}</h2><p class="sub">${t().parkSub}</p></div>
   <div class="card">
     <h3>${t().chartH}</h3>
-    <p style="margin:0 0 8px;font-size:14px">${t().dayIs(dayLabel(NOW.date), kn)}</p>
+    <p style="margin:0 0 8px;font-size:14px">${t().dayIs(dayLabel(NOW.date))}</p>
     <div class="chartwrap">${chartSVG()}</div>
     <p style="margin:8px 0 0;font-size:14px">${t().peak(HOURS[peakI], main[peakI])}</p>
   </div>
