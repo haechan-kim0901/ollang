@@ -43,8 +43,10 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .top h1{font-family:var(--display);font-size:18px;font-weight:700;margin:0;flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .back{background:none;border:0;color:inherit;font-size:20px;padding:0 4px;cursor:pointer;line-height:1}
 .lang{display:flex;border:1.5px solid #fff;border-radius:999px;overflow:hidden;background:var(--top-bg)}
-.lang button{background:none;border:0;color:inherit;font:700 12px var(--body);padding:5px 11px;cursor:pointer}
+.lang button{background:none;border:0;color:inherit;font:700 12px var(--body);padding:5px 9px;cursor:pointer;white-space:nowrap}
 .lang button[aria-pressed="true"]{background:#fff;color:var(--top-ink);border-radius:999px}
+.mtnote{background:var(--accent-soft);color:var(--fg);font-size:12px;padding-block:6px;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;flex-wrap:wrap;gap:2px 8px}
 main{padding-block:16px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:16px}
 h2{font-family:var(--display);font-size:20px;margin:0;text-wrap:balance}
 h3{font-family:var(--display);font-size:15px;margin:0 0 8px}
@@ -77,7 +79,7 @@ h3{font-family:var(--display);font-size:15px;margin:0 0 8px}
 .chips.scroll::-webkit-scrollbar{display:none}
 .chips.scroll .chip{flex:none}
 .chip small{opacity:.75;margin-left:3px;font-variant-numeric:tabular-nums}
-.rescount{font-size:12.5px;color:var(--muted);display:flex;justify-content:space-between;gap:8px}
+.rescount{font-size:12.5px;color:var(--muted);display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 8px}
 .showlist{display:flex;flex-direction:column;gap:10px}
 .dayhd{font:700 13px var(--display);color:var(--muted);margin:6px 0 -2px;font-variant-numeric:tabular-nums}
 .dayhd .tag{margin-left:6px;vertical-align:1px}
@@ -315,9 +317,10 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-off
     <button class="back" id="back" aria-label="back" hidden>‹</button>
     <h1 id="title"></h1>
     <div class="lang" role="group" aria-label="Language">
-      <button id="lang-ko" data-l="ko">한</button><button id="lang-en" data-l="en">EN</button>
+      <button id="lang-ko" data-l="ko" lang="ko">한</button><button id="lang-en" data-l="en" lang="en">EN</button><button id="lang-ja" data-l="ja" lang="ja">日本語</button><button id="lang-zh" data-l="zh" lang="zh-CN">中文</button>
     </div>
   </header>
+  <div class="mtnote" id="mtnote" hidden></div>
   <main id="view"></main>
 </div>
 <nav class="tabs"><div class="in" id="tabs"></div></nav>
@@ -460,9 +463,9 @@ function entrySeries(){
 
 // 실시간 주차현황 위젯 (API 응답 형식 흉내, 샘플 값)
 const LOTS = [
-  { id:"e2", name:{ko:"동2문 주차장",en:"East Gate 2 Lot"}, cap:310, used:288 },
-  { id:"s2", name:{ko:"남2문 주차장",en:"South Gate 2 Lot"}, cap:420, used:331 },
-  { id:"n2", name:{ko:"북2문 주차장",en:"North Gate 2 Lot"}, cap:260, used:142 }
+  { id:"e2", name:{ko:"동2문 주차장",en:"East Gate 2 Lot",ja:"東2門駐車場",zh:"东2门停车场"}, cap:310, used:288 },
+  { id:"s2", name:{ko:"남2문 주차장",en:"South Gate 2 Lot",ja:"南2門駐車場",zh:"南2门停车场"}, cap:420, used:331 },
+  { id:"n2", name:{ko:"북2문 주차장",en:"North Gate 2 Lot",ja:"北2門駐車場",zh:"北2门停车场"}, cap:260, used:142 }
 ];
 
 // 올림픽공원 실시간 날씨 (기상청 초단기실황, 초단기예보)
@@ -479,19 +482,19 @@ let LOCKERS_FETCHED = "";    // "2026-11-23 10:20" 형식, 실제 데이터일 �
 let LOCKERS_SAMPLE = true;   // lockers.json 의 "sample": false 이면 실제 API 값으로 표시
 let LOCKERS = [
   { id:"lk-st-o", lat:37.51665, lon:127.13070, near:["dome","hall","arena"], op:true, hours:"05:30~24:00",
-    name:{ko:"올림픽공원역 보관함",en:"Olympic Park Stn Lockers"},
+    name:{ko:"올림픽공원역 보관함",en:"Olympic Park Stn Lockers",ja:"オリンピック公園駅ロッカー",zh:"奥林匹克公园站储物柜"},
     spot:{ko:"지하 1층 대합실, 3번 출구 방향",en:"B1 concourse, toward Exit 3"},
     sizes:{ S:{total:24, empty:3}, M:{total:12, empty:0}, L:{total:6, empty:1} } },
   { id:"lk-dome", lat:37.51880, lon:127.12610, near:["dome","hall"], op:true, hours:"14:00~22:00",
-    name:{ko:"KSPO DOME 앞 임시 보관함",en:"KSPO DOME Pop-up Lockers"},
+    name:{ko:"KSPO DOME 앞 임시 보관함",en:"KSPO DOME Pop-up Lockers",ja:"KSPO DOME前 臨時ロッカー",zh:"KSPO DOME 前临时储物柜"},
     spot:{ko:"공연일에만 운영, 매표소 왼쪽",en:"Show days only, left of the box office"},
     sizes:{ S:{total:40, empty:11}, M:{total:20, empty:6}, L:{total:10, empty:2} } },
   { id:"lk-lawn", lat:37.52120, lon:127.11940, near:["lawn"], op:true, hours:"12:00~22:30",
-    name:{ko:"88잔디마당 입구 보관함",en:"88 Lawn Entrance Lockers"},
+    name:{ko:"88잔디마당 입구 보관함",en:"88 Lawn Entrance Lockers",ja:"88芝生広場 入口ロッカー",zh:"88草坪广场入口储物柜"},
     spot:{ko:"야외 공연일 운영, 팔찌 배부처 옆",en:"Outdoor show days, next to wristband pickup"},
     sizes:{ S:{total:30, empty:0}, M:{total:16, empty:2}, L:{total:8, empty:0} } },
   { id:"lk-st-m", lat:37.51766, lon:127.11275, near:[], op:true, hours:"05:30~24:00",
-    name:{ko:"몽촌토성역 보관함",en:"Mongchontoseong Stn Lockers"},
+    name:{ko:"몽촌토성역 보관함",en:"Mongchontoseong Stn Lockers",ja:"夢村土城駅ロッカー",zh:"梦村土城站储物柜"},
     spot:{ko:"지하 1층, 1번 출구 방향",en:"B1, toward Exit 1"},
     sizes:{ S:{total:16, empty:9}, M:{total:8, empty:5}, L:{total:4, empty:2} } }
 ];
@@ -504,16 +507,16 @@ const feelAt = () => (WEATHER.fetched_at || "").split(" ")[1] || "";
 
 // 현장 지도 고정 위치 (위도, 경도)
 const PLACES = [
-  { id:"dome", lat:37.51940, lon:127.12700, type:"venue", name:{ko:"KSPO DOME",en:"KSPO DOME"}, desc:{ko:"올림픽공원역 3번 출구에서 도보 약 7분",en:"About 7 min walk from Olympic Park Stn Exit 3"} },
-  { id:"hall", lat:37.51630, lon:127.12800, type:"venue", name:{ko:"올림픽홀",en:"Olympic Hall"}, desc:{ko:"올림픽공원역 3번 출구에서 도보 약 5분",en:"About 5 min walk from Olympic Park Stn Exit 3"} },
-  { id:"arena", lat:37.51960, lon:127.12960, type:"venue", name:{ko:"핸드볼경기장",en:"Handball Arena"}, desc:{ko:"올림픽공원역 3번 출구 바로 앞",en:"Right outside Olympic Park Stn Exit 3"} },
-  { id:"lawn", lat:37.52150, lon:127.12030, type:"lawn", name:{ko:"88잔디마당",en:"88 Lawn"}, desc:{ko:"개방 06:00~22:00, 그늘 적음. 오늘 팔찌 배부처",en:"Open 06:00 to 22:00, little shade. Today's wristband pickup"} },
-  { id:"st-m", lat:37.51740, lon:127.11270, type:"station", name:{ko:"몽촌토성역 (8호선)",en:"Mongchontoseong Stn (Line 8)"}, desc:{ko:"1번 출구, 평화의문 방향",en:"Exit 1, toward Peace Gate"} },
-  { id:"st-o", lat:37.51620, lon:127.13050, type:"station", name:{ko:"올림픽공원역 (5, 9호선)",en:"Olympic Park Stn (Line 5, 9)"}, desc:{ko:"3번 출구, 공연장과 가장 가까움",en:"Exit 3, closest to the venues"} },
-  { id:"st-h", lat:37.51650, lon:127.11620, type:"station", name:{ko:"한성백제역 (9호선)",en:"Hanseong Baekje Stn (Line 9)"}, desc:{ko:"1번 출구, 남1문 방향",en:"Exit 1, toward South Gate 1"} },
-  { id:"p-e2", lat:37.52160, lon:127.13450, type:"parking", lot:"e2", name:{ko:"동2문 주차장",en:"East Gate 2 Lot"}, desc:{ko:"공연장과 가깝지만 가장 먼저 참",en:"Closest to venues, fills first"} },
-  { id:"p-s2", lat:37.51490, lon:127.12400, type:"parking", lot:"s2", name:{ko:"남2문 주차장",en:"South Gate 2 Lot"}, desc:{ko:"규모가 가장 큼",en:"Largest lot"} },
-  { id:"p-n2", lat:37.52430, lon:127.12150, type:"parking", lot:"n2", name:{ko:"북2문 주차장",en:"North Gate 2 Lot"}, desc:{ko:"공연장까지 도보 약 15분, 여유가 많음",en:"About 15 min walk to venues, usually spaces left"} }
+  { id:"dome", lat:37.51940, lon:127.12700, type:"venue", name:{ko:"KSPO DOME",en:"KSPO DOME",ja:"KSPO DOME",zh:"KSPO DOME"}, desc:{ko:"올림픽공원역 3번 출구에서 도보 약 7분",en:"About 7 min walk from Olympic Park Stn Exit 3"} },
+  { id:"hall", lat:37.51630, lon:127.12800, type:"venue", name:{ko:"올림픽홀",en:"Olympic Hall",ja:"オリンピックホール",zh:"奥林匹克大厅"}, desc:{ko:"올림픽공원역 3번 출구에서 도보 약 5분",en:"About 5 min walk from Olympic Park Stn Exit 3"} },
+  { id:"arena", lat:37.51960, lon:127.12960, type:"venue", name:{ko:"핸드볼경기장",en:"Handball Arena",ja:"ticketLINK LIVE ARENA（ハンドボール競技場）",zh:"ticketLINK LIVE ARENA（手球馆）"}, desc:{ko:"올림픽공원역 3번 출구 바로 앞",en:"Right outside Olympic Park Stn Exit 3"} },
+  { id:"lawn", lat:37.52150, lon:127.12030, type:"lawn", name:{ko:"88잔디마당",en:"88 Lawn",ja:"88芝生広場",zh:"88草坪广场"}, desc:{ko:"개방 06:00~22:00, 그늘 적음. 오늘 팔찌 배부처",en:"Open 06:00 to 22:00, little shade. Today's wristband pickup"} },
+  { id:"st-m", lat:37.51740, lon:127.11270, type:"station", name:{ko:"몽촌토성역 (8호선)",en:"Mongchontoseong Stn (Line 8)",ja:"夢村土城駅（8号線）",zh:"梦村土城站（8号线）"}, desc:{ko:"1번 출구, 평화의문 방향",en:"Exit 1, toward Peace Gate"} },
+  { id:"st-o", lat:37.51620, lon:127.13050, type:"station", name:{ko:"올림픽공원역 (5, 9호선)",en:"Olympic Park Stn (Line 5, 9)",ja:"オリンピック公園駅（5・9号線）",zh:"奥林匹克公园站（5、9号线）"}, desc:{ko:"3번 출구, 공연장과 가장 가까움",en:"Exit 3, closest to the venues"} },
+  { id:"st-h", lat:37.51650, lon:127.11620, type:"station", name:{ko:"한성백제역 (9호선)",en:"Hanseong Baekje Stn (Line 9)",ja:"漢城百済駅（9号線）",zh:"汉城百济站（9号线）"}, desc:{ko:"1번 출구, 남1문 방향",en:"Exit 1, toward South Gate 1"} },
+  { id:"p-e2", lat:37.52160, lon:127.13450, type:"parking", lot:"e2", name:{ko:"동2문 주차장",en:"East Gate 2 Lot",ja:"東2門駐車場",zh:"东2门停车场"}, desc:{ko:"공연장과 가깝지만 가장 먼저 참",en:"Closest to venues, fills first"} },
+  { id:"p-s2", lat:37.51490, lon:127.12400, type:"parking", lot:"s2", name:{ko:"남2문 주차장",en:"South Gate 2 Lot",ja:"南2門駐車場",zh:"南2门停车场"}, desc:{ko:"규모가 가장 큼",en:"Largest lot"} },
+  { id:"p-n2", lat:37.52430, lon:127.12150, type:"parking", lot:"n2", name:{ko:"북2문 주차장",en:"North Gate 2 Lot",ja:"北2門駐車場",zh:"北2门停车场"}, desc:{ko:"공연장까지 도보 약 15분, 여유가 많음",en:"About 15 min walk to venues, usually spaces left"} }
 ];
 // park_poi.csv에서 지정한 행을 data/park_poi.json으로 변환해 불러온다.
 // 기존 지도 그룹과 변수명은 유지한다. 원본 14개 컬럼은 각 장소의 poi에 그대로 보존한다.
@@ -587,7 +590,7 @@ const T = {
     size:{S:"소형",M:"중형",L:"대형"}, sizeHint:{S:"가방, 겉옷",M:"백팩, 쇼핑백",L:"캐리어"},
     emptyN:(n)=>`빈 칸 ${n}`, lkSt:{ok:"여유",warn:"얼마 안 남음",bad:"만석",off:"운영 안 함"},
     recH:"내 공연장에서 가장 가까운 빈 보관함", recNone:"근처 보관함이 모두 찼습니다. 역 보관함을 이용하세요.",
-    hoursLab:"운영", feeLab:"요금 보기", live:"실시간", lastUpd:(m,d,hm)=>`마지막 갱신 ${m}월 ${d}일 ${hm}`, staleMsg:"1시간 30분 넘게 갱신되지 않아 실제와 다를 수 있어요", lkNear:"근처", lkAll:"전체 보관함",
+    hoursLab:"운영", feeLab:"요금 보기", feeWd:"평일 (월~금)", feeWe:"주말 (토·일)", feeNote:(h)=>`단위 원. 위 숫자는 ${h}시간 기본요금, 아래 +는 그 뒤 1시간마다 추가요금. 맡길 때 기본요금, 찾을 때 추가요금을 냅니다.`, live:"실시간", lastUpd:(m,d,hm)=>`마지막 갱신 ${m}월 ${d}일 ${hm}`, staleMsg:"1시간 30분 넘게 갱신되지 않아 실제와 다를 수 있어요", lkNear:"근처", lkAll:"전체 보관함",
     srcLockerLive:"데이터: 행정안전부 한국지역정보개발원 '(전국 통합데이터) 공영 물품보관함 현황 실시간 정보' (공공데이터포털). 표시된 시각 기준 빈 칸 수이며, 전체 칸 수는 제공되지 않습니다.",
     lkTip:"공연 1~2시간 전부터 보관함이 빠르게 찹니다. 큰 짐은 역 보관함에 먼저 맡기고 오시면 편합니다.",
     wxT:"지금 올림픽공원 날씨", wxSub:"기상청 실시간 관측과 6시간 예보입니다. 30분마다 새 값으로 바뀝니다.",
@@ -666,7 +669,7 @@ const T = {
     size:{S:"Small",M:"Medium",L:"Large"}, sizeHint:{S:"Bag, jacket",M:"Backpack",L:"Suitcase"},
     emptyN:(n)=>`${n} free`, lkSt:{ok:"Spaces",warn:"Few left",bad:"Full",off:"Closed"},
     recH:"Closest lockers with space", recNone:"Lockers near your venue are full. Try the station lockers.",
-    hoursLab:"Open", feeLab:"See fees", live:"LIVE", lastUpd:(m,d,hm)=>`Last updated ${m}/${d} ${hm}`, staleMsg:"Not updated for over 90 minutes, may be out of date", lkNear:"Near", lkAll:"All lockers",
+    hoursLab:"Open", feeLab:"See fees", feeWd:"Weekdays (Mon–Fri)", feeWe:"Weekends (Sat, Sun)", feeNote:(h)=>`In KRW. Top: base fee for the first ${h} hours. Bottom (+): extra fee per additional hour. Pay the base fee when you drop off and any extra when you pick up.`, live:"LIVE", lastUpd:(m,d,hm)=>`Last updated ${m}/${d} ${hm}`, staleMsg:"Not updated for over 90 minutes, may be out of date", lkNear:"Near", lkAll:"All lockers",
     srcLockerLive:"Data: Ministry of the Interior and Safety / KLID nationwide public locker real-time API (data.go.kr). Free counts as of the time shown; total compartments are not provided.",
     lkTip:"Lockers fill up fast 1 to 2 hours before the show. Drop big bags at the station lockers first.",
     wxT:"Olympic Park weather now", wxSub:"Live observations and a 6-hour forecast from KMA. It refreshes every 30 minutes.",
@@ -684,7 +687,165 @@ const T = {
       good:"Good weather for waiting outdoors." },
     srcWx:"Data: KMA short-term forecast service, ultra-short-term observations and forecast (data.go.kr), grid 62, 126 (Bangi-dong, Songpa-gu). Feels-like uses KMA formulas",
     srcWxSample:"Sample values shown. Real values appear once GitHub Actions fetches the KMA API.",
-    srcLocker:"Sample values shown (in-park pop-up lockers are fictional). Real values come from the MOIS / KLID nationwide public locker real-time API via notebook 02." }
+    srcLocker:"Sample values shown (in-park pop-up lockers are fictional). Real values come from the MOIS / KLID nationwide public locker real-time API via notebook 02." },
+  ja:{ app:"オリンピック公園 公演日ガイド", mtNote:"一部の表示は機械翻訳を含みます",
+    homeH:"どの公演に来ましたか？", homeSub:"公演を選ぶと、到着から帰りまで必要な情報を1画面にまとめて表示します。",
+    exData:"サンプル", exNote:"公演名は架空の例です。",
+    crowdT:"周辺の混雑度", crowdLv:{"여유":"空いている","보통":"普通","약간 붐빔":"やや混雑","붐빔":"混雑"},
+    crowdMsg:{"여유":"人が少なく、移動しやすいです。","보통":"人はいますが、移動に支障はありません。","약간 붐빔":"混み始めています。駅の出口や入場列が混雑する可能性があります。","붐빔":"とても混雑しています。夢村土城駅など別ルートを使い、同行者と待ち合わせ場所を決めておきましょう。"},
+    crowdPp:(a,b)=>`推定 ${a.toLocaleString("ja-JP")}〜${b.toLocaleString("ja-JP")}人`, crowdNext:"今後の予想", crowdAt:(m,d,hm)=>`${m}月${d}日 ${hm} 時点`, crowdStale:"1時間以上更新されておらず、実際と異なる場合があります",
+    srcCrowd:"ソウル市リアルタイム都市データ（オリンピック公園）", srcCrowdSample:"サンプル値（ソウル市APIキー登録前）",
+    chatT:"現地レポート", chatsH:"公演別 現地レポート", chatsSub:"公演を選ぶとその掲示板が開きます。", chatOpen:"掲示板を開く", chatPeople:(n)=>`投稿 ${n}件`, chatMe:"自分",
+    cats:{all:"すべて", line:"入場", goods:"グッズ", lost:"落とし物", transit:"交通", etc:"その他"},
+    chatRoomSub:"同じ公演のファンが入場・グッズ・落とし物・交通などの情報を共有します。", chatChange:"公演を変更",
+    wrH:"レポートを書く", wrCat:"トピックを選択", chatPh:"今、現地はどんな様子ですか？", chatSend:"投稿", wrHint:(n)=>`${n}/200`,
+    chatReport:"通報", chatReported:"通報したため非表示にしました。", chatUndo:"元に戻す", chatDel:"削除", justNow:"たった今", minAgo:(n)=>`${n}分前`,
+    expire:(m,d)=>`この掲示板の投稿は、公演翌日の${m}月${d}日 0時にすべて削除されます。`, closed:"公演が終了したため、この掲示板の投稿はすべて削除されました。",
+    chatDemo:"デモ：上の投稿はサンプルです。あなたの投稿はこの端末にのみ保存されます。", chatEmpty:"まだ投稿はありません。公演当日にファンが情報を共有します。", catEmpty:"このトピックの投稿はまだありません。",
+    searchPh:"公演名・会場・日付で検索", searchLab:"公演を検索", allVenues:"すべて", clear:"クリア",
+    resN:(n)=>`公演 ${n}件`, noRes:(q)=>`「${q}」に一致する公演はありません。`, noResTip:"綴りを確認するか、会場フィルターを「すべて」にしてください。", resetAll:"検索をリセット", pastShow:(n)=>`終了した公演${n}件も表示`, pastHide:"終了した公演を隠す", noUpcoming:"今後の公演はまだありません。", noUpcomingTip:"新しい公演情報が出るとここに表示されます。終了した公演は下のボタンで見られます。",
+    today:"今日", wd:["日","月","火","水","木","金","土"], dayFmt:(y,m,d,w)=>`${m}月${d}日（${w}）`,
+    tabs:["公演","今日","レポート","駐車場","地図"], wxSafeT:"天気と待機の安全",
+    noticeH:"変更のお知らせ", timeline:["到着目安","開演","終演"], endEst:"終演（予想）", tlNote:(est)=>est?"終演時刻は開演の2時間30分後と仮定した予想で、当日変わる場合があります。":"時刻は当日変わる場合があります。",
+    toDoors:"開場まで", toShow:"開演まで", min:"分", hr:"時間", day:"日", inShow:"公演中", afterShow:"終演",
+    noPickH:"まず公演を選んでください", noPickSub:"公演を選ぶと、その公演に合わせた入場時刻・天気・ロッカー・現地レポートを表示します。", pickBtn:"公演を選ぶ", todayRec:"今日の公演", nextRec:"今後の公演", seeDash:"ダッシュボードを見る",
+    mapSubNo:"見たい項目をボタンでオンにして、アイコンをタップしてください。", mapPick:"公演を選ぶと、あなたの会場を中心に表示します。", fromStn:(d,m)=>`オリンピック公園駅から約${d}、徒歩約${m}分`,
+    nowLab:"今やること", seeMap:"地図で場所を見る ›",
+    todoLater:(s,n)=>`公演は${dayLabel(s.date)}、${n === 1 ? "明日です" : `あと${n}日です`}。当日は${fmtMin(timeline(s).arrive)}までに着くように計画しましょう。`,
+    todo:{before:(s)=>`${fmtMin(timeline(s).arrive)}までに着くように出発してください。地下鉄が一番早いです。`, arrive:(s,n)=>n?`${L(n.to)}でリストバンドを受け取り、入場列へ進んでください。`:`そろそろ会場付近に着く時間です。入場時刻はチケットの案内を確認して、入場列へ進んでください。`, show:()=>`公演中です。終演後はオリンピック公園駅が最も混みます。`, after:()=>`公演が終わりました。夢村土城駅の方が空いています。`},
+    heatAdd:"体感温度が高いので、日陰で待ち、水を持って行きましょう。", coldAdd:"寒さが厳しいので、屋内で待ちましょう。",
+    wait:"待機の安全", park:"駐車場", route:"アクセス", routeSteps:["オリンピック公園駅 3番出口","徒歩約7分","{v}"],
+    lotShort:{e2:"東2門",s2:"南2門",n2:"北2門"}, walk:"徒歩7分",
+    tileSafety:"今の待機の安全", tileParking:"駐車場", tileStation:"最寄り駅", more:"詳しく",
+    lotsFull:(n)=>`3か所中${n}か所が混雑`, stationShort:"オリンピック公園駅 3番",
+    parkH:"駐車場の混雑案内", parkSub:"昨年、今日のような日は何時に車が集中したでしょうか？",
+    chartH:"時間帯別の平均入庫台数",
+    dayKind:{big_off:"大型公演がある休日", big_wd:"大型公演がある平日", mid:"中小規模公演の日", noshow_off:"公演のない休日", noshow_wd:"公演のない平日", show:"公演日", off:"公演のない休日", none:"公演のない日"},
+    dayIs:(d,k)=>`今日は${d}、<b>${k}</b>です。2025年の${k}の平均を表示します。`,
+    nDays:(n,sm)=>n ? `（${n}日${sm ? "・参考値" : ""}）` : "",
+    lgMain:(k,nd)=>`2025 ${k}の平均${nd}`, lgBase:(k,nd)=>`${k}の平均${nd}`,
+    peak:(h,v,k,r,bk,bv)=>`${k}の入庫は${h}時が最も多いです（1時間あたり平均${v}台）。` + (r >= 1 ? `同じ時間の${bk}の約${r}倍です。` : bv ? `同じ時間の${bk}の平均は${bv}台です。` : ""),
+    startPeak:(p)=>p < 0 ? `大型公演の日は開演の約${-p}時間前が最も混みます。` : `平日の公演は帰宅ラッシュと重なり、開演前後が最も混みます。`,
+    smallNote:(bk,n)=>`ただし2025年の${bk}は${n}日しかないため、比較は参考値です。`,
+    liveH:"リアルタイム駐車状況", updated:"更新", cars:"台", of:"/", st:{ok:"空きあり",warn:"混雑",bad:"満車間近"},
+    tip:"東2門と南2門は16時以降すぐに埋まります。地下鉄5号線・9号線のオリンピック公園駅3番出口から会場まで徒歩5〜7分です。",
+    srcChart:(smp)=>`データ：韓国体育産業開発「車両入出庫・公演・天気情報 連携データ」2025年分から算出${smp ? "（現在の画面はサンプル値）" : "。東2・南2・北2門の入庫。一部のみ収録された8・9月と旧正月・秋夕の連休は除外。"}`,
+    srcLive:"データ：韓国体育産業開発 リアルタイム駐車状況API（現在はサンプル応答）。長期駐車の車両により実際と差が出る場合があります。",
+    safeH:"天気と待機の安全", safeSub:"屋外で待つ間の暑さ・寒さのリスクをお知らせします。",
+    feels:"体感温度", nowAt:(hm)=>`${hm} 観測`, nowLab:"現在", hourly:"今後6時間",
+    grade:{ok:"安全",warn:"注意",bad:"警戒",danger:"危険"},
+    gradeMsg:{ok:"屋外での待機に大きな危険はありません。",warn:"こまめに日陰で休み、水分をとってください。",bad:"2時間ごとに日陰か屋内で20分以上休み、水を十分に飲んでください。",danger:"屋外での待機は避け、屋内にいて開場時刻に来てください。",warnC:"暖かい服装で、ときどき屋内で体を温めてください。",badC:"屋外での待機を減らし、こまめに屋内で体を温めてください。",dangerC:"屋外での待機は避け、屋内にいて開場時刻に来てください。"},
+    prepH:"持ち物", prep:{ok:["歩きやすい靴","モバイルバッテリー"],warn:["水500ml以上","帽子か日傘","モバイルバッテリー"],bad:["水1L以上","帽子・日傘・ハンディファン","冷却タオル","モバイルバッテリー"],danger:["水1L以上","帽子・日傘・ハンディファン","冷却タオル","モバイルバッテリー"],warnC:["暖かい上着","手袋・マフラー","モバイルバッテリー（寒さで早く減ります）"],badC:["暖かい上着・帽子","手袋・マフラー","カイロ","温かい飲み物","モバイルバッテリー"],dangerC:["暖かい上着・帽子","手袋・マフラー","カイロ（複数）","温かい飲み物","モバイルバッテリー"]},
+    tagKma:"気象庁", airT:"気温", offRows:[["heat1","暑熱注意報","体感温度33°C以上"],["heat2","暑熱警報","体感温度35°C以上"],["heat3","重大な暑熱警報","体感温度38°C以上"],["cold1","寒波注意報","朝の最低気温-12°C以下"],["cold2","寒波警報","朝の最低気温-15°C以下"],["cold3","寒波 危険レベル","朝の最低気温-20°C以下（職場基準）"]],
+    offNow:(n)=>`現在の値は韓国気象庁の「${n}」の基準に当たります`, offNone:"現在の値は韓国気象庁の警報基準を下回っています",
+    mapH:"会場マップ", mapSub:"あなたの会場が中央です。見たい項目をボタンでオンにして、アイコンをタップしてください。",
+    filters:{venue:"会場",station:"駅",parking:"駐車場",locker:"ロッカー",toilet:"トイレ",fun:"見どころ・遊び",amenity:"施設"}, mapHint:"上のボタンを押して、見たいものを地図に表示してください。複数同時にオンにできます。",
+    nearLk:"最寄りの空きロッカー", nearWc:"最寄りのトイレ", noLk:"今、空きのあるロッカーはありません", walk:(m)=>`徒歩約${m}分`, walkS:(m)=>`${m}分`, fromVenue:(d,m)=>`あなたの会場から約${d}、徒歩約${m}分`, dirs:"Googleマップで道順を見る ›", mapFail:"地図を読み込めませんでした。接続を確認して再読み込みしてください。", hlLk:"空きロッカー", hlWc:"トイレ",
+    myVenue:"あなたの会場", mapNote:"徒歩時間は直線距離から推定しています。",
+    srcMap:"地図：OpenStreetMap。ロッカー：行政安全部 公共ロッカー リアルタイムデータ。会場・駅・駐車場の位置はチームで設定、トイレ・見どころ・施設は現在サンプル位置です。ロッカーの枠の色は空き状況を示します",
+    lake:"夢村湖", pick:"マーカーをタップすると詳細が表示されます。",
+    lockerT:"ロッカー", lockerH:"ロッカーの空き状況", lockerSub:"会場周辺の空きロッカーをサイズ別に表示します。",
+    size:{S:"小",M:"中",L:"大"}, sizeHint:{S:"かばん・上着",M:"リュック",L:"スーツケース"},
+    emptyN:(n)=>`空き ${n}`, lkSt:{ok:"空きあり",warn:"残りわずか",bad:"満杯",off:"営業時間外"},
+    recH:"空きのある一番近いロッカー", recNone:"会場近くのロッカーは満杯です。駅のロッカーを利用してください。",
+    hoursLab:"利用時間", feeLab:"料金を見る", feeWd:"平日（月〜金）", feeWe:"週末（土・日）", feeNote:(h)=>`単位はウォン。上は最初の${h}時間の基本料金、下の＋はその後1時間ごとの追加料金です。預けるときに基本料金、受け取るときに追加料金を払います。`, live:"LIVE", lastUpd:(m,d,hm)=>`最終更新 ${m}/${d} ${hm}`, staleMsg:"90分以上更新されておらず、実際と異なる場合があります", lkNear:"近く", lkAll:"すべてのロッカー",
+    srcLockerLive:"データ：行政安全部・韓国地域情報開発院 全国公共ロッカー リアルタイムAPI（data.go.kr）。空き数は表示時刻時点のもので、総区画数は提供されていません。",
+    lkTip:"ロッカーは開演1〜2時間前にすぐ埋まります。大きな荷物は先に駅のロッカーへ。",
+    wxT:"オリンピック公園の今の天気", wxSub:"韓国気象庁のリアルタイム観測と6時間予報です。30分ごとに更新されます。",
+    sky:{1:"晴れ",3:"くもり時々晴れ",4:"くもり"}, pty:{1:"雨",2:"雨か雪",3:"雪",5:"霧雨",6:"霧雨と雪",7:"にわか雪"},
+    humid:"湿度", wind:"風", rain1h:"降水量（1時間）", wxHours:"今後6時間", wxHintH:"屋外公演のヒント", wxStale:"2時間以上更新されておらず、実際と異なる場合があります",
+    wxObs:(m,d,hm)=>`${m}/${d} ${hm} 観測`, wxSampleNote:"サンプル値",
+    hint:{ rainNow:"今、雨か雪が降っています。レインコートを用意し、会場の傘の持ち込みルールを確認してください。",
+      rainAt:(h)=>`${h}ごろ雨か雪の予報です。レインコートか小さな傘を持って行きましょう。`,
+      snow:"雪の予報です。滑りにくい靴を履き、帰りは地下鉄を利用してください。",
+      freeze:"体感温度が-10°C以下です。屋外での待機を減らし、屋内で過ごしてください。",
+      cold:"体感温度が氷点下です。カイロ・手袋・暖かい上着を用意してください。",
+      chilly:"終演後の夜は冷え込みます。上着を持って行きましょう。",
+      hot:"体感温度が31°C以上です。水を十分に持ち、日陰で待ちましょう。",
+      windy:"風が強いです。帽子・ペンライト・軽い荷物に気をつけてください。",
+      good:"屋外で待つのに良い天気です。" },
+    srcWx:"データ：韓国気象庁 短期予報サービスの超短期実況・予報（data.go.kr）、格子 62, 126（松坡区 芳荑洞）。体感温度は韓国気象庁の計算式を使用",
+    srcWxSample:"サンプル値を表示中。GitHub Actionsが気象庁APIを取得すると実際の値になります。",
+    srcLocker:"サンプル値を表示中（公園内の臨時ロッカーは架空です）。実際の値はノートブック02で行政安全部・韓国地域情報開発院 全国公共ロッカー リアルタイムAPIから取得します。" },
+  zh:{ app:"奥林匹克公园 演出日指南", mtNote:"部分内容为机器翻译",
+    homeH:"你来看哪场演出？", homeSub:"选好演出后，从到达到回家所需的信息都会显示在一个页面上。",
+    exData:"示例", exNote:"演出名称为虚构示例。",
+    crowdT:"周边拥挤度", crowdLv:{"여유":"宽松","보통":"一般","약간 붐빔":"稍拥挤","붐빔":"拥挤"},
+    crowdMsg:{"여유":"人不多，走动方便。","보통":"有一些人，但走动不受影响。","약간 붐빔":"人渐渐多起来，地铁站出口和入场队伍可能拥挤。","붐빔":"非常拥挤。建议改走梦村土城站等其他路线，并和同伴约好集合地点。"},
+    crowdPp:(a,b)=>`预计 ${a.toLocaleString("zh-CN")}～${b.toLocaleString("zh-CN")} 人`, crowdNext:"未来预计", crowdAt:(m,d,hm)=>`截至 ${m}月${d}日 ${hm}`, crowdStale:"已超过1小时未更新，可能与实际不符",
+    srcCrowd:"首尔市实时城市数据（奥林匹克公园）", srcCrowdSample:"示例数据（尚未登记首尔市 API 密钥）",
+    chatT:"现场动态", chatsH:"各演出现场动态", chatsSub:"选择演出即可打开对应的留言板。", chatOpen:"打开留言板", chatPeople:(n)=>`${n} 条`, chatMe:"我",
+    cats:{all:"全部", line:"入场", goods:"周边", lost:"失物", transit:"交通", etc:"其他"},
+    chatRoomSub:"同场演出的粉丝在这里分享入场、周边、失物、交通等信息。", chatChange:"更换演出",
+    wrH:"发布动态", wrCat:"选择话题", chatPh:"现场现在情况怎么样？", chatSend:"发布", wrHint:(n)=>`${n}/200`,
+    chatReport:"举报", chatReported:"已举报，内容已隐藏。", chatUndo:"撤销", chatDel:"删除", justNow:"刚刚", minAgo:(n)=>`${n}分钟前`,
+    expire:(m,d)=>`本留言板的内容将在演出次日 ${m}月${d}日 0点全部删除。`, closed:"演出已结束，本留言板的内容已全部删除。",
+    chatDemo:"演示：上面的内容为示例。你发布的内容只保存在这台设备上。", chatEmpty:"还没有动态。演出当天粉丝们会分享信息。", catEmpty:"这个话题还没有动态。",
+    searchPh:"按演出名、场馆、日期搜索", searchLab:"搜索演出", allVenues:"全部", clear:"清除",
+    resN:(n)=>`共 ${n} 场演出`, noRes:(q)=>`没有与“${q}”匹配的演出。`, noResTip:"请检查拼写，或把场馆筛选设为“全部”。", resetAll:"重置搜索", pastShow:(n)=>`同时显示${n}场已结束的演出`, pastHide:"隐藏已结束的演出", noUpcoming:"暂时没有即将上演的演出。", noUpcomingTip:"新的演出信息发布后会显示在这里。已结束的演出可通过下方按钮查看。",
+    today:"今天", wd:["日","一","二","三","四","五","六"], dayFmt:(y,m,d,w)=>`${m}月${d}日（周${w}）`,
+    tabs:["演出","今天","动态","停车","地图"], wxSafeT:"天气与等候安全",
+    noticeH:"变更通知", timeline:["建议到达","开演","结束"], endEst:"结束（预计）", tlNote:(est)=>est?"结束时间按开演后2小时30分钟估算，当天可能有变。":"时间当天可能有变。",
+    toDoors:"距入场", toShow:"距开演", min:"分", hr:"小时", day:"天", inShow:"演出中", afterShow:"已结束",
+    noPickH:"请先选择演出", noPickSub:"选好演出后，会按该演出显示入场时间、天气、储物柜和现场动态。", pickBtn:"选择演出", todayRec:"今天的演出", nextRec:"即将上演", seeDash:"查看仪表板",
+    mapSubNo:"用按钮打开想看的类别，然后点击图标。", mapPick:"选好演出后，地图会以你的场馆为中心显示。", fromStn:(d,m)=>`距奥林匹克公园站约${d}，步行约${m}分钟`,
+    nowLab:"现在要做的事", seeMap:"在地图上查看位置 ›",
+    todoLater:(s,n)=>`演出在${dayLabel(s.date)}，${n === 1 ? "就是明天" : `还有${n}天`}。请计划当天 ${fmtMin(timeline(s).arrive)} 前到达。`,
+    todo:{before:(s)=>`请在 ${fmtMin(timeline(s).arrive)} 前到达。地铁最快。`, arrive:(s,n)=>n?`请在${L(n.to)}领取手环，然后去排入场队。`:`差不多该到场馆附近了。请查看票务通知中的入场时间，然后去排入场队。`, show:()=>`演出进行中。散场时奥林匹克公园站最拥挤。`, after:()=>`演出已结束。梦村土城站人更少。`},
+    heatAdd:"体感温度高，请在阴凉处等候并带上水。", coldAdd:"天气很冷，请在室内等候。",
+    wait:"等候安全", park:"停车", route:"交通路线", routeSteps:["奥林匹克公园站 3号出口","步行约7分钟","{v}"],
+    lotShort:{e2:"东2门",s2:"南2门",n2:"北2门"}, walk:"步行7分钟",
+    tileSafety:"当前等候安全", tileParking:"停车场", tileStation:"最近车站", more:"详情",
+    lotsFull:(n)=>`3处中有${n}处拥挤`, stationShort:"奥林匹克公园站 3号",
+    parkH:"停车场拥挤指南", parkSub:"去年像今天这样的日子，几点车最多？",
+    chartH:"各时段平均入场车辆",
+    dayKind:{big_off:"有大型演出的休息日", big_wd:"有大型演出的工作日", mid:"中小型演出日", noshow_off:"没有演出的休息日", noshow_wd:"没有演出的工作日", show:"演出日", off:"没有演出的休息日", none:"没有演出的日子"},
+    dayIs:(d,k)=>`今天是${d}，属于<b>${k}</b>。显示2025年${k}的平均值。`,
+    nDays:(n,sm)=>n ? `（${n}天${sm ? "，仅供参考" : ""}）` : "",
+    lgMain:(k,nd)=>`2025 ${k}平均${nd}`, lgBase:(k,nd)=>`${k}平均${nd}`,
+    peak:(h,v,k,r,bk,bv)=>`${k}在${h}点入场车辆最多（每小时平均${v}辆）。` + (r >= 1 ? `约为同一时段${bk}的${r}倍。` : bv ? `同一时段${bk}平均为${bv}辆。` : ""),
+    startPeak:(p)=>p < 0 ? `大型演出日在开演前约${-p}小时最拥挤。` : `工作日演出与下班高峰重叠，开演前后最拥挤。`,
+    smallNote:(bk,n)=>`不过2025年${bk}只有${n}天，比较结果仅供参考。`,
+    liveH:"实时停车状况", updated:"更新", cars:"辆", of:"/", st:{ok:"有空位",warn:"拥挤",bad:"即将满位"},
+    tip:"东2门和南2门停车场16点后很快停满。乘坐地铁5号线或9号线到奥林匹克公园站3号出口，步行5～7分钟即可到达场馆。",
+    srcChart:(smp)=>`数据：韩国体育产业开发“车辆出入、演出、天气信息关联数据”，按2025年计算${smp ? "（当前为示例数据）" : "。东2、南2、北2门入场车辆，已排除只收录部分数据的8、9月及春节、中秋连休。"}`,
+    srcLive:"数据：韩国体育产业开发 实时停车状况 API（当前为示例响应）。长期停放的车辆可能导致与实际不符。",
+    safeH:"天气与等候安全", safeSub:"提示在户外等候时的高温和寒冷风险。",
+    feels:"体感温度", nowAt:(hm)=>`${hm} 观测`, nowLab:"现在", hourly:"未来6小时",
+    grade:{ok:"安全",warn:"注意",bad:"警戒",danger:"危险"},
+    gradeMsg:{ok:"户外等候没有大的风险。",warn:"请经常在阴凉处休息并多喝水。",bad:"每2小时在阴凉处或室内休息20分钟以上，并充分补水。",danger:"请避免在户外等候，留在室内，到入场时间再过来。",warnC:"请穿暖和一些，不时到室内取暖。",badC:"请减少户外等候，经常到室内取暖。",dangerC:"请避免在户外等候，留在室内，到入场时间再过来。"},
+    prepH:"携带物品", prep:{ok:["舒适的鞋","充电宝"],warn:["500毫升以上的水","帽子或遮阳伞","充电宝"],bad:["1升以上的水","帽子、遮阳伞、手持风扇","冰凉毛巾","充电宝"],danger:["1升以上的水","帽子、遮阳伞、手持风扇","冰凉毛巾","充电宝"],warnC:["保暖外套","手套、围巾","充电宝（天冷耗电快）"],badC:["保暖外套、帽子","手套、围巾","暖宝宝","热饮","充电宝"],dangerC:["保暖外套、帽子","手套、围巾","多片暖宝宝","热饮","充电宝"]},
+    tagKma:"气象厅", airT:"气温", offRows:[["heat1","高温提醒","体感温度33°C以上"],["heat2","高温警报","体感温度35°C以上"],["heat3","严重高温警报","体感温度38°C以上"],["cold1","寒潮提醒","早晨最低气温-12°C以下"],["cold2","寒潮警报","早晨最低气温-15°C以下"],["cold3","寒潮危险级别","早晨最低气温-20°C以下（工作场所标准）"]],
+    offNow:(n)=>`当前数值达到韩国气象厅“${n}”标准`, offNone:"当前数值低于韩国气象厅的所有预警标准",
+    mapH:"园区地图", mapSub:"你的场馆在中间。用按钮打开想看的类别，然后点击图标。",
+    filters:{venue:"场馆",station:"车站",parking:"停车场",locker:"储物柜",toilet:"洗手间",fun:"看点与游玩",amenity:"便民设施"}, mapHint:"点击上方按钮，把想看的内容显示在地图上。可以同时打开多个。",
+    nearLk:"最近的空储物柜", nearWc:"最近的洗手间", noLk:"目前没有空的储物柜", walk:(m)=>`步行约${m}分钟`, walkS:(m)=>`${m}分`, fromVenue:(d,m)=>`距你的场馆约${d}，步行约${m}分钟`, dirs:"在谷歌地图查看路线 ›", mapFail:"地图加载失败。请检查网络后刷新。", hlLk:"空储物柜", hlWc:"洗手间",
+    myVenue:"你的场馆", mapNote:"步行时间按直线距离估算。",
+    srcMap:"地图：OpenStreetMap。储物柜：行政安全部 公共储物柜实时数据。场馆、车站、停车场位置由团队设定，洗手间、看点与游玩、便民设施目前为示例位置。储物柜边框颜色表示空位情况",
+    lake:"梦村湖", pick:"点击标记查看详情。",
+    lockerT:"储物柜", lockerH:"储物柜空位", lockerSub:"按尺寸显示场馆周边的空储物柜。",
+    size:{S:"小",M:"中",L:"大"}, sizeHint:{S:"包、外套",M:"背包",L:"行李箱"},
+    emptyN:(n)=>`空 ${n}`, lkSt:{ok:"有空位",warn:"所剩不多",bad:"已满",off:"未营业"},
+    recH:"有空位的最近储物柜", recNone:"场馆附近的储物柜已满，请使用车站的储物柜。",
+    hoursLab:"开放时间", feeLab:"查看费用", feeWd:"工作日（周一至周五）", feeWe:"周末（周六、周日）", feeNote:(h)=>`单位：韩元。上方为前${h}小时的基本费用，下方＋为之后每小时的追加费用。存放时支付基本费用，取出时支付追加费用。`, live:"LIVE", lastUpd:(m,d,hm)=>`最后更新 ${m}/${d} ${hm}`, staleMsg:"已超过90分钟未更新，可能与实际不符", lkNear:"附近", lkAll:"全部储物柜",
+    srcLockerLive:"数据：行政安全部、韩国地域信息开发院 全国公共储物柜实时 API（data.go.kr）。空位数为显示时间时的数据，不提供总格数。",
+    lkTip:"开演前1～2小时储物柜很快就满。大件行李请先存到车站储物柜。",
+    wxT:"奥林匹克公园现在的天气", wxSub:"韩国气象厅的实时观测和6小时预报。每30分钟更新一次。",
+    sky:{1:"晴",3:"多云",4:"阴"}, pty:{1:"雨",2:"雨夹雪",3:"雪",5:"毛毛雨",6:"毛毛雨和小雪",7:"小雪"},
+    humid:"湿度", wind:"风", rain1h:"降水量（1小时）", wxHours:"未来6小时", wxHintH:"户外演出提示", wxStale:"已超过2小时未更新，可能与实际不符",
+    wxObs:(m,d,hm)=>`${m}/${d} ${hm} 观测`, wxSampleNote:"示例数据",
+    hint:{ rainNow:"现在正在下雨或下雪。请准备雨衣，并确认场馆的雨伞规定。",
+      rainAt:(h)=>`预计${h}左右有雨或雪。请带上雨衣或小雨伞。`,
+      snow:"预计有雪。请穿防滑鞋，回程乘坐地铁。",
+      freeze:"体感温度低于-10°C。请减少户外等候，留在室内。",
+      cold:"体感温度低于零度。请准备暖宝宝、手套和保暖外套。",
+      chilly:"散场后夜间会变凉。请带一件外套。",
+      hot:"体感温度高于31°C。请带足水，在阴凉处等候。",
+      windy:"风很大。请注意帽子、应援棒和较轻的物品。",
+      good:"天气很适合户外等候。" },
+    srcWx:"数据：韩国气象厅 短期预报服务的超短期实况与预报（data.go.kr），网格 62, 126（松坡区 芳荑洞）。体感温度采用韩国气象厅公式",
+    srcWxSample:"当前为示例数据。GitHub Actions 获取气象厅 API 后会显示真实数据。",
+    srcLocker:"当前为示例数据（园内临时储物柜为虚构）。真实数据由笔记本 02 从行政安全部、韩国地域信息开发院 全国公共储物柜实时 API 获取。" }
 };
 
 /* ===== 상태와 유틸 ===== */
@@ -695,8 +856,14 @@ const state = { lang: store.get("lang","ko"), show: pick.get(), on:new Set(), pl
 const VIEWS = ["home","dash","chats","parking","map"];   // 아래 탭에 보이는 화면
 const SUBVIEWS = ["locker","safety","chat"];      // 탭 없이 들어가는 화면. 아래 탭은 부모 탭에 불이 들어옴
 const PARENT = { locker:"dash", safety:"dash", chat:"chats" };   // chat = 공연 하나의 제보 게시판, chats = 제보 탭(공연 제목 목록)
-const t = () => T[state.lang];
-const L = (o) => o[state.lang];
+const LANGS = ["ko","en","ja","zh"];
+const HTML_LANG = { ko:"ko", en:"en", ja:"ja", zh:"zh-CN" };   // 같은 한자도 일본어/중국어 글자 모양이 달라서 페이지 언어를 정확히 표시
+if (!LANGS.includes(state.lang)) state.lang = "ko";
+const t = () => T[state.lang] || T.ko;
+// 데이터의 {ko, en} 값: 일본어·중국어 값이 없으면 영어 → 한국어 순으로 대신 보여 줌
+const L = (o) => o == null ? "" : (o[state.lang] ?? o.en ?? o.ko);
+// 시간 뒤에 붙는 글자 (그래프 눈금 등). wx=true 면 영어는 ":00"
+const hSuf = (wx) => ({ ko:"시", ja:"時", zh:"点" })[state.lang] ?? (wx ? ":00" : "");
 // 고른 공연. 안 골랐으면 null (대시보드는 '먼저 공연을 골라 주세요' 안내, 지도는 올림픽공원역 기준)
 const show = () => SHOWS.find(s => s.id === state.show) || null;
 const hasShow = () => !!show();
@@ -791,7 +958,7 @@ function wxCard(compact){
   <div class="card wx" style="border-color:${GC[g]}">
     <h3 style="margin:0">${t().wxT} ${tag}</h3>${stamp}${head}
     ${hs.length ? `<div><div class="sub" style="margin:2px 0 6px;font-size:12.5px">${t().wxHours}</div>
-      <div class="wxh">${hs.map(h => `<div class="${h.pty ? "rain" : ""}">${h.time.slice(0,2)}${state.lang==="ko"?"시":":00"}<span aria-hidden="true">${wxIcon(h.sky, h.pty)}</span><b>${Math.round(h.temp)}°</b>${h.rain_mm ? `${h.rain_mm < 1 ? "~1" : h.rain_mm}mm` : "&nbsp;"}</div>`).join("")}</div></div>` : ""}
+      <div class="wxh">${hs.map(h => `<div class="${h.pty ? "rain" : ""}">${h.time.slice(0,2)}${hSuf(true)}<span aria-hidden="true">${wxIcon(h.sky, h.pty)}</span><b>${Math.round(h.temp)}°</b>${h.rain_mm ? `${h.rain_mm < 1 ? "~1" : h.rain_mm}mm` : "&nbsp;"}</div>`).join("")}</div></div>` : ""}
     <div><div class="sub" style="margin:2px 0 4px;font-size:12.5px">${t().wxHintH}</div><ul>${hints.map(x => `<li>${x}</li>`).join("")}</ul></div>
     <p class="sub" style="margin:0;font-size:12px">${t().wxSub}</p>
     <div class="src" style="margin-top:0">${WEATHER.sample ? t().srcWxSample : t().srcWx}</div>
@@ -806,7 +973,7 @@ const VENUE_ALIAS = { dome:"돔 체조경기장 kspo", hall:"올림픽홀 olympi
 const norm = (x) => String(x || "").toLowerCase().replace(/\s+/g, "");
 function hay(s){
   const [y, m, d] = s.date.split("-"), mm = +m, dd = +d;
-  return norm([s.title.ko, s.title.en, s.genre?.ko, s.genre?.en, place(s.venue)?.name.ko, place(s.venue)?.name.en, VENUE_ALIAS[s.venue],
+  return norm([s.title.ko, s.title.en, s.title.ja, s.title.zh, s.genre?.ko, s.genre?.en, s.genre?.ja, s.genre?.zh, place(s.venue)?.name.ko, place(s.venue)?.name.en, place(s.venue)?.name.ja, place(s.venue)?.name.zh, VENUE_ALIAS[s.venue],
     s.date, `${m}-${d}`, `${m}.${d}`, `${mm}/${dd}`, `${mm}월${dd}일`, `${mm}월`, `${y}년`].join("|"));
 }
 const terms = () => state.q.trim().split(/\s+/).map(norm).filter(Boolean);
@@ -898,7 +1065,7 @@ function crowdCard(){
       <div class="msg">${esc(msg)}</div>
       ${fc.length ? `<div><div class="sub" style="margin:0 0 4px;font-size:12px">${t().crowdNext}</div>
         <div class="cstrip">${fc.map(f => `<i title="${f.time} ${t().crowdLv[f.level] || f.level}" style="height:${25 + crowdIdx(f.level)*25}%;background:${crowdColor(f.level)}"></i>`).join("")}</div>
-        <div class="clab">${fc.map(f => `<span>${f.time.slice(0,2)}${state.lang==="ko"?"시":""}</span>`).join("")}</div></div>` : ""}
+        <div class="clab">${fc.map(f => `<span>${f.time.slice(0,2)}${hSuf()}</span>`).join("")}</div></div>` : ""}
       <span style="font-size:12px;color:${crowdStale() ? "var(--bad)" : "var(--muted)"}">${stamp}${crowdStale() ? `, ${t().crowdStale}` : ""}</span>
     </div>`;
 }
@@ -1094,7 +1261,7 @@ function chartSVG(){
     const x = pl + i * bw, w = (bw - 4) / 2;
     g += `<rect x="${x+2}" y="${y(base[i])}" width="${w}" height="${pt+ih-y(base[i])}" rx="2" fill="var(--bar-b)"/>`;
     g += `<rect x="${x+2+w}" y="${y(main[i])}" width="${w}" height="${pt+ih-y(main[i])}" rx="2" fill="${i===peakI?"var(--accent)":"var(--bar-a)"}"/>`;
-    if (i % 2 === 0) g += `<text x="${x+bw/2}" y="${H-8}" font-size="10" text-anchor="middle" fill="var(--muted)">${h}${state.lang==="ko"?"시":""}</text>`;
+    if (i % 2 === 0) g += `<text x="${x+bw/2}" y="${H-8}" font-size="10" text-anchor="middle" fill="var(--muted)">${h}${hSuf()}</text>`;
     if (h === NOW.now) g += `<line x1="${x+bw/2}" x2="${x+bw/2}" y1="${pt}" y2="${pt+ih}" stroke="var(--fg)" stroke-dasharray="3 3" stroke-width="1"/>`;
   });
   const px = pl + peakI * bw + bw/2 + (bw-4)/4;
@@ -1150,13 +1317,31 @@ function viewSafety(){
 }
 
 /* ===== 화면 3-2: 물품보관함 현황 (대시보드에서 들어감) ===== */
+// 보관함 요금: API 원문(한국어)에서 숫자만 읽어 언어별 표로 보여 줌. 형식이 다르면 원문 그대로
+function parseFee(txt){
+  const part = (re) => { const m = String(txt).match(re); if (!m) return null; const o = {};
+    for (const [, sz, b, x] of m[0].matchAll(/(소형|중형|대형)\s*:\s*기본요금\s*([\d,]+)원\s*,\s*추가요금\s*([\d,]+)원/g))
+      o[{소형:"S", 중형:"M", 대형:"L"}[sz]] = [b, x];
+    return Object.keys(o).length ? o : null; };
+  const wd = part(/주중[\s\S]*?(?=주말|$)/), we = part(/주말[\s\S]*$/), h = (String(txt).match(/(\d+)\s*시간\s*기본요금/) || [])[1];
+  return wd && h ? { h, wd, we } : null;
+}
+function feeHTML(txt){
+  const f = parseFee(txt);
+  if (!f) return `<div style="white-space:pre-line;margin-top:4px">${esc(txt)}</div>`;
+  const row = (lab, o) => o ? `<tr><th scope="row" style="text-align:left;font-weight:600;padding:2px 8px 2px 0">${lab}</th>${["S","M","L"].map(z => `<td style="padding:2px 6px">${o[z] ? `${o[z][0]}<br><span style="font-size:11px">+${o[z][1]}</span>` : "-"}</td>`).join("")}</tr>` : "";
+  return `<table style="margin-top:6px;border-collapse:collapse;font-variant-numeric:tabular-nums">
+      <tr><th></th>${["S","M","L"].map(z => `<th style="padding:2px 6px;font-weight:600">${t().size[z]}</th>`).join("")}</tr>
+      ${row(t().feeWd, f.wd)}${row(t().feeWe, f.we)}</table>
+    <p style="margin:6px 0 0">${t().feeNote(f.h)}</p>`;
+}
 function viewLocker(){
   const v = show()?.venue, rec = recLocker();
   const card = (k) => { const st = lockerState(k), sum = lkSum(k); return `
     <div class="card lk ${st==="off"?"off":""}">
       <div class="hd"><div><b>${L(k.name)}</b><div class="meta">${L(k.spot)}</div></div>${lkPill(st)}</div>
       ${sizesHTML(k)}
-      ${k.fee ? `<details class="meta"><summary>${t().feeLab}</summary><div style="white-space:pre-line;margin-top:4px">${k.fee}</div></details>` : ""}
+      ${k.fee ? `<details class="meta"><summary>${t().feeLab}</summary>${feeHTML(k.fee)}</details>` : ""}
       <div class="lkline"><span class="meta">${k.hours ? `${t().hoursLab} ${k.hours}  |  ` : ""}${t().emptyN(sum.empty)}${sum.total != null ? ` / ${sum.total}` : ""}</span>
         <button class="linkbtn" style="margin:0" data-goplace="${k.id}">${t().seeMap}</button></div>
     </div>`; };
@@ -1367,10 +1552,12 @@ function render(){
   let v = currentView();
   // 제보 게시판(chat)은 공연이 있어야 함. 안 골랐으면 공연 제목 목록(chats)으로
   if (v === "chat" && !hasShow()){ history.replaceState(null, "", "#chats"); v = "chats"; }
-  document.documentElement.lang = state.lang;
+  document.documentElement.lang = HTML_LANG[state.lang] || "ko";
   document.getElementById("title").textContent = v === "home" ? t().app : v === "locker" ? t().lockerT : v === "safety" ? t().wxSafeT : v === "chats" ? t().chatT : hasShow() ? L(show().title) : t().tabs[Math.max(0, VIEWS.indexOf(v))];
   document.getElementById("back").hidden = v === "home";
-  ["ko","en"].forEach(l => document.getElementById("lang-"+l).setAttribute("aria-pressed", state.lang === l));
+  // 일본어, 중국어일 때만 "기계 번역 포함" 안내 띠를 보여 줌
+  const mt = document.getElementById("mtnote"); mt.textContent = t().mtNote || ""; mt.hidden = !t().mtNote;
+  LANGS.forEach(l => document.getElementById("lang-"+l).setAttribute("aria-pressed", state.lang === l));
   document.getElementById("tabs").innerHTML = VIEWS.map((x,i) =>
     `<a href="#${x}" ${x===v||PARENT[v]===x?'aria-current="page"':""}><svg viewBox="0 0 24 24" aria-hidden="true">${ICONS[i]}</svg>${t().tabs[i]}</a>`).join("");
   if (MAP){ try { MAP.remove(); } catch(e){} MAP = null; }
@@ -1433,7 +1620,7 @@ function loadWeather(){
   return getJSON("data/weather.json").then(d => { if (d.now && typeof d.now.temp === "number"){ WEATHER = { ...d, hours: Array.isArray(d.hours) ? d.hours : [], sample: d.sample !== false }; } });
 }
 setInterval(() => { loadWeather().then(() => { if (["dash","safety"].includes(currentView())){ const y = scrollY; render(); scrollTo(0, y); } }).catch(() => {}); }, 5 * 60 * 1000);
-setInterval(() => { loadLockers().then(() => { if (MAP){ drawMarkers(false); updateMapInfo(); } else if (["dash","locker"].includes(currentView())){ const y = scrollY; render(); scrollTo(0, y); } }).catch(() => {}); }, 5 * 60 * 1000);
+setInterval(() => { loadLockers().then(() => { applyLockerI18n(); if (MAP){ drawMarkers(false); updateMapInfo(); } else if (["dash","locker"].includes(currentView())){ const y = scrollY; render(); scrollTo(0, y); } }).catch(() => {}); }, 5 * 60 * 1000);
 // 인구 밀집도: GitHub Actions 가 15분마다 docs/data/crowd.json 을 갱신 (scripts/update_crowd.py)
 function loadCrowd(){
   return getJSON("data/crowd.json").then(d => { if (d && CROWD_LEVELS.includes(d.level)){ CROWD = { ...d, forecast: Array.isArray(d.forecast) ? d.forecast : [], sample: d.sample !== false }; } });
@@ -1455,7 +1642,27 @@ setInterval(() => {
   if (prev.date !== NOW.date && v === "home") updateList();
   else if (["dash","parking"].includes(v) && !document.querySelector("input:focus,textarea:focus")){ const y = scrollY; render(); scrollTo(0, y); }
 }, 30 * 1000);
+// 번역 사전: 원본 데이터(shows.json, lockers.json)는 그대로 두고, 화면에 보일 때만 영어·일본어·중국어 값을 덧씌움
+let I18N_SHOWS = {}, I18N_LOCKERS = {};
+const loadI18n = () => Promise.allSettled([
+  getJSON("data/i18n_shows.json").then(d => { I18N_SHOWS = d.shows || {}; }),
+  getJSON("data/i18n_lockers.json").then(d => { I18N_LOCKERS = d.lockers || {}; })
+]);
+// 장르 (build_shows.py 의 GENRE_EN 과 같은 목록)
+const GENRE_I18N = { "콘서트":{ja:"コンサート",zh:"演唱会"}, "페스티벌":{ja:"フェスティバル",zh:"音乐节"}, "팬미팅":{ja:"ファンミーティング",zh:"粉丝见面会"},
+  "뮤지컬":{ja:"ミュージカル",zh:"音乐剧"}, "클래식":{ja:"クラシック",zh:"古典音乐"}, "스포츠":{ja:"スポーツ",zh:"体育"}, "기타":{ja:"その他",zh:"其他"} };
+function applyShowI18n(){
+  SHOWS.forEach(s => { if (s.genre && GENRE_I18N[s.genre.ko]) s.genre = { ...s.genre, ...GENRE_I18N[s.genre.ko] }; });
+  SHOWS.forEach(s => { const e = I18N_SHOWS[String(s.id).split("_")[0]];
+    if (e) s.title = { ...s.title, ...(e.en ? {en:e.en} : {}), ...(e.ja ? {ja:e.ja} : {}), ...(e.zh ? {zh:e.zh} : {}) }; });
+}
+function applyLockerI18n(){
+  LOCKERS.forEach(k => { const e = I18N_LOCKERS[k.id]; if (!e) return;
+    if (e.name) k.name = { ...k.name, ...e.name };
+    if (e.spot) k.spot = { ...k.spot, ...e.spot }; });
+}
 Promise.allSettled([
+  loadI18n(),
   loadParkPOI(),
   loadShows(),
   loadCrowd(),
@@ -1466,5 +1673,5 @@ Promise.allSettled([
     ENTRY_SAMPLE = !(d.meta && d.meta.sample_data === false); } }),
   loadLockers(),
   loadWeather()
-]).finally(render);
+]).finally(() => { applyShowI18n(); applyLockerI18n(); render(); });
 </script>
