@@ -21,8 +21,8 @@
 
 실행:  python scripts/export_poi.py
        python scripts/export_poi.py --fetch                  (환경 변수 TOUR_API_KEY 또는 DATA_GO_KR_KEY 필요)
-       python scripts/export_poi.py --csv processed/nearby_poi.csv --out data/nearby_poi.json
-       python scripts/export_poi.py --excluded processed/excluded_poi.csv --raw-dir raw
+       python scripts/export_poi.py --csv processed/nearby_poi.csv --out docs/docs/data/nearby_poi.json
+       python scripts/export_poi.py --excluded processed/excluded_poi.csv --data/07_주변관광정보/raw-dir data/07_주변관광정보/raw
 
 변환만 할 때는 표준 라이브러리만 써요. --fetch는 requests, pandas, numpy가 필요해요.
 """
@@ -62,7 +62,7 @@ NAME_MATCH_MAX_M = 500     # 한글 이름이 일부만 같을 때 기준 거리
 EXCLUDE_KEYWORDS = ["병원", "의원", "안과", "치과", "피부과", "성형", "클리닉"]
 
 SERVICE_KEY = None         # fetch_nearby_poi()에서 채움
-FETCH_DROPPED = []         # --fetch 중 좌표가 없어 뺀 장소 (raw/fetch_dropped.csv → excluded_poi.csv)
+FETCH_DROPPED = []         # --fetch 중 좌표가 없어 뺀 장소 (data/07_주변관광정보/raw/fetch_dropped.csv → excluded_poi.csv)
 DROPPED_FIELDS = ["content_id", "name_ko", "action", "reason"]
 
 
@@ -149,9 +149,9 @@ def haversine(lat1, lon1, lat2, lon2):
     return 2 * R * np.arcsin(np.sqrt(a))
 
 
-def collect_lists(raw_dir):
+def collect_lists(data/07_주변관광정보/raw_dir):
     import pandas as pd
-    raw_list = {}
+    data/07_주변관광정보/raw_list = {}
     for lang in SVC_LANGS:
         rows = []
         for type_id, cat in cat_codes(lang).items():
@@ -172,7 +172,7 @@ def collect_lists(raw_dir):
         d = pd.DataFrame(rows)
         if not d.empty:
             d = d.drop_duplicates(subset="contentid").copy()
-            d.to_csv(os.path.join(raw_dir, f"raw_list_all_{lang}.csv"), index=False, encoding="utf-8-sig")
+            d.to_csv(os.path.join(data/07_주변관광정보/raw_dir, f"data/07_주변관광정보/raw_list_all_{lang}.csv"), index=False, encoding="utf-8-sig")
             d["dist"] = haversine(CENTER_LAT, CENTER_LON,
                                   pd.to_numeric(d["mapy"], errors="coerce"),
                                   pd.to_numeric(d["mapx"], errors="coerce"))
@@ -182,10 +182,10 @@ def collect_lists(raw_dir):
                                       "action": "제외",
                                       "reason": f"좌표 없음 ({LANG_KO[SVC_LANGS[lang]]} TourAPI 원본, 이름: {r.get('title', '')})"})
             d = d[d["dist"] <= RADIUS_M].reset_index(drop=True)
-            d.to_csv(os.path.join(raw_dir, f"raw_list_{lang}.csv"), index=False, encoding="utf-8-sig")
+            d.to_csv(os.path.join(data/07_주변관광정보/raw_dir, f"data/07_주변관광정보/raw_list_{lang}.csv"), index=False, encoding="utf-8-sig")
         print(f"→ [{lang}] 중복 제거 후 반경 {RADIUS_M}m 안: {len(d)}건")
-        raw_list[lang] = d
-    return raw_list
+        data/07_주변관광정보/raw_list[lang] = d
+    return data/07_주변관광정보/raw_list
 
 
 # ── 4. 언어별 소개글 수집 (캐시 사용) ────────────────────
@@ -201,10 +201,10 @@ def fetch_overview(lang, content_id):
     return items[0].get("overview", "") if items else ""
 
 
-def collect_overviews(lang, ids, raw_dir, sleep=0.1):
-    """받은 소개글은 raw/overview_cache_{언어}.json에 저장. 다음 실행 때는 새 장소만 받음"""
+def collect_overviews(lang, ids, data/07_주변관광정보/raw_dir, sleep=0.1):
+    """받은 소개글은 data/07_주변관광정보/raw/overview_cache_{언어}.json에 저장. 다음 실행 때는 새 장소만 받음"""
     import time
-    path = os.path.join(raw_dir, f"overview_cache_{lang}.json")
+    path = os.path.join(data/07_주변관광정보/raw_dir, f"overview_cache_{lang}.json")
     cache = json.load(open(path, encoding="utf-8")) if os.path.exists(path) else {}
     todo = [i for i in ids if str(i) not in cache]
     print(f"[{lang}] 소개글 {len(ids)}건 중 새로 받을 것 {len(todo)}건")
@@ -427,7 +427,7 @@ def soft_validate(df):
 
 
 # ── 1~8단계 묶음 ─────────────────────────────────────────
-def fetch_nearby_poi(csv_path, raw_dir):
+def fetch_nearby_poi(csv_path, data/07_주변관광정보/raw_dir):
     """TourAPI를 불러 nearby_poi.csv를 새로 만듦. 실패하면 예외 (기존 CSV는 그대로)"""
     global SERVICE_KEY
     import pandas as pd
@@ -441,27 +441,27 @@ def fetch_nearby_poi(csv_path, raw_dir):
     if not SERVICE_KEY:
         raise TourAPIError("TOUR_API_KEY(또는 DATA_GO_KR_KEY)가 없어요 (.env 또는 저장소 Secrets 확인)")
     pd.set_option("future.no_silent_downcasting", True)
-    os.makedirs(raw_dir, exist_ok=True)
+    os.makedirs(data/07_주변관광정보/raw_dir, exist_ok=True)
 
-    raw_list = collect_lists(raw_dir)                                   # 3단계
-    if raw_list.get(BASE_LANG) is None or raw_list[BASE_LANG].empty:
+    data/07_주변관광정보/raw_list = collect_lists(data/07_주변관광정보/raw_dir)                                   # 3단계
+    if data/07_주변관광정보/raw_list.get(BASE_LANG) is None or data/07_주변관광정보/raw_list[BASE_LANG].empty:
         raise TourAPIError("국문 목록이 0건이에요. 기존 CSV를 그대로 둘게요")
 
-    raw_overview = {}                                                    # 4단계
-    for lang, d in raw_list.items():
+    data/07_주변관광정보/raw_overview = {}                                                    # 4단계
+    for lang, d in data/07_주변관광정보/raw_list.items():
         if d.empty:
             continue
-        cache = collect_overviews(lang, d["contentid"].astype(str).unique().tolist(), raw_dir)
-        raw_overview[lang] = pd.DataFrame({"contentid": list(cache), "overview": list(cache.values())})
+        cache = collect_overviews(lang, d["contentid"].astype(str).unique().tolist(), data/07_주변관광정보/raw_dir)
+        data/07_주변관광정보/raw_overview[lang] = pd.DataFrame({"contentid": list(cache), "overview": list(cache.values())})
 
-    per_lang = {lang: tidy_lang(lang, d, raw_overview.get(lang))        # 5단계
-                for lang, d in raw_list.items() if not d.empty}
+    per_lang = {lang: tidy_lang(lang, d, data/07_주변관광정보/raw_overview.get(lang))        # 5단계
+                for lang, d in data/07_주변관광정보/raw_list.items() if not d.empty}
     poi = drop_unrelated(merge_languages(per_lang))                      # 6단계
     soft_validate(poi)                                                   # 7단계
     if poi.empty:
         raise TourAPIError("합친 결과가 0건이에요. 기존 CSV를 그대로 둘게요")
 
-    with open(os.path.join(raw_dir, "fetch_dropped.csv"), "w", encoding="utf-8-sig", newline="") as f:
+    with open(os.path.join(data/07_주변관광정보/raw_dir, "fetch_dropped.csv"), "w", encoding="utf-8-sig", newline="") as f:
         w = csv.DictWriter(f, fieldnames=DROPPED_FIELDS)
         w.writeheader()
         w.writerows(FETCH_DROPPED)
@@ -515,7 +515,7 @@ def check_row(p):
     return drop, notes
 
 
-def convert(csv_path, out_path, excluded_path, raw_dir=None):
+def convert(csv_path, out_path, excluded_path, data/07_주변관광정보/raw_dir=None):
     now = datetime.now(KST).strftime("%Y-%m-%d %H:%M")
 
     # 문자열 그대로 읽기 때문에 ID가 1751182.0처럼 바뀌지 않아요
@@ -534,7 +534,7 @@ def convert(csv_path, out_path, excluded_path, raw_dir=None):
         places.append(p)
 
     # --fetch 때 TourAPI 원본에서 이미 뺀 장소도 같은 기록에 합침 (CSV에 없어서 위에서는 안 보임)
-    fd = os.path.join(raw_dir, "fetch_dropped.csv") if raw_dir else None
+    fd = os.path.join(data/07_주변관광정보/raw_dir, "fetch_dropped.csv") if data/07_주변관광정보/raw_dir else None
     if fd and os.path.exists(fd):
         with open(fd, encoding="utf-8-sig", newline="") as f:
             log += [{**r, "checked_at": now} for r in csv.DictReader(f)]
@@ -571,28 +571,28 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--fetch", action="store_true", help="TourAPI를 새로 불러 CSV부터 다시 만들기")
     ap.add_argument("--csv", default="processed/nearby_poi.csv")
-    ap.add_argument("--out", default="data/nearby_poi.json")
+    ap.add_argument("--out", default="docs/data/nearby_poi.json")
     ap.add_argument("--excluded", default=None,
                     help="제외·누락 기록 파일 (기본: 입력 CSV와 같은 폴더의 excluded_poi.csv)")
-    ap.add_argument("--raw-dir", default=None,
-                    help="--fetch 원본·소개글 캐시 폴더 (기본: CSV 폴더 옆의 raw/)")
+    ap.add_argument("--data/07_주변관광정보/raw-dir", default=None,
+                    help="--fetch 원본·소개글 캐시 폴더 (기본: CSV 폴더 옆의 data/07_주변관광정보/raw/)")
     args = ap.parse_args()
     csv_dir = os.path.dirname(args.csv) or "."
     excluded_path = args.excluded or os.path.join(csv_dir, "excluded_poi.csv")
-    raw_dir = args.raw_dir or os.path.join(os.path.dirname(os.path.abspath(csv_dir)), "raw")
+    data/07_주변관광정보/raw_dir = args.data/07_주변관광정보/raw_dir or os.path.join(os.path.dirname(os.path.abspath(csv_dir)), "data/07_주변관광정보/raw")
 
     if args.fetch:
         try:
-            fetch_nearby_poi(args.csv, raw_dir)
+            fetch_nearby_poi(args.csv, data/07_주변관광정보/raw_dir)
         except Exception as e:
             msg = _mask(e)
             if not os.path.exists(args.csv):
                 sys.exit(f"TourAPI 갱신 실패, 기존 CSV도 없어요: {msg}")
             print(f"⚠️ TourAPI 갱신 실패 → 기존 CSV로 변환만 해요: {msg}")
-            convert(args.csv, args.out, excluded_path, raw_dir)
+            convert(args.csv, args.out, excluded_path, data/07_주변관광정보/raw_dir)
             sys.exit(1)            # GitHub Actions에서 빨간불로 알림 (JSON은 기존 CSV 기준으로 유지)
 
-    convert(args.csv, args.out, excluded_path, raw_dir)
+    convert(args.csv, args.out, excluded_path, data/07_주변관광정보/raw_dir)
 
 
 if __name__ == "__main__":
