@@ -478,12 +478,28 @@ function entrySeries(){
   return { k, main: ENTRY_SHOW };
 }
 
-// 실시간 주차현황 위젯 (API 응답 형식 흉내, 샘플 값)
+// 주차장 3곳. 값은 data/parking_live.json (scripts/parking_predict.py 예측 → scripts/build_parking_live.py, Actions 30분마다)
+//   gi = parking_live.json 의 gates 순서 (동2문, 남2문, 북2문)
 const LOTS = [
-  { id:"e2", name:{ko:"동2문 주차장",en:"East Gate 2 Lot",ja:"東2門駐車場",zh:"东2门停车场"}, cap:310, used:288 },
-  { id:"s2", name:{ko:"남2문 주차장",en:"South Gate 2 Lot",ja:"南2門駐車場",zh:"南2门停车场"}, cap:420, used:331 },
-  { id:"n2", name:{ko:"북2문 주차장",en:"North Gate 2 Lot",ja:"北2門駐車場",zh:"北2门停车场"}, cap:260, used:142 }
+  { id:"e2", gi:0, name:{ko:"동2문 주차장",en:"East Gate 2 Lot",ja:"東2門駐車場",zh:"东2门停车场"} },
+  { id:"s2", gi:1, name:{ko:"남2문 주차장",en:"South Gate 2 Lot",ja:"南2門駐車場",zh:"南2门停车场"} },
+  { id:"n2", gi:2, name:{ko:"북2문 주차장",en:"North Gate 2 Lot",ja:"北2門駐車場",zh:"北2门停车场"} }
 ];
+let PARK = null;   // parking_live.json
+// 지금(한국 시간)에 해당하는 예측 지점: 지금보다 늦지 않은 마지막 10분 지점. 파일이 너무 오래됐으면 null
+function parkNow(){
+  if (!PARK || !PARK.points || !PARK.points.length) return null;
+  const now = `${NOW.date} ${fmtMin(NOW.min)}`, ps = PARK.points;
+  let pt = null;
+  for (const x of ps){ if (x.t <= now) pt = x; else break; }
+  return pt && ps[ps.length - 1].t >= now.slice(0, 15) ? pt : null;
+}
+// 문별 추정 대수와 등급 (문별 기준 = 3문권역 기준 1300/1900 을 문별 평균 비중으로 나눈 값)
+function lotInfo(l){
+  const pt = parkNow(); if (!pt) return null;
+  const n = pt.g[l.gi], th = PARK.gate_thresholds[PARK.gates[l.gi]];
+  return { n, s: n >= th[1] ? "bad" : n >= th[0] ? "warn" : "ok", r: Math.min(100, Math.round(n / th[1] * 100)) };
+}
 
 // 올림픽공원 실시간 날씨 (기상청 초단기실황, 초단기예보)
 // data/weather.json 이 있으면 그 값으로 바뀜 (GitHub Actions 30분마다, scripts/update_weather.py). 아래는 파일이 없을 때 보이는 샘플
@@ -592,7 +608,7 @@ const T = {
     dayKind:{big_off:"대형 공연이 있는 휴일", big_wd:"대형 공연이 있는 평일", mid:"중소형 공연일", noshow_off:"공연 없는 휴일", noshow_wd:"공연 없는 평일", show_off:"공연이 있는 휴일", show_wd:"공연이 있는 평일", show:"공연일", off:"공연 없는 휴일", none:"공연 없는 날"},
     dayIs:(d,k)=>`오늘은 ${d}이에요. 그래프는 <b>${k}</b> 평균이에요.`,
     peak:(h,v)=>`${h}시에 가장 많이 들어와요 (시간당 평균 ${v}대).`,
-    liveH:"실시간 주차현황", updated:"업데이트", cars:"대", of:"/", st:{ok:"여유",warn:"혼잡",bad:"만차 임박"},
+    liveH:"실시간 주차현황", predH:"주차장 혼잡 예상", asOf:(hm)=>`${hm} 기준`, updated:"업데이트", cars:"대", of:"/", st:{ok:"원활",warn:"혼잡",bad:"만차"}, parkTotal:"3개 주차장 합계", gateEst:(n)=>`약 ${n}대 (추정)`, noPark:"주차 예상 값을 불러오지 못했어요.",
     tip:"동2문과 남2문은 16시 이후 빠르게 찹니다. 지하철 5, 9호선 올림픽공원역 3번 출구를 이용하면 공연장까지 도보 5~7분입니다.",
     safeH:"날씨와 대기 안전", safeSub:"야외에서 기다리는 동안의 더위, 추위 위험을 알려 드립니다.",
     feels:"체감온도", nowAt:(hm)=>`${hm} 관측`, nowLab:"지금", hourly:"앞으로 6시간 등급",
@@ -666,7 +682,7 @@ const T = {
     dayKind:{big_off:"weekend/holiday with a big show", big_wd:"weekday with a big show", mid:"day with a mid-size show", noshow_off:"weekend/holiday with no show", noshow_wd:"weekday with no show", show_off:"weekend/holiday with a show", show_wd:"weekday with a show", show:"show day", off:"weekend/holiday with no show", none:"day with no show"},
     dayIs:(d,k)=>`Today is ${d}. The chart shows the average for a <b>${k}</b>.`,
     peak:(h,v)=>`Most cars arrive at ${h}:00 (avg ${v} per hour).`,
-    liveH:"Live parking status", updated:"Updated", cars:"", of:"/", st:{ok:"Spaces",warn:"Busy",bad:"Almost full"},
+    liveH:"Live parking status", predH:"Expected parking crowding", asOf:(hm)=>`as of ${hm}`, updated:"Updated", cars:"", of:"/", st:{ok:"Smooth",warn:"Busy",bad:"Full"}, parkTotal:"3 lots total", gateEst:(n)=>`about ${n} cars (estimate)`, noPark:"Could not load the parking estimate.",
     tip:"East Gate 2 and South Gate 2 fill fast after 16:00. Take Subway Line 5 or 9 to Olympic Park Station, Exit 3: a 5 to 7 minute walk to the venues.",
     safeH:"Weather and wait safety", safeSub:"Heat and cold risk while you wait outdoors.",
     feels:"Feels like", nowAt:(hm)=>`observed ${hm}`, nowLab:"Now", hourly:"Next 6 hours",
@@ -740,7 +756,7 @@ const T = {
     dayKind:{big_off:"大型公演がある休日", big_wd:"大型公演がある平日", mid:"中小規模公演の日", noshow_off:"公演のない休日", noshow_wd:"公演のない平日", show_off:"公演がある休日", show_wd:"公演がある平日", show:"公演日", off:"公演のない休日", none:"公演のない日"},
     dayIs:(d,k)=>`今日は${d}です。グラフは<b>${k}</b>の平均です。`,
     peak:(h,v)=>`${h}時の入庫が最も多いです（1時間あたり平均${v}台）。`,
-    liveH:"リアルタイム駐車状況", updated:"更新", cars:"台", of:"/", st:{ok:"空きあり",warn:"混雑",bad:"満車間近"},
+    liveH:"リアルタイム駐車状況", predH:"駐車場の混雑予想", asOf:(hm)=>`${hm} 時点`, updated:"更新", cars:"台", of:"/", st:{ok:"スムーズ",warn:"混雑",bad:"満車"}, parkTotal:"駐車場3か所の合計", gateEst:(n)=>`約${n}台（推定）`, noPark:"駐車予想を読み込めませんでした。",
     tip:"東2門と南2門は16時以降すぐに埋まります。地下鉄5号線・9号線のオリンピック公園駅3番出口から会場まで徒歩5〜7分です。",
     safeH:"天気と待機の安全", safeSub:"屋外で待つ間の暑さ・寒さのリスクをお知らせします。",
     feels:"体感温度", nowAt:(hm)=>`${hm} 観測`, nowLab:"現在", hourly:"今後6時間",
@@ -814,7 +830,7 @@ const T = {
     dayKind:{big_off:"有大型演出的休息日", big_wd:"有大型演出的工作日", mid:"中小型演出日", noshow_off:"没有演出的休息日", noshow_wd:"没有演出的工作日", show_off:"有演出的休息日", show_wd:"有演出的工作日", show:"演出日", off:"没有演出的休息日", none:"没有演出的日子"},
     dayIs:(d,k)=>`今天是${d}。图表为<b>${k}</b>的平均值。`,
     peak:(h,v)=>`${h}点入场车辆最多（每小时平均${v}辆）。`,
-    liveH:"实时停车状况", updated:"更新", cars:"辆", of:"/", st:{ok:"有空位",warn:"拥挤",bad:"即将满位"},
+    liveH:"实时停车状况", predH:"停车场拥挤预测", asOf:(hm)=>`${hm} 时`, updated:"更新", cars:"辆", of:"/", st:{ok:"畅通",warn:"拥挤",bad:"满位"}, parkTotal:"3个停车场合计", gateEst:(n)=>`约${n}辆（估算）`, noPark:"无法加载停车预测。",
     tip:"东2门和南2门停车场16点后很快停满。乘坐地铁5号线或9号线到奥林匹克公园站3号出口，步行5～7分钟即可到达场馆。",
     safeH:"天气与等候安全", safeSub:"提示在户外等候时的高温和寒冷风险。",
     feels:"体感温度", nowAt:(hm)=>`${hm} 观测`, nowLab:"现在", hourly:"未来6小时",
@@ -887,7 +903,7 @@ const coldOf = (c, a) => (a ?? c) <= -9;
 const gKey = (g, cold) => g === "ok" ? "ok" : cold ? g + "C" : g;
 // 기상청 특보 기준 중 지금 값에 해당하는 것 (실제 특보는 2일 지속 예상 등 조건이 더 있음)
 function officialOf(c, a){ a = a ?? c; if (c >= 38) return "heat3"; if (c >= 35) return "heat2"; if (c >= 33) return "heat1"; if (a <= -20) return "cold3"; if (a <= -15) return "cold2"; if (a <= -12) return "cold1"; return null; }
-function lotState(l){ const r = l.used / l.cap; return r >= .9 ? "bad" : r >= .7 ? "warn" : "ok"; }
+function lotState(l){ const i = lotInfo(l); return i ? i.s : null; }
 const G = { ok:"g-ok", warn:"g-warn", bad:"g-bad", danger:"g-danger" };
 const GC = { ok:"var(--ok)", warn:"var(--warn)", bad:"var(--bad)", danger:"var(--bad)" };
 const pill = (g, label) => `<span class="pill ${G[g]}">${label}</span>`;
@@ -1251,7 +1267,7 @@ function viewDash(){
   <div class="stat">
     <button class="sc" data-go="parking">
       <div class="hd"><span>${t().park}</span><em>›</em></div>
-      <div class="mini">${LOTS.map(l=>{const st=lotState(l),r=Math.round(l.used/l.cap*100);return `<div><span>${t().lotShort[l.id]}</span><span class="b"><i style="width:${r}%;background:${GC[st]}"></i></span><span>${r}%</span></div>`}).join("")}</div>
+      <div class="mini">${parkNow() ? LOTS.map(l=>{const i=lotInfo(l);return `<div><span>${t().lotShort[l.id]}</span><span class="b"><i style="width:${i.r}%;background:${GC[i.s]}"></i></span><span>${i.n}${t().cars}</span></div>`}).join("") : `<div class="sub">${t().noPark}</div>`}</div>
     </button>
     <button class="sc" data-go="map">
       <div class="hd"><span>${t().route}</span><em>›</em></div>
@@ -1303,13 +1319,24 @@ function viewParking(){
     <p style="margin:8px 0 0;font-size:14px">${t().peak(HOURS[peakI], main[peakI])}</p>
   </div>
   <div class="card">
-    <h3 style="display:flex;justify-content:space-between;align-items:center;gap:8px">${t().liveH}<span class="sub" style="font-weight:400">${t().updated} ${fmtMin(NOW.min - NOW.min % 5)}</span></h3>
-    ${LOTS.map(l => { const s = lotState(l), r = Math.round(l.used/l.cap*100); return `
-      <div class="lot"><span class="n">${L(l.name)}</span>${pill(s, t().st[s])}
-        <div class="bar"><i style="width:${r}%;background:${GC[s]}"></i></div>
-        <span class="c">${l.used}${t().cars} ${t().of} ${l.cap}${t().cars}  (${r}%)</span></div>`; }).join("")}
+    ${parkCard()}
   </div>
   <div class="tip">${t().tip}</div>`;
+}
+
+// 주차 카드: 3문권역 합계(공식 안내 용량 대비) + 문별 추정
+function parkCard(){
+  const pt = parkNow(), live = PARK && PARK.mode === "anchored";
+  const head = `<h3 style="display:flex;justify-content:space-between;align-items:center;gap:8px">${live ? t().liveH : t().predH}${pt ? `<span class="sub" style="font-weight:400">${t().asOf(pt.t.slice(11))}</span>` : ""}</h3>`;
+  if (!pt) return head + `<p class="sub" style="margin:0">${t().noPark}</p>`;
+  const cap = PARK.official_cap, r = Math.min(100, Math.round(pt.e / cap * 100));
+  const row = (name, s, w, txt) => `
+      <div class="lot"><span class="n">${name}</span>${pill(s, t().st[s])}
+        <div class="bar"><i style="width:${w}%;background:${GC[s]}"></i></div>
+        <span class="c">${txt}</span></div>`;
+  return head
+    + row(t().parkTotal, pt.lv, r, `${pt.e.toLocaleString()}${t().cars} ${t().of} ${cap.toLocaleString()}${t().cars}  (${Math.round(pt.e / cap * 100)}%)`)
+    + LOTS.map(l => { const i = lotInfo(l); return row(L(l.name), i.s, i.r, t().gateEst(i.n.toLocaleString())); }).join("");
 }
 
 /* ===== 화면 3: 대기 안전 등급 ===== */
@@ -1473,7 +1500,7 @@ const GLYPH = {
 };
 function pinIcon(p, o){
   let bg = TYPE_COLOR[p.type], ring = "";
-  if (p.type === "parking"){ const lot = LOTS.find(l => l.id === p.lot); if (lot) bg = GC[lotState(lot)]; }
+  if (p.type === "parking"){ const lot = LOTS.find(l => l.id === p.lot); const st = lot && lotState(lot); if (st) bg = GC[st]; }
   if (p.type === "locker"){ const st = lockerState(p.locker); ring = st === "off" ? "var(--muted)" : GC[st]; }
   const cls = ["pin", "t-" + p.type, o.mine ? "mine" : "", o.hl ? "hl" : "", o.sel ? "sel" : ""].join(" ");
   return window.L.divIcon({ className:"", iconSize:[28,28], iconAnchor:[14,14],
@@ -1546,7 +1573,7 @@ function mapInfoHTML(){
   const v = mapOrigin(), p = state.place ? place(state.place) : hasShow() ? v : null;
   if (!p) return `<span class="sw" style="background:var(--line)"></span><div style="min-width:0"><p style="margin:0;font-size:14px">${mapT().mapHint}</p></div>`;
   let extra = "";
-  if (p.type === "parking") { const l = LOTS.find(x => x.id === p.lot), s = lotState(l); extra = ` ${pill(s, mapT().st[s])}`; }
+  if (p.type === "parking") { const l = LOTS.find(x => x.id === p.lot), s = l && lotState(l); if (s) extra = ` ${pill(s, mapT().st[s])}`; }
   if (p.type === "locker") { extra = ` ${lkPill(lockerState(p.locker))} <span class="sub" style="font-size:12.5px;white-space:nowrap">${mapT().emptyN(lkSum(p.locker).empty)}</span>`; }
   if (hasShow() && p.id === v.id) extra += ` <span class="tag ex">${mapT().myVenue}</span>`;
   let dist = "";
@@ -1712,6 +1739,7 @@ Promise.allSettled([
     ENTRY_SERIES = ok ? S : null; ENTRY_PEAK = (ok && d.start_peak) || {};
     ENTRY_SAMPLE = !(d.meta && d.meta.sample_data === false); } }),
   loadLockers(),
-  loadWeather()
+  loadWeather(),
+  getJSON("data/parking_live.json").then(d => { if (d && Array.isArray(d.points) && d.points.length && d.gate_thresholds && d.official_cap) PARK = d; })
 ]).finally(() => { applyShowI18n(); applyLockerI18n(); render(); });
 </script>

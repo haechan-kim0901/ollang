@@ -1,0 +1,50 @@
+# 주차 혼잡 예상 자동 갱신
+# 30분마다 scripts/build_parking_live.py 를 실행해 docs/data/parking_live.json 을 새로 만들고 main 에 커밋합니다.
+# 예측은 scripts/parking_predict.py (data/05_주차장/processed/ 의 기준표·계수·공연일정)를 그대로 씁니다.
+# 실시간 3문권역 합계를 쓰려면 Settings > Secrets and variables > Actions 에 PARKING_LIVE_URL 을 등록하세요
+# (응답 JSON 에 parking_sum). 없으면 2025년 패턴 + 공연 일정만으로 예상합니다.
+name: 주차 혼잡 예상 자동 갱신
+
+on:
+  schedule:
+    - cron: "17,47 * * * *"   # 30분마다, 다른 자동 갱신과 겹치지 않게 (매시 17분, 47분)
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-parking
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: 패키지 설치
+        run: pip install -q pandas numpy holidays
+
+      - name: 예측 만들기
+        env:
+          PARKING_LIVE_URL: ${{ secrets.PARKING_LIVE_URL }}
+        run: python scripts/build_parking_live.py
+
+      - name: 바뀌었으면 커밋
+        run: |
+          git add docs/data/parking_live.json
+          if git diff --cached --quiet; then
+            echo "변경 없음"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "주차 혼잡 예상 자동 갱신"
+          git pull --rebase origin main
+          git push
