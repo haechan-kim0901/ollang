@@ -528,19 +528,19 @@ let LOCKERS_SAMPLE = true;   // lockers.json 의 "sample": false 이면 실제 A
 let LOCKERS = [
   { id:"lk-st-o", lat:37.51665, lon:127.13070, near:["dome","hall","arena"], op:true, hours:"05:30~24:00",
     name:{ko:"올림픽공원역 보관함",en:"Olympic Park Stn Lockers",ja:"オリンピック公園駅ロッカー",zh:"奥林匹克公园站储物柜"},
-    spot:{ko:"지하 1층 대합실, 3번 출구 방향",en:"B1 concourse, toward Exit 3"},
+    spot:{ko:"지하 1층 대합실, 3번 출구 방향",en:"B1 concourse, toward Exit 3",ja:"地下1階コンコース、3番出口方面",zh:"地下1层大厅，3号出口方向"},
     sizes:{ S:{total:24, empty:3}, M:{total:12, empty:0}, L:{total:6, empty:1} } },
   { id:"lk-dome", lat:37.51880, lon:127.12610, near:["dome","hall"], op:true, hours:"14:00~22:00",
     name:{ko:"KSPO DOME 앞 임시 보관함",en:"KSPO DOME Pop-up Lockers",ja:"KSPO DOME前 臨時ロッカー",zh:"KSPO DOME 前临时储物柜"},
-    spot:{ko:"공연일에만 운영, 매표소 왼쪽",en:"Show days only, left of the box office"},
+    spot:{ko:"공연일에만 운영, 매표소 왼쪽",en:"Show days only, left of the box office",ja:"公演日のみ運営、チケット売り場の左",zh:"仅演出日开放，售票处左侧"},
     sizes:{ S:{total:40, empty:11}, M:{total:20, empty:6}, L:{total:10, empty:2} } },
   { id:"lk-lawn", lat:37.52120, lon:127.11940, near:["lawn"], op:true, hours:"12:00~22:30",
     name:{ko:"88잔디마당 입구 보관함",en:"88 Lawn Entrance Lockers",ja:"88芝生広場 入口ロッカー",zh:"88草坪广场入口储物柜"},
-    spot:{ko:"야외 공연일 운영, 팔찌 배부처 옆",en:"Outdoor show days, next to wristband pickup"},
+    spot:{ko:"야외 공연일 운영, 팔찌 배부처 옆",en:"Outdoor show days, next to wristband pickup",ja:"野外公演日に運営、リストバンド配布所の横",zh:"户外演出日开放，手环发放处旁"},
     sizes:{ S:{total:30, empty:0}, M:{total:16, empty:2}, L:{total:8, empty:0} } },
   { id:"lk-st-m", lat:37.51766, lon:127.11275, near:[], op:true, hours:"05:30~24:00",
     name:{ko:"몽촌토성역 보관함",en:"Mongchontoseong Stn Lockers",ja:"夢村土城駅ロッカー",zh:"梦村土城站储物柜"},
-    spot:{ko:"지하 1층, 1번 출구 방향",en:"B1, toward Exit 1"},
+    spot:{ko:"지하 1층, 1번 출구 방향",en:"B1, toward Exit 1",ja:"地下1階、1番出口方面",zh:"地下1层，1号出口方向"},
     sizes:{ S:{total:16, empty:9}, M:{total:8, empty:5}, L:{total:4, empty:2} } }
 ];
 
@@ -552,16 +552,16 @@ const feelAt = () => (WEATHER.fetched_at || "").split(" ")[1] || "";
 
 // 현장 지도 고정 위치 (위도, 경도)
 const PLACES = [
-  { id:"dome", lat:37.51940, lon:127.12700, type:"venue", name:{ko:"KSPO DOME",en:"KSPO DOME",ja:"KSPO DOME",zh:"KSPO DOME"}, desc:{ko:"올림픽공원역 3번 출구에서 도보 약 7분",en:"About 7 min walk from Olympic Park Stn Exit 3"} },
-  { id:"hall", lat:37.51630, lon:127.12800, type:"venue", name:{ko:"올림픽홀",en:"Olympic Hall",ja:"オリンピックホール",zh:"奥林匹克大厅"}, desc:{ko:"올림픽공원역 3번 출구에서 도보 약 5분",en:"About 5 min walk from Olympic Park Stn Exit 3"} },
-  { id:"arena", lat:37.51960, lon:127.12960, type:"venue", name:{ko:"핸드볼경기장",en:"Handball Arena",ja:"ticketLINK LIVE ARENA（ハンドボール競技場）",zh:"ticketLINK LIVE ARENA（手球馆）"}, short:{ja:"ハンドボール競技場",zh:"手球馆"}, desc:{ko:"올림픽공원역 3번 출구 바로 앞",en:"Right outside Olympic Park Stn Exit 3"} },
-  { id:"lawn", lat:37.52150, lon:127.12030, type:"lawn", name:{ko:"88잔디마당",en:"88 Lawn",ja:"88芝生広場",zh:"88草坪广场"}, desc:{ko:"개방 06:00~22:00, 그늘 적음. 오늘 팔찌 배부처",en:"Open 06:00 to 22:00, little shade. Today's wristband pickup"} },
-  { id:"st-m", lat:37.51740, lon:127.11270, type:"station", name:{ko:"몽촌토성역 (8호선)",en:"Mongchontoseong Stn (Line 8)",ja:"夢村土城駅（8号線）",zh:"梦村土城站（8号线）"}, desc:{ko:"1번 출구, 평화의문 방향",en:"Exit 1, toward Peace Gate"} },
-  { id:"st-o", lat:37.51620, lon:127.13050, type:"station", name:{ko:"올림픽공원역 (5, 9호선)",en:"Olympic Park Stn (Line 5, 9)",ja:"オリンピック公園駅（5・9号線）",zh:"奥林匹克公园站（5、9号线）"}, desc:{ko:"3번 출구, 공연장과 가장 가까움",en:"Exit 3, closest to the venues"} },
-  { id:"st-h", lat:37.51650, lon:127.11620, type:"station", name:{ko:"한성백제역 (9호선)",en:"Hanseong Baekje Stn (Line 9)",ja:"漢城百済駅（9号線）",zh:"汉城百济站（9号线）"}, desc:{ko:"1번 출구, 남1문 방향",en:"Exit 1, toward South Gate 1"} },
-  { id:"p-e2", lat:37.52160, lon:127.13450, type:"parking", lot:"e2", name:{ko:"동2문 주차장",en:"East Gate 2 Lot",ja:"東2門駐車場",zh:"东2门停车场"}, desc:{ko:"공연장과 가깝지만 가장 먼저 참",en:"Closest to venues, fills first"} },
-  { id:"p-s2", lat:37.51490, lon:127.12400, type:"parking", lot:"s2", name:{ko:"남2문 주차장",en:"South Gate 2 Lot",ja:"南2門駐車場",zh:"南2门停车场"}, desc:{ko:"규모가 가장 큼",en:"Largest lot"} },
-  { id:"p-n2", lat:37.52430, lon:127.12150, type:"parking", lot:"n2", name:{ko:"북2문 주차장",en:"North Gate 2 Lot",ja:"北2門駐車場",zh:"北2门停车场"}, desc:{ko:"공연장까지 도보 약 15분, 여유가 많음",en:"About 15 min walk to venues, usually spaces left"} }
+  { id:"dome", lat:37.51940, lon:127.12700, type:"venue", name:{ko:"KSPO DOME",en:"KSPO DOME",ja:"KSPO DOME",zh:"KSPO DOME"}, desc:{ko:"올림픽공원역 3번 출구에서 도보 약 7분",en:"About 7 min walk from Olympic Park Stn Exit 3",ja:"オリンピック公園駅3番出口から徒歩約7分",zh:"从奥林匹克公园站3号出口步行约7分钟"} },
+  { id:"hall", lat:37.51630, lon:127.12800, type:"venue", name:{ko:"올림픽홀",en:"Olympic Hall",ja:"オリンピックホール",zh:"奥林匹克大厅"}, desc:{ko:"올림픽공원역 3번 출구에서 도보 약 5분",en:"About 5 min walk from Olympic Park Stn Exit 3",ja:"オリンピック公園駅3番出口から徒歩約5分",zh:"从奥林匹克公园站3号出口步行约5分钟"} },
+  { id:"arena", lat:37.51960, lon:127.12960, type:"venue", name:{ko:"핸드볼경기장",en:"Handball Arena",ja:"ticketLINK LIVE ARENA（ハンドボール競技場）",zh:"ticketLINK LIVE ARENA（手球馆）"}, short:{ja:"ハンドボール競技場",zh:"手球馆"}, desc:{ko:"올림픽공원역 3번 출구 바로 앞",en:"Right outside Olympic Park Stn Exit 3",ja:"オリンピック公園駅3番出口のすぐ前",zh:"奥林匹克公园站3号出口正前方"} },
+  { id:"lawn", lat:37.52150, lon:127.12030, type:"lawn", name:{ko:"88잔디마당",en:"88 Lawn",ja:"88芝生広場",zh:"88草坪广场"}, desc:{ko:"개방 06:00~22:00, 그늘 적음. 오늘 팔찌 배부처",en:"Open 06:00 to 22:00, little shade. Today's wristband pickup",ja:"開放 06:00〜22:00、日陰は少なめ。本日のリストバンド配布所",zh:"开放时间 06:00～22:00，遮阴处较少。今日手环发放处"} },
+  { id:"st-m", lat:37.51740, lon:127.11270, type:"station", name:{ko:"몽촌토성역 (8호선)",en:"Mongchontoseong Stn (Line 8)",ja:"夢村土城駅（8号線）",zh:"梦村土城站（8号线）"}, desc:{ko:"1번 출구, 평화의문 방향",en:"Exit 1, toward Peace Gate",ja:"1番出口、平和の門方面",zh:"1号出口，和平之门方向"} },
+  { id:"st-o", lat:37.51620, lon:127.13050, type:"station", name:{ko:"올림픽공원역 (5, 9호선)",en:"Olympic Park Stn (Line 5, 9)",ja:"オリンピック公園駅（5・9号線）",zh:"奥林匹克公园站（5、9号线）"}, desc:{ko:"3번 출구, 공연장과 가장 가까움",en:"Exit 3, closest to the venues",ja:"3番出口、公演会場に最も近い",zh:"3号出口，离演出场馆最近"} },
+  { id:"st-h", lat:37.51650, lon:127.11620, type:"station", name:{ko:"한성백제역 (9호선)",en:"Hanseong Baekje Stn (Line 9)",ja:"漢城百済駅（9号線）",zh:"汉城百济站（9号线）"}, desc:{ko:"1번 출구, 남1문 방향",en:"Exit 1, toward South Gate 1",ja:"1番出口、南1門方面",zh:"1号出口，南1门方向"} },
+  { id:"p-e2", lat:37.52160, lon:127.13450, type:"parking", lot:"e2", name:{ko:"동2문 주차장",en:"East Gate 2 Lot",ja:"東2門駐車場",zh:"东2门停车场"}, desc:{ko:"공연장과 가깝지만 가장 먼저 참",en:"Closest to venues, fills first",ja:"会場に近いが、いちばん先に満車になる",zh:"离场馆近，但最先停满"} },
+  { id:"p-s2", lat:37.51490, lon:127.12400, type:"parking", lot:"s2", name:{ko:"남2문 주차장",en:"South Gate 2 Lot",ja:"南2門駐車場",zh:"南2门停车场"}, desc:{ko:"규모가 가장 큼",en:"Largest lot",ja:"規模が最も大きい",zh:"规模最大"} },
+  { id:"p-n2", lat:37.52430, lon:127.12150, type:"parking", lot:"n2", name:{ko:"북2문 주차장",en:"North Gate 2 Lot",ja:"北2門駐車場",zh:"北2门停车场"}, desc:{ko:"공연장까지 도보 약 15분, 여유가 많음",en:"About 15 min walk to venues, usually spaces left",ja:"会場まで徒歩約15分、空きが多い",zh:"步行至场馆约15分钟，车位较多"} }
 ];
 // park_poi.csv에서 지정한 행을 data/park_poi.json으로 변환해 불러온다.
 // 기존 지도 그룹과 변수명은 유지한다. 원본 14개 컬럼은 각 장소의 poi에 그대로 보존한다.
