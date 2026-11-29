@@ -1294,7 +1294,7 @@ function faqHTML(){
   const list = state.faqAll || !FAQ_TOP ? FAQ : FAQ.slice(0, FAQ_TOP);
   const more = FAQ_TOP && FAQ_TOP < FAQ.length ? `<button type="button" class="faqmore" data-faqall="${state.faqAll ? 0 : 1}">${state.faqAll ? t().faqLess : t().faqMore(FAQ.length)} ${state.faqAll ? "▴" : "▾"}</button>` : "";
   return `<details class="faqbox"${state.faqOpen ? " open" : ""}><summary><span>${t().faqH}<small>${t().faqSub}</small></span><em>${FAQ.length}</em></summary>
-    <div class="faq">${list.map(f => `<details><summary><span><b class="qmark">Q.</b> ${esc(pickL(f.q))}</span></summary><div class="ans"><p>${esc(pickL(f.a))}</p>${f.check ? `<div class="old">${t().faqOld(esc(f.date))}</div>` : ""}${VIEWS.includes(f.go) ? `<button type="button" data-go="${f.go}">${t().faqGo(t().tabs[VIEWS.indexOf(f.go)])} ›</button>` : ""}</div></details>`).join("")}</div>
+    <div class="faq">${list.map(f => `<details><summary><span><b class="qmark">Q.</b> ${esc(pickL(f.q))}</span></summary><div class="ans"><p>${esc(pickL(f.a))}</p>${f.check ? `<div class="old">${t().faqOld(esc(f.date))}</div>` : ""}</div></details>`).join("")}</div>
     ${more}
     <p class="faqnote">${t().faqNote}</p>
   </details>`;
