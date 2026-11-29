@@ -1,6 +1,6 @@
 """올림픽공원 실시간 날씨를 받아 docs/data/weather.json 을 새로 만드는 스크립트.
 
-GitHub Actions 가 15분마다 실행합니다 (.github/workflows/update-weather.yml).
+GitHub Actions 가 30분마다 실행합니다 (.github/workflows/update-weather.yml).
 사용 API: 기상청_단기예보 ((구)_동네예보) 조회서비스 (공공데이터포털)
   1. 초단기실황(getUltraSrtNcst): 지금 기온, 1시간 강수량, 습도, 바람, 강수 형태
   2. 초단기예보(getUltraSrtFcst): 앞으로 6시간 기온, 하늘 상태, 강수 형태, 강수량
@@ -157,7 +157,7 @@ def build(ncst_base, ncst, fcst_base, fcst):
         })
 
     return {
-        "_설명": "scripts/update_weather.py 가 기상청 초단기실황, 초단기예보를 받아 자동 생성 (GitHub Actions 15분마다). "
+        "_설명": "scripts/update_weather.py 가 기상청 초단기실황, 초단기예보를 받아 자동 생성 (GitHub Actions 30분마다). "
                  "fetched_at 은 초단기실황 관측 시각(KST).",
         "sample": False,
         "source": "기상청_단기예보 ((구)_동네예보) 조회서비스 초단기실황, 초단기예보 (공공데이터포털)",
