@@ -1,0 +1,18 @@
+{
+  "_설명": "공연 제목 번역 사전. 공연ID(PF…, 회차 날짜 앞부분)별 영어·일본어·중국어(간체) 제목. shows.json 은 그대로 두고 앱이 이 파일로 덮어 보여 줌. 없는 공연은 영어 → 한국어 순으로 대신 표시. source: 원제 = 원래 제목이 영문이라 그대로, 번역 = 우리가 번역(원어민 검토 필요)",
+  "updated": "2026-11-29",
+  "shows": {
+    "PF301234": { "source": "번역", "en": "Roy Kim LIVE TOUR, R: O: Y in SEOUL", "ja": "ロイ・キム LIVE TOUR, R: O: Y in SEOUL", "zh": "Roy Kim LIVE TOUR, R: O: Y in SEOUL" },
+    "PF302131": { "source": "번역", "en": "Dynamic Duo Concert: See You Now and Then, for a Long Time [Seoul]", "ja": "ダイナミック・デュオ 単独コンサート：たまに、ずっと会おう［ソウル］", "zh": "Dynamic Duo 单独演唱会：偶尔见，一直见［首尔］" },
+    "PF301499": { "source": "번역", "en": "Cho Yong-pil & The Great Birth National Tour Concert [Seoul]", "ja": "チョー・ヨンピル＆偉大なる誕生 全国ツアーコンサート［ソウル］", "zh": "赵容弼 & 伟大的诞生 全国巡回演唱会［首尔］" },
+    "PF297746": { "source": "번역", "en": "Lee Seung-chul 40th Anniversary Concert, THE VOICE: LEE SEUNG CHU [Seoul]", "ja": "イ・スンチョル 40周年コンサート、THE VOICE: LEE SEUNG CHU［ソウル］", "zh": "李承哲 40周年演唱会，THE VOICE: LEE SEUNG CHU［首尔］" },
+    "PF302170": { "source": "번역", "en": "RAIN Concert: THE SMOKE", "ja": "RAIN（ピ）コンサート：THE SMOKE", "zh": "RAIN 演唱会：THE SMOKE" },
+    "PF304126": { "source": "번역", "en": "Park Ji-hyun Fan Concert, Membership Season 2: Park Ji-hyun Awards [Seoul]", "ja": "パク・ジヒョン ファンコンサート、メンバーシップ シーズン2：パク・ジヒョン アワード［ソウル］", "zh": "Park Ji-hyun 粉丝演唱会，Membership 第2季：Park Ji-hyun Awards［首尔］" },
+    "PF302745": { "source": "원제", "en": "DAVICHI CONCERT: IN OUR SCENES", "ja": "DAVICHI CONCERT: IN OUR SCENES", "zh": "DAVICHI CONCERT: IN OUR SCENES" },
+    "PF307107": { "source": "원제", "en": "DAY6 Special Concert: The Present", "ja": "DAY6 Special Concert: The Present", "zh": "DAY6 Special Concert: The Present" },
+    "PF304645": { "source": "번역", "en": "Jaurim Concert: MIDNIGHT EXPRESS [Seoul]", "ja": "ジャウリム 単独コンサート：MIDNIGHT EXPRESS［ソウル］", "zh": "紫雨林 单独演唱会：MIDNIGHT EXPRESS［首尔］" },
+    "PF302732": { "source": "번역", "en": "J.Y. Park Concert: WET", "ja": "J.Y. Park（パク・ジニョン）コンサート：WET", "zh": "朴振英 演唱会：WET" },
+    "PF307045": { "source": "원제", "en": "CRUSH CONCERT: CRUSH H♥UR", "ja": "CRUSH CONCERT: CRUSH H♥UR", "zh": "CRUSH CONCERT: CRUSH H♥UR" },
+    "PF305815": { "source": "번역", "en": "Sung Si-kyung Year-End Concert", "ja": "ソン・シギョン 年末コンサート", "zh": "成始璄 年末演唱会" }
+  }
+}
