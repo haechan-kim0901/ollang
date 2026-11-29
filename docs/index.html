@@ -1142,7 +1142,6 @@ function wxCard(compact){
       <div class="wxh">${hs.map(h => `<div class="${h.pty ? "rain" : ""}">${h.time.slice(0,2)}${hSuf(true)}<span aria-hidden="true">${wxIcon(h.sky, h.pty)}</span><b>${Math.round(h.temp)}°</b>${h.rain_mm ? `${h.rain_mm < 1 ? "~1" : h.rain_mm}mm` : "&nbsp;"}</div>`).join("")}</div></div>` : ""}
     <div><div class="sub" style="margin:2px 0 4px;font-size:12.5px">${t().wxHintH}</div><ul>${hints.map(x => `<li>${x}</li>`).join("")}</ul></div>
     <p class="sub" style="margin:0;font-size:12px">${t().wxSub}</p>
-    <div class="src" style="margin-top:0">${WEATHER.sample ? t().srcWxSample : t().srcWx}</div>
   </div>`;
 }
 function go(v){ if (location.hash.slice(1) === v) render(); else location.hash = v; }
@@ -1296,7 +1295,6 @@ function faqHTML(){
   return `<details class="faqbox"${state.faqOpen ? " open" : ""}><summary><span>${t().faqH}<small>${t().faqSub}</small></span><em>${FAQ.length}</em></summary>
     <div class="faq">${list.map(f => `<details><summary><span><b class="qmark">Q.</b> ${esc(pickL(f.q))}</span></summary><div class="ans"><p>${esc(pickL(f.a))}</p>${f.check ? `<div class="old">${t().faqOld(esc(f.date))}</div>` : ""}</div></details>`).join("")}</div>
     ${more}
-    <p class="faqnote">${t().faqNote}</p>
   </details>`;
 }
 function viewChats(){
@@ -1580,7 +1578,7 @@ function viewLocker(){
   <h3 style="margin:4px 0 0">${t().lkAll}</h3>
   ${lockersSorted().map(card).join("")}
   <div class="tip">${t().lkTip}</div>
-  <div class="src" style="margin-top:0">${LOCKERS_SAMPLE ? t().srcLocker : t().srcLockerLive}</div>`;
+  `;   // 출처 문구는 화면에서 뺌
 }
 
 /* ===== 화면 4: 현장 지도 (Leaflet + OpenStreetMap, 키 없이 무료) =====
@@ -1777,7 +1775,7 @@ function viewMap(){
   <div class="card info" id="mapinfo" lang="${mapLang()}">${mapInfoHTML()}</div>
   <div id="mappoi" lang="${mapLang()}">${mapPOIHTML()}</div>
   <p class="sub">${mapT().mapNote}</p>
-  <div class="src" style="margin-top:0">${mapT().srcMap}</div>`;
+  `;   // 출처 문구는 화면에서 뺌
 }
 
 /* ===== 렌더 ===== */
