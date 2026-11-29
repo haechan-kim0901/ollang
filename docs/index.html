@@ -122,7 +122,9 @@ h3{font-family:var(--display);font-size:15px;margin:0 0 8px}
 .write{display:flex;flex-direction:column;gap:10px}
 .write .lab{font-size:12.5px;color:var(--muted);font-weight:500}
 .write textarea{width:100%;box-sizing:border-box;min-height:72px;resize:vertical;font:500 16px/1.45 var(--body);color:var(--fg);background:var(--bg);border:1.5px solid var(--line);border-radius:12px;padding:9px 12px}
-.write textarea:focus{outline:none;border-color:var(--brand)}
+.write textarea:focus,.write .nick:focus{outline:none;border-color:var(--brand)}
+.write .nick{width:100%;box-sizing:border-box;font:500 16px/1.3 var(--body);color:var(--fg);background:var(--bg);border:1.5px solid var(--line);border-radius:12px;padding:9px 12px;margin-top:-4px}
+.post .meta .metag{font:600 10.5px/1.4 var(--body);color:var(--brand);background:color-mix(in srgb,var(--brand) 12%,transparent);border-radius:999px;padding:1px 6px;margin-left:2px}
 .write .row{display:flex;justify-content:space-between;align-items:center;gap:10px}
 .write .row small{font-size:12px;color:var(--muted)}
 .write button[type=submit]{flex:none;border:0;border-radius:999px;background:var(--brand);color:var(--brand-ink);font:700 14px var(--body);padding:9px 18px;cursor:pointer}
@@ -447,6 +449,10 @@ const BOARD_SEED = [   // [시각, 말머리, 닉네임, 글]  {v} = 공연장 �
   ["15:50","lost","Yuna","Found a black card wallet near the gate. Handed it to the info desk."],
   ["15:57","goods","별빛토끼","굿즈 줄 많이 줄었어요. 지금 오면 20분이면 될 것 같아요"]
 ];
+// 닉네임: 직접 쓴 이름은 이 기기에 기억(다음 글에 미리 채움). 비워 두면 기기마다 정해지는 자동 번호(관객1234 등)
+const NICK_MAX = 12;
+const autoNickNo = () => { let n = store.get("board:autonick", ""); if (!/^\d{4}$/.test(n)){ n = String(1000 + Math.floor(Math.random() * 9000)); store.set("board:autonick", n); } return n; };
+const nickOf = (m) => m.nick === "me" ? t().chatMe : m.autoNo ? t().autoNick(m.autoNo) : esc(m.nick);   // "me" = 닉네임 기능 전 옛 글
 const boardKey = (id) => "board:" + id, repKey = (id) => "boardrep:" + id;
 const readJSON = (k, d) => { try { return JSON.parse(store.get(k, "") || "null") ?? d; } catch(e){ return d; } };
 // 공연 다음 날 0시에 글이 지워짐. 지금 날짜(NOW.date, 한국 시간) 기준으로 판단
@@ -595,7 +601,7 @@ const T = {
     chatT:"현장 제보", chatsH:"공연별 현장 제보", chatsSub:"제보 게시판을 볼 공연을 고르세요.", chatOpen:"게시판 보기", chatPeople:(n)=>`글 ${n}개`, chatMe:"나",
     cats:{all:"전체", line:"입장", goods:"굿즈", lost:"분실물", transit:"교통", etc:"기타"},
     chatRoomSub:"같은 공연을 보는 관객끼리 입장, 굿즈, 분실물, 교통 등 현장 상황을 알려 줘요.", chatChange:"공연 바꾸기",
-    wrH:"제보 쓰기", wrCat:"말머리 고르기", chatPh:"지금 현장 상황을 알려 주세요", chatSend:"올리기", wrHint:(n)=>`${n}/200`,
+    wrH:"제보 쓰기", wrCat:"말머리 고르기", wrNick:"닉네임 (비워 두면 자동)", autoNick:(n)=>`관객${n}`, chatPh:"지금 현장 상황을 알려 주세요", chatSend:"올리기", wrHint:(n)=>`${n}/200`,
     chatReport:"신고", chatReported:"신고한 글이라 가렸어요.", chatUndo:"되돌리기", chatDel:"삭제", justNow:"방금", minAgo:(n)=>`${n}분 전`,
     expire:(m,d)=>`이 게시판 글은 공연 다음 날인 ${m}월 ${d}일 0시에 모두 지워져요.`, closed:"공연이 끝나 이 게시판의 글이 모두 지워졌어요.",
     chatDemo:"데모: 위 글은 샘플이고, 내가 쓴 글은 이 기기에만 저장됩니다.", chatEmpty:"아직 글이 없어요. 공연 당일에 관객 제보가 올라와요.", catEmpty:"이 말머리의 글이 아직 없어요.",
@@ -674,7 +680,7 @@ const T = {
     chatT:"On-site reports", chatsH:"On-site reports by show", chatsSub:"Pick a show to see its report board.", chatOpen:"Open board", chatPeople:(n)=>`${n} post${n===1?"":"s"}`, chatMe:"Me",
     cats:{all:"All", line:"Entry", goods:"Merch", lost:"Lost & found", transit:"Getting here", etc:"Other"},
     chatRoomSub:"Fans at the same show post updates on entry, merch, lost items, transport and more.", chatChange:"Change show",
-    wrH:"Post a report", wrCat:"Pick a topic", chatPh:"What is happening on site right now?", chatSend:"Post", wrHint:(n)=>`${n}/200`,
+    wrH:"Post a report", wrCat:"Pick a topic", wrNick:"Nickname (leave blank for auto)", autoNick:(n)=>`Fan${n}`, chatPh:"What is happening on site right now?", chatSend:"Post", wrHint:(n)=>`${n}/200`,
     chatReport:"Report", chatReported:"Hidden because you reported it.", chatUndo:"Undo", chatDel:"Delete", justNow:"Just now", minAgo:(n)=>`${n} min ago`,
     expire:(m,d)=>`All posts on this board are deleted at midnight on ${m}/${d}, the day after the show.`, closed:"The show is over, so all posts on this board have been deleted.",
     chatDemo:"Demo: the posts above are samples. Your posts are saved on this device only.", chatEmpty:"No posts yet. Fans post updates on the show day.", catEmpty:"No posts with this topic yet.",
@@ -753,7 +759,7 @@ const T = {
     chatT:"現地レポート", chatsH:"公演別 現地レポート", chatsSub:"公演を選ぶとその掲示板が開きます。", chatOpen:"掲示板を開く", chatPeople:(n)=>`投稿 ${n}件`, chatMe:"自分",
     cats:{all:"すべて", line:"入場", goods:"グッズ", lost:"落とし物", transit:"交通", etc:"その他"},
     chatRoomSub:"同じ公演のファンが入場・グッズ・落とし物・交通などの情報を共有します。", chatChange:"公演を変更",
-    wrH:"レポートを書く", wrCat:"トピックを選択", chatPh:"今、現地はどんな様子ですか？", chatSend:"投稿", wrHint:(n)=>`${n}/200`,
+    wrH:"レポートを書く", wrCat:"トピックを選択", wrNick:"ニックネーム（空欄なら自動）", autoNick:(n)=>`観客${n}`, chatPh:"今、現地はどんな様子ですか？", chatSend:"投稿", wrHint:(n)=>`${n}/200`,
     chatReport:"通報", chatReported:"通報したため非表示にしました。", chatUndo:"元に戻す", chatDel:"削除", justNow:"たった今", minAgo:(n)=>`${n}分前`,
     expire:(m,d)=>`この掲示板の投稿は、公演翌日の${m}月${d}日 0時にすべて削除されます。`, closed:"公演が終了したため、この掲示板の投稿はすべて削除されました。",
     chatDemo:"デモ：上の投稿はサンプルです。あなたの投稿はこの端末にのみ保存されます。", chatEmpty:"まだ投稿はありません。公演当日にファンが情報を共有します。", catEmpty:"このトピックの投稿はまだありません。",
@@ -832,7 +838,7 @@ const T = {
     chatT:"现场动态", chatsH:"各演出现场动态", chatsSub:"选择演出即可打开对应的留言板。", chatOpen:"打开留言板", chatPeople:(n)=>`${n} 条`, chatMe:"我",
     cats:{all:"全部", line:"入场", goods:"周边", lost:"失物", transit:"交通", etc:"其他"},
     chatRoomSub:"同场演出的粉丝在这里分享入场、周边、失物、交通等信息。", chatChange:"更换演出",
-    wrH:"发布动态", wrCat:"选择话题", chatPh:"现场现在情况怎么样？", chatSend:"发布", wrHint:(n)=>`${n}/200`,
+    wrH:"发布动态", wrCat:"选择话题", wrNick:"昵称（留空则自动生成）", autoNick:(n)=>`观众${n}`, chatPh:"现场现在情况怎么样？", chatSend:"发布", wrHint:(n)=>`${n}/200`,
     chatReport:"举报", chatReported:"已举报，内容已隐藏。", chatUndo:"撤销", chatDel:"删除", justNow:"刚刚", minAgo:(n)=>`${n}分钟前`,
     expire:(m,d)=>`本留言板的内容将在演出次日 ${m}月${d}日 0点全部删除。`, closed:"演出已结束，本留言板的内容已全部删除。",
     chatDemo:"演示：上面的内容为示例。你发布的内容只保存在这台设备上。", chatEmpty:"还没有动态。演出当天粉丝们会分享信息。", catEmpty:"这个话题还没有动态。",
@@ -1148,7 +1154,7 @@ function chatListHTML(){
   if (!list.length) return `<div class="bempty">${f === "all" ? t().chatEmpty : t().catEmpty}</div>`;
   return list.map(m => {
     if (m.reported) return `<div class="post hidden"><span>${t().chatReported}</span><button class="act" data-unrep="${m.id}">${t().chatUndo}</button></div>`;
-    const who = m.mine ? t().chatMe : esc(m.nick);
+    const who = m.mine && m.nick !== "me" ? `${nickOf(m)} <span class="metag">${t().chatMe}</span>` : nickOf(m);
     const act = m.mine ? `<button class="act" data-del="${m.id}">${t().chatDel}</button>` : `<button class="act" data-rep="${m.id}">${t().chatReport}</button>`;
     return `<article class="post${m.mine ? " me" : ""}"><div class="meta">${catTag(m.cat)}<b>${who}</b><span>${postTime(m)}</span>${act}</div><p>${esc(m.text)}</p></article>`;
   }).join("");
@@ -1204,6 +1210,8 @@ function viewChat(){
     <h3 style="margin:0">${t().wrH}</h3>
     <div class="lab">${t().wrCat}</div>
     <div class="chips">${BOARD_CATS.map(c => `<button type="button" class="chip" data-wcat="${c}" aria-pressed="${c === wc}">${t().cats[c]}</button>`).join("")}</div>
+    <label class="lab" for="nick-in">${t().wrNick}</label>
+    <input id="nick-in" class="nick" type="text" maxlength="${NICK_MAX}" value="${esc(store.get("board:nick", ""))}" placeholder="${t().autoNick(autoNickNo())}" autocomplete="nickname">
     <textarea id="chat-in" maxlength="200" placeholder="${t().chatPh}" aria-label="${t().chatPh}"></textarea>
     <div class="row"><small id="wr-n">${t().wrHint(0)}</small><button type="submit" id="chat-send" disabled>${t().chatSend}</button></div>
   </form>`}
@@ -1227,7 +1235,9 @@ function sendChat(){
   const inp = document.getElementById("chat-in"), text = inp.value.trim(), cat = state.writeCat;
   if (!text || !cat) return;
   const s = show(), mine = readJSON(boardKey(s.id), []);
-  mine.push({ id:"me" + Date.now(), ts:Date.now(), time:nowHM(), cat, nick:"me", text, mine:true });
+  const nickIn = document.getElementById("nick-in"), nick = (nickIn ? nickIn.value : "").replace(/\s+/g, " ").trim().slice(0, NICK_MAX);
+  store.set("board:nick", nick);   // 비워 두면 다음에도 자동
+  mine.push({ id:"me" + Date.now(), ts:Date.now(), time:nowHM(), cat, ...(nick ? { nick } : { nick:"", autoNo:autoNickNo() }), text, mine:true });
   store.set(boardKey(s.id), JSON.stringify(mine.slice(-50)));
   inp.value = ""; state.writeCat = null;
   if (state.boardCat && state.boardCat !== "all" && state.boardCat !== cat) state.boardCat = "all";
