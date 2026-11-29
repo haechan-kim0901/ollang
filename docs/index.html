@@ -138,6 +138,29 @@ h3{font-family:var(--display);font-size:15px;margin:0 0 8px}
 .post.hidden{background:none;border-style:dashed;flex-direction:row;justify-content:space-between;align-items:center;font-size:13px;color:var(--muted)}
 .bempty{text-align:center;color:var(--muted);font-size:14px;padding:18px 8px;border:1px dashed var(--line);border-radius:14px}
 .expire{font-size:12.5px;color:var(--muted);display:flex;gap:6px;align-items:center}
+/* 커뮤니티 탭: 자주 묻는 질문 (접었다 펴는 칸) */
+.faqbox{background:var(--card);border:1px solid var(--line);border-radius:14px}
+.faqbox>summary{list-style:none;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 14px;cursor:pointer;font:700 15px/1.35 var(--body)}
+.faqbox>summary::-webkit-details-marker{display:none}
+.faqbox>summary small{display:block;font:500 12px/1.4 var(--body);color:var(--muted);margin-top:2px}
+.faqbox>summary em{flex:none;font-style:normal;font:700 12px var(--body);color:var(--brand);background:color-mix(in srgb,var(--brand) 12%,transparent);border-radius:999px;padding:2px 9px}
+.faqbox>summary::after{content:"";flex:none;width:7px;height:7px;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:translateY(-2px) rotate(45deg);transition:transform .15s}
+.faqbox[open]>summary::after{transform:translateY(2px) rotate(-135deg)}
+.faqbox[open]>summary{border-bottom:1px solid var(--line)}
+.faqbox .faq{border:0;border-radius:0}
+.faqbox .faqnote{margin:0;padding:10px 14px 12px;border-top:1px solid var(--line)}
+.faq{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.faq details{border-top:1px solid var(--line)}
+.faq details:first-child{border-top:0}
+.faq details>summary{list-style:none;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:13px 14px;font:600 14.5px/1.4 var(--body);cursor:pointer}
+.faq details>summary::-webkit-details-marker{display:none}
+.faq details>summary::after{content:"";flex:none;width:7px;height:7px;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:translateY(-2px) rotate(45deg);transition:transform .15s}
+.faq details[open]>summary::after{transform:translateY(2px) rotate(-135deg)}
+.faq details>summary:hover,.faq details>summary:focus-visible{background:color-mix(in srgb,var(--brand) 6%,transparent)}
+.faq .ans{padding:0 14px 13px;font-size:13.5px;line-height:1.55;color:var(--muted)}
+.faq .ans p{margin:0}
+.faq .ans button{margin-top:8px;background:none;border:0;padding:0;font:600 13px var(--body);color:var(--brand);cursor:pointer}
+.faqnote{font-size:12px;color:var(--muted);margin:6px 2px 0}
 /* 제보 탭: 공연 제목 목록 */
 .clist{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
 .clist button{display:flex;justify-content:space-between;align-items:center;gap:10px;width:100%;text-align:left;background:none;border:0;border-top:1px solid var(--line);padding:14px;font:500 15px var(--body);color:var(--fg);cursor:pointer}
@@ -539,6 +562,8 @@ const T = {
     crowdMsg:{"여유":"사람이 많지 않아 편하게 이동할 수 있어요.","보통":"사람이 조금 있지만 이동에 큰 불편은 없어요.","약간 붐빔":"사람이 몰리기 시작했어요. 역 출구와 입장 줄이 붐빌 수 있어요.","붐빔":"매우 붐벼요. 몽촌토성역 등 다른 길로 오고, 일행과 만날 곳을 미리 정하세요."},
     crowdPp:(a,b)=>`추정 ${fmtMan(a)}~${fmtMan(b)}명`, crowdNext:"앞으로 예상", crowdAt:(m,d,hm)=>`${m}월 ${d}일 ${hm} 기준`, crowdStale:"1시간 넘게 갱신되지 않아 실제와 다를 수 있어요",
     srcCrowd:"서울시 실시간 인구데이터 (올림픽공원)", srcCrowdSample:"샘플 값 (서울시 인증키 등록 전)",
+    commT:"커뮤니티", faqH:"자주 묻는 질문", faqSub:"공연 날 관객이 많이 묻는 내용을 모았어요. 질문을 누르면 답이 펼쳐져요.", faqNote:"일반 안내예요. 공연마다 규칙이 다를 수 있으니 예매처와 주최 측 공지를 꼭 확인하세요.",
+    faq:[["차를 가져가도 되나요?", "올림픽공원에 주차장이 있지만 공연 날에는 일찍 차고 주변 도로도 많이 막혀요. 가능하면 대중교통을 이용하세요. 차를 가져온다면 주차 탭에서 혼잡 예상을 먼저 보세요.", "parking", "주차 탭 보기"], ["대중교통으로는 어떻게 가나요?", "올림픽공원역(5호선, 9호선), 몽촌토성역(8호선), 한성백제역(9호선)이 가까워요. 공연장마다 가까운 역과 출구가 달라서 지도 탭에서 위치를 확인하면 좋아요. 끝난 직후에는 올림픽공원역이 가장 붐벼요.", "map", "지도 탭 보기"], ["짐을 맡길 곳이 있나요?", "공연장 주변 공영 물품보관함을 쓸 수 있어요. 공연 날에는 빨리 차니 일찍 도착해 맡기는 게 좋아요. 대시보드의 물품보관함 카드에서 남은 칸 수를 볼 수 있어요.", "dash", "대시보드 보기"], ["화장실은 어디 있나요?", "공원 곳곳에 공중화장실이 있어요. 지도 탭에서 화장실 버튼을 켜면 위치가 보여요. 입장 직전과 공연이 끝난 직후에 가장 붐비니 조금 여유 있게 다녀오세요.", "map", "지도 탭 보기"], ["입장 시간과 재입장은 어떻게 되나요?", "입장 시작 시각, 재입장 가능 여부, 반입 금지 물품은 공연마다 달라요. 예매처와 주최 측 공지를 꼭 확인하고, 티켓과 신분증은 잘 챙겨 두세요.", "", ""], ["밖에서 오래 기다려야 하면 날씨는 어떻게 대비하나요?", "야외에서 줄을 오래 설 수 있어요. 더운 날에는 물과 모자를, 추운 날에는 따뜻한 옷과 핫팩을 챙기세요. 대시보드의 날씨, 대기 안전 카드에서 체감온도와 준비물을 볼 수 있어요.", "dash", "대시보드 보기"], ["물건을 잃어버렸어요.", "공연장 안에서 잃어버렸다면 주최 측이나 공연장 안내 데스크에, 공원 안에서 잃어버렸다면 공원 안내 시설에 문의해 보세요. 이 게시판에 분실물 말머리로 글을 올려 다른 관객에게 물어볼 수도 있어요.", "", ""]],
     chatT:"현장 제보", chatsH:"공연별 현장 제보", chatsSub:"제보 게시판을 볼 공연을 고르세요.", chatOpen:"게시판 보기", chatPeople:(n)=>`글 ${n}개`, chatMe:"나",
     cats:{all:"전체", line:"입장", goods:"굿즈", lost:"분실물", transit:"교통", etc:"기타"},
     chatRoomSub:"같은 공연을 보는 관객끼리 입장, 굿즈, 분실물, 교통 등 현장 상황을 알려 줘요.", chatChange:"공연 바꾸기",
@@ -549,7 +574,7 @@ const T = {
     searchPh:"공연명, 공연장, 날짜로 검색", searchLab:"공연 검색", allVenues:"전체", clear:"지우기",
     resN:(n)=>`공연 ${n}개`, noRes:(q)=>`"${q}"에 맞는 공연이 없어요.`, noResTip:"철자를 확인하거나 공연장 필터를 '전체'로 바꿔 보세요.", resetAll:"검색 초기화", pastShow:(n)=>`지난 공연 ${n}개도 보기`, pastHide:"지난 공연 숨기기", noUpcoming:"다가오는 공연이 아직 없어요.", noUpcomingTip:"새 공연 정보가 올라오면 여기에 보여요. 지난 공연은 아래 버튼으로 볼 수 있어요.",
     today:"오늘", wd:["일","월","화","수","목","금","토"], dayFmt:(y,m,d,w)=>`${m}월 ${d}일 (${w})`,
-    tabs:["공연","대시보드","제보","주차","지도"], wxSafeT:"날씨, 대기 안전",
+    tabs:["공연","대시보드","커뮤니티","주차","지도"], wxSafeT:"날씨, 대기 안전",
     noticeH:"변경 공지", timeline:["도착 권장","공연 시작","퇴장"], endEst:"퇴장 (예상)", tlNote:(est)=>est?"퇴장 시각은 시작 후 2시간 30분으로 잡은 예상이에요. 공연 상황에 따라 바뀔 수 있어요.":"시각은 공연 상황에 따라 바뀔 수 있어요.",
     toDoors:"입장 시작까지", toShow:"공연 시작까지", min:"분", hr:"시간", day:"일", inShow:"공연 중", afterShow:"공연 종료",
     noPickH:"먼저 공연을 골라 주세요", noPickSub:"공연을 고르면 입장 시간, 날씨, 보관함, 현장 제보를 그 공연에 맞춰 보여 드려요.", pickBtn:"공연 고르기", todayRec:"오늘 공연 바로 보기", nextRec:"다가오는 공연", seeDash:"대시보드 보기",
@@ -618,6 +643,8 @@ const T = {
     crowdMsg:{"여유":"Not many people around. Easy to move.","보통":"Some people around, but moving is easy.","약간 붐빔":"Crowds are building. Station exits and entry lines may be busy.","붐빔":"Very crowded. Try another route such as Mongchontoseong Stn and set a meeting spot with your group."},
     crowdPp:(a,b)=>`Est. ${a.toLocaleString("en-US")} to ${b.toLocaleString("en-US")} people`, crowdNext:"Coming hours", crowdAt:(m,d,hm)=>`As of ${m}/${d} ${hm}`, crowdStale:"Not updated for over an hour, may be out of date",
     srcCrowd:"Seoul real-time population data (Olympic Park)", srcCrowdSample:"Sample values (before Seoul API key is added)",
+    commT:"Community", faqH:"FAQ", faqSub:"Common questions on show days. Tap a question to see the answer.", faqNote:"General guidance only. Rules differ by show, so always check the ticketing site and organizer notices.",
+    faq:[["Can I come by car?", "Olympic Park has parking lots, but on show days they fill up early and nearby roads get busy. Public transit is the easier choice. If you drive, check the expected crowding in the Parking tab first.", "parking", "Open Parking"], ["How do I get there by public transit?", "The nearest stations are Olympic Park (Lines 5 and 9), Mongchontoseong (Line 8) and Hanseong Baekje (Line 9). The best station and exit depend on the venue, so check the Map tab. Olympic Park Station is the most crowded right after a show.", "map", "Open Map"], ["Is there somewhere to store my bags?", "There are public lockers near the venues. They fill up fast on show days, so arrive early. The Lockers card in the Today tab shows how many spaces are free.", "dash", "Open Today"], ["Where are the restrooms?", "There are public restrooms around the park. Turn on the restroom button in the Map tab to see them. They are busiest just before entry and right after the show, so go a little early.", "map", "Open Map"], ["When can I enter, and can I re-enter?", "Entry times, re-entry rules and banned items differ by show. Check the ticketing site and organizer notices, and keep your ticket and ID with you.", "", ""], ["How should I prepare for the weather while waiting outside?", "You may wait in an outdoor line for a long time. Bring water and a hat on hot days, and warm clothes and hand warmers on cold days. The Weather and wait safety card in the Today tab shows the feels-like temperature and what to bring.", "dash", "Open Today"], ["I lost something.", "If you lost it inside the venue, ask the organizer or the venue info desk. If you lost it in the park, ask the park information center. You can also post here with the Lost items topic to ask other fans.", "", ""]],
     chatT:"On-site reports", chatsH:"On-site reports by show", chatsSub:"Pick a show to see its report board.", chatOpen:"Open board", chatPeople:(n)=>`${n} post${n===1?"":"s"}`, chatMe:"Me",
     cats:{all:"All", line:"Entry", goods:"Merch", lost:"Lost & found", transit:"Getting here", etc:"Other"},
     chatRoomSub:"Fans at the same show post updates on entry, merch, lost items, transport and more.", chatChange:"Change show",
@@ -628,7 +655,7 @@ const T = {
     searchPh:"Search by show, venue or date", searchLab:"Search shows", allVenues:"All", clear:"Clear",
     resN:(n)=>`${n} show${n===1?"":"s"}`, noRes:(q)=>`No shows match "${q}".`, noResTip:"Check the spelling or set the venue filter to All.", resetAll:"Reset search", pastShow:(n)=>`Show ${n} past show${n===1?"":"s"}`, pastHide:"Hide past shows", noUpcoming:"No upcoming shows yet.", noUpcomingTip:"New shows will appear here once they are announced. Use the button below to see past shows.",
     today:"Today", wd:["Sun","Mon","Tue","Wed","Thu","Fri","Sat"], dayFmt:(y,m,d,w)=>`${w}, ${["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"][m-1]} ${d}`,
-    tabs:["Shows","Today","Reports","Parking","Map"], wxSafeT:"Weather and wait safety",
+    tabs:["Shows","Today","Community","Parking","Map"], wxSafeT:"Weather and wait safety",
     noticeH:"Change notice", timeline:["Arrive by","Show starts","Ends"], endEst:"Ends (est.)", tlNote:(est)=>est?"End time is an estimate (2 h 30 min after the start) and may change on the day.":"Times may change on the day.",
     toDoors:"Doors open in", toShow:"Show starts in", min:"min", hr:"h", day:"d", inShow:"Show in progress", afterShow:"Show ended",
     noPickH:"Pick a show first", noPickSub:"Once you pick a show, you will see entry times, weather, lockers and on-site reports for that show.", pickBtn:"Pick a show", todayRec:"Today's shows", nextRec:"Coming up", seeDash:"Open dashboard",
@@ -697,6 +724,8 @@ const T = {
     crowdMsg:{"여유":"人が少なく、移動しやすいです。","보통":"人はいますが、移動に支障はありません。","약간 붐빔":"混み始めています。駅の出口や入場列が混雑する可能性があります。","붐빔":"とても混雑しています。夢村土城駅など別ルートを使い、同行者と待ち合わせ場所を決めておきましょう。"},
     crowdPp:(a,b)=>`推定 ${a.toLocaleString("ja-JP")}〜${b.toLocaleString("ja-JP")}人`, crowdNext:"今後の予想", crowdAt:(m,d,hm)=>`${m}月${d}日 ${hm} 時点`, crowdStale:"1時間以上更新されておらず、実際と異なる場合があります",
     srcCrowd:"ソウル市リアルタイム都市データ（オリンピック公園）", srcCrowdSample:"サンプル値（ソウル市APIキー登録前）",
+    commT:"コミュニティ", faqH:"よくある質問", faqSub:"公演日によく聞かれる質問をまとめました。質問を押すと答えが開きます。", faqNote:"一般的な案内です。公演ごとにルールが異なるため、チケットサイトと主催者のお知らせを必ず確認してください。",
+    faq:[["車で行ってもいいですか？", "オリンピック公園には駐車場がありますが、公演日は早く満車になり、周辺道路も混みます。できるだけ公共交通機関をご利用ください。車で来る場合は、先に駐車場タブで混雑予想を確認しましょう。", "parking", "駐車場タブを見る"], ["公共交通機関ではどう行けばいいですか？", "オリンピック公園駅（5号線、9号線）、夢村土城駅（8号線）、漢城百済駅（9号線）が近くです。会場によって近い駅と出口が違うので、地図タブで確認すると便利です。終演直後はオリンピック公園駅が最も混みます。", "map", "地図タブを見る"], ["荷物を預ける場所はありますか？", "会場周辺に公共ロッカーがあります。公演日はすぐ埋まるので早めに到着して預けるのがおすすめです。今日タブのロッカーカードで空き数を確認できます。", "dash", "今日タブを見る"], ["トイレはどこですか？", "公園内の各所に公衆トイレがあります。地図タブでトイレのボタンをオンにすると場所が表示されます。入場直前と終演直後が最も混むので、少し早めに行きましょう。", "map", "地図タブを見る"], ["入場時間と再入場はどうなっていますか？", "入場開始時刻、再入場の可否、持ち込み禁止品は公演ごとに異なります。チケットサイトと主催者のお知らせを確認し、チケットと身分証を忘れずに。", "", ""], ["外で長く待つときの天気対策は？", "屋外で長時間並ぶことがあります。暑い日は水と帽子、寒い日は暖かい服とカイロを用意しましょう。今日タブの「天気と待機の安全」カードで体感温度と持ち物を確認できます。", "dash", "今日タブを見る"], ["落とし物をしました。", "会場内なら主催者または会場の案内デスクへ、公園内なら公園の案内施設にお問い合わせください。この掲示板に「落とし物」で投稿して、ほかの観客に聞くこともできます。", "", ""]],
     chatT:"現地レポート", chatsH:"公演別 現地レポート", chatsSub:"公演を選ぶとその掲示板が開きます。", chatOpen:"掲示板を開く", chatPeople:(n)=>`投稿 ${n}件`, chatMe:"自分",
     cats:{all:"すべて", line:"入場", goods:"グッズ", lost:"落とし物", transit:"交通", etc:"その他"},
     chatRoomSub:"同じ公演のファンが入場・グッズ・落とし物・交通などの情報を共有します。", chatChange:"公演を変更",
@@ -707,10 +736,10 @@ const T = {
     searchPh:"公演名・会場・日付で検索", searchLab:"公演を検索", allVenues:"すべて", clear:"クリア",
     resN:(n)=>`公演 ${n}件`, noRes:(q)=>`「${q}」に一致する公演はありません。`, noResTip:"綴りを確認するか、会場フィルターを「すべて」にしてください。", resetAll:"検索をリセット", pastShow:(n)=>`終了した公演${n}件も表示`, pastHide:"終了した公演を隠す", noUpcoming:"今後の公演はまだありません。", noUpcomingTip:"新しい公演情報が出るとここに表示されます。終了した公演は下のボタンで見られます。",
     today:"今日", wd:["日","月","火","水","木","金","土"], dayFmt:(y,m,d,w)=>`${m}月${d}日（${w}）`,
-    tabs:["公演","今日","レポート","駐車場","地図"], wxSafeT:"天気と待機の安全",
+    tabs:["公演","今日","コミュニティ","駐車場","地図"], wxSafeT:"天気と待機の安全",
     noticeH:"変更のお知らせ", timeline:["到着目安","開演","終演"], endEst:"終演（予想）", tlNote:(est)=>est?"終演時刻は開演の2時間30分後と仮定した予想で、当日変わる場合があります。":"時刻は当日変わる場合があります。",
     toDoors:"開場まで", toShow:"開演まで", min:"分", hr:"時間", day:"日", inShow:"公演中", afterShow:"終演",
-    noPickH:"まず公演を選んでください", noPickSub:"公演を選ぶと、その公演に合わせた入場時刻・天気・ロッカー・現地レポートを表示します。", pickBtn:"公演を選ぶ", todayRec:"今日の公演", nextRec:"今後の公演", seeDash:"ダッシュボードを見る",
+    noPickH:"まず公演を選んでください", noPickSub:"公演を選ぶと、その公演に合わせた入場時刻・天気・ロッカー・現地レポートを表示します。", pickBtn:"公演を選ぶ", todayRec:"今日の公演", nextRec:"今後の公演", seeDash:"今日タブを見る",
     mapSubNo:"見たい項目をボタンでオンにして、アイコンをタップしてください。", mapPick:"公演を選ぶと、あなたの会場を中心に表示します。", fromStn:(d,m)=>`オリンピック公園駅から約${d}、徒歩約${m}分`,
     nowLab:"今やること", seeMap:"地図で場所を見る ›",
     todoLater:(s,n)=>`公演は${dayLabel(s.date)}、${n === 1 ? "明日です" : `あと${n}日です`}。当日は${fmtMin(timeline(s).arrive)}までに着くように計画しましょう。`,
@@ -776,6 +805,8 @@ const T = {
     crowdMsg:{"여유":"人不多，走动方便。","보통":"有一些人，但走动不受影响。","약간 붐빔":"人渐渐多起来，地铁站出口和入场队伍可能拥挤。","붐빔":"非常拥挤。建议改走梦村土城站等其他路线，并和同伴约好集合地点。"},
     crowdPp:(a,b)=>`预计 ${a.toLocaleString("zh-CN")}～${b.toLocaleString("zh-CN")} 人`, crowdNext:"未来预计", crowdAt:(m,d,hm)=>`截至 ${m}月${d}日 ${hm}`, crowdStale:"已超过1小时未更新，可能与实际不符",
     srcCrowd:"首尔市实时城市数据（奥林匹克公园）", srcCrowdSample:"示例数据（尚未登记首尔市 API 密钥）",
+    commT:"社区", faqH:"常见问题", faqSub:"汇总了演出当天观众常问的问题。点击问题即可展开答案。", faqNote:"仅为一般说明。各演出规定可能不同，请务必确认购票平台和主办方公告。",
+    faq:[["可以开车去吗？", "奥林匹克公园有停车场，但演出当天很早就会停满，周边道路也很拥堵。建议尽量乘坐公共交通。如果开车，请先在停车页面查看拥堵预测。", "parking", "查看停车"], ["乘坐公共交通怎么去？", "附近有奥林匹克公园站（5号线、9号线）、梦村土城站（8号线）、汉城百济站（9号线）。不同场馆最近的车站和出口不同，可在地图页面确认。演出刚结束时奥林匹克公园站最拥挤。", "map", "查看地图"], ["有地方寄存行李吗？", "场馆周边有公共储物柜。演出当天很快就会满，建议早点到达寄存。可在“今天”页面的储物柜卡片查看剩余空位。", "dash", "查看今天"], ["洗手间在哪里？", "公园各处都有公共洗手间。在地图页面打开洗手间按钮即可看到位置。入场前和演出刚结束时最拥挤，建议提前去。", "map", "查看地图"], ["入场时间和再入场怎么安排？", "入场开始时间、能否再入场以及禁止携带的物品因演出而异。请确认购票平台和主办方公告，并带好门票和身份证件。", "", ""], ["在室外长时间等候，如何应对天气？", "可能需要在室外排很久的队。天热请带水和帽子，天冷请穿暖和的衣服并带暖宝宝。“今天”页面的天气与等候安全卡片会显示体感温度和建议携带的物品。", "dash", "查看今天"], ["我丢了东西。", "如果在场馆内遗失，请联系主办方或场馆服务台；如果在公园内遗失，请咨询公园服务设施。也可以在本留言板用“失物”话题发帖，询问其他观众。", "", ""]],
     chatT:"现场动态", chatsH:"各演出现场动态", chatsSub:"选择演出即可打开对应的留言板。", chatOpen:"打开留言板", chatPeople:(n)=>`${n} 条`, chatMe:"我",
     cats:{all:"全部", line:"入场", goods:"周边", lost:"失物", transit:"交通", etc:"其他"},
     chatRoomSub:"同场演出的粉丝在这里分享入场、周边、失物、交通等信息。", chatChange:"更换演出",
@@ -786,7 +817,7 @@ const T = {
     searchPh:"按演出名、场馆、日期搜索", searchLab:"搜索演出", allVenues:"全部", clear:"清除",
     resN:(n)=>`共 ${n} 场演出`, noRes:(q)=>`没有与“${q}”匹配的演出。`, noResTip:"请检查拼写，或把场馆筛选设为“全部”。", resetAll:"重置搜索", pastShow:(n)=>`同时显示${n}场已结束的演出`, pastHide:"隐藏已结束的演出", noUpcoming:"暂时没有即将上演的演出。", noUpcomingTip:"新的演出信息发布后会显示在这里。已结束的演出可通过下方按钮查看。",
     today:"今天", wd:["日","一","二","三","四","五","六"], dayFmt:(y,m,d,w)=>`${m}月${d}日（周${w}）`,
-    tabs:["演出","今天","动态","停车","地图"], wxSafeT:"天气与等候安全",
+    tabs:["演出","今天","社区","停车","地图"], wxSafeT:"天气与等候安全",
     noticeH:"变更通知", timeline:["建议到达","开演","结束"], endEst:"结束（预计）", tlNote:(est)=>est?"结束时间按开演后2小时30分钟估算，当天可能有变。":"时间当天可能有变。",
     toDoors:"距入场", toShow:"距开演", min:"分", hr:"小时", day:"天", inShow:"演出中", afterShow:"已结束",
     noPickH:"请先选择演出", noPickSub:"选好演出后，会按该演出显示入场时间、天气、储物柜和现场动态。", pickBtn:"选择演出", todayRec:"今天的演出", nextRec:"即将上演", seeDash:"查看仪表板",
@@ -857,7 +888,7 @@ const pick = { get(){ try{ return sessionStorage.getItem("show") }catch(e){ retu
 const state = { lang: store.get("lang","ko"), show: pick.get(), on:new Set(), place:null, q:"", venue:"all", past:false };
 const VIEWS = ["home","dash","chats","parking","map"];   // 아래 탭에 보이는 화면
 const SUBVIEWS = ["locker","safety","chat"];      // 탭 없이 들어가는 화면. 아래 탭은 부모 탭에 불이 들어옴
-const PARENT = { locker:"dash", safety:"dash", chat:"chats" };   // chat = 공연 하나의 제보 게시판, chats = 제보 탭(공연 제목 목록)
+const PARENT = { locker:"dash", safety:"dash", chat:"chats" };   // chat = 공연 하나의 제보 게시판, chats = 커뮤니티 탭(공연 제목 목록 + 자주 묻는 질문)
 const LANGS = ["ko","en","ja","zh"];
 const HTML_LANG = { ko:"ko", en:"en", ja:"ja", zh:"zh-CN" };   // 같은 한자도 일본어/중국어 글자 모양이 달라서 페이지 언어를 정확히 표시
 if (!LANGS.includes(state.lang)) state.lang = "ko";
@@ -1109,10 +1140,16 @@ function boardFilterHTML(){
     return `<button class="chip" data-bcat="${c}" aria-pressed="${c === f}">${t().cats[c]} ${n}</button>`;
   }).join("");
 }
+document.addEventListener("toggle", (e) => { if (e.target.classList && e.target.classList.contains("faqbox")) state.faqOpen = e.target.open; }, true);
 function viewChats(){
   // 아직 열려 있는 게시판(오늘, 다가오는 공연)을 위에, 닫힌 지난 공연은 아래에
   const list = [...SHOWS].sort((a,b) => (boardClosed(a) - boardClosed(b)) || (a.date + a.start).localeCompare(b.date + b.start));
+  // 자주 묻는 질문: 평소엔 한 줄로 접혀 있고, 누르면 질문 목록, 질문을 누르면 답이 펼쳐짐
   return `
+  <details class="faqbox"${state.faqOpen ? " open" : ""}><summary><span>${t().faqH}<small>${t().faqSub}</small></span><em>${t().faq.length}</em></summary>
+    <div class="faq">${t().faq.map(([q, a, to, lab]) => `<details><summary>${q}</summary><div class="ans"><p>${a}</p>${to ? `<button type="button" data-go="${to}">${lab} ›</button>` : ""}</div></details>`).join("")}</div>
+    <p class="faqnote">${t().faqNote}</p>
+  </details>
   <div><h2>${t().chatsH}</h2><p class="sub">${t().chatsSub}</p></div>
   <div class="clist">${list.map(s => `<button data-chat="${esc(s.id)}"><span>${esc(L(s.title))}</span><em aria-hidden="true">${boardClosed(s) ? "" : t().chatPeople(boardPosts(s).filter(m => !m.reported).length) + " "}›</em></button>`).join("")}</div>`;
 }
@@ -1557,7 +1594,7 @@ function render(){
   // 제보 게시판(chat)은 공연이 있어야 함. 안 골랐으면 공연 제목 목록(chats)으로
   if (v === "chat" && !hasShow()){ history.replaceState(null, "", "#chats"); v = "chats"; }
   document.documentElement.lang = HTML_LANG[state.lang] || "ko";
-  document.getElementById("title").textContent = v === "home" ? t().app : v === "locker" ? t().lockerT : v === "safety" ? t().wxSafeT : v === "chats" ? t().chatT : hasShow() ? L(show().title) : t().tabs[Math.max(0, VIEWS.indexOf(v))];
+  document.getElementById("title").textContent = v === "home" ? t().app : v === "locker" ? t().lockerT : v === "safety" ? t().wxSafeT : v === "chats" ? t().commT : hasShow() ? L(show().title) : t().tabs[Math.max(0, VIEWS.indexOf(v))];
   document.getElementById("back").hidden = v === "home";
   // 일본어, 중국어일 때만 "기계 번역 포함" 안내 띠를 보여 줌
   const mt = document.getElementById("mtnote"); mt.textContent = t().mtNote || ""; mt.hidden = !t().mtNote;
