@@ -591,7 +591,6 @@ const T = {
     peak:(h,v)=>`${h}시에 가장 많이 들어와요 (시간당 평균 ${v}대).`,
     liveH:"실시간 주차현황", updated:"업데이트", cars:"대", of:"/", st:{ok:"여유",warn:"혼잡",bad:"만차 임박"},
     tip:"동2문과 남2문은 16시 이후 빠르게 찹니다. 지하철 5, 9호선 올림픽공원역 3번 출구를 이용하면 공연장까지 도보 5~7분입니다.",
-    srcChart:(smp)=>`데이터: 한국체육산업개발 '차량입출차, 공연, 날씨정보 등 연계 데이터' 2025년 기준으로 계산${smp ? " (현재 화면은 샘플 값)" : ". 동2·남2·북2문 입차, 일부만 들어온 8·9월과 명절 연휴는 뺐습니다."}`,
     srcLive:"데이터: 한국체육산업개발 실시간 주차현황 API (현재 화면은 샘플 응답). 장기주차 차량 때문에 실제와 차이가 날 수 있습니다.",
     safeH:"날씨와 대기 안전", safeSub:"야외에서 기다리는 동안의 더위, 추위 위험을 알려 드립니다.",
     feels:"체감온도", nowAt:(hm)=>`${hm} 관측`, nowLab:"지금", hourly:"앞으로 6시간 등급",
@@ -668,7 +667,6 @@ const T = {
     peak:(h,v)=>`Most cars arrive at ${h}:00 (avg ${v} per hour).`,
     liveH:"Live parking status", updated:"Updated", cars:"", of:"/", st:{ok:"Spaces",warn:"Busy",bad:"Almost full"},
     tip:"East Gate 2 and South Gate 2 fill fast after 16:00. Take Subway Line 5 or 9 to Olympic Park Station, Exit 3: a 5 to 7 minute walk to the venues.",
-    srcChart:(smp)=>`Data: KSPO 'vehicle entry, show and weather linked dataset', computed for 2025${smp ? " (sample values shown)" : ". East 2, South 2 and North 2 gate entries; partial Aug/Sep data and holiday breaks excluded."}`,
     srcLive:"Data: KSPO real-time parking API (sample response shown). Long-stay vehicles can skew the counts.",
     safeH:"Weather and wait safety", safeSub:"Heat and cold risk while you wait outdoors.",
     feels:"Feels like", nowAt:(hm)=>`observed ${hm}`, nowLab:"Now", hourly:"Next 6 hours",
@@ -745,7 +743,6 @@ const T = {
     peak:(h,v)=>`${h}時の入庫が最も多いです（1時間あたり平均${v}台）。`,
     liveH:"リアルタイム駐車状況", updated:"更新", cars:"台", of:"/", st:{ok:"空きあり",warn:"混雑",bad:"満車間近"},
     tip:"東2門と南2門は16時以降すぐに埋まります。地下鉄5号線・9号線のオリンピック公園駅3番出口から会場まで徒歩5〜7分です。",
-    srcChart:(smp)=>`データ：韓国体育産業開発「車両入出庫・公演・天気情報 連携データ」2025年分から算出${smp ? "（現在の画面はサンプル値）" : "。東2・南2・北2門の入庫。一部のみ収録された8・9月と旧正月・秋夕の連休は除外。"}`,
     srcLive:"データ：韓国体育産業開発 リアルタイム駐車状況API（現在はサンプル応答）。長期駐車の車両により実際と差が出る場合があります。",
     safeH:"天気と待機の安全", safeSub:"屋外で待つ間の暑さ・寒さのリスクをお知らせします。",
     feels:"体感温度", nowAt:(hm)=>`${hm} 観測`, nowLab:"現在", hourly:"今後6時間",
@@ -822,7 +819,6 @@ const T = {
     peak:(h,v)=>`${h}点入场车辆最多（每小时平均${v}辆）。`,
     liveH:"实时停车状况", updated:"更新", cars:"辆", of:"/", st:{ok:"有空位",warn:"拥挤",bad:"即将满位"},
     tip:"东2门和南2门停车场16点后很快停满。乘坐地铁5号线或9号线到奥林匹克公园站3号出口，步行5～7分钟即可到达场馆。",
-    srcChart:(smp)=>`数据：韩国体育产业开发“车辆出入、演出、天气信息关联数据”，按2025年计算${smp ? "（当前为示例数据）" : "。东2、南2、北2门入场车辆，已排除只收录部分数据的8、9月及春节、中秋连休。"}`,
     srcLive:"数据：韩国体育产业开发 实时停车状况 API（当前为示例响应）。长期停放的车辆可能导致与实际不符。",
     safeH:"天气与等候安全", safeSub:"提示在户外等候时的高温和寒冷风险。",
     feels:"体感温度", nowAt:(hm)=>`${hm} 观测`, nowLab:"现在", hourly:"未来6小时",
@@ -1299,7 +1295,6 @@ function viewParking(){
     <p style="margin:0 0 8px;font-size:14px">${t().dayIs(dayLabel(NOW.date), kn)}</p>
     <div class="chartwrap">${chartSVG()}</div>
     <p style="margin:8px 0 0;font-size:14px">${t().peak(HOURS[peakI], main[peakI])}</p>
-    <div class="src">${t().srcChart(ENTRY_SAMPLE)}</div>
   </div>
   <div class="card">
     <h3 style="display:flex;justify-content:space-between;align-items:center;gap:8px">${t().liveH}<span class="sub" style="font-weight:400">${t().updated} ${fmtMin(NOW.min - NOW.min % 5)}</span></h3>
