@@ -1,188 +1,518 @@
 {
- "sample": true,
- "source_file": "01_shows_20261126_SAMPLE.csv",
- "updated": "2026-11-26 09:20",
- "count": 12,
+ "sample": false,
+ "source_file": "01_shows_20261127.csv",
+ "updated": "2026-11-29 15:27",
+ "count": 34,
  "shows": [
   {
-   "id": "s3",
-   "venue": "lawn",
-   "title": {
-    "ko": "여름밤 야외 페스티벌",
-    "en": "Summer Night Outdoor Festival"
-   },
-   "genre": {
-    "ko": "페스티벌",
-    "en": "Festival"
-   },
-   "date": "2025-08-09",
-   "start": "17:00",
-   "end": "22:00"
-  },
-  {
-   "id": "s1",
+   "id": "PF301234_20261120",
    "venue": "dome",
    "title": {
-    "ko": "아티스트 A 월드투어 서울",
-    "en": "Artist A World Tour Seoul"
+    "ko": "로이킴 LIVE TOUR, R: O: Y in SEOUL",
+    "en": "로이킴 LIVE TOUR, R: O: Y in SEOUL"
    },
    "genre": {
     "ko": "콘서트",
     "en": "Concert"
    },
-   "date": "2025-08-09",
-   "start": "18:00",
-   "end": "20:40"
+   "date": "2026-11-20",
+   "start": "20:00",
+   "end": ""
   },
   {
-   "id": "s2",
-   "venue": "hall",
+   "id": "PF301234_20261121",
+   "venue": "dome",
    "title": {
-    "ko": "밴드 B 단독 콘서트",
-    "en": "Band B Live Concert"
+    "ko": "로이킴 LIVE TOUR, R: O: Y in SEOUL",
+    "en": "로이킴 LIVE TOUR, R: O: Y in SEOUL"
    },
    "genre": {
     "ko": "콘서트",
     "en": "Concert"
    },
-   "date": "2025-08-09",
+   "date": "2026-11-21",
+   "start": "18:00",
+   "end": ""
+  },
+  {
+   "id": "PF301234_20261122",
+   "venue": "dome",
+   "title": {
+    "ko": "로이킴 LIVE TOUR, R: O: Y in SEOUL",
+    "en": "로이킴 LIVE TOUR, R: O: Y in SEOUL"
+   },
+   "genre": {
+    "ko": "콘서트",
+    "en": "Concert"
+   },
+   "date": "2026-11-22",
+   "start": "17:00",
+   "end": ""
+  },
+  {
+   "id": "PF302131_20261127",
+   "venue": "hall",
+   "title": {
+    "ko": "다이나믹 듀오 단독 콘서트: 가끔씩 오래 보자 [서울]",
+    "en": "다이나믹 듀오 단독 콘서트: 가끔씩 오래 보자 [서울]"
+   },
+   "genre": {
+    "ko": "콘서트",
+    "en": "Concert"
+   },
+   "date": "2026-11-27",
+   "start": "17:00",
+   "end": ""
+  },
+  {
+   "id": "PF301499_20261127",
+   "venue": "dome",
+   "title": {
+    "ko": "조용필 & 위대한 탄생 전국투어 콘서트 [서울]",
+    "en": "조용필 & 위대한 탄생 전국투어 콘서트 [서울]"
+   },
+   "genre": {
+    "ko": "콘서트",
+    "en": "Concert"
+   },
+   "date": "2026-11-27",
    "start": "19:00",
-   "end": ""
+   "end": "21:10"
   },
   {
-   "id": "s4",
-   "venue": "arena",
+   "id": "PF302131_20261128",
+   "venue": "hall",
    "title": {
-    "ko": "그룹 C 팬미팅",
-    "en": "Group C Fan Meeting"
+    "ko": "다이나믹 듀오 단독 콘서트: 가끔씩 오래 보자 [서울]",
+    "en": "다이나믹 듀오 단독 콘서트: 가끔씩 오래 보자 [서울]"
    },
    "genre": {
-    "ko": "팬미팅",
-    "en": "Fan meeting"
+    "ko": "콘서트",
+    "en": "Concert"
    },
-   "date": "2025-08-10",
+   "date": "2026-11-28",
    "start": "17:00",
    "end": ""
   },
   {
-   "id": "s5",
+   "id": "PF301499_20261128",
    "venue": "dome",
    "title": {
-    "ko": "아티스트 A 월드투어 서울 (2일차)",
-    "en": "Artist A World Tour Seoul (Day 2)"
+    "ko": "조용필 & 위대한 탄생 전국투어 콘서트 [서울]",
+    "en": "조용필 & 위대한 탄생 전국투어 콘서트 [서울]"
    },
    "genre": {
     "ko": "콘서트",
     "en": "Concert"
    },
-   "date": "2025-08-10",
+   "date": "2026-11-28",
+   "start": "18:00",
+   "end": "20:10"
+  },
+  {
+   "id": "PF302131_20261129",
+   "venue": "hall",
+   "title": {
+    "ko": "다이나믹 듀오 단독 콘서트: 가끔씩 오래 보자 [서울]",
+    "en": "다이나믹 듀오 단독 콘서트: 가끔씩 오래 보자 [서울]"
+   },
+   "genre": {
+    "ko": "콘서트",
+    "en": "Concert"
+   },
+   "date": "2026-11-29",
    "start": "17:00",
-   "end": "19:40"
-  },
-  {
-   "id": "s6",
-   "venue": "hall",
-   "title": {
-    "ko": "인디 밴드 연합 공연",
-    "en": "Indie Band Showcase"
-   },
-   "genre": {
-    "ko": "콘서트",
-    "en": "Concert"
-   },
-   "date": "2025-08-15",
-   "start": "18:00",
    "end": ""
   },
   {
-   "id": "s7",
-   "venue": "lawn",
-   "title": {
-    "ko": "광복절 기념 시민 음악회",
-    "en": "Liberation Day Citizens' Concert"
-   },
-   "genre": {
-    "ko": "클래식",
-    "en": "Classical"
-   },
-   "date": "2025-08-15",
-   "start": "19:30",
-   "end": "21:30"
-  },
-  {
-   "id": "s8",
-   "venue": "arena",
-   "title": {
-    "ko": "가수 D 전국투어 서울",
-    "en": "Singer D Nationwide Tour Seoul"
-   },
-   "genre": {
-    "ko": "콘서트",
-    "en": "Concert"
-   },
-   "date": "2025-08-16",
-   "start": "18:00",
-   "end": ""
-  },
-  {
-   "id": "s9",
+   "id": "PF301499_20261129",
    "venue": "dome",
    "title": {
-    "ko": "힙합 페스티벌 E",
-    "en": "Hip-hop Festival E"
-   },
-   "genre": {
-    "ko": "페스티벌",
-    "en": "Festival"
-   },
-   "date": "2025-08-23",
-   "start": "16:00",
-   "end": "22:00"
-  },
-  {
-   "id": "s10",
-   "venue": "hall",
-   "title": {
-    "ko": "뮤지컬 갈라 콘서트",
-    "en": "Musical Gala Concert"
-   },
-   "genre": {
-    "ko": "뮤지컬",
-    "en": "Musical"
-   },
-   "date": "2025-08-24",
-   "start": "15:00",
-   "end": ""
-  },
-  {
-   "id": "s11",
-   "venue": "dome",
-   "title": {
-    "ko": "그룹 F 데뷔 10주년 콘서트",
-    "en": "Group F 10th Anniversary Concert"
+    "ko": "조용필 & 위대한 탄생 전국투어 콘서트 [서울]",
+    "en": "조용필 & 위대한 탄생 전국투어 콘서트 [서울]"
    },
    "genre": {
     "ko": "콘서트",
     "en": "Concert"
    },
-   "date": "2025-08-30",
-   "start": "18:00",
+   "date": "2026-11-29",
+   "start": "17:00",
+   "end": "19:10"
+  },
+  {
+   "id": "PF297746_20261204",
+   "venue": "dome",
+   "title": {
+    "ko": "이승철 40주년 콘서트, THE VOICE: LEE SEUNG CHU [서울]",
+    "en": "이승철 40주년 콘서트, THE VOICE: LEE SEUNG CHU [서울]"
+   },
+   "genre": {
+    "ko": "콘서트",
+    "en": "Concert"
+   },
+   "date": "2026-12-04",
+   "start": "19:00",
    "end": "21:00"
   },
   {
-   "id": "s12",
-   "venue": "lawn",
+   "id": "PF297746_20261205",
+   "venue": "dome",
    "title": {
-    "ko": "가을맞이 재즈 피크닉",
-    "en": "Autumn Jazz Picnic"
+    "ko": "이승철 40주년 콘서트, THE VOICE: LEE SEUNG CHU [서울]",
+    "en": "이승철 40주년 콘서트, THE VOICE: LEE SEUNG CHU [서울]"
    },
    "genre": {
-    "ko": "페스티벌",
-    "en": "Festival"
+    "ko": "콘서트",
+    "en": "Concert"
    },
-   "date": "2025-08-31",
+   "date": "2026-12-05",
    "start": "16:00",
+   "end": "18:00"
+  },
+  {
+   "id": "PF302170_20261205",
+   "venue": "hall",
+   "title": {
+    "ko": "비 (RAIN) 콘서트: THE SMOKE",
+    "en": "비 (RAIN) 콘서트: THE SMOKE"
+   },
+   "genre": {
+    "ko": "콘서트",
+    "en": "Concert"
+   },
+   "date": "2026-12-05",
+   "start": "17:00",
+   "end": "19:00"
+  },
+  {
+   "id": "PF297746_20261206",
+   "venue": "dome",
+   "title": {
+    "ko": "이승철 40주년 콘서트, THE VOICE: LEE SEUNG CHU [서울]",
+    "en": "이승철 40주년 콘서트, THE VOICE: LEE SEUNG CHU [서울]"
+   },
+   "genre": {
+    "ko": "콘서트",
+    "en": "Concert"
+   },
+   "date": "2026-12-06",
+   "start": "16:00",
+   "end": "18:00"
+  },
+  {
+   "id": "PF302170_20261206",
+   "venue": "hall",
+   "title": {
+    "ko": "비 (RAIN) 콘서트: THE SMOKE",
+    "en": "비 (RAIN) 콘서트: THE SMOKE"
+   },
+   "genre": {
+    "ko": "콘서트",
+    "en": "Concert"
+   },
+   "date": "2026-12-06",
+   "start": "17:00",
+   "end": "19:00"
+  },
+  {
+   "id": "PF304126_20261211",
+   "venue": "hall",
+   "title": {
+    "ko": "박지현 팬콘서트, 멤버쉽 시즌2: 박지현 어워즈 [서울]",
+    "en": "박지현 팬콘서트, 멤버쉽 시즌2: 박지현 어워즈 [서울]"
+   },
+   "genre": {
+    "ko": "콘서트",
+    "en": "Concert"
+   },
+   "date": "2026-12-11",
+   "start": "16:00",
+   "end": "18:00"
+  },
+  {
+   "id": "PF304126_20261212",
+   "venue": "hall",
+   "title": {
+    "ko": "박지현 팬콘서트, 멤버쉽 시즌2: 박지현 어워즈 [서울]",
+    "en": "박지현 팬콘서트, 멤버쉽 시즌2: 박지현 어워즈 [서울]"
+   },
+   "genre": {
+    "ko": "콘서트",
+    "en": "Concert"
+   },
+   "date": "2026-12-12",
+   "start": "16:00",
+   "end": "18:00"
+  },
+  {
+   "id": "PF302745_20261212",
+   "venue": "dome",
+   "title": {
+    "ko": "DAVICHI CONCERT: IN OUR SCENES",
+    "en": "DAVICHI CONCERT: IN OUR SCENES"
+   },
+   "genre": {
+    "ko": "콘서트",
+    "en": "Concert"
+   },
+   "date": "2026-12-12",
+   "start": "18:00",
+   "end": "20:00"
+  },
+  {
+   "id": "PF304126_20261213",
+   "venue": "hall",
+   "title": {
+    "ko": "박지현 팬콘서트, 멤버쉽 시즌2: 박지현 어워즈 [서울]",
+    "en": "박지현 팬콘서트, 멤버쉽 시즌2: 박지현 어워즈 [서울]"
+   },
+   "genre": {
+    "ko": "콘서트",
+    "en": "Concert"
+   },
+   "date": "2026-12-13",
+   "start": "16:00",
+   "end": "18:00"
+  },
+  {
+   "id": "PF302745_20261213",
+   "venue": "dome",
+   "title": {
+    "ko": "DAVICHI CONCERT: IN OUR SCENES",
+    "en": "DAVICHI CONCERT: IN OUR SCENES"
+   },
+   "genre": {
+    "ko": "콘서트",
+    "en": "Concert"
+   },
+   "date": "2026-12-13",
+   "start": "17:00",
+   "end": "19:00"
+  },
+  {
+   "id": "PF307107_20261218",
+   "venue": "dome",
+   "title": {
+    "ko": "DAY6 Special Concert: The Present",
+    "en": "DAY6 Special Concert: The Present"
+   },
+   "genre": {
+    "ko": "콘서트",
+    "en": "Concert"
+   },
+   "date": "2026-12-18",
+   "start": "17:00",
    "end": ""
+  },
+  {
+   "id": "PF304645_20261218",
+   "venue": "hall",
+   "title": {
+    "ko": "자우림 단독 콘서트: MIDNIGHT EXPRESS [서울]",
+    "en": "자우림 단독 콘서트: MIDNIGHT EXPRESS [서울]"
+   },
+   "genre": {
+    "ko": "콘서트",
+    "en": "Concert"
+   },
+   "date": "2026-12-18",
+   "start": "17:00",
+   "end": "19:00"
+  },
+  {
+   "id": "PF307107_20261219",
+   "venue": "dome",
+   "title": {
+    "ko": "DAY6 Special Concert: The Present",
+    "en": "DAY6 Special Concert: The Present"
+   },
+   "genre": {
+    "ko": "콘서트",
+    "en": "Concert"
+   },
+   "date": "2026-12-19",
+   "start": "17:00",
+   "end": ""
+  },
+  {
+   "id": "PF304645_20261219",
+   "venue": "hall",
+   "title": {
+    "ko": "자우림 단독 콘서트: MIDNIGHT EXPRESS [서울]",
+    "en": "자우림 단독 콘서트: MIDNIGHT EXPRESS [서울]"
+   },
+   "genre": {
+    "ko": "콘서트",
+    "en": "Concert"
+   },
+   "date": "2026-12-19",
+   "start": "17:00",
+   "end": "19:00"
+  },
+  {
+   "id": "PF307107_20261220",
+   "venue": "dome",
+   "title": {
+    "ko": "DAY6 Special Concert: The Present",
+    "en": "DAY6 Special Concert: The Present"
+   },
+   "genre": {
+    "ko": "콘서트",
+    "en": "Concert"
+   },
+   "date": "2026-12-20",
+   "start": "17:00",
+   "end": ""
+  },
+  {
+   "id": "PF304645_20261220",
+   "venue": "hall",
+   "title": {
+    "ko": "자우림 단독 콘서트: MIDNIGHT EXPRESS [서울]",
+    "en": "자우림 단독 콘서트: MIDNIGHT EXPRESS [서울]"
+   },
+   "genre": {
+    "ko": "콘서트",
+    "en": "Concert"
+   },
+   "date": "2026-12-20",
+   "start": "17:00",
+   "end": "19:00"
+  },
+  {
+   "id": "PF302732_20261224",
+   "venue": "hall",
+   "title": {
+    "ko": "박진영 콘서트: WET",
+    "en": "박진영 콘서트: WET"
+   },
+   "genre": {
+    "ko": "콘서트",
+    "en": "Concert"
+   },
+   "date": "2026-12-24",
+   "start": "20:00",
+   "end": ""
+  },
+  {
+   "id": "PF302732_20261225",
+   "venue": "hall",
+   "title": {
+    "ko": "박진영 콘서트: WET",
+    "en": "박진영 콘서트: WET"
+   },
+   "genre": {
+    "ko": "콘서트",
+    "en": "Concert"
+   },
+   "date": "2026-12-25",
+   "start": "17:00",
+   "end": ""
+  },
+  {
+   "id": "PF307045_20261225",
+   "venue": "arena",
+   "title": {
+    "ko": "CRUSH CONCERT: CRUSH H♥UR",
+    "en": "CRUSH CONCERT: CRUSH H♥UR"
+   },
+   "genre": {
+    "ko": "콘서트",
+    "en": "Concert"
+   },
+   "date": "2026-12-25",
+   "start": "18:00",
+   "end": "20:00"
+  },
+  {
+   "id": "PF302732_20261226",
+   "venue": "hall",
+   "title": {
+    "ko": "박진영 콘서트: WET",
+    "en": "박진영 콘서트: WET"
+   },
+   "genre": {
+    "ko": "콘서트",
+    "en": "Concert"
+   },
+   "date": "2026-12-26",
+   "start": "17:00",
+   "end": ""
+  },
+  {
+   "id": "PF307045_20261226",
+   "venue": "arena",
+   "title": {
+    "ko": "CRUSH CONCERT: CRUSH H♥UR",
+    "en": "CRUSH CONCERT: CRUSH H♥UR"
+   },
+   "genre": {
+    "ko": "콘서트",
+    "en": "Concert"
+   },
+   "date": "2026-12-26",
+   "start": "18:00",
+   "end": "20:00"
+  },
+  {
+   "id": "PF305815_20261231",
+   "venue": "dome",
+   "title": {
+    "ko": "성시경 연말 콘서트: 성시경",
+    "en": "성시경 연말 콘서트: 성시경"
+   },
+   "genre": {
+    "ko": "콘서트",
+    "en": "Concert"
+   },
+   "date": "2026-12-31",
+   "start": "21:00",
+   "end": "23:00"
+  },
+  {
+   "id": "PF305815_20270101",
+   "venue": "dome",
+   "title": {
+    "ko": "성시경 연말 콘서트: 성시경",
+    "en": "성시경 연말 콘서트: 성시경"
+   },
+   "genre": {
+    "ko": "콘서트",
+    "en": "Concert"
+   },
+   "date": "2027-01-01",
+   "start": "19:00",
+   "end": "21:00"
+  },
+  {
+   "id": "PF305815_20270102",
+   "venue": "dome",
+   "title": {
+    "ko": "성시경 연말 콘서트: 성시경",
+    "en": "성시경 연말 콘서트: 성시경"
+   },
+   "genre": {
+    "ko": "콘서트",
+    "en": "Concert"
+   },
+   "date": "2027-01-02",
+   "start": "18:00",
+   "end": "20:00"
+  },
+  {
+   "id": "PF305815_20270103",
+   "venue": "dome",
+   "title": {
+    "ko": "성시경 연말 콘서트: 성시경",
+    "en": "성시경 연말 콘서트: 성시경"
+   },
+   "genre": {
+    "ko": "콘서트",
+    "en": "Concert"
+   },
+   "date": "2027-01-03",
+   "start": "18:00",
+   "end": "20:00"
   }
  ]
 }
