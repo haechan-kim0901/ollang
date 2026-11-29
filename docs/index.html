@@ -470,22 +470,19 @@ function isOffDay(date){
   return w === 0 || w === 6 || KR_HOLIDAYS.has(date);
 }
 
-// 오늘(한국 시간)의 성격에 맞는 평균 고르기. 비교는 '같은 요일유형'끼리만 함
-//   대형 공연(KSPO DOME) 휴일 → 공연 없는 휴일과 비교 / 대형 공연 평일 → 공연 없는 평일과 비교
-//   중소형 공연일 → 같은 요일유형의 공연 없는 날과 비교
-//   공연 없는 휴일·평일 → 같은 요일유형의 대형 공연일과 비교
+// 오늘(한국 시간)의 성격에 맞는 2025년 평균 하나만 고름 (비교 막대 없음)
+//   대형 공연(KSPO DOME) 휴일·평일 / 중소형 공연일 / 공연 없는 휴일·평일
 function entrySeries(){
   const today = SHOWS.filter(x => x.date === NOW.date), off = isOffDay(NOW.date);
   const S = ENTRY_SERIES;
   if (S){
     const big = today.some(x => x.venue === "dome");
     const k = big ? (off ? "big_off" : "big_wd") : today.length ? "mid" : (off ? "noshow_off" : "noshow_wd");
-    const b = (big || today.length) ? (off ? "noshow_off" : "noshow_wd") : (off ? "big_off" : "big_wd");
-    return { k, b, main:S[k].mean, base:S[b].mean, n:S[k].n, bn:S[b].n, small:S[k].small, bsmall:S[b].small };
+    return { k, main:S[k].mean, n:S[k].n, small:S[k].small };
   }
-  // 옛 json(샘플): 공연일 평균 vs 공연 없는 날 평균
+  // 옛 json(샘플): 공연일이면 공연일 평균, 아니면 공연 없는 날 평균
   const k = today.length ? "show" : (off ? "off" : "none");
-  return { k, b: today.length ? "none" : "show", main: today.length ? ENTRY_SHOW : ENTRY_NORM, base: today.length ? ENTRY_NORM : ENTRY_SHOW };
+  return { k, main: today.length ? ENTRY_SHOW : ENTRY_NORM };
 }
 
 // 실시간 주차현황 위젯 (API 응답 형식 흉내, 샘플 값)
@@ -591,15 +588,10 @@ const T = {
     parkH:"주차장 혼잡 안내", parkSub:"지난해 오늘 같은 날에는 몇 시에 차가 몰렸을까요?",
     chartH:"시간대별 평균 입차 대수",
     dayKind:{big_off:"대형 공연이 있는 휴일", big_wd:"대형 공연이 있는 평일", mid:"중소형 공연일", noshow_off:"공연 없는 휴일", noshow_wd:"공연 없는 평일", show:"공연일", off:"공연 없는 휴일", none:"공연 없는 날"},
-    dayIs:(d,k)=>`오늘은 ${d}, <b>${k}</b>이에요. 2025년 ${k} 평균을 보여 드려요.`,
-    nDays:(n,sm)=>n ? ` (${n}일${sm ? ", 참고용" : ""})` : "",
-    lgMain:(k,nd)=>`2025 ${k} 평균${nd}`, lgBase:(k,nd)=>`${k} 평균${nd}`,
-    peak:(h,v,k,r,bk,bv)=>`${k} 입차는 ${h}시에 가장 많습니다 (시간당 평균 ${v}대).` + (r >= 1 ? ` 같은 시간 ${bk}의 약 ${r}배입니다.` : bv ? ` 같은 시간 ${bk} 평균은 ${bv}대예요.` : ""),
-    startPeak:(p)=>p < 0 ? ` 대형 공연일엔 공연 시작 약 ${-p}시간 전이 가장 붐벼요.` : ` 평일 공연은 퇴근 시간과 겹쳐 공연 시작 무렵이 가장 붐벼요.`,
-    smallNote:(bk,n)=>` 다만 2025년엔 ${bk}이 ${n}일뿐이라 비교는 참고용이에요.`,
+    dayIs:(d)=>`오늘은 ${d}이에요.`,
+    peak:(h,v)=>`${h}시에 가장 많이 들어와요 (시간당 평균 ${v}대).`,
     liveH:"실시간 주차현황", updated:"업데이트", cars:"대", of:"/", st:{ok:"여유",warn:"혼잡",bad:"만차 임박"},
     tip:"동2문과 남2문은 16시 이후 빠르게 찹니다. 지하철 5, 9호선 올림픽공원역 3번 출구를 이용하면 공연장까지 도보 5~7분입니다.",
-    srcChart:(smp)=>`데이터: 한국체육산업개발 '차량입출차, 공연, 날씨정보 등 연계 데이터' 2025년 기준으로 계산${smp ? " (현재 화면은 샘플 값)" : ". 동2·남2·북2문 입차, 일부만 들어온 8·9월과 명절 연휴는 뺐습니다."}`,
     srcLive:"데이터: 한국체육산업개발 실시간 주차현황 API (현재 화면은 샘플 응답). 장기주차 차량 때문에 실제와 차이가 날 수 있습니다.",
     safeH:"날씨와 대기 안전", safeSub:"야외에서 기다리는 동안의 더위, 추위 위험을 알려 드립니다.",
     feels:"체감온도", nowAt:(hm)=>`${hm} 관측`, nowLab:"지금", hourly:"앞으로 6시간 등급",
@@ -671,15 +663,10 @@ const T = {
     parkH:"Parking crowding", parkSub:"When did cars pile in on days like today last year?",
     chartH:"Average cars entering per hour",
     dayKind:{big_off:"weekend/holiday with a big show", big_wd:"weekday with a big show", mid:"day with a mid-size show", noshow_off:"weekend/holiday with no show", noshow_wd:"weekday with no show", show:"show day", off:"weekend/holiday with no show", none:"day with no show"},
-    dayIs:(d,k)=>`Today is ${d}, a <b>${k}</b>. Showing the 2025 average for that kind of day.`,
-    nDays:(n,sm)=>n ? ` (${n} days${sm ? ", indicative" : ""})` : "",
-    lgMain:(k,nd)=>`2025 ${k} avg${nd}`, lgBase:(k,nd)=>`${k} avg${nd}`,
-    peak:(h,v,k,r,bk,bv)=>`Entries on a ${k} peak at ${h}:00 (avg ${v} cars per hour).` + (r >= 1 ? ` About ${r}x a ${bk} at the same hour.` : bv ? ` A ${bk} averages ${bv} at the same hour.` : ""),
-    startPeak:(p)=>p < 0 ? ` On big show days it is busiest about ${-p} hours before the show starts.` : ` Weekday shows overlap with the evening rush, so it is busiest around start time.`,
-    smallNote:(bk,n)=>` 2025 had only ${n} of those days (${bk}), so treat the comparison as indicative.`,
+    dayIs:(d)=>`Today is ${d}.`,
+    peak:(h,v)=>`Most cars arrive at ${h}:00 (avg ${v} per hour).`,
     liveH:"Live parking status", updated:"Updated", cars:"", of:"/", st:{ok:"Spaces",warn:"Busy",bad:"Almost full"},
     tip:"East Gate 2 and South Gate 2 fill fast after 16:00. Take Subway Line 5 or 9 to Olympic Park Station, Exit 3: a 5 to 7 minute walk to the venues.",
-    srcChart:(smp)=>`Data: KSPO 'vehicle entry, show and weather linked dataset', computed for 2025${smp ? " (sample values shown)" : ". East 2, South 2 and North 2 gate entries; partial Aug/Sep data and holiday breaks excluded."}`,
     srcLive:"Data: KSPO real-time parking API (sample response shown). Long-stay vehicles can skew the counts.",
     safeH:"Weather and wait safety", safeSub:"Heat and cold risk while you wait outdoors.",
     feels:"Feels like", nowAt:(hm)=>`observed ${hm}`, nowLab:"Now", hourly:"Next 6 hours",
@@ -751,15 +738,10 @@ const T = {
     parkH:"駐車場の混雑案内", parkSub:"昨年、今日のような日は何時に車が集中したでしょうか？",
     chartH:"時間帯別の平均入庫台数",
     dayKind:{big_off:"大型公演がある休日", big_wd:"大型公演がある平日", mid:"中小規模公演の日", noshow_off:"公演のない休日", noshow_wd:"公演のない平日", show:"公演日", off:"公演のない休日", none:"公演のない日"},
-    dayIs:(d,k)=>`今日は${d}、<b>${k}</b>です。2025年の${k}の平均を表示します。`,
-    nDays:(n,sm)=>n ? `（${n}日${sm ? "・参考値" : ""}）` : "",
-    lgMain:(k,nd)=>`2025 ${k}の平均${nd}`, lgBase:(k,nd)=>`${k}の平均${nd}`,
-    peak:(h,v,k,r,bk,bv)=>`${k}の入庫は${h}時が最も多いです（1時間あたり平均${v}台）。` + (r >= 1 ? `同じ時間の${bk}の約${r}倍です。` : bv ? `同じ時間の${bk}の平均は${bv}台です。` : ""),
-    startPeak:(p)=>p < 0 ? `大型公演の日は開演の約${-p}時間前が最も混みます。` : `平日の公演は帰宅ラッシュと重なり、開演前後が最も混みます。`,
-    smallNote:(bk,n)=>`ただし2025年の${bk}は${n}日しかないため、比較は参考値です。`,
+    dayIs:(d)=>`今日は${d}です。`,
+    peak:(h,v)=>`${h}時の入庫が最も多いです（1時間あたり平均${v}台）。`,
     liveH:"リアルタイム駐車状況", updated:"更新", cars:"台", of:"/", st:{ok:"空きあり",warn:"混雑",bad:"満車間近"},
     tip:"東2門と南2門は16時以降すぐに埋まります。地下鉄5号線・9号線のオリンピック公園駅3番出口から会場まで徒歩5〜7分です。",
-    srcChart:(smp)=>`データ：韓国体育産業開発「車両入出庫・公演・天気情報 連携データ」2025年分から算出${smp ? "（現在の画面はサンプル値）" : "。東2・南2・北2門の入庫。一部のみ収録された8・9月と旧正月・秋夕の連休は除外。"}`,
     srcLive:"データ：韓国体育産業開発 リアルタイム駐車状況API（現在はサンプル応答）。長期駐車の車両により実際と差が出る場合があります。",
     safeH:"天気と待機の安全", safeSub:"屋外で待つ間の暑さ・寒さのリスクをお知らせします。",
     feels:"体感温度", nowAt:(hm)=>`${hm} 観測`, nowLab:"現在", hourly:"今後6時間",
@@ -831,15 +813,10 @@ const T = {
     parkH:"停车场拥挤指南", parkSub:"去年像今天这样的日子，几点车最多？",
     chartH:"各时段平均入场车辆",
     dayKind:{big_off:"有大型演出的休息日", big_wd:"有大型演出的工作日", mid:"中小型演出日", noshow_off:"没有演出的休息日", noshow_wd:"没有演出的工作日", show:"演出日", off:"没有演出的休息日", none:"没有演出的日子"},
-    dayIs:(d,k)=>`今天是${d}，属于<b>${k}</b>。显示2025年${k}的平均值。`,
-    nDays:(n,sm)=>n ? `（${n}天${sm ? "，仅供参考" : ""}）` : "",
-    lgMain:(k,nd)=>`2025 ${k}平均${nd}`, lgBase:(k,nd)=>`${k}平均${nd}`,
-    peak:(h,v,k,r,bk,bv)=>`${k}在${h}点入场车辆最多（每小时平均${v}辆）。` + (r >= 1 ? `约为同一时段${bk}的${r}倍。` : bv ? `同一时段${bk}平均为${bv}辆。` : ""),
-    startPeak:(p)=>p < 0 ? `大型演出日在开演前约${-p}小时最拥挤。` : `工作日演出与下班高峰重叠，开演前后最拥挤。`,
-    smallNote:(bk,n)=>`不过2025年${bk}只有${n}天，比较结果仅供参考。`,
+    dayIs:(d)=>`今天是${d}。`,
+    peak:(h,v)=>`${h}点入场车辆最多（每小时平均${v}辆）。`,
     liveH:"实时停车状况", updated:"更新", cars:"辆", of:"/", st:{ok:"有空位",warn:"拥挤",bad:"即将满位"},
     tip:"东2门和南2门停车场16点后很快停满。乘坐地铁5号线或9号线到奥林匹克公园站3号出口，步行5～7分钟即可到达场馆。",
-    srcChart:(smp)=>`数据：韩国体育产业开发“车辆出入、演出、天气信息关联数据”，按2025年计算${smp ? "（当前为示例数据）" : "。东2、南2、北2门入场车辆，已排除只收录部分数据的8、9月及春节、中秋连休。"}`,
     srcLive:"数据：韩国体育产业开发 实时停车状况 API（当前为示例响应）。长期停放的车辆可能导致与实际不符。",
     safeH:"天气与等候安全", safeSub:"提示在户外等候时的高温和寒冷风险。",
     feels:"体感温度", nowAt:(hm)=>`${hm} 观测`, nowLab:"现在", hourly:"未来6小时",
@@ -1296,8 +1273,8 @@ function viewDash(){
 function chartSVG(){
   const W = 360, H = 200, pl = 34, pr = 8, pt = 10, pb = 26;
   // 세로축 최댓값: 데이터에 맞춰 자동 조정 (3칸 눈금이 딱 떨어지도록)
-  const { main, base } = entrySeries();
-  const top = Math.max(...main, ...base, 1), step = Math.ceil(top * 1.08 / 3 / 10) * 10, max = step * 3;
+  const { main } = entrySeries();
+  const top = Math.max(...main, 1), step = Math.ceil(top * 1.08 / 3 / 10) * 10, max = step * 3;
   const iw = W - pl - pr, ih = H - pt - pb, bw = iw / HOURS.length;
   const y = v => pt + ih - (v / max) * ih;
   let g = "";
@@ -1307,29 +1284,25 @@ function chartSVG(){
   });
   const peakI = main.indexOf(Math.max(...main));
   HOURS.forEach((h, i) => {
-    const x = pl + i * bw, w = (bw - 4) / 2;
-    g += `<rect x="${x+2}" y="${y(base[i])}" width="${w}" height="${pt+ih-y(base[i])}" rx="2" fill="var(--bar-b)"/>`;
-    g += `<rect x="${x+2+w}" y="${y(main[i])}" width="${w}" height="${pt+ih-y(main[i])}" rx="2" fill="${i===peakI?"var(--accent)":"var(--bar-a)"}"/>`;
+    const x = pl + i * bw, w = bw - 6;
+    g += `<rect x="${x+3}" y="${y(main[i])}" width="${w}" height="${pt+ih-y(main[i])}" rx="2" fill="${i===peakI?"var(--accent)":"var(--bar-a)"}"/>`;
     if (i % 2 === 0) g += `<text x="${x+bw/2}" y="${H-8}" font-size="10" text-anchor="middle" fill="var(--muted)">${h}${hSuf()}</text>`;
     if (h === NOW.now) g += `<line x1="${x+bw/2}" x2="${x+bw/2}" y1="${pt}" y2="${pt+ih}" stroke="var(--fg)" stroke-dasharray="3 3" stroke-width="1"/>`;
   });
-  const px = pl + peakI * bw + bw/2 + (bw-4)/4;
+  const px = pl + peakI * bw + bw/2;
   g += `<text x="${px}" y="${y(main[peakI])-4}" font-size="10" font-weight="700" text-anchor="middle" fill="var(--fg)">${main[peakI]}</text>`;
   return `<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="${t().chartH}">${g}</svg>`;
 }
 function viewParking(){
-  const e = entrySeries(), { k, b, main, base } = e, kn = t().dayKind[k], bk = t().dayKind[b];
-  const peakI = main.indexOf(Math.max(...main)), r = base[peakI] ? Math.round(main[peakI] / base[peakI] * 10) / 10 : 0;
-  const extra = (ENTRY_PEAK[k] != null ? t().startPeak(ENTRY_PEAK[k]) : "") + (e.small ? t().smallNote(kn, e.n) : e.bsmall ? t().smallNote(bk, e.bn) : "");
+  const { main } = entrySeries();
+  const peakI = main.indexOf(Math.max(...main));
   return `
   <div><h2>${t().parkH}</h2><p class="sub">${t().parkSub}</p></div>
   <div class="card">
     <h3>${t().chartH}</h3>
-    <p style="margin:0 0 8px;font-size:14px">${t().dayIs(dayLabel(NOW.date), kn)}</p>
-    <div class="legend"><span><i style="background:var(--bar-a)"></i>${t().lgMain(kn, t().nDays(e.n, e.small))}</span><span><i style="background:var(--bar-b)"></i>${t().lgBase(bk, t().nDays(e.bn, e.bsmall))}</span></div>
+    <p style="margin:0 0 8px;font-size:14px">${t().dayIs(dayLabel(NOW.date))}</p>
     <div class="chartwrap">${chartSVG()}</div>
-    <p style="margin:8px 0 0;font-size:14px">${t().peak(HOURS[peakI], main[peakI], kn, r, bk, base[peakI])}${extra}</p>
-    <div class="src">${t().srcChart(ENTRY_SAMPLE)}</div>
+    <p style="margin:8px 0 0;font-size:14px">${t().peak(HOURS[peakI], main[peakI])}</p>
   </div>
   <div class="card">
     <h3 style="display:flex;justify-content:space-between;align-items:center;gap:8px">${t().liveH}<span class="sub" style="font-weight:400">${t().updated} ${fmtMin(NOW.min - NOW.min % 5)}</span></h3>
