@@ -431,8 +431,10 @@ let LOCKERS = [
     sizes:{ S:{total:16, empty:9}, M:{total:8, empty:5}, L:{total:4, empty:2} } }
 ];
 
-// 기상청 단기예보 체감온도 (14~21시, 샘플 값)
-const FEELS = { 14:33.8, 15:34.6, 16:34.1, 17:33.2, 18:32.1, 19:30.4, 20:29.1, 21:28.0 };
+// 대기 안전 등급은 날씨 카드와 같은 실제 체감온도(WEATHER, data/weather.json)를 씀
+const feelNow = () => { const n = WEATHER.now || {}; return n.feels ?? n.temp ?? 0; };
+const feelHours = () => [{ time:null, v:feelNow() }, ...(WEATHER.hours || []).map(h => ({ time:h.time, v:h.feels ?? h.temp })).filter(h => h.v != null)].slice(0, 7);
+const feelAt = () => (WEATHER.fetched_at || "").split(" ")[1] || "";
 
 // 현장 지도 고정 위치 (위도, 경도)
 const PLACES = [
@@ -514,13 +516,13 @@ const T = {
     srcChart:"데이터: 한국체육산업개발 '차량입출차, 공연, 날씨정보 등 연계 데이터' 2025년 기준으로 계산 (현재 화면은 샘플 값)",
     srcLive:"데이터: 한국체육산업개발 실시간 주차현황 API (현재 화면은 샘플 응답). 장기주차 차량 때문에 실제와 차이가 날 수 있습니다.",
     safeH:"날씨와 대기 안전", safeSub:"야외에서 기다리는 동안의 더위, 추위 위험을 알려 드립니다.",
-    feels:"체감온도", nowAt:(h)=>`${h}시 기준`, hourly:"오늘 시간대별 등급",
+    feels:"체감온도", nowAt:(hm)=>`${hm} 관측`, nowLab:"지금", tryLab:"슬라이더로 바꾼 값", hourly:"앞으로 6시간 등급",
     grade:{ok:"안전",warn:"주의",bad:"경고"},
     gradeMsg:{ok:"야외 대기에 큰 위험이 없습니다.",warn:"30분마다 그늘에서 쉬고 물을 자주 마시세요.",bad:"야외 대기를 줄이세요. 그늘, 실내에서 기다리다 입장 시각에 맞춰 이동하세요."},
     prepH:"준비물", prep:{ok:["편한 신발","보조배터리"],warn:["물 500ml 이상","모자, 양산","보조배터리"],bad:["물 1L 이상","모자, 양산, 휴대용 선풍기","쿨링 타월","보조배터리"]},
     rulesH:"등급 기준 (체감온도)", rules:[["안전","31도 미만, -5도 초과"],["주의","31도 이상 33도 미만, 또는 -5도 이하"],["경고","33도 이상(폭염주의보 기준), 또는 -10도 이하"]],
-    tryH:"체감온도를 바꿔 보기", tryNote:"발표용 시연 기능입니다. 슬라이더를 움직이면 등급과 준비물이 바뀝니다.", reset:"예보값으로",
-    srcSafe:"데이터: 기상청 단기예보 조회서비스 체감온도 (현재 화면은 샘플 값). 등급 기준은 팀이 정한 규칙입니다.",
+    tryH:"체감온도를 바꿔 보기", tryNote:"발표용 시연 기능입니다. 슬라이더를 움직이면 등급과 준비물이 바뀝니다.", reset:"실제 값으로",
+    srcSafe:"데이터: 기상청 단기예보 조회서비스 초단기실황, 초단기예보로 계산한 체감온도 (위 날씨 카드와 같은 값). 등급 기준은 팀이 정한 규칙입니다.",
     mapH:"현장 지도", mapSub:"내 공연장을 가운데에 두었어요. 보고 싶은 종류를 버튼으로 켜고 아이콘을 눌러 보세요.",
     filters:{venue:"공연장",station:"역",parking:"주차장",locker:"보관함",toilet:"화장실",fun:"볼거리/놀거리",amenity:"편의시설"}, mapHint:"위 버튼을 눌러 보고 싶은 것을 지도에 켜 보세요. 여러 개를 같이 켤 수 있어요.",
     nearLk:"가장 가까운 빈 보관함", nearWc:"가장 가까운 화장실", noLk:"지금 빈 칸이 있는 보관함이 없어요", walk:(m)=>`도보 약 ${m}분`, walkS:(m)=>`${m}분`, fromVenue:(d,m)=>`내 공연장에서 약 ${d}, 도보 약 ${m}분`, dirs:"카카오맵으로 길찾기 ›", mapFail:"지도를 불러오지 못했어요. 인터넷 연결을 확인한 뒤 새로고침해 주세요.", hlLk:"빈 보관함", hlWc:"화장실",
@@ -534,7 +536,7 @@ const T = {
     hoursLab:"운영", feeLab:"요금 보기", live:"실시간", lastUpd:(m,d,hm)=>`마지막 갱신 ${m}월 ${d}일 ${hm}`, staleMsg:"1시간 30분 넘게 갱신되지 않아 실제와 다를 수 있어요", lkNear:"근처", lkAll:"전체 보관함",
     srcLockerLive:"데이터: 행정안전부 한국지역정보개발원 '(전국 통합데이터) 공영 물품보관함 현황 실시간 정보' (공공데이터포털). 표시된 시각 기준 빈 칸 수이며, 전체 칸 수는 제공되지 않습니다.",
     lkTip:"공연 1~2시간 전부터 보관함이 빠르게 찹니다. 큰 짐은 역 보관함에 먼저 맡기고 오시면 편합니다.",
-    replayH:"아래는 2025년 공연일 재생 값 (발표용 시연)", wxT:"지금 올림픽공원 날씨", wxSub:"기상청 실시간 관측과 6시간 예보입니다. 위의 공연 정보는 2025년 재생 모드이고, 날씨는 오늘 실제 값입니다.",
+    wxT:"지금 올림픽공원 날씨", wxSub:"기상청 실시간 관측과 6시간 예보입니다. 위의 공연 정보는 2025년 재생 모드이고, 날씨는 오늘 실제 값입니다.",
     sky:{1:"맑음",3:"구름 많음",4:"흐림"}, pty:{1:"비",2:"비 또는 눈",3:"눈",5:"빗방울",6:"빗방울, 눈날림",7:"눈날림"},
     humid:"습도", wind:"바람", rain1h:"1시간 강수", wxHours:"앞으로 6시간", wxHintH:"야외 공연 준비 팁", wxStale:"2시간 넘게 갱신되지 않아 실제와 다를 수 있어요",
     wxObs:(m,d,hm)=>`${m}월 ${d}일 ${hm} 관측`, wxSampleNote:"샘플 값",
@@ -587,13 +589,13 @@ const T = {
     srcChart:"Data: KSPO 'vehicle entry, show and weather linked dataset', computed for 2025 (sample values shown)",
     srcLive:"Data: KSPO real-time parking API (sample response shown). Long-stay vehicles can skew the counts.",
     safeH:"Weather and wait safety", safeSub:"Heat and cold risk while you wait outdoors.",
-    feels:"Feels like", nowAt:(h)=>`at ${h}:00`, hourly:"Today by hour",
+    feels:"Feels like", nowAt:(hm)=>`observed ${hm}`, nowLab:"Now", tryLab:"set by the slider", hourly:"Next 6 hours",
     grade:{ok:"Safe",warn:"Caution",bad:"Warning"},
     gradeMsg:{ok:"No major risk for waiting outdoors.",warn:"Rest in the shade every 30 minutes and drink water often.",bad:"Limit outdoor waiting. Stay in shade or indoors and come back at door time."},
     prepH:"What to bring", prep:{ok:["Comfortable shoes","Power bank"],warn:["500 ml+ water","Hat or parasol","Power bank"],bad:["1 L+ water","Hat, parasol, handheld fan","Cooling towel","Power bank"]},
     rulesH:"Levels (feels-like temperature)", rules:[["Safe","Below 31°C and above -5°C"],["Caution","31°C to under 33°C, or -5°C and below"],["Warning","33°C and above (heat advisory level), or -10°C and below"]],
-    tryH:"Try another temperature", tryNote:"Presentation demo. Move the slider to see the level and checklist change.", reset:"Back to forecast",
-    srcSafe:"Data: Korea Meteorological Administration short-term forecast (sample values shown). Levels are our team's rule.",
+    tryH:"Try another temperature", tryNote:"Presentation demo. Move the slider to see the level and checklist change.", reset:"Back to live value",
+    srcSafe:"Data: feels-like temperature from KMA ultra-short-term observations and forecast (same as the weather card above). Levels are our team's rule.",
     mapH:"Site map", mapSub:"Your venue is in the middle. Turn on what you want to see with the buttons, then tap an icon.",
     filters:{venue:"Venues",station:"Stations",parking:"Parking",locker:"Lockers",toilet:"Restrooms",fun:"Things to do",amenity:"Facilities"}, mapHint:"Tap the buttons above to show places on the map. You can turn on several at once.",
     nearLk:"Nearest free locker", nearWc:"Nearest restroom", noLk:"No locker has free space right now", walk:(m)=>`About ${m} min walk`, walkS:(m)=>`${m} min`, fromVenue:(d,m)=>`About ${d} from your venue, ${m} min walk`, dirs:"Directions in Google Maps ›", mapFail:"The map did not load. Check your connection and refresh.", hlLk:"Free locker", hlWc:"Restroom",
@@ -607,7 +609,7 @@ const T = {
     hoursLab:"Open", feeLab:"See fees", live:"LIVE", lastUpd:(m,d,hm)=>`Last updated ${m}/${d} ${hm}`, staleMsg:"Not updated for over 90 minutes, may be out of date", lkNear:"Near", lkAll:"All lockers",
     srcLockerLive:"Data: Ministry of the Interior and Safety / KLID nationwide public locker real-time API (data.go.kr). Free counts as of the time shown; total compartments are not provided.",
     lkTip:"Lockers fill up fast 1 to 2 hours before the show. Drop big bags at the station lockers first.",
-    replayH:"Below: replay of a 2025 show day (presentation demo)", wxT:"Olympic Park weather now", wxSub:"Live observations and a 6-hour forecast from KMA. The show info above replays a 2025 show day, but this weather is today's real data.",
+    wxT:"Olympic Park weather now", wxSub:"Live observations and a 6-hour forecast from KMA. The show info above replays a 2025 show day, but this weather is today's real data.",
     sky:{1:"Clear",3:"Mostly cloudy",4:"Overcast"}, pty:{1:"Rain",2:"Rain or snow",3:"Snow",5:"Drizzle",6:"Drizzle and snow flurries",7:"Snow flurries"},
     humid:"Humidity", wind:"Wind", rain1h:"Rain (1h)", wxHours:"Next 6 hours", wxHintH:"Tips for outdoor shows", wxStale:"Not updated for over 2 hours, may be out of date",
     wxObs:(m,d,hm)=>`Observed ${m}/${d} ${hm}`, wxSampleNote:"Sample values",
@@ -950,7 +952,7 @@ function viewNoShow(){
 }
 function viewDash(){
   if (!hasShow()) return viewNoShow();
-  const s = show(), nowM = DEMO.now*60, feel = FEELS[DEMO.now], g = gradeOf(feel);
+  const s = show(), nowM = DEMO.now*60, feel = feelNow(), g = gradeOf(feel);
   const tl = timeline(s), marks = [tl.arrive, tl.start, tl.end];
   const phase = nowM < marks[0] ? "before" : nowM < marks[1] ? "arrive" : nowM < marks[2] ? "show" : "after";
   const idx = { before:-1, arrive:0, show:1, after:2 }[phase];
@@ -1041,22 +1043,21 @@ function viewParking(){
 
 /* ===== 화면 3: 대기 안전 등급 ===== */
 function viewSafety(){
-  const fc = FEELS[DEMO.now], c = state.temp ?? fc, g = gradeOf(c);
+  const fc = feelNow(), c = state.temp ?? fc, g = gradeOf(c);
   return `
   <div><h2>${t().safeH}</h2><p class="sub">${t().safeSub}</p></div>
   ${wxCard(false)}
-  <p class="sub" style="margin:6px 0 -4px;font-size:12.5px;font-weight:700">${t().replayH}</p>
   <div class="card" style="border-color:${GC[g]}">
     <div class="big">
       <div class="temp">${c.toFixed(1)}<small>°C</small></div>
-      <div><div class="sub" style="margin:0 0 4px">${t().feels}, ${t().nowAt(DEMO.now)}</div>${pill(g, t().grade[g])}</div>
+      <div><div class="sub" style="margin:0 0 4px">${t().feels}, ${state.temp != null ? t().tryLab : feelAt() ? t().nowAt(feelAt()) : t().wxSampleNote}</div>${pill(g, t().grade[g])}</div>
     </div>
     <p style="margin:10px 0 0">${t().gradeMsg[g]}</p>
   </div>
   <div class="card">
     <h3>${t().hourly}</h3>
-    <div class="hours">${Object.entries(FEELS).map(([h,v]) => { const gg = gradeOf(v); return `
-      <div class="${G[gg]} ${+h===DEMO.now?"cur":""}">${h}${state.lang==="ko"?"시":""}<b>${Math.round(v)}°</b></div>`; }).join("")}</div>
+    <div class="hours">${feelHours().map((h,i) => { const gg = gradeOf(h.v); return `
+      <div class="${G[gg]} ${i===0?"cur":""}">${h.time ?? t().nowLab}<b>${Math.round(h.v)}°</b></div>`; }).join("")}</div>
   </div>
   <div class="card"><h3>${t().prepH}</h3><ul class="prep">${t().prep[g].map(x => `<li>${x}</li>`).join("")}</ul></div>
   <div class="card">
