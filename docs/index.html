@@ -54,6 +54,8 @@ h3{font-family:var(--display);font-size:15px;margin:0 0 8px}
 .src{font-size:11.5px;color:var(--muted);margin-top:10px;border-top:1px dashed var(--line);padding-top:8px}
 .tag{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.04em;padding:2px 8px;border-radius:999px}
 .tag.ex{background:var(--accent-soft);color:var(--fg)}
+.tag.kma{background:#e3eefc;color:#1d4f91}
+.tag.moel{background:#e6f4ea;color:#1e6b3a}
 /* show cards */
 .show{display:flex;gap:12px;align-items:stretch;text-align:left;width:100%;cursor:pointer;font:inherit;color:inherit}
 .show:hover,.show:focus-visible{border-color:var(--brand)}
@@ -159,7 +161,7 @@ h3{font-family:var(--display);font-size:15px;margin:0 0 8px}
 .tile em{font-style:normal;font-size:11.5px;color:var(--brand)}
 .pill{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:700;padding:3px 9px;border-radius:999px;white-space:nowrap}
 .pill::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
-.g-ok{background:var(--ok-soft);color:var(--ok)} .g-warn{background:var(--warn-soft);color:var(--warn)} .g-bad{background:var(--bad-soft);color:var(--bad)}
+.g-ok{background:var(--ok-soft);color:var(--ok)} .g-warn{background:var(--warn-soft);color:var(--warn)} .g-bad{background:var(--bad-soft);color:var(--bad)} .g-danger{background:var(--bad);color:#fff}
 /* chart */
 .chartwrap{overflow-x:auto}
 svg text{font-family:var(--body)}
@@ -477,7 +479,8 @@ let LOCKERS = [
 
 // 대기 안전 등급은 날씨 카드와 같은 실제 체감온도(WEATHER, data/weather.json)를 씀
 const feelNow = () => { const n = WEATHER.now || {}; return n.feels ?? n.temp ?? 0; };
-const feelHours = () => [{ time:null, v:feelNow() }, ...(WEATHER.hours || []).map(h => ({ time:h.time, v:h.feels ?? h.temp })).filter(h => h.v != null)].slice(0, 7);
+const tempNow = () => { const n = WEATHER.now || {}; return n.temp ?? n.feels ?? 0; };
+const feelHours = () => [{ time:null, v:feelNow(), a:tempNow() }, ...(WEATHER.hours || []).map(h => ({ time:h.time, v:h.feels ?? h.temp, a:h.temp })).filter(h => h.v != null)].slice(0, 7);
 const feelAt = () => (WEATHER.fetched_at || "").split(" ")[1] || "";
 
 // 현장 지도 고정 위치 (위도, 경도)
@@ -566,13 +569,15 @@ const T = {
     srcChart:(smp)=>`데이터: 한국체육산업개발 '차량입출차, 공연, 날씨정보 등 연계 데이터' 2025년 기준으로 계산${smp ? " (현재 화면은 샘플 값)" : ". 동2·남2·북2문 입차, 일부만 들어온 8·9월과 명절 연휴는 뺐습니다."}`,
     srcLive:"데이터: 한국체육산업개발 실시간 주차현황 API (현재 화면은 샘플 응답). 장기주차 차량 때문에 실제와 차이가 날 수 있습니다.",
     safeH:"날씨와 대기 안전", safeSub:"야외에서 기다리는 동안의 더위, 추위 위험을 알려 드립니다.",
-    feels:"체감온도", nowAt:(hm)=>`${hm} 관측`, nowLab:"지금", tryLab:"슬라이더로 바꾼 값", hourly:"앞으로 6시간 등급",
-    grade:{ok:"안전",warn:"주의",bad:"경고"},
-    gradeMsg:{ok:"야외 대기에 큰 위험이 없습니다.",warn:"30분마다 그늘에서 쉬고 물을 자주 마시세요.",bad:"야외 대기를 줄이세요. 그늘, 실내에서 기다리다 입장 시각에 맞춰 이동하세요."},
-    prepH:"준비물", prep:{ok:["편한 신발","보조배터리"],warn:["물 500ml 이상","모자, 양산","보조배터리"],bad:["물 1L 이상","모자, 양산, 휴대용 선풍기","쿨링 타월","보조배터리"]},
-    rulesH:"등급 기준 (체감온도)", rules:[["안전","31도 미만, -5도 초과"],["주의","31도 이상 33도 미만, 또는 -5도 이하"],["경고","33도 이상(폭염주의보 기준), 또는 -10도 이하"]],
-    tryH:"체감온도를 바꿔 보기", tryNote:"발표용 시연 기능입니다. 슬라이더를 움직이면 등급과 준비물이 바뀝니다.", reset:"실제 값으로",
-    srcSafe:"데이터: 기상청 단기예보 조회서비스 초단기실황, 초단기예보로 계산한 체감온도 (위 날씨 카드와 같은 값). 등급 기준은 팀이 정한 규칙입니다.",
+    feels:"체감온도", nowAt:(hm)=>`${hm} 관측`, nowLab:"지금", hourly:"앞으로 6시간 등급",
+    grade:{ok:"안전",warn:"주의",bad:"경고",danger:"위험"},
+    gradeMsg:{ok:"야외 대기에 큰 위험이 없습니다.",warn:"그늘에서 자주 쉬고 물을 자주 마시세요.",bad:"2시간마다 20분 이상 그늘이나 실내에서 쉬세요. 물을 충분히 마시세요.",danger:"야외 대기를 피하세요. 실내에서 기다리다 입장 시각에 맞춰 이동하세요.",warnC:"따뜻하게 입고, 가끔 따뜻한 곳에서 몸을 녹이세요.",badC:"야외 대기를 줄이고 따뜻한 곳에서 자주 쉬세요.",dangerC:"야외 대기를 피하세요. 실내에서 기다리다 입장 시각에 맞춰 이동하세요."},
+    prepH:"준비물", prep:{ok:["편한 신발","보조배터리"],warn:["물 500ml 이상","모자, 양산","보조배터리"],bad:["물 1L 이상","모자, 양산, 휴대용 선풍기","쿨링 타월","보조배터리"],danger:["물 1L 이상","모자, 양산, 휴대용 선풍기","쿨링 타월","보조배터리"],warnC:["두꺼운 외투","장갑, 목도리","보조배터리 (추우면 빨리 닳아요)"],badC:["두꺼운 외투, 모자","장갑, 목도리","핫팩","따뜻한 음료","보조배터리"],dangerC:["두꺼운 외투, 모자","장갑, 목도리","핫팩 여러 개","따뜻한 음료","보조배터리"]},
+    rulesH:"등급 기준 (국내 공식 기준)", rules:[["ok","체감온도 31도 미만, 기온 -9도 초과",""],["warn","체감온도 31도 이상 (폭염 휴식 조치 시작)","moel"],["warn","기온 -9도 이하 (산업현장 한파 관심 단계)","kma"],["bad","체감온도 33도 이상 (폭염주의보)","kma"],["bad","기온 -12도 이하 (한파주의보)","kma"],["danger","체감온도 35도 이상 (폭염경보)","kma"],["danger","기온 -15도 이하 (한파경보)","kma"]],
+    tagKma:"기상청", tagMoel:"고용노동부", airT:"기온", offH:"기상청 특보 기준", offRows:[["heat1","폭염주의보","체감온도 33도 이상"],["heat2","폭염경보","체감온도 35도 이상"],["heat3","폭염중대경보","체감온도 38도 이상"],["cold1","한파주의보","아침 최저기온 -12도 이하"],["cold2","한파경보","아침 최저기온 -15도 이하"],["cold3","한파 위험 단계","아침 최저기온 -20도 이하 (산업현장 기준)"]],
+    offNow:(n)=>`지금 값이 기상청 ${n} 기준에 해당해요`, offNone:"지금은 기상청 특보 기준에 해당하지 않아요",
+    offNote:"출처: 기상청 기상특보 발표 기준. 실제 특보는 2일 이상 지속 예상 등 조건이 더 있어서, 발표 여부는 기상청 날씨누리에서 확인하세요. 한파 기준은 아침 최저기온이라 화면에서는 지금 기온과 비교합니다.",
+    srcSafe:"데이터: 기상청 단기예보 조회서비스 초단기실황, 초단기예보로 계산한 체감온도 (위 날씨 카드와 같은 값). 등급 기준은 기상청 기상특보, 기상청 산업현장 한파 대응 기준, 고용노동부 폭염 휴식 기준만 썼습니다. 추위는 국내 공식 기준이 기온을 쓰므로 체감온도가 아닌 기온으로 판단합니다.",
     mapH:"현장 지도", mapSub:"내 공연장을 가운데에 두었어요. 보고 싶은 종류를 버튼으로 켜고 아이콘을 눌러 보세요.",
     filters:{venue:"공연장",station:"역",parking:"주차장",locker:"보관함",toilet:"화장실",fun:"볼거리/놀거리",amenity:"편의시설"}, mapHint:"위 버튼을 눌러 보고 싶은 것을 지도에 켜 보세요. 여러 개를 같이 켤 수 있어요.",
     nearLk:"가장 가까운 빈 보관함", nearWc:"가장 가까운 화장실", noLk:"지금 빈 칸이 있는 보관함이 없어요", walk:(m)=>`도보 약 ${m}분`, walkS:(m)=>`${m}분`, fromVenue:(d,m)=>`내 공연장에서 약 ${d}, 도보 약 ${m}분`, dirs:"카카오맵으로 길찾기 ›", mapFail:"지도를 불러오지 못했어요. 인터넷 연결을 확인한 뒤 새로고침해 주세요.", hlLk:"빈 보관함", hlWc:"화장실",
@@ -645,13 +650,15 @@ const T = {
     srcChart:(smp)=>`Data: KSPO 'vehicle entry, show and weather linked dataset', computed for 2025${smp ? " (sample values shown)" : ". East 2, South 2 and North 2 gate entries; partial Aug/Sep data and holiday breaks excluded."}`,
     srcLive:"Data: KSPO real-time parking API (sample response shown). Long-stay vehicles can skew the counts.",
     safeH:"Weather and wait safety", safeSub:"Heat and cold risk while you wait outdoors.",
-    feels:"Feels like", nowAt:(hm)=>`observed ${hm}`, nowLab:"Now", tryLab:"set by the slider", hourly:"Next 6 hours",
-    grade:{ok:"Safe",warn:"Caution",bad:"Warning"},
-    gradeMsg:{ok:"No major risk for waiting outdoors.",warn:"Rest in the shade every 30 minutes and drink water often.",bad:"Limit outdoor waiting. Stay in shade or indoors and come back at door time."},
-    prepH:"What to bring", prep:{ok:["Comfortable shoes","Power bank"],warn:["500 ml+ water","Hat or parasol","Power bank"],bad:["1 L+ water","Hat, parasol, handheld fan","Cooling towel","Power bank"]},
-    rulesH:"Levels (feels-like temperature)", rules:[["Safe","Below 31°C and above -5°C"],["Caution","31°C to under 33°C, or -5°C and below"],["Warning","33°C and above (heat advisory level), or -10°C and below"]],
-    tryH:"Try another temperature", tryNote:"Presentation demo. Move the slider to see the level and checklist change.", reset:"Back to live value",
-    srcSafe:"Data: feels-like temperature from KMA ultra-short-term observations and forecast (same as the weather card above). Levels are our team's rule.",
+    feels:"Feels like", nowAt:(hm)=>`observed ${hm}`, nowLab:"Now", hourly:"Next 6 hours",
+    grade:{ok:"Safe",warn:"Caution",bad:"Warning",danger:"Danger"},
+    gradeMsg:{ok:"No major risk for waiting outdoors.",warn:"Rest in the shade often and drink water often.",bad:"Rest 20+ minutes in shade or indoors every 2 hours. Drink plenty of water.",danger:"Avoid waiting outdoors. Stay indoors and come back at door time.",warnC:"Dress warmly and warm up indoors now and then.",badC:"Limit outdoor waiting and warm up indoors often.",dangerC:"Avoid waiting outdoors. Stay indoors and come back at door time."},
+    prepH:"What to bring", prep:{ok:["Comfortable shoes","Power bank"],warn:["500 ml+ water","Hat or parasol","Power bank"],bad:["1 L+ water","Hat, parasol, handheld fan","Cooling towel","Power bank"],danger:["1 L+ water","Hat, parasol, handheld fan","Cooling towel","Power bank"],warnC:["Warm coat","Gloves, scarf","Power bank (drains fast in the cold)"],badC:["Warm coat, hat","Gloves, scarf","Hand warmers","Hot drink","Power bank"],dangerC:["Warm coat, hat","Gloves, scarf","Several hand warmers","Hot drink","Power bank"]},
+    rulesH:"Levels (Korean official criteria)", rules:[["ok","Feels-like below 31°C and air above -9°C",""],["warn","Feels-like 31°C and above (heat rest rules begin)","moel"],["warn","Air -9°C and below (workplace cold wave alert level)","kma"],["bad","Feels-like 33°C and above (heat wave advisory)","kma"],["bad","Air -12°C and below (cold wave advisory)","kma"],["danger","Feels-like 35°C and above (heat wave warning)","kma"],["danger","Air -15°C and below (cold wave warning)","kma"]],
+    tagKma:"KMA", tagMoel:"Ministry of Labor", airT:"Air temp", offH:"KMA weather warning criteria", offRows:[["heat1","Heat wave advisory","Feels-like 33°C and above"],["heat2","Heat wave warning","Feels-like 35°C and above"],["heat3","Severe heat wave warning","Feels-like 38°C and above"],["cold1","Cold wave advisory","Morning low -12°C and below"],["cold2","Cold wave warning","Morning low -15°C and below"],["cold3","Cold wave danger level","Morning low -20°C and below (workplace criteria)"]],
+    offNow:(n)=>`Current values meet the KMA ${n} level`, offNone:"Current values are below all KMA warning levels",
+    offNote:"Source: KMA weather warning criteria. Real warnings also need conditions such as lasting 2 days or more, so check KMA for official announcements. Cold wave levels use the morning low, so this screen compares the current temperature.",
+    srcSafe:"Data: feels-like temperature from KMA ultra-short-term observations and forecast (same as the weather card above). Levels use only Korean official criteria: KMA weather warnings, KMA workplace cold wave guidance and Ministry of Employment and Labor heat rest rules. Cold levels use air temperature, as the Korean criteria do.",
     mapH:"Site map", mapSub:"Your venue is in the middle. Turn on what you want to see with the buttons, then tap an icon.",
     filters:{venue:"Venues",station:"Stations",parking:"Parking",locker:"Lockers",toilet:"Restrooms",fun:"Things to do",amenity:"Facilities"}, mapHint:"Tap the buttons above to show places on the map. You can turn on several at once.",
     nearLk:"Nearest free locker", nearWc:"Nearest restroom", noLk:"No locker has free space right now", walk:(m)=>`About ${m} min walk`, walkS:(m)=>`${m} min`, fromVenue:(d,m)=>`About ${d} from your venue, ${m} min walk`, dirs:"Directions in Google Maps ›", mapFail:"The map did not load. Check your connection and refresh.", hlLk:"Free locker", hlWc:"Restroom",
@@ -687,7 +694,7 @@ const T = {
 const store = { get(k,d){ try{ return localStorage.getItem(k) ?? d }catch(e){ return d } }, set(k,v){ try{ localStorage.setItem(k,v) }catch(e){} } };
 // 고른 공연은 이번 방문 동안만 기억(sessionStorage). 새로 열면 공연을 안 고른 상태에서 시작
 const pick = { get(){ try{ return sessionStorage.getItem("show") }catch(e){ return null } }, set(v){ try{ sessionStorage.setItem("show", v) }catch(e){} } };
-const state = { lang: store.get("lang","ko"), show: pick.get(), temp:null, on:new Set(), place:null, q:"", venue:"all" };
+const state = { lang: store.get("lang","ko"), show: pick.get(), on:new Set(), place:null, q:"", venue:"all" };
 const VIEWS = ["home","dash","chats","parking","map"];   // 아래 탭에 보이는 화면
 const SUBVIEWS = ["locker","safety","chat"];      // 탭 없이 들어가는 화면. 아래 탭은 부모 탭에 불이 들어옴
 const PARENT = { locker:"dash", safety:"dash", chat:"chats" };   // chat = 공연 하나의 제보 게시판, chats = 제보 탭(공연 제목 목록)
@@ -697,10 +704,20 @@ const L = (o) => o[state.lang];
 const show = () => SHOWS.find(s => s.id === state.show) || null;
 const hasShow = () => !!show();
 const place = (id) => allPlaces().find(p => p.id === id);
-function gradeOf(c){ if (c >= 33 || c <= -10) return "bad"; if (c >= 31 || c <= -5) return "warn"; return "ok"; }
+// 대기 안전 등급: 국내 공식 기준만 사용 (더위는 체감온도, 추위는 기온)
+//  주의: 체감 31도 이상(고용노동부 폭염 휴식 조치 시작) / 기온 -9도 이하(기상청 산업현장 한파 '관심')
+//  경고: 체감 33도 이상(폭염주의보) / 기온 -12도 이하(한파주의보)
+//  위험: 체감 35도 이상(폭염경보) / 기온 -15도 이하(한파경보)
+// c = 체감온도, a = 기온(없으면 체감온도로 대신)
+function gradeOf(c, a){ a = a ?? c; if (c >= 35 || a <= -15) return "danger"; if (c >= 33 || a <= -12) return "bad"; if (c >= 31 || a <= -9) return "warn"; return "ok"; }
+const coldOf = (c, a) => (a ?? c) <= -9;
+// 등급 문구, 준비물 키: 추위면 뒤에 C
+const gKey = (g, cold) => g === "ok" ? "ok" : cold ? g + "C" : g;
+// 기상청 특보 기준 중 지금 값에 해당하는 것 (실제 특보는 2일 지속 예상 등 조건이 더 있음)
+function officialOf(c, a){ a = a ?? c; if (c >= 38) return "heat3"; if (c >= 35) return "heat2"; if (c >= 33) return "heat1"; if (a <= -20) return "cold3"; if (a <= -15) return "cold2"; if (a <= -12) return "cold1"; return null; }
 function lotState(l){ const r = l.used / l.cap; return r >= .9 ? "bad" : r >= .7 ? "warn" : "ok"; }
-const G = { ok:"g-ok", warn:"g-warn", bad:"g-bad" };
-const GC = { ok:"var(--ok)", warn:"var(--warn)", bad:"var(--bad)" };
+const G = { ok:"g-ok", warn:"g-warn", bad:"g-bad", danger:"g-danger" };
+const GC = { ok:"var(--ok)", warn:"var(--warn)", bad:"var(--bad)", danger:"var(--bad)" };
 const pill = (g, label) => `<span class="pill ${G[g]}">${label}</span>`;
 function currentView(){ const h = location.hash.slice(1); return VIEWS.includes(h) || SUBVIEWS.includes(h) ? h : "home"; }
 // 보관함 상태: 빈 칸 0 = 만석, 15% 미만 = 얼마 안 남음, 그 외 = 여유
@@ -758,7 +775,7 @@ function wxHints(){
 }
 // compact = 대시보드용 (누르면 대기 안전 화면), 아니면 대기 안전 화면 맨 위의 자세한 카드
 function wxCard(compact){
-  const n = WEATHER.now, g = gradeOf(n.feels ?? n.temp), hints = wxHints();
+  const n = WEATHER.now, g = gradeOf(n.feels ?? n.temp, n.temp), gk = gKey(g, coldOf(n.feels ?? n.temp, n.temp)), hints = wxHints();
   const tag = WEATHER.sample ? `<span class="tag ex">${t().exData}</span>` : `<span class="live">${t().live}</span>`;
   const stamp = `<span style="font-size:12px${wxStale() ? ";color:var(--bad)" : ";color:var(--muted)"}">${wxStamp()}${wxStale() ? `, ${t().wxStale}` : ""}</span>`;
   const head = `
@@ -769,7 +786,7 @@ function wxCard(compact){
   if (compact) return `
     <button class="sc wide wx" data-go="safety">
       <div class="hd"><span>${t().wxSafeT} ${tag}</span><em>${t().more} ›</em></div>${head}
-      <div style="font-size:13.5px;font-weight:600">${t().gradeMsg[g]}</div>
+      <div style="font-size:13.5px;font-weight:600">${t().gradeMsg[gk]}</div>
       <div style="font-size:13px">${hints[0]}</div>${stamp}
     </button>`;
   const hs = WEATHER.hours || [];
@@ -1008,14 +1025,14 @@ function viewNoShow(){
 }
 function viewDash(){
   if (!hasShow()) return viewNoShow();
-  const s = show(), nowM = DEMO.now*60, feel = feelNow(), g = gradeOf(feel);
+  const s = show(), nowM = DEMO.now*60, feel = feelNow(), g = gradeOf(feel, tempNow()), cold = coldOf(feel, tempNow());
   const tl = timeline(s), marks = [tl.arrive, tl.start, tl.end];
   const phase = nowM < marks[0] ? "before" : nowM < marks[1] ? "arrive" : nowM < marks[2] ? "show" : "after";
   const idx = { before:-1, arrive:0, show:1, after:2 }[phase];
   const pct = Math.max(0, Math.min(100, (nowM - marks[0]) / (marks[2] - marks[0]) * 100));
   const cd = phase === "before" || phase === "arrive" ? [t().toShow, dur(marks[1]-nowM)] : [phase === "show" ? t().inShow : t().afterShow, ""];
   let todo = t().todo[phase](s);
-  const add = feel >= 33 ? t().heatAdd : feel <= -10 ? t().coldAdd : "";
+  const add = (g === "bad" || g === "danger") ? (cold ? t().coldAdd : t().heatAdd) : "";
   return `
   <section class="hero" style="background:linear-gradient(150deg,${s.poster[0]},${s.poster[1]})">
     <div class="row"><div><span class="tag">${t().exData}</span>
@@ -1103,34 +1120,34 @@ function viewParking(){
 
 /* ===== 화면 3: 대기 안전 등급 ===== */
 function viewSafety(){
-  const fc = feelNow(), c = state.temp ?? fc, g = gradeOf(c);
+  const c = feelNow(), a = tempNow(), g = gradeOf(c, a), gk = gKey(g, coldOf(c, a)), off = officialOf(c, a), offName = off ? t().offRows.find(r => r[0] === off)[1] : "";
+  const tag = (k) => k ? `<span class="tag ${k}">${k === "kma" ? t().tagKma : t().tagMoel}</span>` : "";
   return `
   <div><h2>${t().safeH}</h2><p class="sub">${t().safeSub}</p></div>
   ${wxCard(false)}
   <div class="card" style="border-color:${GC[g]}">
     <div class="big">
       <div class="temp">${c.toFixed(1)}<small>°C</small></div>
-      <div><div class="sub" style="margin:0 0 4px">${t().feels}, ${state.temp != null ? t().tryLab : feelAt() ? t().nowAt(feelAt()) : t().wxSampleNote}</div>${pill(g, t().grade[g])}</div>
+      <div><div class="sub" style="margin:0 0 4px">${t().feels}, ${feelAt() ? t().nowAt(feelAt()) : t().wxSampleNote}<br>${t().airT} ${a.toFixed(1)}°</div>${pill(g, t().grade[g])}</div>
     </div>
-    <p style="margin:10px 0 0">${t().gradeMsg[g]}</p>
+    <p style="margin:10px 0 0">${t().gradeMsg[gk]}</p>
+    <p class="sub" style="margin:8px 0 0;font-size:12.5px">${tag("kma")} ${off ? `<b>${t().offNow(offName)}</b>` : t().offNone}</p>
   </div>
   <div class="card">
     <h3>${t().hourly}</h3>
-    <div class="hours">${feelHours().map((h,i) => { const gg = gradeOf(h.v); return `
+    <div class="hours">${feelHours().map((h,i) => { const gg = gradeOf(h.v, h.a); return `
       <div class="${G[gg]} ${i===0?"cur":""}">${h.time ?? t().nowLab}<b>${Math.round(h.v)}°</b></div>`; }).join("")}</div>
   </div>
-  <div class="card"><h3>${t().prepH}</h3><ul class="prep">${t().prep[g].map(x => `<li>${x}</li>`).join("")}</ul></div>
-  <div class="card">
-    <h3>${t().tryH}</h3>
-    <label class="sub" for="temp-range" style="display:block;margin:0 0 6px">${t().tryNote}</label>
-    <input type="range" id="temp-range" min="-15" max="38" step="0.5" value="${c}">
-    <div style="display:flex;justify-content:space-between;font-size:12px;color:var(--muted)"><span>-15°</span><span>38°</span></div>
-    <button class="chip" id="temp-reset" style="margin-top:8px">${t().reset}</button>
-  </div>
+  <div class="card"><h3>${t().prepH}</h3><ul class="prep">${t().prep[gk].map(x => `<li>${x}</li>`).join("")}</ul></div>
   <div class="card">
     <h3>${t().rulesH}</h3>
-    <table class="rules">${t().rules.map((r,i) => `<tr><td>${pill(["ok","warn","bad"][i], r[0])}</td><td>${r[1]}</td></tr>`).join("")}</table>
+    <table class="rules">${t().rules.map(r => `<tr><td>${pill(r[0], t().grade[r[0]])}</td><td>${r[1]} ${tag(r[2])}</td></tr>`).join("")}</table>
     <div class="src">${t().srcSafe}</div>
+  </div>
+  <div class="card">
+    <h3>${t().offH}</h3>
+    <table class="rules">${t().offRows.map(r => `<tr${r[0] === off ? ' style="font-weight:700;background:var(--line)"' : ""}><td style="white-space:nowrap">${r[1]}</td><td>${r[2]}</td></tr>`).join("")}</table>
+    <div class="src">${t().offNote}</div>
   </div>`;
 }
 
@@ -1307,12 +1324,10 @@ function render(){
   document.documentElement.style.setProperty("--toph", document.querySelector(".top").offsetHeight + "px");
   if (v === "home") updateList();
   if (v === "map") mountMap();
-  const r = document.getElementById("temp-range");
-  if (r) r.oninput = e => { state.temp = parseFloat(e.target.value); const y = scrollY; render(); scrollTo(0,y); document.getElementById("temp-range").focus(); };
 }
 
 document.addEventListener("click", e => {
-  const el = e.target.closest("[data-goplace],[data-show],[data-pick],[data-go],[data-filter],[data-place],[data-l],[data-venue],[data-reset],[data-rep],[data-unrep],[data-del],[data-chat],[data-bcat],[data-wcat],#q-x,#back,#temp-reset");
+  const el = e.target.closest("[data-goplace],[data-show],[data-pick],[data-go],[data-filter],[data-place],[data-l],[data-venue],[data-reset],[data-rep],[data-unrep],[data-del],[data-chat],[data-bcat],[data-wcat],#q-x,#back");
   if (!el) return;
   if (el.dataset.goplace){ state.place = el.dataset.goplace; const gp = place(state.place); if (gp) state.on.add(groupOf(gp.type)); go("map"); }
   else if (el.dataset.show){ const back = state.pickFor === "map" ? "map" : "dash"; state.pickFor = null; state.show = el.dataset.show; state.place = null; pick.set(state.show); go(back); }
@@ -1331,7 +1346,6 @@ document.addEventListener("click", e => {
   else if (el.dataset.place){ if (MAP) selectPlace(el.dataset.place); else { state.place = el.dataset.place; render(); } }
   else if (el.dataset.l){ state.lang = el.dataset.l; store.set("lang", state.lang); render(); }
   else if (el.id === "back"){ const v = currentView(); go(v === "dash" ? "home" : v === "chat" ? (state.chatFrom || "chats") : "dash"); }
-  else if (el.id === "temp-reset"){ state.temp = null; render(); }
 });
 document.addEventListener("keydown", e => {
   const g = e.target.closest && e.target.closest(".mk");
@@ -1362,7 +1376,7 @@ function loadLockers(){
 function loadWeather(){
   return getJSON("data/weather.json").then(d => { if (d.now && typeof d.now.temp === "number"){ WEATHER = { ...d, hours: Array.isArray(d.hours) ? d.hours : [], sample: d.sample !== false }; } });
 }
-setInterval(() => { loadWeather().then(() => { if (["dash","safety"].includes(currentView()) && !document.activeElement?.matches("#temp-range")){ const y = scrollY; render(); scrollTo(0, y); } }).catch(() => {}); }, 5 * 60 * 1000);
+setInterval(() => { loadWeather().then(() => { if (["dash","safety"].includes(currentView())){ const y = scrollY; render(); scrollTo(0, y); } }).catch(() => {}); }, 5 * 60 * 1000);
 setInterval(() => { loadLockers().then(() => { if (MAP){ drawMarkers(false); updateMapInfo(); } else if (["dash","locker"].includes(currentView())){ const y = scrollY; render(); scrollTo(0, y); } }).catch(() => {}); }, 5 * 60 * 1000);
 // 인구 밀집도: GitHub Actions 가 15분마다 docs/data/crowd.json 을 갱신 (scripts/update_crowd.py)
 function loadCrowd(){
