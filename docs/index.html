@@ -442,17 +442,132 @@ const CROWD_LEVELS = ["여유","보통","약간 붐빔","붐빔"];
 // 공연별 현장 제보 게시판 (데모: 서버 없이 샘플 글 + 내가 쓴 글은 이 기기에만 저장)
 // 실제 서비스에서는 Firebase 같은 DB 에 공연별로 글을 쌓고, 공연 다음 날 0시에 그 공연 글을 모두 지움
 const BOARD_CATS = ["line","goods","lost","transit","etc"];   // 말머리: 입장, 굿즈, 분실물, 교통, 기타
-const BOARD_SEED = [   // [시각, 말머리, 닉네임, 글]  {v} = 공연장 이름
-  ["14:40","line","Haru","{v} 입장 대기 펜스 설치 시작했어요. 아직 줄은 짧아요"],
-  ["15:12","goods","별빛토끼","{v} 앞 굿즈 줄 지금 200m 정도예요. 1시간은 기다려야 할 듯"],
-  ["15:18","transit","Mia_LA","Olympic Park Stn Exit 3 is packed. Exit 4 was much quicker for me."],
-  ["15:24","transit","공원산책러","올림픽공원역 3번 출구 엄청 붐벼요. 몽촌토성역에서 걸어오는 게 덜 막혀요"],
-  ["15:31","lost","응원봉충전중","{v} 앞 벤치에서 파란 응원봉 주웠어요. 공원 안내소에 맡겼어요"],
-  ["15:42","line","초록우산","입장 줄은 {v} 정문 왼쪽 안내판부터 서요. 지금 50m 정도"],
-  ["15:46","etc","Kenji","Water is sold out at the store by the gate. Bring your own!"],
-  ["15:50","lost","Yuna","Found a black card wallet near the gate. Handed it to the info desk."],
-  ["15:57","goods","별빛토끼","굿즈 줄 많이 줄었어요. 지금 오면 20분이면 될 것 같아요"]
+// 샘플 제보 글 묶음 [말머리, 닉네임, 글]  {v} = 공연장 이름. 공연마다 4~9개를 겹치지 않게 나눠 줌
+const BOARD_POOL = [
+  ["line", "Haru", "{v} 입장 대기 펜스 설치 시작했어요. 아직 줄은 짧아요"],
+  ["goods", "별빛토끼", "{v} 앞 굿즈 줄 지금 200m 정도예요. 1시간은 기다려야 할 듯"],
+  ["transit", "Mia_LA", "Olympic Park Stn Exit 3 is packed. Exit 4 was much quicker for me."],
+  ["transit", "공원산책러", "올림픽공원역 3번 출구 엄청 붐벼요. 몽촌토성역에서 걸어오는 게 덜 막혀요"],
+  ["lost", "응원봉충전중", "{v} 앞 벤치에서 파란 응원봉 주웠어요. 공원 안내소에 맡겼어요"],
+  ["line", "초록우산", "입장 줄은 {v} 정문 왼쪽 안내판부터 서요. 지금 50m 정도"],
+  ["etc", "Kenji", "The convenience store by the gate is out of cold water. Bring a bottle!"],
+  ["lost", "Yuna", "Found a black card wallet near the gate. Handed it to the info desk."],
+  ["goods", "굿즈헌터", "굿즈 줄 많이 줄었어요. 지금 오면 20분이면 될 것 같아요"],
+  ["line", "새벽기차", "본인 확인 줄이랑 입장 줄이 따로예요. 티켓 수령 먼저 하고 오세요"],
+  ["goods", "포토카드수집가", "응원봉은 벌써 품절이고 슬로건은 아직 남아 있어요"],
+  ["transit", "버스타고옴", "3412번 버스 올림픽공원 정류장에서 내리면 {v}까지 10분이에요"],
+  ["etc", "한강러버", "평화의문 광장에 푸드트럭 4대 와 있어요. 떡볶이 줄 제일 짧아요"],
+  ["lost", "민트초코", "남자 화장실 앞에서 갈색 카드지갑 봤어요. 근처 스태프분께 드렸어요"],
+  ["line", "오늘도출근", "지금 도착했는데 입장 줄이 {v} 뒤편 주차장 쪽까지 이어져 있어요"],
+  ["goods", "Lin", "周边队伍大概排了40分钟，现在比刚才短一些了。"],
+  ["transit", "もも", "オリンピック公園駅は混んでいます。夢村土城駅から歩くと楽でした。"],
+  ["etc", "조용한관객", "공원 화장실은 {v} 근처보다 만남의광장 쪽이 훨씬 한산해요"],
+  ["line", "Jay", "Gates open 1 hour before showtime. Queue starts at the left fence."],
+  ["goods", "굿즈요정", "카드 결제 줄이 현금 줄보다 2배 길어요. 현금 있으면 오른쪽 줄로 가세요"],
+  ["lost", "부엉이", "핸드폰 주우신 분 계신가요? 흰색 케이스에 키링 달려 있어요"],
+  ["transit", "자전거출근", "따릉이 거치대 평화의문 앞에 자리 많아요"],
+  ["etc", "보조배터리", "물품보관함 9호선 쪽에 자리 남아 있어요. 큰 짐은 거기 두고 오세요"],
+  ["line", "순두부", "좌석 구역별로 입장 게이트가 달라요. 티켓에 적힌 게이트 번호 꼭 보세요"],
+  ["goods", "Sora", "Light sticks are sold out at the booth, but the online pickup line is quick."],
+  ["transit", "막차걱정", "공연 끝나면 5호선 방향 엄청 붐벼요. 9호선 한성백제역도 고려해 보세요"],
+  ["etc", "커피한잔", "공원 안 카페는 30분 대기예요. 역 근처에서 사 오는 게 빨라요"],
+  ["lost", "모자쓴곰", "검은 버킷햇 잃어버렸어요. 보신 분 안내소에 맡겨 주시면 감사해요"],
+  ["line", "여름밤", "입장 시작했어요! 줄이 빠르게 줄고 있어요"],
+  ["goods", "굿즈만보러옴", "굿즈 부스 지금 거의 줄 없어요. 바로 살 수 있어요"],
+  ["transit", "택시탄사람", "택시는 공원 안으로 못 들어와요. 남2문 앞에서 내려서 걸어오세요"],
+  ["etc", "Mei", "吸烟区在停车场旁边，请不要在排队区域吸烟。"],
+  ["lost", "딸기라떼", "어린이 운동화 한 짝 주웠어요. 출입구 옆 스태프 부스에 있어요"],
+  ["line", "토끼발", "짐 검사 있어서 입장이 조금 늦어요. 큰 가방은 피하세요"],
+  ["goods", "타코야끼", "슬로건 사이즈가 두 종류인데 큰 건 거의 다 나갔어요"],
+  ["transit", "ひかり", "5号線オリンピック公園駅3番出口から会場まで徒歩約7分です。"],
+  ["etc", "우산챙겨", "해 지니까 갑자기 추워요. 겉옷 꼭 챙기세요"],
+  ["lost", "Leo", "Lost a silver earring near the entrance. Please let staff know if you find it."],
+  ["line", "고양이집사", "지정석은 줄 안 서도 돼요. 스탠딩만 번호 순서로 입장해요"],
+  ["goods", "하늘색풍선", "티셔츠 L 사이즈 품절이에요. M이랑 XL은 아직 있어요"],
+  ["transit", "주차장인", "동2문 주차장 거의 꽉 찼어요. 지하철 타고 오시는 걸 추천해요"],
+  ["etc", "Aiko", "入口の近くに無料の給水所があります。ボトルを持ってくると便利です。"],
+  ["lost", "노란우비", "분홍 응원 부채 두 개 주웠어요. 안내소에 맡겨 둘게요"],
+  ["line", "첫콘", "스탠딩 1~500번 집합 시작했어요. 번호 확인하고 줄 서세요"],
+  ["goods", "민들레", "포스터 세트는 1인 2개까지만 살 수 있어요"],
+  ["transit", "지하철파", "공연 끝나고 몽촌토성역 쪽으로 가면 줄 덜 서요"],
+  ["etc", "소금빵", "{v} 주변 벤치는 다 찼어요. 잔디마당 쪽이 쉬기 좋아요"],
+  ["lost", "Ryan", "Found a student ID card near the merch booth. Gave it to the info desk."],
+  ["line", "다람쥐", "재입장 안 된대요. 화장실 미리 다녀오세요"],
+  ["goods", "은하수", "굿즈 부스 2곳인데 뒤쪽 부스가 줄이 훨씬 짧아요"],
+  ["transit", "Xiao", "地铁9号线奥林匹克公园站出口人很多，建议提前出发。"],
+  ["etc", "사진작가지망", "포토존 줄 10분 정도예요. 해 지기 전에 찍는 걸 추천해요"],
+  ["lost", "비타민", "에어팟 케이스 주우신 분 연락 부탁드려요. 회색 케이스예요"],
+  ["line", "느긋한관객", "공연 30분 전인데 아직 입장 줄 길어요. 서두르세요"],
+  ["goods", "굿즈왕", "무료 나눔 부스 생겼어요. 스티커 받으러 가 보세요"],
+  ["transit", "운전초보", "올림픽로 방향 차 엄청 막혀요. 대중교통이 훨씬 빨라요"],
+  ["etc", "따뜻한차", "편의점에 핫팩 들어왔어요. 추위 타시는 분들 참고하세요"],
+  ["lost", "Mina", "Found a light stick battery cover near Gate 3."],
+  ["line", "봄비", "모바일 티켓 화면 밝기 최대로 해 두면 입장 빨라요"],
+  ["goods", "구름빵", "굿즈 현장 수령 줄은 온라인 예약번호 순서대로 불러요"],
+  ["transit", "역에서뛰는중", "몽촌토성역 1번 출구로 나오면 평화의문까지 금방이에요"],
+  ["etc", "쿠키", "휠체어석 관객은 별도 입구로 안내받으세요. 스태프분들이 친절해요"],
+  ["lost", "해바라기", "검은 장우산 두고 가신 분, 매표소 앞에 세워 뒀어요"],
+  ["line", "Dan", "Standing area queue is moving fast now. Took me 15 min to get in."],
+  ["goods", "우주인", "한정 키링은 오늘 물량 다 나갔대요"],
+  ["transit", "버스정류장", "공연 끝나고 버스 정류장 줄 길어요. 한 정거장 걸어가서 타는 게 빨라요"],
+  ["etc", "라벤더", "공원 안은 자전거랑 킥보드 통행이 많아요. 아이들 손 꼭 잡으세요"],
+  ["lost", "복숭아", "파란 지갑 주인 찾았어요! 감사합니다"],
+  ["line", "레몬사탕", "앞쪽 구역 관객 입장 끝났고 지금 2층 입장 중이에요"],
+  ["goods", "Yui", "グッズ売り場は現金とカードどちらも使えます。"],
+  ["transit", "Chen", "如果去江东方向，梦村土城站比较方便。"],
+  ["etc", "연필", "{v} 안은 생각보다 더워요. 겉옷 벗을 수 있게 가볍게 입으세요"],
+  ["line", "겨울아이", "스탠딩 B구역은 오른쪽 계단 쪽으로 따로 줄 서요"],
+  ["goods", "하루살이", "굿즈 부스에서 쇼핑백 따로 안 줘요. 가방 챙겨 오세요"],
+  ["transit", "Nora", "Took the 340 bus, got off at Olympic Park and walked 8 minutes."],
+  ["etc", "초코우유", "공원 정문 쪽 편의점은 줄이 길고, 남문 쪽 편의점은 한산해요"],
+  ["lost", "무지개떡", "티켓 출력본 떨어뜨리신 분 계세요? 입구 스태프분께 드렸어요"],
+  ["line", "오렌지주스", "티켓 확인 줄이 두 갈래예요. 왼쪽이 조금 더 빨리 빠져요"],
+  ["goods", "Mika", "CD and photo books are at the second booth behind the main one."],
+  ["transit", "퇴근길관객", "회사에서 바로 왔는데 8호선 몽촌토성역이 제일 덜 붐볐어요"],
+  ["etc", "산책하는곰", "공원 안 조명이 어두운 길이 있어요. 끝나고 큰길로 다니세요"],
+  ["lost", "Hana", "Lost a small black pouch with a lip balm inside near the restroom."],
+  ["line", "월요일싫어", "입장 줄에서 음식 먹으면 안 된대요. 미리 먹고 오세요"],
+  ["goods", "문어", "오늘 굿즈 카드 결제 단말기 잠깐 멈췄다가 다시 됐어요"],
+  ["transit", "Wang", "从潜室站坐地铁8号线到梦村土城站，再走10分钟就到了。"],
+  ["etc", "녹차라떼", "공연장 안에 물 반입은 투명 페트병만 된대요"],
+  ["lost", "코코넛", "검은색 응원봉 스트랩 주웠어요. 안내소에 맡겼어요"],
+  ["line", "파란하늘", "휠체어석 입장은 따로 먼저 시작했어요. 스태프 안내 따라가세요"],
+  ["goods", "まりな", "グッズの列は今30分くらいです。"],
+  ["transit", "퀵보드", "공연 끝나면 남2문 쪽 택시 승강장이 덜 붐벼요"],
+  ["etc", "감자칩", "공원 잔디밭에서 기다리는 사람 많아요. 돗자리 있으면 좋아요"],
+  ["lost", "Tom", "Found a set of keys with a red keychain near Gate 2."],
+  ["line", "초승달", "공연 1시간 전부터 객석 입장 시작한대요"],
+  ["goods", "라면한그릇", "굿즈 교환권 받은 분들은 왼쪽 별도 창구로 가세요"],
+  ["transit", "강동주민", "5호선 방이역에서 걸어오면 15분 정도 걸려요. 산책 겸 괜찮아요"],
+  ["etc", "별사탕", "공연장 안 사물함 없어요. 짐은 역 보관함에 맡기세요"],
+  ["lost", "체리", "안경 케이스 주웠어요. 회색이고 안에 안경닦이 있어요"],
+  ["line", "Ann", "Bag check takes a while. Keep your bag open when you reach the front."],
+  ["goods", "단풍잎", "굿즈 마감 30분 전에 줄 끊는대요"],
+  ["transit", "밤산책", "끝나고 바로 나가면 역 입구가 막혀요. 10분만 쉬었다 가세요"],
+  ["etc", "Hui", "场馆旁边有自动售货机，饮料种类很多。"],
+  ["lost", "솜사탕", "아이 모자(노란색) 잃어버렸어요. 보신 분 안내소에 알려 주세요"]
 ];
+// 공연(PF 번호)마다 글 개수 4~9개와 글을 정해 둠. 같은 공연은 언제 열어도 같은 글이 나오도록 공연 번호로 정하는 난수 사용
+function seedRng(str){ let h = 2166136261; for (const c of str){ h ^= c.charCodeAt(0); h = Math.imul(h, 16777619); }
+  return () => { h ^= h << 13; h ^= h >>> 17; h ^= h << 5; return (h >>> 0) / 4294967296; }; }
+let SEED_PLAN = null, SEED_PLAN_N = -1;
+function seedPlan(){
+  if (SEED_PLAN && SEED_PLAN_N === SHOWS.length) return SEED_PLAN;
+  const ids = [...new Set(SHOWS.filter(s => !boardClosed(s)).map(s => String(s.id).split("_")[0]))].sort();   // 끝난 공연은 빼고 나눔
+  const order = BOARD_POOL.map((_, i) => i), r = seedRng("olpark-board");
+  for (let i = order.length - 1; i > 0; i--){ const k = Math.floor(r() * (i + 1)); [order[i], order[k]] = [order[k], order[i]]; }
+  let at = 0; SEED_PLAN = {};
+  ids.forEach(id => { const n = 4 + Math.floor(seedRng(id)() * 6); SEED_PLAN[id] = order.slice(at, at + n); at += n; });
+  SEED_PLAN_N = SHOWS.length; return SEED_PLAN;
+}
+// 공연 시작 약 3시간 전부터 몇 분 간격으로 올라온 글처럼 시각을 붙임
+function seedPosts(s){
+  const idx = seedPlan()[String(s.id).split("_")[0]] || [], r = seedRng(s.id + ":t");
+  const [hh, mm] = String(s.start || "18:00").split(":").map(Number);
+  let m = hh * 60 + mm - 180;
+  return idx.map((k, i) => { m += 6 + Math.floor(r() * 14); const [cat, nick, text] = BOARD_POOL[k];
+    return { id:"seed" + k, seed:true, time:`${String(Math.floor(m / 60)).padStart(2, "0")}:${String(m % 60).padStart(2, "0")}`, cat, nick, text:text.replaceAll("{v}", L(place(s.venue).name)) }; });
+}
 // 닉네임: 직접 쓴 이름은 이 기기에 기억(다음 글에 미리 채움). 비워 두면 기기마다 정해지는 자동 번호(관객1234 등)
 const NICK_MAX = 12;
 const autoNickNo = () => { let n = store.get("board:autonick", ""); if (!/^\d{4}$/.test(n)){ n = String(1000 + Math.floor(Math.random() * 9000)); store.set("board:autonick", n); } return n; };
@@ -464,10 +579,10 @@ const nextDay = (date) => { const d = new Date(date + "T00:00:00"); d.setDate(d.
 const boardClosed = (s) => new Date(NOW.date + "T00:00:00") >= nextDay(s.date);
 function boardPosts(s){
   if (boardClosed(s)){ store.set(boardKey(s.id), "[]"); return []; }
-  const seed = s.date !== NOW.date ? [] : BOARD_SEED.map(([time, cat, nick, text], i) => ({ id:"seed"+i, time, cat, nick, text:text.replaceAll("{v}", L(place(s.venue).name)) }));
+  const seed = seedPosts(s);   // 열려 있는 모든 공연 게시판에 샘플 글
   const mine = readJSON(boardKey(s.id), []).filter(m => BOARD_CATS.includes(m.cat));
   const rep = new Set(readJSON(repKey(s.id), []));
-  // 샘플 글은 오늘(NOW.date) 공연에만 보임. 최신순: 내가 쓴 글(방금 쓴 것)이 맨 위, 그다음 샘플 글을 시각 역순으로
+  // 최신순: 내가 쓴 글(방금 쓴 것)이 맨 위, 그다음 샘플 글을 시각 역순으로
   return [...mine.slice().reverse(), ...seed.reverse()].map(m => ({ ...m, reported: rep.has(m.id) }));
 }
 
@@ -1195,7 +1310,7 @@ function viewChats(){
     if (!g) seen.set(k, { s, a:s.date, b:s.date });
     else { if (s.date < g.a) g.a = s.date; if (s.date > g.b) g.b = s.date;
            if (boardClosed(g.s) && boardClosed(s)) g.s = s; } });   // 다 닫힌 공연은 가장 최근 회차
-  const rows = [...seen.values()];
+  const rows = [...seen.values()].filter(r => !boardClosed(r.s));   // 모든 회차 게시판이 닫힌(끝난) 공연은 빼기
   // 자주 묻는 질문: 평소엔 한 줄로 접혀 있고, 누르면 질문 목록, 질문을 누르면 답이 펼쳐짐
   return `
   ${faqHTML()}
@@ -1222,7 +1337,7 @@ function viewChat(){
   <div class="expire">${closed ? "" : t().expire(nd.getMonth() + 1, nd.getDate())}</div>
   ${closed ? "" : `<div class="chips scroll" id="bfilter">${boardFilterHTML()}</div>`}
   <div class="posts" id="msgs" aria-live="polite">${chatListHTML()}</div>
-  <p class="sub" style="margin:0;font-size:12px">${t().chatDemo}</p>`;
+  `;
 }
 function updateChat(){
   const box = document.getElementById("msgs"); if (box) box.innerHTML = chatListHTML();
@@ -1476,20 +1591,20 @@ const mapLang = () => state.lang;
 const mapL = (o) => o[mapLang()] || o.en || o.ko || "";
 const hasMapCoords = (p) => Number.isFinite(p.lat) && Number.isFinite(p.lon) && Math.abs(p.lat) <= 90 && Math.abs(p.lon) <= 180;
 const POI_MAP_TEXT = {
-  ko:{ language:"지도 언어", missing:"위치정보 없음", loading:"공원 장소 정보를 불러오는 중입니다.", error:"공원 장소 정보를 불러오지 못했습니다. 새로고침해 주세요.",
+  ko:{ availN:(n)=>`사용\u00a0가능\u00a0${n}칸`, language:"지도 언어", missing:"위치정보 없음", loading:"공원 장소 정보를 불러오는 중입니다.", error:"공원 장소 정보를 불러오지 못했습니다. 새로고침해 주세요.",
     count:(n)=>`${n}곳`, coverage:(n,m)=>`선택한 공원 장소 ${n}곳 중 좌표가 있는 ${m}곳을 지도에 표시합니다. 위치정보가 없는 장소도 아래 목록에서 설명을 확인할 수 있습니다.`,
     srcMap:"지도: OpenStreetMap. 보관함: 행정안전부 공영 물품보관함 실시간 정보. 공연장, 역, 주차장 위치는 팀이 정리한 좌표. 화장실: 서울시 공중화장실 정보. 볼거리/놀거리, 편의시설: park_poi 제공 자료. 시설의 현재 운영 여부는 원본 설명을 확인하세요. 보관함 테두리 색은 빈 칸 상태" },
-  en:{ language:"Map language", missing:"Location unavailable", loading:"Loading park places.", error:"Park places could not be loaded. Please refresh.",
+  en:{ availN:(n)=>`${n}\u00a0available`, language:"Map language", missing:"Location unavailable", loading:"Loading park places.", error:"Park places could not be loaded. Please refresh.",
     count:(n)=>`${n} places`, coverage:(n,m)=>`${m} of ${n} selected park places have coordinates and appear on the map. Places without coordinates are also available in the lists below.`,
     srcMap:"Map: OpenStreetMap. Lockers: Ministry of the Interior public locker real-time data. Venue, station and parking positions set by our team. Restrooms: Seoul public restroom data. Things to do and facilities: supplied park_poi data. See the original descriptions for current availability. Locker outline color shows free space" },
-  ja:{ language:"地図の言語", missing:"位置情報なし", loading:"公園の場所情報を読み込み中です。", error:"場所情報を読み込めませんでした。再読み込みしてください。", count:(n)=>`${n}か所`,
+  ja:{ availN:(n)=>`利用可能\u00a0${n}個`, language:"地図の言語", missing:"位置情報なし", loading:"公園の場所情報を読み込み中です。", error:"場所情報を読み込めませんでした。再読み込みしてください。", count:(n)=>`${n}か所`,
     coverage:(n,m)=>`選択した公園の場所${n}か所のうち、座標のある${m}か所を地図に表示します。座標のない場所も下の一覧で説明を確認できます。`,
     mapH:"現地マップ", mapSub:"公演会場を中心に表示しています。種類を選び、アイコンを押してください。", mapSubNo:"表示したい種類を選び、アイコンを押してください。", mapPick:"公演を選ぶと会場を基準に表示します。", pickBtn:"公演を選ぶ",
     filters:{venue:"公演会場",station:"地下鉄",parking:"駐車場",locker:"ロッカー",toilet:"トイレ",fun:"見どころ／遊びどころ",amenity:"便利な施設"}, mapHint:"上のボタンで表示したい場所を選んでください。複数選択できます。",
     nearLk:"会場から最寄りのロッカー", nearWc:"会場から最寄りのトイレ", noLk:"現在空きロッカーはありません", walk:(m)=>`徒歩約${m}分`, walkS:(m)=>`${m}分`, fromVenue:(d,m)=>`公演会場から約${d}、徒歩約${m}分`, fromStn:(d,m)=>`オリンピック公園駅から約${d}、徒歩約${m}分`, dirs:"Google マップで経路を検索 ›",
     mapFail:"地図を読み込めませんでした。接続を確認して再読み込みしてください。", hlLk:"空きロッカー", hlWc:"トイレ", myVenue:"選択した会場", emptyN:(n)=>`空き${n}個`, mapNote:"徒歩時間は直線距離からの概算です。",
     srcMap:"地図：OpenStreetMap。ロッカー：韓国内務安全部のリアルタイム情報。会場・駅・駐車場：チームが整理した座標。トイレ：ソウル市 公衆トイレ情報。見どころ・便利な施設：提供された park_poi データ。現在の利用可否は元の説明をご確認ください。ロッカーの枠色は空き状況を示します。" },
-  zh:{ language:"地图语言", missing:"暂无位置信息", loading:"正在加载公园地点信息。", error:"无法加载地点信息，请刷新。", count:(n)=>`${n}处`,
+  zh:{ availN:(n)=>`可用\u00a0${n}格`, language:"地图语言", missing:"暂无位置信息", loading:"正在加载公园地点信息。", error:"无法加载地点信息，请刷新。", count:(n)=>`${n}处`,
     coverage:(n,m)=>`已选公园地点共${n}处，其中有坐标的${m}处显示在地图上。无坐标的地点也可在下方列表中查看说明。`,
     mapH:"现场地图", mapSub:"以您的演出场馆为中心显示。请选择类别并点击图标。", mapSubNo:"请选择要显示的类别并点击图标。", mapPick:"选择演出后将以场馆为基准显示。", pickBtn:"选择演出",
     filters:{venue:"演出场馆",station:"地铁",parking:"停车场",locker:"储物柜",toilet:"洗手间",fun:"景点／游玩",amenity:"便利设施"}, mapHint:"点击上方按钮选择要显示的地点，可同时选择多个类别。",
@@ -1602,7 +1717,7 @@ function drawMarkers(fit){
   shown.forEach(p => {
     const mine = p.id === mineId, h = hlMap.get(p.id), sel = state.place === p.id;
     const short = mapL(p.name).replace(/ \(.*\)/, "");
-    const label = mine ? short + " ★" : h ? `${h.label} ${mapT().walkS(walkMin(h.d))}` : (sel || ["venue","station","lawn"].includes(p.type)) ? short : "";
+    const label = mine ? short + " ★" : h ? (p.type === "locker" ? mapT().availN(lkSum(p.locker).empty) : `${h.label} ${mapT().walkS(walkMin(h.d))}`) : (sel || ["venue","station","lawn"].includes(p.type)) ? short : "";
     const m = LF.marker([p.lat, p.lon], { icon:pinIcon(p, { mine, hl:!!h, sel, label }), title:mapL(p.name), alt:mapL(p.name), keyboard:true,
       zIndexOffset: mine ? 1000 : h ? 900 : sel ? 800 : 0, riseOnHover:true });
     m.on("click", () => selectPlace(p.id));
@@ -1632,7 +1747,7 @@ function updateMapInfo(){
 function mapNearHTML(){
   if (!hasShow()) return "";
   const { lk, wc } = mapHighlights();
-  const btn = (h, lab, empty) => h ? `<button data-place="${h.p.id}" aria-pressed="${state.place === h.p.id}"><small>${lab}</small><b>${esc(mapL(h.p.name))}</b><em>${mapT().walk(walkMin(h.d))}${h.p.type === "locker" ? `, ${mapT().emptyN(lkSum(h.p.locker).empty)}` : ""}</em></button>`
+  const btn = (h, lab, empty) => h ? `<button data-place="${h.p.id}" aria-pressed="${state.place === h.p.id}"><small>${lab}</small><b>${esc(mapL(h.p.name))}</b><em>${mapT().walk(walkMin(h.d))}${h.p.type === "locker" ? `, ${mapT().availN(lkSum(h.p.locker).empty)}` : ""}</em></button>`
     : `<button disabled><small>${lab}</small><b>${empty}</b></button>`;
   return btn(lk, mapT().nearLk, mapT().noLk) + btn(wc, mapT().nearWc, "-");
 }
@@ -1641,7 +1756,7 @@ function mapInfoHTML(){
   if (!p) return `<span class="sw" style="background:var(--line)"></span><div style="min-width:0"><p style="margin:0;font-size:14px">${mapT().mapHint}</p></div>`;
   let extra = "";
   if (p.type === "parking") { const l = LOTS.find(x => x.id === p.lot), s = l && lotState(l); if (s) extra = ` ${pill(s, mapT().st[s])}`; }
-  if (p.type === "locker") { extra = ` ${lkPill(lockerState(p.locker))} <span class="sub" style="font-size:12.5px;white-space:nowrap">${mapT().emptyN(lkSum(p.locker).empty)}</span>`; }
+  if (p.type === "locker") { extra = ` ${lkPill(lockerState(p.locker))} <span class="sub" style="font-size:12.5px;white-space:nowrap">${mapT().availN(lkSum(p.locker).empty)}</span>`; }
   if (hasShow() && p.id === v.id) extra += ` <span class="tag ex">${mapT().myVenue}</span>`;
   let dist = "";
   if (hasMapCoords(p) && p.id !== v.id){ const d = distM(v, p); dist = `<p class="sub" style="margin:4px 0 0;font-size:13px">${(hasShow() ? mapT().fromVenue : mapT().fromStn)(fmtDist(d), walkMin(d))}</p>`; }
