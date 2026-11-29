@@ -645,8 +645,8 @@ const T = {
     tagKma:"기상청", airT:"기온", offRows:[["heat1","폭염주의보","체감온도 33도 이상"],["heat2","폭염경보","체감온도 35도 이상"],["heat3","폭염중대경보","체감온도 38도 이상"],["cold1","한파주의보","아침 최저기온 -12도 이하"],["cold2","한파경보","아침 최저기온 -15도 이하"],["cold3","한파 위험 단계","아침 최저기온 -20도 이하 (산업현장 기준)"]],
     offNow:(n)=>`지금 값이 기상청 ${n} 기준에 해당해요`, offNone:"지금은 기상청 특보 기준에 해당하지 않아요",
     mapH:"현장 지도", mapSub:"내 공연장을 가운데에 두었어요. 보고 싶은 종류를 버튼으로 켜고 아이콘을 눌러 보세요.",
-    filters:{venue:"공연장",station:"역",parking:"주차장",locker:"보관함",toilet:"화장실",fun:"볼거리/놀거리",amenity:"편의시설"}, mapHint:"위 버튼을 눌러 보고 싶은 것을 지도에 켜 보세요. 여러 개를 같이 켤 수 있어요.",
-    nearLk:"가장 가까운 빈 보관함", nearWc:"가장 가까운 화장실", noLk:"지금 빈 칸이 있는 보관함이 없어요", walk:(m)=>`도보 약 ${m}분`, walkS:(m)=>`${m}분`, fromVenue:(d,m)=>`내 공연장에서 약 ${d}, 도보 약 ${m}분`, dirs:"카카오맵으로 길찾기 ›", mapFail:"지도를 불러오지 못했어요. 인터넷 연결을 확인한 뒤 새로고침해 주세요.", hlLk:"빈 보관함", hlWc:"화장실",
+    filters:{venue:"공연장",station:"지하철",parking:"주차장",locker:"보관함",toilet:"화장실",fun:"볼거리/놀거리",amenity:"편의시설"}, mapHint:"위 버튼을 눌러 보고 싶은 것을 지도에 켜 보세요. 여러 개를 같이 켤 수 있어요.",
+    nearLk:"공연장에서 가장 가까운 보관함", nearWc:"공연장에서 가장 가까운 화장실", noLk:"지금 빈 칸이 있는 보관함이 없어요", walk:(m)=>`도보 약 ${m}분`, walkS:(m)=>`${m}분`, fromVenue:(d,m)=>`내 공연장에서 약 ${d}, 도보 약 ${m}분`, dirs:"카카오맵으로 길찾기 ›", mapFail:"지도를 불러오지 못했어요. 인터넷 연결을 확인한 뒤 새로고침해 주세요.", hlLk:"빈 보관함", hlWc:"화장실",
     myVenue:"내 공연장", mapNote:"도보 시간은 직선거리로 어림한 값이라 실제와 조금 다를 수 있어요.",
     srcMap:"지도: OpenStreetMap. 보관함: 행정안전부 공영 물품보관함 실시간 정보. 공연장, 역, 주차장 위치는 팀이 정리한 좌표, 화장실, 볼거리/놀거리, 편의시설은 샘플 위치(데이터 반영 예정). 보관함 테두리 색은 빈 칸 상태",
     lake:"몽촌호", pick:"표시를 눌러 정보를 확인하세요.",
@@ -724,8 +724,8 @@ const T = {
     tagKma:"KMA", airT:"Air temp", offRows:[["heat1","Heat wave advisory","Feels-like 33°C and above"],["heat2","Heat wave warning","Feels-like 35°C and above"],["heat3","Severe heat wave warning","Feels-like 38°C and above"],["cold1","Cold wave advisory","Morning low -12°C and below"],["cold2","Cold wave warning","Morning low -15°C and below"],["cold3","Cold wave danger level","Morning low -20°C and below (workplace criteria)"]],
     offNow:(n)=>`Current values meet the KMA ${n} level`, offNone:"Current values are below all KMA warning levels",
     mapH:"Site map", mapSub:"Your venue is in the middle. Turn on what you want to see with the buttons, then tap an icon.",
-    filters:{venue:"Venues",station:"Stations",parking:"Parking",locker:"Lockers",toilet:"Restrooms",fun:"Things to do",amenity:"Facilities"}, mapHint:"Tap the buttons above to show places on the map. You can turn on several at once.",
-    nearLk:"Nearest free locker", nearWc:"Nearest restroom", noLk:"No locker has free space right now", walk:(m)=>`About ${m} min walk`, walkS:(m)=>`${m} min`, fromVenue:(d,m)=>`About ${d} from your venue, ${m} min walk`, dirs:"Directions in Google Maps ›", mapFail:"The map did not load. Check your connection and refresh.", hlLk:"Free locker", hlWc:"Restroom",
+    filters:{venue:"Venues",station:"Subway",parking:"Parking",locker:"Lockers",toilet:"Restrooms",fun:"Things to do",amenity:"Facilities"}, mapHint:"Tap the buttons above to show places on the map. You can turn on several at once.",
+    nearLk:"Nearest locker to the venue", nearWc:"Nearest restroom to the venue", noLk:"No locker has free space right now", walk:(m)=>`About ${m} min walk`, walkS:(m)=>`${m} min`, fromVenue:(d,m)=>`About ${d} from your venue, ${m} min walk`, dirs:"Directions in Google Maps ›", mapFail:"The map did not load. Check your connection and refresh.", hlLk:"Free locker", hlWc:"Restroom",
     myVenue:"Your venue", mapNote:"Walking times are estimated from straight-line distance.",
     srcMap:"Map: OpenStreetMap. Lockers: Ministry of the Interior public locker real-time data. Venue, station and parking positions set by our team; restrooms, things to do and facilities are sample positions for now. Locker outline color shows free space",
     lake:"Mongchon Lake", pick:"Tap a marker for details.",
@@ -803,8 +803,8 @@ const T = {
     tagKma:"気象庁", airT:"気温", offRows:[["heat1","暑熱注意報","体感温度33°C以上"],["heat2","暑熱警報","体感温度35°C以上"],["heat3","重大な暑熱警報","体感温度38°C以上"],["cold1","寒波注意報","朝の最低気温-12°C以下"],["cold2","寒波警報","朝の最低気温-15°C以下"],["cold3","寒波 危険レベル","朝の最低気温-20°C以下（職場基準）"]],
     offNow:(n)=>`現在の値は韓国気象庁の「${n}」の基準に当たります`, offNone:"現在の値は韓国気象庁の警報基準を下回っています",
     mapH:"会場マップ", mapSub:"あなたの会場が中央です。見たい項目をボタンでオンにして、アイコンをタップしてください。",
-    filters:{venue:"会場",station:"駅",parking:"駐車場",locker:"ロッカー",toilet:"トイレ",fun:"見どころ・遊び",amenity:"施設"}, mapHint:"上のボタンを押して、見たいものを地図に表示してください。複数同時にオンにできます。",
-    nearLk:"最寄りの空きロッカー", nearWc:"最寄りのトイレ", noLk:"今、空きのあるロッカーはありません", walk:(m)=>`徒歩約${m}分`, walkS:(m)=>`${m}分`, fromVenue:(d,m)=>`あなたの会場から約${d}、徒歩約${m}分`, dirs:"Googleマップで道順を見る ›", mapFail:"地図を読み込めませんでした。接続を確認して再読み込みしてください。", hlLk:"空きロッカー", hlWc:"トイレ",
+    filters:{venue:"会場",station:"地下鉄",parking:"駐車場",locker:"ロッカー",toilet:"トイレ",fun:"見どころ・遊び",amenity:"施設"}, mapHint:"上のボタンを押して、見たいものを地図に表示してください。複数同時にオンにできます。",
+    nearLk:"会場から最寄りのロッカー", nearWc:"会場から最寄りのトイレ", noLk:"今、空きのあるロッカーはありません", walk:(m)=>`徒歩約${m}分`, walkS:(m)=>`${m}分`, fromVenue:(d,m)=>`あなたの会場から約${d}、徒歩約${m}分`, dirs:"Googleマップで道順を見る ›", mapFail:"地図を読み込めませんでした。接続を確認して再読み込みしてください。", hlLk:"空きロッカー", hlWc:"トイレ",
     myVenue:"あなたの会場", mapNote:"徒歩時間は直線距離から推定しています。",
     srcMap:"地図：OpenStreetMap。ロッカー：行政安全部 公共ロッカー リアルタイムデータ。会場・駅・駐車場の位置はチームで設定、トイレ・見どころ・施設は現在サンプル位置です。ロッカーの枠の色は空き状況を示します",
     lake:"夢村湖", pick:"マーカーをタップすると詳細が表示されます。",
@@ -882,8 +882,8 @@ const T = {
     tagKma:"气象厅", airT:"气温", offRows:[["heat1","高温提醒","体感温度33°C以上"],["heat2","高温警报","体感温度35°C以上"],["heat3","严重高温警报","体感温度38°C以上"],["cold1","寒潮提醒","早晨最低气温-12°C以下"],["cold2","寒潮警报","早晨最低气温-15°C以下"],["cold3","寒潮危险级别","早晨最低气温-20°C以下（工作场所标准）"]],
     offNow:(n)=>`当前数值达到韩国气象厅“${n}”标准`, offNone:"当前数值低于韩国气象厅的所有预警标准",
     mapH:"园区地图", mapSub:"你的场馆在中间。用按钮打开想看的类别，然后点击图标。",
-    filters:{venue:"场馆",station:"车站",parking:"停车场",locker:"储物柜",toilet:"洗手间",fun:"看点与游玩",amenity:"便民设施"}, mapHint:"点击上方按钮，把想看的内容显示在地图上。可以同时打开多个。",
-    nearLk:"最近的空储物柜", nearWc:"最近的洗手间", noLk:"目前没有空的储物柜", walk:(m)=>`步行约${m}分钟`, walkS:(m)=>`${m}分`, fromVenue:(d,m)=>`距你的场馆约${d}，步行约${m}分钟`, dirs:"在谷歌地图查看路线 ›", mapFail:"地图加载失败。请检查网络后刷新。", hlLk:"空储物柜", hlWc:"洗手间",
+    filters:{venue:"场馆",station:"地铁",parking:"停车场",locker:"储物柜",toilet:"洗手间",fun:"看点与游玩",amenity:"便民设施"}, mapHint:"点击上方按钮，把想看的内容显示在地图上。可以同时打开多个。",
+    nearLk:"离场馆最近的储物柜", nearWc:"离场馆最近的洗手间", noLk:"目前没有空的储物柜", walk:(m)=>`步行约${m}分钟`, walkS:(m)=>`${m}分`, fromVenue:(d,m)=>`距你的场馆约${d}，步行约${m}分钟`, dirs:"在谷歌地图查看路线 ›", mapFail:"地图加载失败。请检查网络后刷新。", hlLk:"空储物柜", hlWc:"洗手间",
     myVenue:"你的场馆", mapNote:"步行时间按直线距离估算。",
     srcMap:"地图：OpenStreetMap。储物柜：行政安全部 公共储物柜实时数据。场馆、车站、停车场位置由团队设定，洗手间、看点与游玩、便民设施目前为示例位置。储物柜边框颜色表示空位情况",
     lake:"梦村湖", pick:"点击标记查看详情。",
@@ -1485,15 +1485,15 @@ const POI_MAP_TEXT = {
   ja:{ language:"地図の言語", missing:"位置情報なし", loading:"公園の場所情報を読み込み中です。", error:"場所情報を読み込めませんでした。再読み込みしてください。", count:(n)=>`${n}か所`,
     coverage:(n,m)=>`選択した公園の場所${n}か所のうち、座標のある${m}か所を地図に表示します。座標のない場所も下の一覧で説明を確認できます。`,
     mapH:"現地マップ", mapSub:"公演会場を中心に表示しています。種類を選び、アイコンを押してください。", mapSubNo:"表示したい種類を選び、アイコンを押してください。", mapPick:"公演を選ぶと会場を基準に表示します。", pickBtn:"公演を選ぶ",
-    filters:{venue:"公演会場",station:"駅",parking:"駐車場",locker:"ロッカー",toilet:"トイレ",fun:"見どころ／遊びどころ",amenity:"便利な施設"}, mapHint:"上のボタンで表示したい場所を選んでください。複数選択できます。",
-    nearLk:"最寄りの空きロッカー", nearWc:"最寄りのトイレ", noLk:"現在空きロッカーはありません", walk:(m)=>`徒歩約${m}分`, walkS:(m)=>`${m}分`, fromVenue:(d,m)=>`公演会場から約${d}、徒歩約${m}分`, fromStn:(d,m)=>`オリンピック公園駅から約${d}、徒歩約${m}分`, dirs:"Google マップで経路を検索 ›",
+    filters:{venue:"公演会場",station:"地下鉄",parking:"駐車場",locker:"ロッカー",toilet:"トイレ",fun:"見どころ／遊びどころ",amenity:"便利な施設"}, mapHint:"上のボタンで表示したい場所を選んでください。複数選択できます。",
+    nearLk:"会場から最寄りのロッカー", nearWc:"会場から最寄りのトイレ", noLk:"現在空きロッカーはありません", walk:(m)=>`徒歩約${m}分`, walkS:(m)=>`${m}分`, fromVenue:(d,m)=>`公演会場から約${d}、徒歩約${m}分`, fromStn:(d,m)=>`オリンピック公園駅から約${d}、徒歩約${m}分`, dirs:"Google マップで経路を検索 ›",
     mapFail:"地図を読み込めませんでした。接続を確認して再読み込みしてください。", hlLk:"空きロッカー", hlWc:"トイレ", myVenue:"選択した会場", emptyN:(n)=>`空き${n}個`, mapNote:"徒歩時間は直線距離からの概算です。",
     srcMap:"地図：OpenStreetMap。ロッカー：韓国内務安全部のリアルタイム情報。会場・駅・駐車場：チームが整理した座標。トイレ：ソウル市 公衆トイレ情報。見どころ・便利な施設：提供された park_poi データ。現在の利用可否は元の説明をご確認ください。ロッカーの枠色は空き状況を示します。" },
   zh:{ language:"地图语言", missing:"暂无位置信息", loading:"正在加载公园地点信息。", error:"无法加载地点信息，请刷新。", count:(n)=>`${n}处`,
     coverage:(n,m)=>`已选公园地点共${n}处，其中有坐标的${m}处显示在地图上。无坐标的地点也可在下方列表中查看说明。`,
     mapH:"现场地图", mapSub:"以您的演出场馆为中心显示。请选择类别并点击图标。", mapSubNo:"请选择要显示的类别并点击图标。", mapPick:"选择演出后将以场馆为基准显示。", pickBtn:"选择演出",
-    filters:{venue:"演出场馆",station:"车站",parking:"停车场",locker:"储物柜",toilet:"洗手间",fun:"景点／游玩",amenity:"便利设施"}, mapHint:"点击上方按钮选择要显示的地点，可同时选择多个类别。",
-    nearLk:"最近的空闲储物柜", nearWc:"最近的洗手间", noLk:"目前没有空闲储物柜", walk:(m)=>`步行约${m}分钟`, walkS:(m)=>`${m}分钟`, fromVenue:(d,m)=>`距演出场馆约${d}，步行约${m}分钟`, fromStn:(d,m)=>`距奥林匹克公园站约${d}，步行约${m}分钟`, dirs:"在 Google 地图中查看路线 ›",
+    filters:{venue:"演出场馆",station:"地铁",parking:"停车场",locker:"储物柜",toilet:"洗手间",fun:"景点／游玩",amenity:"便利设施"}, mapHint:"点击上方按钮选择要显示的地点，可同时选择多个类别。",
+    nearLk:"离场馆最近的储物柜", nearWc:"离场馆最近的洗手间", noLk:"目前没有空闲储物柜", walk:(m)=>`步行约${m}分钟`, walkS:(m)=>`${m}分钟`, fromVenue:(d,m)=>`距演出场馆约${d}，步行约${m}分钟`, fromStn:(d,m)=>`距奥林匹克公园站约${d}，步行约${m}分钟`, dirs:"在 Google 地图中查看路线 ›",
     mapFail:"地图加载失败，请检查网络连接后刷新。", hlLk:"空闲储物柜", hlWc:"洗手间", myVenue:"我的演出场馆", emptyN:(n)=>`空闲${n}格`, mapNote:"步行时间根据直线距离估算。",
     srcMap:"地图：OpenStreetMap。储物柜：韩国内政安全部实时信息。场馆、车站、停车场：团队整理的坐标。洗手间：首尔市公共厕所信息。景点和便利设施：提供的 park_poi 数据。当前开放情况请查看原始说明。储物柜边框颜色表示空闲状态。" }
 };
@@ -1501,10 +1501,11 @@ const mapT = () => ({ ...t(), ...POI_MAP_TEXT[mapLang()] });
 function mapPOIHTML(){
   const text = mapT();
   if (PARK_POI_STATUS !== "ready") return `<p class="sub" role="status">${text[PARK_POI_STATUS]}</p>`;
-  const groups = [["fun", FUN], ["toilet", TOILETS], ["amenity", AMENS]].filter(([key]) => state.on.has(key));
+  const groups = [["fun", FUN], ["amenity", AMENS]].filter(([key]) => state.on.has(key));   // 화장실 목록은 보여 주지 않음 (지도 아이콘만)
   if (!groups.length) return "";
   const selected = groups.flatMap(([, places]) => places);
-  return `<p class="sub" role="status">${text.coverage(selected.length, selected.filter(hasMapCoords).length)}</p>` + groups.map(([key, places]) => `
+  const withXY = selected.filter(hasMapCoords).length;   // 모두 좌표가 있으면 안내 문장 생략
+  return (withXY < selected.length ? `<p class="sub" role="status">${text.coverage(selected.length, withXY)}</p>` : "") + groups.map(([key, places]) => `
     <details class="poi-list" open><summary>${text.filters[key]} · ${text.count(places.length)}</summary>
     <div class="poi-items">${places.map(p => `<button data-place="${esc(p.id)}" aria-pressed="${state.place === p.id}"><span>${esc(mapL(p.name))}</span>${hasMapCoords(p) ? "" : `<small>${text.missing}</small>`}</button>`).join("")}</div></details>`).join("");
 }
@@ -1525,7 +1526,8 @@ function loadParkPOI(){
       .map(row => ({ ...toPlace(row, "toilet"), desc:PARK_TOILET_EXTRA[row.poi_id] }));
     mergeToilets();
     const amens = facilities.filter(row => ["facility_vending_machine","facility_smoking_area"].includes(row.type)).map(row => toPlace(row, "amenity"));
-    FUN = fun; AMENS = amens; PARK_POI_STATUS = "ready";
+    FUN = fun.filter(hasMapCoords);   // 좌표가 없는 볼거리/놀거리는 지도에 못 찍으므로 목록에서도 뺌
+    AMENS = amens; PARK_POI_STATUS = "ready";
   }).catch(error => { PARK_POI_STATUS = "error"; throw error; });
 }
 // 화장실: data/02_공중화장실 CSV를 scripts/build_restrooms.py가 docs/data/restrooms.json으로 바꿈 (서울시 공중화장실 정보)
@@ -1594,7 +1596,9 @@ function drawMarkers(fit){
   const hls = mineId ? [lk && { ...lk, label:mapT().hlLk }, wc && { ...wc, label:mapT().hlWc }].filter(h => h && vis(h.p)) : [];
   const hlMap = new Map(hls.map(h => [h.p.id, h]));
   hls.forEach(h => LF.polyline([[v.lat, v.lon], [h.p.lat, h.p.lon]], { color:cssVar("--accent"), weight:3, dashArray:"2 7", lineCap:"round", opacity:.95, interactive:false }).addTo(MAP_LAYER));
-  const shown = allPlaces().filter(p => hasMapCoords(p) && (vis(p) || p.id === mineId));
+  // 볼거리/놀거리 목록에서 하나를 고르면 그 곳만 남기고 다른 볼거리/놀거리 아이콘은 숨김 (다시 누르면 모두 보임)
+  const selFun = state.place && FUN.some(f => f.id === state.place) ? state.place : null;
+  const shown = allPlaces().filter(p => hasMapCoords(p) && (vis(p) || p.id === mineId) && !(selFun && p.type === "fun" && p.id !== selFun));
   shown.forEach(p => {
     const mine = p.id === mineId, h = hlMap.get(p.id), sel = state.place === p.id;
     const short = mapL(p.name).replace(/ \(.*\)/, "");
