@@ -16,6 +16,7 @@
   --brand:#0f4c5c; --brand-ink:#ffffff; --accent:#e8a33a; --accent-soft:#fbefd9;
   --ok:#2f8a57; --ok-soft:#e1f2e8; --warn:#c98a0b; --warn-soft:#fdf1d6; --bad:#c43d32; --bad-soft:#fbe3e0;
   --bar-a:#0f4c5c; --bar-b:#b9c7cc; --locker:#6a4fc4; --wc:#1f6fb2; --fun:#c2477f; --amen:#2e7d74; --park:#dfeadf; --water:#cfe3ec; --road:#ffffff;
+  --top-bg:#d6e750; --top-ink:#0f4c5c; --lime:#d6e750; --lime-ink:#14222b;
   --display:"IBM Plex Sans KR","Noto Sans KR",system-ui,sans-serif;
   --body:"Noto Sans KR",system-ui,-apple-system,"Apple SD Gothic Neo",sans-serif;
 }
@@ -34,15 +35,15 @@ html,body{height:100%}
 body{background:var(--ground);color:var(--fg);font-family:var(--body);font-size:15px;line-height:1.5}
 .app{max-width:440px;margin:0 auto;min-height:100%;background:var(--bg);position:relative;padding-bottom:calc(72px + env(safe-area-inset-bottom,0px))}
 @media (min-width:500px){.app{box-shadow:0 0 0 1px var(--line)}}
-body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--brand)}
-.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--brand);color:var(--brand-ink);
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--top-bg)}
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--top-bg);color:var(--top-ink);
   padding-block:12px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));
   display:flex;align-items:center;gap:10px}
-.top h1{font-family:var(--display);font-size:17px;margin:0;flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.top h1{font-family:var(--display);font-size:18px;font-weight:700;margin:0;flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .back{background:none;border:0;color:inherit;font-size:20px;padding:0 4px;cursor:pointer;line-height:1}
-.lang{display:flex;border:1px solid color-mix(in srgb,var(--brand-ink) 45%,transparent);border-radius:999px;overflow:hidden}
-.lang button{background:none;border:0;color:inherit;font:600 12px var(--body);padding:5px 10px;cursor:pointer}
-.lang button[aria-pressed="true"]{background:var(--brand-ink);color:var(--brand)}
+.lang{display:flex;border:1.5px solid #fff;border-radius:999px;overflow:hidden;background:var(--top-bg)}
+.lang button{background:none;border:0;color:inherit;font:700 12px var(--body);padding:5px 11px;cursor:pointer}
+.lang button[aria-pressed="true"]{background:#fff;color:var(--top-ink);border-radius:999px}
 .replay{background:var(--accent-soft);color:var(--fg);font-size:12px;padding-block:6px;
   padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;justify-content:space-between;gap:8px}
 .replay b{font-variant-numeric:tabular-nums}
@@ -57,13 +58,13 @@ h3{font-family:var(--display);font-size:15px;margin:0 0 8px}
 .tag.kma{background:#e3eefc;color:#1d4f91}
 .tag.moel{background:#e6f4ea;color:#1e6b3a}
 /* show cards */
-.show{display:flex;gap:12px;align-items:stretch;text-align:left;width:100%;cursor:pointer;font:inherit;color:inherit}
+.show{display:flex;gap:16px;align-items:stretch;padding:16px;text-align:left;width:100%;cursor:pointer;font:inherit;color:inherit}
 .show:hover,.show:focus-visible{border-color:var(--brand)}
-.poster{width:72px;flex:none;word-break:keep-all;border-radius:10px;display:flex;align-items:flex-end;padding:8px;color:#fff;font:700 11px var(--display);line-height:1.2;position:relative;overflow:hidden}
+.poster{width:84px;min-height:112px;flex:none;word-break:keep-all;border-radius:10px;display:flex;align-items:flex-end;padding:8px;color:#fff;font:700 11px var(--display);line-height:1.2;position:relative;overflow:hidden}
 .poster img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .poster.has-img span{display:none}
-.show .meta{min-width:0;display:flex;flex-direction:column;gap:2px}
-.show .t{font-weight:700;font-size:15px}
+.show .meta{min-width:0;display:flex;flex-direction:column;gap:2px;padding-block:2px}
+.show .t{font-weight:700;font-size:16px;line-height:1.35;margin-bottom:auto;padding-bottom:6px}
 .show .v,.show .d{font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
 /* 공연 검색, 목록 */
 .finder{position:sticky;top:calc(env(safe-area-inset-top,0px) + var(--toph,50px));z-index:4;background:var(--bg);
@@ -82,6 +83,7 @@ h3{font-family:var(--display);font-size:15px;margin:0 0 8px}
 .showlist{display:flex;flex-direction:column;gap:10px}
 .dayhd{font:700 13px var(--display);color:var(--muted);margin:6px 0 -2px;font-variant-numeric:tabular-nums}
 .dayhd .tag{margin-left:6px;vertical-align:1px}
+.dayhd .tag.today{background:var(--lime);color:var(--lime-ink);margin:0 6px 0 0;font-size:12px;letter-spacing:0;padding:2px 9px}
 .show .g{font-size:11.5px;color:var(--brand);font-weight:700}
 .show mark{background:var(--accent-soft);color:inherit;border-radius:3px;padding:0 1px}
 .empty{text-align:center;padding:28px 12px;color:var(--muted);font-size:14px}
@@ -352,9 +354,9 @@ function timeline(s){
   const ar = st - (ARRIVE_BEFORE[s.venue] ?? 180);
   return { arrive:ar, start:st, end:en, endEst:est };
 }
-// 포스터 색: 공연장마다 기본 색 두 쌍을 번갈아 씀 (데이터에 poster 가 없을 때)
-const POSTER = { dome:[["#0f4c5c","#e8a33a"],["#123a6b","#5fb3c6"]], hall:[["#6b3fa0","#f07a6e"],["#4a2d7a","#e8a33a"]],
-  arena:[["#8a3b12","#f0b552"],["#5c2a0f","#f07a6e"]], lawn:[["#2f8a57","#cfe3ec"],["#1f6b43","#f0b552"]] };
+// 포스터 색 (Zeplin 시안): 초록, 청록 그라데이션 두 쌍을 번갈아 씀 (데이터에 poster 가 없을 때)
+const POSTER = { dome:[["#049766","#b4d9da"],["#0f4c5c","#b4d9da"]], hall:[["#049766","#b4d9da"],["#0f4c5c","#b4d9da"]],
+  arena:[["#049766","#b4d9da"],["#0f4c5c","#b4d9da"]], lawn:[["#049766","#b4d9da"],["#0f4c5c","#b4d9da"]] };
 // 포스터 이미지: docs/posters/<공연ID 앞부분>.jpg (예: PF301234_20261120 → posters/PF301234.jpg)
 // 파일이 없거나 못 불러오면 img 를 지워서 위 그라데이션과 공연장 이름이 그대로 보임
 const posterSrc = (s) => { const id = String(s.id || "").split("_")[0]; return /^PF\d+$/.test(id) ? `posters/${id}.jpg` : ""; };
@@ -837,7 +839,7 @@ function showListHTML(){
       <p style="margin:0 0 12px">${t().noResTip}</p><button class="chip" data-reset="1">${t().resetAll}</button></div>`;
   let last = "", out = "";
   list.forEach(s => {
-    if (s.date !== last){ last = s.date; out += `<div class="dayhd">${dayLabel(s.date)}${s.date === DEMO.date ? `<span class="tag ex">${t().today}</span>` : ""}</div>`; }
+    if (s.date !== last){ last = s.date; out += `<div class="dayhd">${s.date === DEMO.date ? `<span class="tag today">${t().today}</span>` : ""}${dayLabel(s.date)}</div>`; }
     const vn = L(place(s.venue).name);
     out += `
     <button class="card show" data-show="${esc(s.id)}">
