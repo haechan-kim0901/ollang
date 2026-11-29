@@ -216,8 +216,6 @@ input[type=range]{width:100%;accent-color:var(--brand)}
 .mk:focus-visible circle,.mk:focus-visible rect{stroke:var(--accent);stroke-width:3}
 .info{display:flex;gap:12px;align-items:flex-start}
 .info .sw{width:14px;height:14px;border-radius:4px;flex:none;margin-top:4px}
-.map-language{display:flex;align-items:center;gap:8px;font-size:13px}
-.map-language select{font:inherit;color:var(--fg);background:var(--card);border:1px solid var(--line);border-radius:8px;padding:6px}
 .poi-list{margin-top:8px}
 .poi-list summary{cursor:pointer;font-size:14px;font-weight:700;padding:8px 0}
 .poi-items{display:flex;flex-direction:column;gap:5px;max-height:240px;overflow-y:auto;padding:3px}
@@ -1091,9 +1089,8 @@ function viewLocker(){
 /* ===== 화면 4: 현장 지도 (Leaflet + OpenStreetMap, 키 없이 무료) =====
    모든 표시는 위도(lat), 경도(lon)로 찍음. 보관함은 data/lockers.json 의 lat, lon 을 그대로 씀.
    공연을 고르면 그 공연장을 가운데에 두고, 가장 가까운 "빈 칸 있는" 보관함과 화장실을 강조함 */
-// 지도에서만 언어를 선택한다. 다른 화면의 기존 한국어/영어 설정은 유지한다.
-state.mapLang = null;
-const mapLang = () => state.mapLang || state.lang;
+// 지도는 기존 상단 한국어/영어 선택을 따른다. 일본어/중국어 데이터는 보존한다.
+const mapLang = () => state.lang;
 const mapL = (o) => o[mapLang()] || o.en || o.ko || "";
 const hasMapCoords = (p) => Number.isFinite(p.lat) && Number.isFinite(p.lon) && Math.abs(p.lat) <= 90 && Math.abs(p.lon) <= 180;
 const POI_MAP_TEXT = {
@@ -1262,7 +1259,6 @@ function viewMap(){
   <div><h2>${mapT().mapH}</h2><p class="sub">${hasShow() ? mapT().mapSub : mapT().mapSubNo}</p></div>
   ${hasShow() ? "" : `<div class="nopick-bar"><span>${mapT().mapPick}</span><button class="chip" data-pick="map">${mapT().pickBtn}</button></div>`}
   ${hasShow() ? `<div class="near" id="mapnear">${mapNearHTML()}</div>` : ""}
-  <label class="map-language" for="map-language">${mapT().language}<select id="map-language">${Object.entries({ko:"한국어",en:"English",ja:"日本語",zh:"中文"}).map(([k,v]) => `<option value="${k}" ${mapLang() === k ? "selected" : ""}>${v}</option>`).join("")}</select></label>
   <div class="chips">${Object.entries(mapT().filters).map(([k,v]) => `<button class="chip" data-filter="${k}" aria-pressed="${state.on.has(k)}"><i style="background:${TYPE_COLOR[k]}"></i>${v}</button>`).join("")}</div>
   <div class="mapbox"><div id="lmap" role="region" aria-label="${mapT().mapH}"></div></div>
   <div class="card info" id="mapinfo" lang="${mapLang()}">${mapInfoHTML()}</div>
@@ -1327,12 +1323,6 @@ document.addEventListener("keydown", e => {
 });
 // 검색칸: 한 글자 칠 때마다 바로 목록을 거름. 엔터를 누르면 휴대폰 키보드를 닫음
 document.addEventListener("input", e => { if (e.target.id === "q"){ state.q = e.target.value; updateList(); } });
-document.addEventListener("change", e => {
-  if (e.target.id === "map-language" && Object.hasOwn(POI_MAP_TEXT, e.target.value)){
-    state.mapLang = e.target.value; const y = scrollY; render(); scrollTo(0, y);
-    document.getElementById("map-language")?.focus();
-  }
-});
 document.addEventListener("keydown", e => { if (e.target.id === "q" && e.key === "Enter") e.target.blur(); });
 addEventListener("resize", () => document.documentElement.style.setProperty("--toph", document.querySelector(".top").offsetHeight + "px"));
 addEventListener("hashchange", () => { render(); scrollTo(0, 0); });
