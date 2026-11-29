@@ -1129,6 +1129,23 @@ function mapPOIHTML(){
     <details class="poi-list" open><summary>${text.filters[key]} · ${text.count(places.length)}</summary>
     <div class="poi-items">${places.map(p => `<button data-place="${esc(p.id)}" aria-pressed="${state.place === p.id}"><span>${esc(mapL(p.name))}</span>${hasMapCoords(p) ? "" : `<small>${text.missing}</small>`}</button>`).join("")}</div></details>`).join("");
 }
+// 원본 컬럼은 poi에 그대로 두고 기존 지도에서 쓰는 id/type/name/desc를 별도로 구성한다.
+function loadParkPOI(){
+  return getJSON("data/park_poi.json").then(rows => {
+    if (!Array.isArray(rows) || rows.length < 33) throw new Error("Invalid park_poi data");
+    const toPlace = (poi, type) => ({
+      id:poi.poi_id, type, poi,
+      lat:poi.lat.trim() ? Number(poi.lat) : null, lon:poi.lon.trim() ? Number(poi.lon) : null,
+      name:{ko:poi.name_ko,en:poi.name_en,zh:poi.name_zh,ja:poi.name_ja},
+      desc:{ko:poi.desc_ko,en:poi.desc_en,zh:poi.desc_zh,ja:poi.desc_ja}
+    });
+    const fun = rows.slice(0,33).map(row => toPlace(row, "fun"));
+    const facilities = rows.slice(33);
+    const toilets = facilities.filter(row => row.type === "facility_restroom").map(row => toPlace(row, "toilet"));
+    const amens = facilities.filter(row => ["facility_vending_machine","facility_smoking_area"].includes(row.type)).map(row => toPlace(row, "amenity"));
+    FUN = fun; TOILETS = toilets; AMENS = amens; PARK_POI_STATUS = "ready";
+  }).catch(error => { PARK_POI_STATUS = "error"; throw error; });
+}
 const lockerPlaces = () => LOCKERS.map(k => ({ id:k.id, type:"locker", lat:k.lat, lon:k.lon, name:k.name, desc:k.spot, locker:k }));
 const allPlaces = () => [...PLACES, ...TOILETS, ...FUN, ...AMENS, ...lockerPlaces()];
 let MAP = null, MAP_LAYER = null;
@@ -1332,23 +1349,6 @@ document.addEventListener("submit", e => { if (e.target.id === "composer"){ e.pr
    data/park_poi.json      : park_poi.csv 지정 행 (scripts/build_park_poi.py로 변환, 실패 시 지도에 오류 안내)
    파일이 없거나 PC에서 index.html 을 그냥 더블클릭해 연 경우(file://)에는 위 샘플 값 그대로 보임. */
 const getJSON = (url) => fetch(url + "?t=" + Date.now(), { cache:"no-store" }).then(r => r.ok ? r.json() : Promise.reject());
-// 원본 컬럼은 poi에 그대로 두고 기존 지도에서 쓰는 id/type/name/desc를 별도로 구성한다.
-function loadParkPOI(){
-  return getJSON("data/park_poi.json").then(rows => {
-    if (!Array.isArray(rows) || rows.length < 33) throw new Error("Invalid park_poi data");
-    const toPlace = (poi, type) => ({
-      id:poi.poi_id, type, poi,
-      lat:poi.lat.trim() ? Number(poi.lat) : null, lon:poi.lon.trim() ? Number(poi.lon) : null,
-      name:{ko:poi.name_ko,en:poi.name_en,zh:poi.name_zh,ja:poi.name_ja},
-      desc:{ko:poi.desc_ko,en:poi.desc_en,zh:poi.desc_zh,ja:poi.desc_ja}
-    });
-    const fun = rows.slice(0,33).map(row => toPlace(row, "fun"));
-    const facilities = rows.slice(33);
-    const toilets = facilities.filter(row => row.type === "facility_restroom").map(row => toPlace(row, "toilet"));
-    const amens = facilities.filter(row => ["facility_vending_machine","facility_smoking_area"].includes(row.type)).map(row => toPlace(row, "amenity"));
-    FUN = fun; TOILETS = toilets; AMENS = amens; PARK_POI_STATUS = "ready";
-  }).catch(error => { PARK_POI_STATUS = "error"; throw error; });
-}
 // 보관함은 GitHub Actions 가 15분마다 새 파일을 올림. 화면을 열어 둔 사람도 5분마다 새 값을 받아 다시 그림
 function loadLockers(){
   return getJSON("data/lockers.json").then(d => { if (Array.isArray(d.lockers) && d.lockers.length){ LOCKERS = d.lockers; if (d.updated) LOCKERS_UPDATED = d.updated; LOCKERS_FETCHED = String(d.fetched_at || "").replace(/^(\d{4})(\d{2})(\d{2}) /, "$1-$2-$3 "); LOCKERS_SAMPLE = d.sample !== false; } });
