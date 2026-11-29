@@ -34,6 +34,9 @@
 *{box-sizing:border-box}
 html,body{height:100%}
 body{background:var(--ground);color:var(--fg);font-family:var(--body);font-size:15px;line-height:1.5}
+/* 한글 단어(예: 콘서트)가 줄 끝에서 쪼개지지 않게: 띄어쓰기에서만 줄바꿈. 아주 긴 영문·주소만 예외로 끊음 */
+body{word-break:keep-all;overflow-wrap:anywhere}
+html:lang(ja) body,html:lang(zh-CN) body{word-break:normal}   /* 일본어·중국어는 띄어쓰기가 없어 원래대로 */
 .app{max-width:440px;margin:0 auto;min-height:100%;background:var(--bg);position:relative;padding-bottom:calc(72px + env(safe-area-inset-bottom,0px))}
 @media (min-width:500px){.app{box-shadow:0 0 0 1px var(--line)}}
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--top-bg)}
@@ -156,6 +159,7 @@ h3{font-family:var(--display);font-size:15px;margin:0 0 8px}
 .faq details:first-child{border-top:0}
 .faq details>summary{list-style:none;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:13px 14px;font:600 14.5px/1.4 var(--body);cursor:pointer}
 .faq details>summary::-webkit-details-marker{display:none}
+.faq .qmark{color:var(--brand);font-weight:800;margin-right:2px}
 .faq details>summary::after{content:"";flex:none;width:7px;height:7px;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:translateY(-2px) rotate(45deg);transition:transform .15s}
 .faq details[open]>summary::after{transform:translateY(2px) rotate(-135deg)}
 .faq details>summary:hover,.faq details>summary:focus-visible{background:color-mix(in srgb,var(--brand) 6%,transparent)}
@@ -1175,7 +1179,7 @@ function faqHTML(){
   const list = state.faqAll || !FAQ_TOP ? FAQ : FAQ.slice(0, FAQ_TOP);
   const more = FAQ_TOP && FAQ_TOP < FAQ.length ? `<button type="button" class="faqmore" data-faqall="${state.faqAll ? 0 : 1}">${state.faqAll ? t().faqLess : t().faqMore(FAQ.length)} ${state.faqAll ? "▴" : "▾"}</button>` : "";
   return `<details class="faqbox"${state.faqOpen ? " open" : ""}><summary><span>${t().faqH}<small>${t().faqSub}</small></span><em>${FAQ.length}</em></summary>
-    <div class="faq">${list.map(f => `<details><summary>${esc(pickL(f.q))}</summary><div class="ans"><p>${esc(pickL(f.a))}</p>${f.check ? `<div class="old">${t().faqOld(esc(f.date))}</div>` : ""}${VIEWS.includes(f.go) ? `<button type="button" data-go="${f.go}">${t().faqGo(t().tabs[VIEWS.indexOf(f.go)])} ›</button>` : ""}</div></details>`).join("")}</div>
+    <div class="faq">${list.map(f => `<details><summary><span><b class="qmark">Q.</b> ${esc(pickL(f.q))}</span></summary><div class="ans"><p>${esc(pickL(f.a))}</p>${f.check ? `<div class="old">${t().faqOld(esc(f.date))}</div>` : ""}${VIEWS.includes(f.go) ? `<button type="button" data-go="${f.go}">${t().faqGo(t().tabs[VIEWS.indexOf(f.go)])} ›</button>` : ""}</div></details>`).join("")}</div>
     ${more}
     <p class="faqnote">${t().faqNote}</p>
   </details>`;
@@ -1418,12 +1422,7 @@ function viewSafety(){
     <p style="margin:10px 0 0">${t().gradeMsg[gk]}</p>
     <p class="sub" style="margin:8px 0 0;font-size:12.5px">${tag()} ${off ? `<b>${t().offNow(offName)}</b>` : t().offNone}</p>
   </div>
-  <div class="card">
-    <h3>${t().hourly}</h3>
-    <div class="hours">${feelHours().map((h,i) => { const gg = gradeOf(h.v, h.a); return `
-      <div class="${G[gg]} ${i===0?"cur":""}">${h.time ?? t().nowLab}<b>${Math.round(h.v)}°</b></div>`; }).join("")}</div>
-  </div>
-  <div class="card"><h3>${t().prepH}</h3><ul class="prep">${t().prep[gk].map(x => `<li>${x}</li>`).join("")}</ul></div>`;
+  `;   // '앞으로 6시간 등급'과 '준비물' 카드는 화면에서 뺌 (문구는 T 에 남겨 둠)
 }
 
 /* ===== 화면 3-2: 물품보관함 현황 (대시보드에서 들어감) ===== */
