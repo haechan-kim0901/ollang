@@ -1,0 +1,81 @@
+# 날씨·물품보관함·인구 밀집도 연속 자동 갱신 (계속 실행 방식)
+#
+# 왜 필요한가: GitHub 예약 실행(schedule)은 시각을 보장하지 않아 몇 시간씩 멈추기도 해요.
+# 이 작업은 한 번 시작하면 약 5시간 20분 동안 15분마다 세 데이터를 갱신하고,
+# 끝나기 직전에 자기 자신을 다시 실행해서 계속 이어져요.
+#
+# 처음 시작: Actions 탭 → "연속 자동 갱신" → Run workflow (브랜치 main)
+# 끊겼을 때: 6시간마다 예약 실행이 다시 살려요 (늦어질 수는 있어요)
+# 멈추기:   Actions 탭 → "연속 자동 갱신" → 오른쪽 … → Disable workflow
+#
+# 비용: 공개 저장소 + 표준 실행기(ubuntu-latest)라 무료
+# 키:   저장소 Secrets의 SEOUL_API_KEY(서울시), DATA_GO_KR_KEY(공공데이터포털)를 그대로 씀
+name: 연속 자동 갱신
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "23 */6 * * *"      # 끊겼을 때 다시 살리는 안전장치 (6시간마다)
+
+permissions:
+  contents: write               # 데이터 파일 커밋
+  actions: write                # 자기 자신, 화면 배포 작업 다시 실행
+
+concurrency:
+  group: refresh-loop           # 동시에 하나만 돌고, 다음 실행은 줄 서서 기다림
+  cancel-in-progress: false
+
+jobs:
+  loop:
+    runs-on: ubuntu-latest      # 표준 실행기 = 무료 (더 큰 실행기로 바꾸면 유료)
+    timeout-minutes: 350        # GitHub 한도 6시간(360분)보다 조금 짧게
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: 필요한 라이브러리 설치
+        run: pip install requests
+
+      - name: 15분마다 갱신 (약 5시간 20분)
+        env:
+          SEOUL_API_KEY: ${{ secrets.SEOUL_API_KEY }}
+          DATA_GO_KR_KEY: ${{ secrets.DATA_GO_KR_KEY }}
+          GH_TOKEN: ${{ github.token }}
+          REDEPLOY_PAGES: "0"   # 화면이 안 바뀌면 "1"로 (아래 '화면 반영' 참고)
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          START=$(date +%s)
+          while [ $(( $(date +%s) - START )) -lt 19200 ]; do      # 320분
+            echo "===== $(TZ=Asia/Seoul date '+%Y-%m-%d %H:%M') 갱신 시작"
+            git pull --rebase --autostash -q origin main || true
+
+            python scripts/update_weather.py   || echo "⚠️ 날씨 실패, 다음 회차에 다시"
+            python scripts/update_lockers.py   || echo "⚠️ 보관함 실패, 다음 회차에 다시"
+            python scripts/export_citydata.py  || echo "⚠️ 인구 밀집도 실패, 다음 회차에 다시"
+
+            git add docs/data/weather.json "data/03_날씨" \
+                    docs/data/lockers.json "data/04_물품보관함" \
+                    docs/data/crowd.json "data/08_인구밀집도" 2>/dev/null || true
+            [ -f docs/data/citydata.json ] && git add docs/data/citydata.json
+
+            if git diff --cached --quiet; then
+              echo "변경 없음"
+            else
+              git commit -qm "연속 자동 갱신 (날씨·보관함·인구 밀집도)"
+              git push -q || { git pull --rebase -q origin main && git push -q; } || echo "⚠️ 푸시 실패, 다음 회차에 다시"
+              if [ "$REDEPLOY_PAGES" = "1" ]; then
+                gh workflow run pages-deploy.yml --ref main || echo "⚠️ 화면 배포 요청 실패"
+              fi
+            fi
+            sleep 900                                               # 15분
+          done
+
+      - name: 자기 자신 다시 실행 (계속 이어지게)
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run refresh-loop.yml --ref main
