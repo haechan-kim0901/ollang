@@ -57,7 +57,9 @@ h3{font-family:var(--display);font-size:15px;margin:0 0 8px}
 /* show cards */
 .show{display:flex;gap:12px;align-items:stretch;text-align:left;width:100%;cursor:pointer;font:inherit;color:inherit}
 .show:hover,.show:focus-visible{border-color:var(--brand)}
-.poster{width:72px;flex:none;word-break:keep-all;border-radius:10px;display:flex;align-items:flex-end;padding:8px;color:#fff;font:700 11px var(--display);line-height:1.2}
+.poster{width:72px;flex:none;word-break:keep-all;border-radius:10px;display:flex;align-items:flex-end;padding:8px;color:#fff;font:700 11px var(--display);line-height:1.2;position:relative;overflow:hidden}
+.poster img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.poster.has-img span{display:none}
 .show .meta{min-width:0;display:flex;flex-direction:column;gap:2px}
 .show .t{font-weight:700;font-size:15px}
 .show .v,.show .d{font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
@@ -351,6 +353,15 @@ function timeline(s){
 // 포스터 색: 공연장마다 기본 색 두 쌍을 번갈아 씀 (데이터에 poster 가 없을 때)
 const POSTER = { dome:[["#0f4c5c","#e8a33a"],["#123a6b","#5fb3c6"]], hall:[["#6b3fa0","#f07a6e"],["#4a2d7a","#e8a33a"]],
   arena:[["#8a3b12","#f0b552"],["#5c2a0f","#f07a6e"]], lawn:[["#2f8a57","#cfe3ec"],["#1f6b43","#f0b552"]] };
+// 포스터 이미지: docs/posters/<공연ID 앞부분>.jpg (예: PF301234_20261120 → posters/PF301234.jpg)
+// 파일이 없거나 못 불러오면 img 를 지워서 위 그라데이션과 공연장 이름이 그대로 보임
+const posterSrc = (s) => { const id = String(s.id || "").split("_")[0]; return /^PF\d+$/.test(id) ? `posters/${id}.jpg` : ""; };
+function posterHTML(s, vn){
+  const src = posterSrc(s);
+  return `<div class="poster" style="background:linear-gradient(160deg,${s.poster[0]},${s.poster[1]})">`
+    + (src ? `<img src="${src}" alt="" loading="lazy" onload="this.parentNode.classList.add('has-img')" onerror="this.remove()">` : "")
+    + `<span>${vn}</span></div>`;
+}
 function fillPosters(){ const n = {}; SHOWS.forEach(s => { if (!s.poster){ const k = n[s.venue] = (n[s.venue] || 0) + 1; s.poster = (POSTER[s.venue] || POSTER.dome)[(k - 1) % 2]; } }); }
 fillPosters();
 
@@ -813,7 +824,7 @@ function showListHTML(){
     const vn = L(place(s.venue).name);
     out += `
     <button class="card show" data-show="${esc(s.id)}">
-      <div class="poster" style="background:linear-gradient(160deg,${s.poster[0]},${s.poster[1]})">${vn}</div>
+      ${posterHTML(s, vn)}
       <div class="meta">
         ${SHOWS_SAMPLE ? `<span class="tag ex" style="align-self:flex-start">${t().exData}</span>` : ""}
         ${s.genre && L(s.genre) ? `<span class="g">${esc(L(s.genre))}</span>` : ""}
@@ -985,7 +996,7 @@ function viewNoShow(){
   ${today.length ? `<div><div class="dayhd">${t().todayRec}<span class="tag ex">${t().today}</span></div>
     <div class="showlist">${today.map(s => { const vn = L(place(s.venue).name); return `
     <button class="card show" data-show="${esc(s.id)}">
-      <div class="poster" style="background:linear-gradient(160deg,${s.poster[0]},${s.poster[1]})">${vn}</div>
+      ${posterHTML(s, vn)}
       <div class="meta">
         ${s.genre && L(s.genre) ? `<span class="g">${esc(L(s.genre))}</span>` : ""}
         <span class="t">${esc(L(s.title))}</span>
