@@ -34,7 +34,7 @@
   --ok:#5cc28a; --ok-soft:#173226; --warn:#e7b245; --warn-soft:#382c12; --bad:#f07a6e; --bad-soft:#3d1f1c;
   --bar-a:#5fb3c6; --bar-b:#3d5059; --locker:#a993f0; --wc:#6fb0ea; --fun:#ee8fb8; --amen:#6cc7bb; --park:#1c2e24; --water:#1b3440; --road:#2a3a41; --lime-strong:#bece2f; --sec-green:#25301f; --faint:#7d8c93; --lime-100:#c9d65a; --map-bg:#1b2a30; --ok-ink:#5cc28a; color-scheme:dark}
 *{box-sizing:border-box}
-html,body{height:100%}
+html,body{height:100%;margin:0}   /* 브라우저 기본 여백(8px) 제거: 휴대폰 화면 가장자리까지 꽉 차게 */
 body{background:var(--ground);color:var(--fg);font-family:var(--body);font-size:15px;line-height:1.5}
 /* 한글 단어(예: 콘서트)가 줄 끝에서 쪼개지지 않게: 띄어쓰기에서만 줄바꿈. 아주 긴 영문·주소만 예외로 끊음 */
 body{word-break:keep-all;overflow-wrap:anywhere}
