@@ -10,6 +10,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@500;700&family=Noto+Sans+KR:wght@400;500;700&display=swap">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.css">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.js"></script>
+<script async src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js" onload="window.startRealtime && startRealtime()"></script>
 <style>
 /* Layout: one phone-width column, sticky top bar, fixed bottom tab bar; desktop centers the column on a quiet ground */
 :root{
@@ -145,6 +146,8 @@ h3{font-family:var(--display);font-size:15px;margin:0 0 8px}
 .post .meta .metag{font:600 10.5px/1.4 var(--body);color:var(--brand);background:color-mix(in srgb,var(--brand) 12%,transparent);border-radius:999px;padding:1px 6px;margin-left:2px}
 .write .row{display:flex;justify-content:flex-end;align-items:center;gap:10px}
 .write .row small{font-size:12px;color:var(--muted)}
+.write .row .wrerr{flex:1;min-width:0;font-size:12px;line-height:16px;color:#c0392b}
+.write .row .wrerr.ok{color:var(--muted)}
 .write button[type=submit]{flex:none;border:0;border-radius:999px;background:var(--lime-strong);color:#0f4c5c;font:500 13px/20px var(--body);padding:4px 16px;cursor:pointer}
 .write button[type=submit]:disabled{opacity:.45;cursor:default}
 .posts{display:flex;flex-direction:column;gap:8px}
@@ -802,6 +805,71 @@ const autoNickNo = () => { let n = store.get("board:autonick", ""); if (!/^\d{4}
 const nickOf = (m) => m.nick === "me" ? t().chatMe : m.autoNo ? t().autoNick(m.autoNo) : esc(m.nick);   // "me" = 닉네임 기능 전 옛 글
 const boardKey = (id) => "board:" + id, repKey = (id) => "boardrep:" + id;
 const readJSON = (k, d) => { try { return JSON.parse(store.get(k, "") || "null") ?? d; } catch(e){ return d; } };
+/* ===== 커뮤니티 글 서버 (Supabase) =====
+   모든 사람의 글이 서버 한곳에 저장되고, 새 글은 실시간으로 다른 화면에도 뜸.
+   아래 키는 공개용(anon) 키라 저장소에 있어도 됨: 글 읽기와 정해진 함수(add_post, delete_my_post)만 쓸 수 있고 수정, 삭제는 막혀 있음.
+   서버에 연결이 안 되면(SB_OK=false) 예전처럼 이 기기에만 저장하고, 샘플 글은 늘 앱 안에서 보여 줌. */
+const SB_URL = "https://voggaauzjevzvjpvrkei.supabase.co";
+const SB_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InZvZ2dhYXV6amV2enZqcHZya2VpIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTYwMjg1MTIsImV4cCI6MjExMTYwNDUxMn0.CEuDHDxph49l0jnLx_Cn4f3bTvFR2KJbNE3uY7abcQM";
+let SB_OK = false, SB_LIVE = false, SB_RT = null, SB_SENDING = false, SB_POSTS = {};   // SB_POSTS: 공연 id → 서버 글 목록
+const BAD_WORDS = /(씨발|시발|ㅅㅂ|ㅆㅂ|병신|ㅂㅅ|좆|존나|개새|새끼|fuck|shit|bitch|asshole|死ね|クソ|傻逼|操你|他妈)/;
+const maskPhone = (x) => String(x).replace(/(\+?\d{2,3})[ .-]?(\d{3,4})[ .-]?(\d{4})/g, "***-****-****");   // 전화번호처럼 보이는 숫자 가리기 (서버도 같은 규칙)
+const SB_T = {
+  ko:{ tooFast:"조금 뒤에 다시 올려 주세요. 15초에 한 번 쓸 수 있어요.", badWord:"욕설이나 비속어가 있어 올릴 수 없어요.", tooLong:"글이 너무 길어요. 200자까지 쓸 수 있어요.", localOnly:"지금 서버에 연결되지 않아 이 기기에만 저장했어요.", delFail:"삭제하지 못했어요. 잠시 뒤 다시 해 주세요." },
+  en:{ tooFast:"Please wait a moment. You can post once every 15 seconds.", badWord:"Posts with offensive words cannot be posted.", tooLong:"Too long. Up to 200 characters.", localOnly:"Could not reach the server, so this post is saved on this device only.", delFail:"Could not delete. Please try again soon." },
+  ja:{ tooFast:"少し待ってから投稿してください。15秒に1回投稿できます。", badWord:"不適切な言葉が含まれているため投稿できません。", tooLong:"長すぎます。200文字まで投稿できます。", localOnly:"サーバーに接続できないため、この端末にのみ保存しました。", delFail:"削除できませんでした。しばらくしてからお試しください。" },
+  zh:{ tooFast:"请稍后再发。每15秒可以发一次。", badWord:"含有不当用语，无法发布。", tooLong:"内容太长，最多200字。", localOnly:"暂时无法连接服务器，已只保存在这台设备上。", delFail:"删除失败，请稍后再试。" }
+};
+const sbT = () => SB_T[state.lang] || SB_T.en;
+function wrMsg(msg, ok){ const el = document.getElementById("wr-err"); if (el){ el.textContent = msg || ""; el.classList.toggle("ok", !!ok); } }
+const sbRnd = (n) => { const a = new Uint8Array(n); (window.crypto || {}).getRandomValues ? crypto.getRandomValues(a) : a.forEach((_, i) => a[i] = Math.random() * 256); return [...a].map(x => "abcdefghijklmnopqrstuvwxyz0123456789"[x % 36]).join(""); };
+const sbClient = () => { let c = store.get("board:client", ""); if (!/^[a-z0-9]{24}$/.test(c)){ c = sbRnd(24); store.set("board:client", c); } return c; };   // 기기 번호 (연속 글쓰기 제한용)
+const sbToks = () => readJSON("board:tok", {});   // 내가 쓴 서버 글 → 지우기용 비밀 값
+const kstHM = (iso) => new Date(iso).toLocaleTimeString("en-GB", { timeZone:"Asia/Seoul", hour:"2-digit", minute:"2-digit", hour12:false });
+function sbAdd(r, toks){
+  if (!r || !r.id || !r.show_id || !BOARD_CATS.includes(r.cat)) return false;
+  const a = SB_POSTS[r.show_id] || (SB_POSTS[r.show_id] = []);
+  if (a.some(m => m.sid === r.id)) return false;
+  const mine = !!(toks || sbToks())["s" + r.id];
+  a.push({ id:"s" + r.id, sid:r.id, ts:Date.parse(r.created_at) || Date.now(), time:kstHM(r.created_at), cat:r.cat, nick:r.nick || "", ...(r.nick ? {} : { autoNo:r.auto_no || "0000" }), text:r.body, mine, server:true });
+  return true;
+}
+function sbRemove(id){ Object.values(SB_POSTS).forEach(a => { const i = a.findIndex(m => m.sid === id); if (i >= 0) a.splice(i, 1); }); }
+function sbFetch(path, opt = {}){
+  const ctl = new AbortController(), tm = setTimeout(() => ctl.abort(), 8000);
+  return fetch(SB_URL + path, { ...opt, signal:ctl.signal, headers:{ apikey:SB_KEY, Authorization:"Bearer " + SB_KEY, "Content-Type":"application/json" } })
+    .then(async r => { const j = await r.json().catch(() => null); if (!r.ok) throw Object.assign(new Error((j && j.message) || String(r.status)), { server:true }); return j; })
+    .finally(() => clearTimeout(tm));
+}
+function loadBoard(){
+  return sbFetch("/rest/v1/posts?select=id,show_id,cat,nick,auto_no,body,created_at&order=id.desc&limit=1000")
+    .then(rows => { const toks = sbToks(); SB_POSTS = {}; (rows || []).forEach(r => sbAdd(r, toks)); SB_OK = true; })
+    .catch(() => { SB_OK = false; });
+}
+// 새 글, 지운 글이 오면 보고 있는 화면만 다시 그림 (글을 쓰는 중이면 글쓰기 칸은 그대로)
+function refreshBoardView(){
+  const v = currentView();
+  if (v === "chat") updateChat();
+  else if ((v === "chats" || v === "dash") && !document.querySelector("input:focus,textarea:focus")){ const y = scrollY; render(); scrollTo(0, y); }
+}
+function startRealtime(){
+  if (SB_RT || !window.supabase || !window.supabase.createClient) return;
+  try {
+    const c = window.supabase.createClient(SB_URL, SB_KEY, { auth:{ persistSession:false, autoRefreshToken:false } });
+    SB_RT = c.channel("community-posts")
+      .on("postgres_changes", { event:"INSERT", schema:"public", table:"posts" }, p => { if (sbAdd(p.new)) refreshBoardView(); })
+      .on("postgres_changes", { event:"DELETE", schema:"public", table:"posts" }, p => { if (p.old && p.old.id){ sbRemove(p.old.id); refreshBoardView(); } })
+      .subscribe(st => {
+        const was = SB_LIVE; SB_LIVE = st === "SUBSCRIBED";
+        if (SB_LIVE && !was) loadBoard().then(refreshBoardView);   // 연결되는 사이 올라온 글까지 받기
+      });
+  } catch(e){ SB_RT = null; }
+}
+// 실시간 연결이 안 될 때(라이브러리를 못 받았거나 막힌 와이파이)는 게시판 화면에서 20초마다 새로 받아 옴
+setInterval(() => {
+  if (SB_LIVE || document.hidden || !["chat","chats","dash"].includes(currentView())) return;
+  loadBoard().then(refreshBoardView);
+}, 20 * 1000);
 // 공연 다음 날 0시에 글이 지워짐. 지금 날짜(NOW.date, 한국 시간) 기준으로 판단
 const nextDay = (date) => { const d = new Date(date + "T00:00:00"); d.setDate(d.getDate() + 1); return d; };
 const boardClosed = (s) => new Date(NOW.date + "T00:00:00") >= nextDay(s.date);
@@ -810,8 +878,9 @@ function boardPosts(s){
   const seed = seedPosts(s);   // 열려 있는 모든 공연 게시판에 샘플 글
   const mine = readJSON(boardKey(s.id), []).filter(m => BOARD_CATS.includes(m.cat));
   const rep = new Set(readJSON(repKey(s.id), []));
-  // 최신순: 내가 쓴 글(방금 쓴 것)이 맨 위, 그다음 샘플 글을 시각 역순으로
-  return [...mine.slice().reverse(), ...seed.reverse()].map(m => ({ ...m, reported: rep.has(m.id) }));
+  // 최신순: 서버 글(모든 사람이 쓴 글)과 이 기기에만 저장된 글을 시각 역순으로, 그다음 샘플 글
+  const real = [...(SB_POSTS[s.id] || []), ...mine].sort((a, b) => (b.ts || 0) - (a.ts || 0));
+  return [...real, ...seed.reverse()].map(m => ({ ...m, reported: rep.has(m.id) }));
 }
 
 // 2025 공연일 vs 비공연일 시간대별 평균 입차 (3개 주차장 합계, 샘플 값)
@@ -956,7 +1025,7 @@ const T = {
     wrH:"지금 공연장은", wrCat:"말머리 고르기", wrNick:"닉네임", autoNick:(n)=>`관객${n}`, chatPh:"지금 현장 상황을 알려 주세요", chatSend:"올리기", wrHint:(n)=>`${n}/200`,
     chatReport:"신고", chatReported:"신고한 글이라 가렸어요.", chatUndo:"되돌리기", chatDel:"삭제", justNow:"방금", minAgo:(n)=>`${n}분 전`,
     expire:(m,d)=>`이 게시판 글은 공연 다음 날인 ${m}월 ${d}일 0시에 모두 지워져요.`, closed:"공연이 끝나 이 게시판의 글이 모두 지워졌어요.",
-    chatDemo:"데모: 위 글은 샘플이고, 내가 쓴 글은 이 기기에만 저장됩니다.", chatEmpty:"아직 글이 없어요. 공연 당일에 관객 제보가 올라와요.", catEmpty:"이 말머리의 글이 아직 없어요.",
+    chatDemo:"데모: 샘플 글과 함께, 모든 관객이 쓴 글이 실시간으로 공유됩니다.", chatEmpty:"아직 글이 없어요. 공연 당일에 관객 제보가 올라와요.", catEmpty:"이 말머리의 글이 아직 없어요.",
     searchPh:"공연명, 공연장, 날짜로 검색", searchLab:"공연 검색", allVenues:"전체", clear:"지우기",
     resN:(n)=>`공연 ${n}개`, noRes:(q)=>`"${q}"에 맞는 공연이 없어요.`, noResTip:"철자를 확인하거나 공연장 필터를 '전체'로 바꿔 보세요.", resetAll:"검색 초기화", pastShow:(n)=>`지난 공연 ${n}개도 보기`, pastHide:"지난 공연 숨기기", noUpcoming:"다가오는 공연이 아직 없어요.", noUpcomingTip:"새 공연 정보가 올라오면 여기에 보여요. 지난 공연은 아래 버튼으로 볼 수 있어요.",
     today:"오늘", wd:["일","월","화","수","목","금","토"], dayFmt:(y,m,d,w)=>`${m}월 ${d}일 (${w})`,
@@ -1037,7 +1106,7 @@ const T = {
     wrH:"At the venue now", wrCat:"Pick a topic", wrNick:"Nickname", autoNick:(n)=>`Fan${n}`, chatPh:"What is happening on site right now?", chatSend:"Post", wrHint:(n)=>`${n}/200`,
     chatReport:"Report", chatReported:"Hidden because you reported it.", chatUndo:"Undo", chatDel:"Delete", justNow:"Just now", minAgo:(n)=>`${n} min ago`,
     expire:(m,d)=>`All posts on this board are deleted at midnight on ${m}/${d}, the day after the show.`, closed:"The show is over, so all posts on this board have been deleted.",
-    chatDemo:"Demo: the posts above are samples. Your posts are saved on this device only.", chatEmpty:"No posts yet. Fans post updates on the show day.", catEmpty:"No posts with this topic yet.",
+    chatDemo:"Demo: sample posts plus real posts from everyone, shared in real time.", chatEmpty:"No posts yet. Fans post updates on the show day.", catEmpty:"No posts with this topic yet.",
     searchPh:"Search by show, venue or date", searchLab:"Search shows", allVenues:"All", clear:"Clear",
     resN:(n)=>`${n} show${n===1?"":"s"}`, noRes:(q)=>`No shows match "${q}".`, noResTip:"Check the spelling or set the venue filter to All.", resetAll:"Reset search", pastShow:(n)=>`Show ${n} past show${n===1?"":"s"}`, pastHide:"Hide past shows", noUpcoming:"No upcoming shows yet.", noUpcomingTip:"New shows will appear here once they are announced. Use the button below to see past shows.",
     today:"Today", wd:["Sun","Mon","Tue","Wed","Thu","Fri","Sat"], dayFmt:(y,m,d,w)=>`${w}, ${["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"][m-1]} ${d}`,
@@ -1118,7 +1187,7 @@ const T = {
     wrH:"今の会場は", wrCat:"トピックを選択", wrNick:"ニックネーム", autoNick:(n)=>`観客${n}`, chatPh:"今、現地はどんな様子ですか？", chatSend:"投稿", wrHint:(n)=>`${n}/200`,
     chatReport:"通報", chatReported:"通報したため非表示にしました。", chatUndo:"元に戻す", chatDel:"削除", justNow:"たった今", minAgo:(n)=>`${n}分前`,
     expire:(m,d)=>`この掲示板の投稿は、公演翌日の${m}月${d}日 0時にすべて削除されます。`, closed:"公演が終了したため、この掲示板の投稿はすべて削除されました。",
-    chatDemo:"デモ：上の投稿はサンプルです。あなたの投稿はこの端末にのみ保存されます。", chatEmpty:"まだ投稿はありません。公演当日にファンが情報を共有します。", catEmpty:"このトピックの投稿はまだありません。",
+    chatDemo:"デモ：サンプル投稿と、全員の投稿がリアルタイムで共有されます。", chatEmpty:"まだ投稿はありません。公演当日にファンが情報を共有します。", catEmpty:"このトピックの投稿はまだありません。",
     searchPh:"公演名・会場・日付で検索", searchLab:"公演を検索", allVenues:"すべて", clear:"クリア",
     resN:(n)=>`公演 ${n}件`, noRes:(q)=>`「${q}」に一致する公演はありません。`, noResTip:"綴りを確認するか、会場フィルターを「すべて」にしてください。", resetAll:"検索をリセット", pastShow:(n)=>`終了した公演${n}件も表示`, pastHide:"終了した公演を隠す", noUpcoming:"今後の公演はまだありません。", noUpcomingTip:"新しい公演情報が出るとここに表示されます。終了した公演は下のボタンで見られます。",
     today:"今日", wd:["日","月","火","水","木","金","土"], dayFmt:(y,m,d,w)=>`${m}月${d}日（${w}）`,
@@ -1199,7 +1268,7 @@ const T = {
     wrH:"现场现在", wrCat:"选择话题", wrNick:"昵称", autoNick:(n)=>`观众${n}`, chatPh:"现场现在情况怎么样？", chatSend:"发布", wrHint:(n)=>`${n}/200`,
     chatReport:"举报", chatReported:"已举报，内容已隐藏。", chatUndo:"撤销", chatDel:"删除", justNow:"刚刚", minAgo:(n)=>`${n}分钟前`,
     expire:(m,d)=>`本留言板的内容将在演出次日 ${m}月${d}日 0点全部删除。`, closed:"演出已结束，本留言板的内容已全部删除。",
-    chatDemo:"演示：上面的内容为示例。你发布的内容只保存在这台设备上。", chatEmpty:"还没有动态。演出当天粉丝们会分享信息。", catEmpty:"这个话题还没有动态。",
+    chatDemo:"演示：示例内容和所有人发布的内容会实时共享。", chatEmpty:"还没有动态。演出当天粉丝们会分享信息。", catEmpty:"这个话题还没有动态。",
     searchPh:"按演出名、场馆、日期搜索", searchLab:"搜索演出", allVenues:"全部", clear:"清除",
     resN:(n)=>`共 ${n} 场演出`, noRes:(q)=>`没有与“${q}”匹配的演出。`, noResTip:"请检查拼写，或把场馆筛选设为“全部”。", resetAll:"重置搜索", pastShow:(n)=>`同时显示${n}场已结束的演出`, pastHide:"隐藏已结束的演出", noUpcoming:"暂时没有即将上演的演出。", noUpcomingTip:"新的演出信息发布后会显示在这里。已结束的演出可通过下方按钮查看。",
     today:"今天", wd:["日","一","二","三","四","五","六"], dayFmt:(y,m,d,w)=>`${m}月${d}日（周${w}）`,
@@ -1509,7 +1578,7 @@ function crowdCard(){
 /* ===== 현장 제보 게시판 (대시보드 미리보기 + 제보 탭) ===== */
 const catTag = (c) => `<span class="ctag c-${c}">${t().cats[c]}</span>`;
 function postTime(m){
-  if (!m.mine) return m.time;
+  if (!m.ts) return m.time;   // 샘플 글
   const ago = Math.floor((Date.now() - (m.ts || 0)) / 60000);
   return ago < 1 ? t().justNow : ago < 60 ? t().minAgo(ago) : m.time;
 }
@@ -1590,7 +1659,7 @@ function viewChat(){
     <input id="nick-in" class="nick" type="text" maxlength="${NICK_MAX}" value="${esc(store.get("board:nick", ""))}" placeholder="${t().autoNick(autoNickNo())}" autocomplete="nickname">
     <div class="chips" role="group" aria-label="${t().wrCat}">${BOARD_CATS.map(c => `<button type="button" class="chip" data-wcat="${c}" aria-pressed="${c === wc}">${t().cats[c]}</button>`).join("")}</div>
     <div class="tbox"><textarea id="chat-in" maxlength="200" placeholder="${t().chatPh}" aria-label="${t().chatPh}"></textarea><small id="wr-n">${t().wrHint(0)}</small></div>
-    <div class="row"><button type="submit" id="chat-send" disabled>${t().chatSend}</button></div>
+    <div class="row"><span class="wrerr" id="wr-err" role="status" aria-live="polite"></span><button type="submit" id="chat-send" disabled>${t().chatSend}</button></div>
   </form>`}
   ${closed ? "" : `<div class="chips scroll bfil" id="bfilter">${boardFilterHTML()}</div>`}
   <div class="posts" id="msgs" aria-live="polite">${chatListHTML()}</div>
@@ -1607,18 +1676,44 @@ function updateSend(){
   document.getElementById("wr-n").textContent = t().wrHint(inp.value.length);
 }
 const nowHM = () => { const d = new Date(); return `${String(d.getHours()).padStart(2,"0")}:${String(d.getMinutes()).padStart(2,"0")}`; };
-function sendChat(){
+async function sendChat(){
   const inp = document.getElementById("chat-in"), text = inp.value.trim(), cat = state.writeCat;
-  if (!text || !cat) return;
-  const s = show(), mine = readJSON(boardKey(s.id), []);
+  if (!text || !cat || SB_SENDING) return;
+  const s = show();
   const nickIn = document.getElementById("nick-in"), nick = (nickIn ? nickIn.value : "").replace(/\s+/g, " ").trim().slice(0, NICK_MAX);
+  // 안전장치 1, 2: 욕설, 연속 글쓰기 (서버에서도 한 번 더 막음)
+  if (BAD_WORDS.test((text + " " + nick).toLowerCase())) return wrMsg(sbT().badWord);
+  const last = Number(store.get("board:last", "0")) || 0;
+  if (Date.now() - last < 15000) return wrMsg(sbT().tooFast);
   store.set("board:nick", nick);   // 비워 두면 다음에도 자동
-  mine.push({ id:"me" + Date.now(), ts:Date.now(), time:nowHM(), cat, ...(nick ? { nick } : { nick:"", autoNo:autoNickNo() }), text, mine:true });
-  store.set(boardKey(s.id), JSON.stringify(mine.slice(-50)));
+  const btn = document.getElementById("chat-send"); SB_SENDING = true; if (btn) btn.disabled = true; wrMsg("");
+  let saved = false, localNote = false;
+  if (SB_OK){
+    const tok = sbRnd(32);
+    try {
+      const r = await sbFetch("/rest/v1/rpc/add_post", { method:"POST", body:JSON.stringify({ p_show:String(s.id), p_cat:cat, p_nick:nick, p_auto:nick ? "" : autoNickNo(), p_body:text, p_client:sbClient(), p_token:tok }) });
+      const toks = sbToks(); toks["s" + r.id] = tok;
+      store.set("board:tok", JSON.stringify(Object.fromEntries(Object.entries(toks).slice(-100))));
+      sbAdd(r, toks); saved = true;
+    } catch(e){
+      const code = e.server && (String(e.message).match(/too_fast|bad_word|too_long/) || [])[0];
+      if (code){ SB_SENDING = false; updateSend(); return wrMsg(sbT()[{ too_fast:"tooFast", bad_word:"badWord", too_long:"tooLong" }[code]]); }
+      SB_OK = false;   // 서버가 안 되면 아래처럼 이 기기에만 저장
+    }
+  }
+  if (!saved){
+    const mine = readJSON(boardKey(s.id), []);
+    mine.push({ id:"me" + Date.now(), ts:Date.now(), time:nowHM(), cat, ...(nick ? { nick } : { nick:"", autoNo:autoNickNo() }), text:maskPhone(text), mine:true });
+    store.set(boardKey(s.id), JSON.stringify(mine.slice(-50)));
+    localNote = true;
+  }
+  store.set("board:last", String(Date.now()));
+  SB_SENDING = false;
   inp.value = ""; state.writeCat = null;
   if (state.boardCat && state.boardCat !== "all" && state.boardCat !== cat) state.boardCat = "all";
   document.querySelectorAll("[data-wcat]").forEach(b => b.setAttribute("aria-pressed", "false"));
   updateSend(); updateChat();
+  if (localNote) wrMsg(sbT().localOnly, true);
   document.getElementById("msgs").scrollIntoView({ behavior:"smooth", block:"start" });
 }
 function toggleReport(id, on){
@@ -1629,6 +1724,14 @@ function toggleReport(id, on){
 }
 function deleteMine(id){
   const s = show();
+  if (String(id).startsWith("s")){   // 서버 글: 글을 쓸 때 이 기기에 받아 둔 비밀 값이 있어야 지울 수 있음
+    const toks = sbToks(), tok = toks[id];
+    if (!tok) return;
+    sbFetch("/rest/v1/rpc/delete_my_post", { method:"POST", body:JSON.stringify({ p_id:Number(String(id).slice(1)), p_token:tok }) })
+      .then(ok => { if (ok){ sbRemove(Number(String(id).slice(1))); delete toks[id]; store.set("board:tok", JSON.stringify(toks)); updateChat(); } })
+      .catch(() => wrMsg(sbT().delFail));
+    return;
+  }
   store.set(boardKey(s.id), JSON.stringify(readJSON(boardKey(s.id), []).filter(m => m.id !== id)));
   updateChat();
 }
@@ -2194,6 +2297,7 @@ Promise.allSettled([
   loadLockers(),
   loadWeather(),
   loadAir(),
+  loadBoard(),
   getJSON("data/parking_live.json").then(d => { if (d && Array.isArray(d.points) && d.points.length && d.gate_thresholds && d.official_cap) PARK = d; })
-]).finally(() => { applyShowI18n(); applyLockerI18n(); render(); });
+]).finally(() => { applyShowI18n(); applyLockerI18n(); render(); startRealtime(); });
 </script>
