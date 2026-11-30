@@ -45,7 +45,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .top{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--top-bg);color:var(--top-ink);
   padding-block:12px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));
   display:flex;align-items:center;gap:10px}
-.top h1{font-family:var(--display);font-size:clamp(15px,4.4vw,18px);line-height:1.25;font-weight:700;margin:0;flex:1;min-width:0;overflow:hidden;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;word-break:keep-all;overflow-wrap:anywhere}
+.top h1{font-family:var(--body);font-size:18px;line-height:24px;letter-spacing:-.02em;font-weight:700;margin:0;flex:1;min-width:0;overflow:hidden;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;word-break:keep-all;overflow-wrap:anywhere}
 .back{background:none;border:0;color:inherit;font-size:20px;padding:0 4px;cursor:pointer;line-height:1}
 .lang{position:relative;flex:none;display:flex;align-items:center}
 .lang select{appearance:none;-webkit-appearance:none;background:transparent;color:inherit;border:1.5px solid currentColor;border-radius:999px;font:700 12px var(--body);padding:5px 24px 5px 10px;cursor:pointer;max-width:92px}
@@ -195,8 +195,9 @@ h3{font-family:var(--display);font-size:15px;margin:0 0 8px}
 .faqnote{font-size:12px;color:var(--muted);margin:6px 2px 0}
 /* 제보 탭: 공연 제목 목록 */
 /* ===== 물품보관함 (Figma: DashBoard_물품보관함) ===== */
-.lkc{background:var(--card);border:1px solid var(--lime-strong);border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:12px}
+.lkc{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:12px}
 .lkc.off{opacity:.6}
+.lkc.rec{border:2px solid var(--lime-strong)}
 .lkc .lt{font:500 16px/22px var(--body);color:#1e1e1e}
 .lkc .nm{display:flex;flex-direction:column;gap:2px}
 .lkc .nm b{font:700 13px/19px var(--body);color:#1e1e1e}
@@ -2120,7 +2121,7 @@ function viewLocker(){
     </div>`; };
   return `
   <div class="ptitle"><h2>${t().lockerH}</h2><p>${t().lockerSub}</p></div>
-  <div class="lkc">
+  <div class="lkc rec">
     <div><span class="rtag">${LOCKERS_SAMPLE ? t().exData : t().live}</span></div>
     <b class="lt" style="margin-top:-4px">${t().recH}</b>
     ${rec ? `<div class="nm"><b>${L(rec.name)}</b><small>${L(rec.spot)}</small></div>${zs(rec)}` : `<p class="sp" style="margin:0">${t().recNone}</p>`}
@@ -2355,7 +2356,7 @@ function render(){
   // 제보 게시판(chat)은 공연이 있어야 함. 안 골랐으면 공연 제목 목록(chats)으로
   if (v === "chat" && !hasShow()){ history.replaceState(null, "", "#chats"); v = "chats"; }
   document.documentElement.lang = HTML_LANG[state.lang] || "ko";
-  document.getElementById("title").textContent = v === "home" ? t().app : v === "locker" ? t().lockerT : v === "safety" ? t().wxShortT : v === "chats" || v === "faq" ? t().commT : hasShow() ? L(show().title) : t().tabs[Math.max(0, VIEWS.indexOf(v))];
+  document.getElementById("title").textContent = state.lang === "ko" ? "올랑" : "Ollang";   // Figma 헤더: 앱 이름 고정
   document.getElementById("back").hidden = v === "home";
   // 일본어, 중국어일 때만 "기계 번역 포함" 안내 띠를 보여 줌
   const mt = document.getElementById("mtnote"); mt.textContent = t().mtNote || ""; mt.hidden = !t().mtNote;
