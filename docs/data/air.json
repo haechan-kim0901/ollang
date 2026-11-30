@@ -1,7 +1,6 @@
 {
- "_설명": "scripts/update_air.py 가 만든 파일. 에어코리아 실시간 측정 기능이 막혀 있어 서울시 실시간 도시데이터(올림픽공원) 미세먼지 값으로 대신 만듦. 등급은 환경부 기준으로 계산. fetched_at 은 서울시 자료 시각(KST).",
+ "_설명": "scripts/update_air.py 가 서울시 실시간 도시데이터(올림픽공원, docs/data/citydata.json)의 미세먼지 값으로 자동 생성. 등급은 환경부 기준으로 계산 (1 좋음, 2 보통, 3 나쁨, 4 매우나쁨). fetched_at 은 서울시 자료 시각(KST).",
  "sample": false,
- "src": "seoul",
  "source": "서울시 실시간 도시데이터 (올림픽공원), 원자료 한국환경공단 에어코리아",
  "station": "올림픽공원",
  "fetched_at": "2026-11-30 20:50",

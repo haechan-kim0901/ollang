@@ -873,9 +873,9 @@ let WEATHER = { sample:true, fetched_at:"", now:{ temp:4.1, feels:1.6, humidity:
           {time:"19:00",temp:2.2,feels:-0.7,sky:4,pty:1,rain_mm:0.5}, {time:"20:00",temp:1.9,feels:-1.1,sky:4,pty:1,rain_mm:1},
           {time:"21:00",temp:1.5,feels:-1.6,sky:4,pty:0,rain_mm:0}, {time:"22:00",temp:1.0,feels:-2.2,sky:3,pty:0,rain_mm:0} ] };
 
-// 미세먼지 (에어코리아 송파구 측정소). data/air.json 이 있으면 그 값으로 바뀜 (scripts/update_air.py, 날씨와 같이 갱신)
+// 미세먼지 (서울시 실시간 도시데이터, 올림픽공원). data/air.json 이 있으면 그 값으로 바뀜 (scripts/update_air.py, 도시데이터와 같이 15분마다)
 // grade: 1 좋음, 2 보통, 3 나쁨, 4 매우나쁨 (환경부 기준. PM10 30/80/150, PM2.5 15/35/75)
-let AIR = { sample:true, fetched_at:"", station:"송파구", pm10:42, pm25:21, pm10_grade:2, pm25_grade:2, grade:2 };
+let AIR = { sample:true, fetched_at:"", station:"올림픽공원", pm10:42, pm25:21, pm10_grade:2, pm25_grade:2, grade:2 };
 
 // 물품보관함 현황 (실시간 API 응답 형식 흉내, 샘플 값)
 // data/lockers.json 이 있으면 그 값으로 바뀜. 칸 수와 빈 칸은 가상 값, 공원 안 보관함은 가상 예시.
@@ -1007,7 +1007,7 @@ const T = {
     wxT:"지금 올림픽공원 날씨", wxSub:"기상청 실시간 관측과 6시간 예보입니다. 30분마다 새 값으로 바뀝니다.",
     sky:{1:"맑음",3:"구름 많음",4:"흐림"}, pty:{1:"비",2:"비 또는 눈",3:"눈",5:"빗방울",6:"빗방울, 눈날림",7:"눈날림"},
     humid:"습도", wind:"바람", rain1h:"1시간 강수", wxHours:"앞으로 6시간", wxHintH:"야외 공연 준비 팁", wxStale:"2시간 넘게 갱신되지 않아 실제와 다를 수 있어요",
-    wxObs:(m,d,hm)=>`${m}월 ${d}일 ${hm} 관측`, wxSampleNote:"샘플 값", airLab:"미세먼지", pm10:"미세먼지", pm25:"초미세먼지", airG:{1:"좋음",2:"보통",3:"나쁨",4:"매우나쁨"}, airAt:(st,hm)=>`에어코리아 ${st} 측정소${hm ? `, ${hm} 측정` : ""}`, airAtSeoul:(hm)=>`서울시 실시간 도시데이터 (올림픽공원)${hm ? `, ${hm} 기준` : ""}`,
+    wxObs:(m,d,hm)=>`${m}월 ${d}일 ${hm} 관측`, wxSampleNote:"샘플 값", airLab:"미세먼지", pm10:"미세먼지", pm25:"초미세먼지", airG:{1:"좋음",2:"보통",3:"나쁨",4:"매우나쁨"}, airAtSeoul:(hm)=>`서울시 실시간 도시데이터 (올림픽공원)${hm ? `, ${hm} 기준` : ""}`,
     hint:{ rainNow:"지금 비나 눈이 와요. 우비를 챙기고, 공연장 우산 반입 규정을 확인하세요.",
       rainAt:(h)=>`${h}쯤 비나 눈 예보가 있어요. 우비나 작은 우산을 챙기세요.`,
       snow:"눈 예보가 있어요. 미끄러지지 않는 신발을 신고, 귀가 때 지하철을 이용하세요.",
@@ -1088,7 +1088,7 @@ const T = {
     wxT:"Olympic Park weather now", wxSub:"Live observations and a 6-hour forecast from KMA. It refreshes every 30 minutes.",
     sky:{1:"Clear",3:"Mostly cloudy",4:"Overcast"}, pty:{1:"Rain",2:"Rain or snow",3:"Snow",5:"Drizzle",6:"Drizzle and snow flurries",7:"Snow flurries"},
     humid:"Humidity", wind:"Wind", rain1h:"Rain (1h)", wxHours:"Next 6 hours", wxHintH:"Tips for outdoor shows", wxStale:"Not updated for over 2 hours, may be out of date",
-    wxObs:(m,d,hm)=>`Observed ${m}/${d} ${hm}`, wxSampleNote:"Sample values", airLab:"Fine dust", pm10:"PM10", pm25:"PM2.5", airG:{1:"Good",2:"Moderate",3:"Unhealthy",4:"Very unhealthy"}, airAt:(st,hm)=>`AirKorea, ${st === "송파구" ? "Songpa-gu" : st} station${hm ? `, measured ${hm}` : ""}`, airAtSeoul:(hm)=>`Seoul real-time city data (Olympic Park)${hm ? `, as of ${hm}` : ""}`,
+    wxObs:(m,d,hm)=>`Observed ${m}/${d} ${hm}`, wxSampleNote:"Sample values", airLab:"Fine dust", pm10:"PM10", pm25:"PM2.5", airG:{1:"Good",2:"Moderate",3:"Unhealthy",4:"Very unhealthy"}, airAtSeoul:(hm)=>`Seoul real-time city data (Olympic Park)${hm ? `, as of ${hm}` : ""}`,
     hint:{ rainNow:"It is raining or snowing now. Bring a raincoat and check the venue's umbrella rules.",
       rainAt:(h)=>`Rain or snow is expected around ${h}. Bring a raincoat or a small umbrella.`,
       snow:"Snow is expected. Wear non-slip shoes and take the subway home.",
@@ -1169,7 +1169,7 @@ const T = {
     wxT:"オリンピック公園の今の天気", wxSub:"韓国気象庁のリアルタイム観測と6時間予報です。30分ごとに更新されます。",
     sky:{1:"晴れ",3:"くもり時々晴れ",4:"くもり"}, pty:{1:"雨",2:"雨か雪",3:"雪",5:"霧雨",6:"霧雨と雪",7:"にわか雪"},
     humid:"湿度", wind:"風", rain1h:"降水量（1時間）", wxHours:"今後6時間", wxHintH:"屋外公演のヒント", wxStale:"2時間以上更新されておらず、実際と異なる場合があります",
-    wxObs:(m,d,hm)=>`${m}/${d} ${hm} 観測`, wxSampleNote:"サンプル値", airLab:"PM（微細粒子）", pm10:"PM10", pm25:"PM2.5", airG:{1:"良い",2:"普通",3:"悪い",4:"非常に悪い"}, airAt:(st,hm)=>`AirKorea ${st === "송파구" ? "松坡区" : st}測定所${hm ? `、${hm} 測定` : ""}`, airAtSeoul:(hm)=>`ソウル市リアルタイム都市データ（オリンピック公園）${hm ? `、${hm} 時点` : ""}`,
+    wxObs:(m,d,hm)=>`${m}/${d} ${hm} 観測`, wxSampleNote:"サンプル値", airLab:"PM（微細粒子）", pm10:"PM10", pm25:"PM2.5", airG:{1:"良い",2:"普通",3:"悪い",4:"非常に悪い"}, airAtSeoul:(hm)=>`ソウル市リアルタイム都市データ（オリンピック公園）${hm ? `、${hm} 時点` : ""}`,
     hint:{ rainNow:"今、雨か雪が降っています。レインコートを用意し、会場の傘の持ち込みルールを確認してください。",
       rainAt:(h)=>`${h}ごろ雨か雪の予報です。レインコートか小さな傘を持って行きましょう。`,
       snow:"雪の予報です。滑りにくい靴を履き、帰りは地下鉄を利用してください。",
@@ -1250,7 +1250,7 @@ const T = {
     wxT:"奥林匹克公园现在的天气", wxSub:"韩国气象厅的实时观测和6小时预报。每30分钟更新一次。",
     sky:{1:"晴",3:"多云",4:"阴"}, pty:{1:"雨",2:"雨夹雪",3:"雪",5:"毛毛雨",6:"毛毛雨和小雪",7:"小雪"},
     humid:"湿度", wind:"风", rain1h:"降水量（1小时）", wxHours:"未来6小时", wxHintH:"户外演出提示", wxStale:"已超过2小时未更新，可能与实际不符",
-    wxObs:(m,d,hm)=>`${m}/${d} ${hm} 观测`, wxSampleNote:"示例数据", airLab:"颗粒物", pm10:"PM10", pm25:"PM2.5", airG:{1:"良好",2:"一般",3:"较差",4:"很差"}, airAt:(st,hm)=>`AirKorea ${st === "송파구" ? "松坡区" : st}监测站${hm ? `，${hm} 测量` : ""}`, airAtSeoul:(hm)=>`首尔市实时城市数据（奥林匹克公园）${hm ? `，${hm} 更新` : ""}`,
+    wxObs:(m,d,hm)=>`${m}/${d} ${hm} 观测`, wxSampleNote:"示例数据", airLab:"颗粒物", pm10:"PM10", pm25:"PM2.5", airG:{1:"良好",2:"一般",3:"较差",4:"很差"}, airAtSeoul:(hm)=>`首尔市实时城市数据（奥林匹克公园）${hm ? `，${hm} 更新` : ""}`,
     hint:{ rainNow:"现在正在下雨或下雪。请准备雨衣，并确认场馆的雨伞规定。",
       rainAt:(h)=>`预计${h}左右有雨或雪。请带上雨衣或小雨伞。`,
       snow:"预计有雪。请穿防滑鞋，回程乘坐地铁。",
@@ -1368,7 +1368,7 @@ function airRow(){
   const hm = (AIR.fetched_at || "").split(" ")[1] || "";
   return `<div class="air"><span class="aic" aria-hidden="true">😷</span>
       <div style="flex:1;min-width:0"><div class="ds">${t().pm10} ${v(AIR.pm10)}  |  ${t().pm25} ${v(AIR.pm25)} <small style="white-space:nowrap">㎍/㎥</small></div>
-        <div style="font-size:11.5px;color:var(--muted)">${AIR.sample ? `<span class="tag ex">${t().exData}</span> ` : ""}${AIR.src === "seoul" ? t().airAtSeoul(hm) : t().airAt(AIR.station || "송파구", AIR.sample ? "" : hm)}</div></div>
+        <div style="font-size:11.5px;color:var(--muted)">${AIR.sample ? `<span class="tag ex">${t().exData}</span> ` : ""}${t().airAtSeoul(AIR.sample ? "" : hm)}</div></div>
       ${airPill(AIR.grade)}</div>`;
 }
 function wxCard(compact){
@@ -2129,7 +2129,7 @@ function loadLockers(){
 function loadWeather(){
   return getJSON("data/weather.json").then(d => { if (d.now && typeof d.now.temp === "number"){ WEATHER = { ...d, hours: Array.isArray(d.hours) ? d.hours : [], sample: d.sample !== false }; } });
 }
-// 미세먼지: 같은 작업이 docs/data/air.json 도 갱신 (scripts/update_air.py)
+// 미세먼지: 도시데이터 갱신 작업이 docs/data/air.json 도 갱신 (scripts/update_air.py)
 function loadAir(){
   return getJSON("data/air.json").then(d => { if (d && [1,2,3,4].includes(d.grade)){ AIR = { ...d, sample: d.sample !== false }; } });
 }

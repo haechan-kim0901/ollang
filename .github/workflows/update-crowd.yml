@@ -39,9 +39,12 @@ jobs:
           SEOUL_API_KEY: ${{ secrets.SEOUL_API_KEY }}
         run: python scripts/export_citydata.py
 
+      - name: 미세먼지 만들기 (방금 받은 도시데이터에서, 인증키 필요 없음)
+        run: python scripts/update_air.py || echo "⚠️ 미세먼지 실패, 기존 값 유지"
+
       - name: 바뀌었으면 커밋
         run: |
-          git add docs/data/crowd.json "data/08_인구밀집도"
+          git add docs/data/crowd.json "data/08_인구밀집도" docs/data/air.json "data/03_날씨/processed/air_now.csv"
           if [ -f docs/data/citydata.json ]; then git add docs/data/citydata.json; fi
           if git diff --cached --quiet; then
             echo "변경 없음"
