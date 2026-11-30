@@ -101,6 +101,7 @@ h3{font-family:var(--display);font-size:15px;margin:0 0 8px}
 .nopick{text-align:center;padding:28px 16px 8px;display:flex;flex-direction:column;align-items:center;gap:6px}
 .nopick .ic{width:56px;height:56px;border-radius:50%;background:var(--accent-soft);color:var(--brand);display:grid;place-items:center;margin-bottom:6px}
 .nopick .ic svg{width:30px;height:30px}
+.nopick .ic img{display:block;width:60px;height:60px}
 .nopick h2{margin:0}
 .nopick .sub{margin:0 0 10px;max-width:30em}
 .btn-main{font:inherit;font-weight:700;font-size:15px;border:0;border-radius:12px;padding:12px 22px;background:var(--brand);color:var(--brand-ink);cursor:pointer;min-height:44px}
@@ -188,6 +189,36 @@ h3{font-family:var(--display);font-size:15px;margin:0 0 8px}
 .faq .ans button{margin-top:8px;background:none;border:0;padding:0;font:600 13px var(--body);color:var(--brand);cursor:pointer}
 .faqnote{font-size:12px;color:var(--muted);margin:6px 2px 0}
 /* 제보 탭: 공연 제목 목록 */
+/* ===== 메인 (Figma: Main / Main_공연미선택) ===== */
+.srow{display:flex;gap:4px;align-items:stretch}
+.srow .sbox{flex:1;min-width:0}
+.sbox input{font:500 16px/22px var(--body);border:1px solid var(--line);border-radius:12px;padding:9px 40px 9px 44px}
+.sbox input::placeholder{color:color-mix(in srgb,var(--fg) 28%,transparent)}
+.sbox svg{left:12px;width:24px;height:24px;color:var(--fg)}
+.cal{position:relative;flex:none;display:grid;place-items:center;width:44px;background:var(--card);border:1px solid var(--line);border-radius:12px;color:var(--fg);cursor:pointer}
+.cal:focus-within{border-color:var(--brand)}
+.cal svg{width:24px;height:24px}
+.cal input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;border:0;padding:0}
+.showlist{gap:12px}
+.dayhd{display:flex;align-items:center;gap:4px;font:700 13px/19px var(--body);color:var(--muted);margin:8px 0 0}
+.showlist>.dayhd:first-child{margin-top:0}
+.dayhd .cnt{margin-left:auto;font:400 13px/18px var(--body)}
+.dayhd .tag.today{background:var(--lime-100);color:var(--fg);margin:0;font:500 11px/16px var(--body);letter-spacing:0;padding:2px 8px}
+.dayhd .rec{display:flex;align-items:center;gap:6px;color:var(--fg)}
+.dayhd .rec::after{content:"";width:3px;height:3px;border-radius:50%;background:currentColor}
+.show .poster{width:80px;min-height:107px}
+.show .meta{justify-content:space-between}
+.show .g{font:700 11px/16px var(--body);color:var(--brand)}
+.show .t{font:700 16px/22px var(--body);padding-bottom:0;margin-bottom:auto}
+.show .v,.show .d{font:500 12px/18px var(--body);color:var(--muted)}
+.show .v{margin-top:12px}
+.nopick{padding:24px 0 0;gap:8px}
+.nopick .ic{width:60px;height:60px;border-radius:0;background:none;color:var(--fg);margin:0}
+.nopick .ic svg{width:60px;height:60px}
+.nopick h2{font:700 22px/32px var(--body)}
+.nopick .sub{margin:0;font:400 16px/22px var(--body);color:var(--muted);white-space:pre-line}
+.btn-big{margin-top:20px;border:0;border-radius:10px;background:var(--lime-strong);color:#0f4c5c;font:500 15px/21px var(--body);letter-spacing:-.01em;padding:8px 20px;cursor:pointer}
+.nopick-list{display:flex;flex-direction:column;gap:12px;margin-top:28px}
 /* ===== 주차 (Figma: Parking) ===== */
 .pcard{display:flex;flex-direction:column;gap:12px;padding:16px}
 .pcard h3{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:0;font:500 16px/22px var(--body)}
@@ -904,7 +935,7 @@ const groupOf = (type) => Object.keys(GROUPS).find(g => GROUPS[g].includes(type)
 /* ===== 화면 문구 (미리 번역해 고정) ===== */
 const T = {
   ko:{ app:"올팍 공연일 가이드",
-    homeH:"어떤 공연을 보러 오셨나요?", homeSub:"공연을 고르면 도착부터 귀가까지 필요한 정보를 한 화면에 모아 드립니다.",
+    homeH:"어떤 공연을 보러 오셨나요?", homeSub:"방문할 공연을 선택하면 필요한 정보를 한 곳에서 확인할 수 있어요.", calLab:"날짜로 찾기", totalN:(n)=>`총 ${n}개`,
     exData:"예시", exNote:"공연명은 가상 예시입니다.",
     crowdT:"주변 인구 밀집도", crowdLv:{"여유":"여유","보통":"보통","약간 붐빔":"약간 붐빔","붐빔":"붐빔"},
     crowdMsg:{"여유":"사람이 많지 않아 편하게 이동할 수 있어요.","보통":"사람이 조금 있지만 이동에 큰 불편은 없어요.","약간 붐빔":"사람이 몰리기 시작했어요. 역 출구와 입장 줄이 붐빌 수 있어요.","붐빔":"매우 붐벼요. 몽촌토성역 등 다른 길로 오고, 일행과 만날 곳을 미리 정하세요."},
@@ -924,7 +955,7 @@ const T = {
     tabs:["공연","대시보드","커뮤니티","주차","지도"], wxSafeT:"날씨, 대기 안전",
     noticeH:"변경 공지", timeline:["도착 권장","공연 시작","퇴장"], endEst:"퇴장 (예상)", tlNote:(est)=>est?"퇴장 시각은 시작 후 2시간 30분으로 잡은 예상이에요. 공연 상황에 따라 바뀔 수 있어요.":"시각은 공연 상황에 따라 바뀔 수 있어요.",
     toDoors:"입장 시작까지", toShow:"공연 시작까지", min:"분", hr:"시간", day:"일", inShow:"공연 중", afterShow:"공연 종료",
-    noPickH:"먼저 공연을 골라 주세요", noPickSub:"공연을 고르면 입장 시간, 날씨, 보관함, 현장 제보를 그 공연에 맞춰 보여 드려요.", pickBtn:"공연 고르기", todayRec:"오늘 공연 바로 보기", nextRec:"다가오는 공연", seeDash:"대시보드 보기",
+    noPickH:"공연을 먼저 선택해 주세요", noPickSub:"방문할 공연을 선택하면\n필요한 정보를 한 곳에서 확인할 수 있어요.", pickBtn:"공연 고르기", todayRec:"오늘 공연 바로 보기", nextRec:"다가오는 공연", seeDash:"대시보드 보기",
     mapSubNo:"보고 싶은 종류를 버튼으로 켜고 아이콘을 눌러 보세요.", mapPick:"방문할 공연을 선택하면 내 공연장을 기준으로 보여줘요", fromStn:(d,m)=>`올림픽공원역에서 약 ${d}, 도보 약 ${m}분`,
     nowLab:"지금 할 일", seeMap:"지도에서 위치 보기 ›",
     todoLater:(s,n)=>`공연은 ${dayLabel(s.date)}${n === 1 ? ", 내일이에요" : `이에요. ${n}일 남았어요`}. 당일 ${fmtMin(timeline(s).arrive)}까지 도착하도록 계획하세요.`,
@@ -983,7 +1014,7 @@ const T = {
     srcWxSample:"현재 화면은 샘플 값입니다. GitHub Actions 가 기상청 API 를 받아 오면 실제 값으로 바뀝니다.",
     srcLocker:"현재 화면은 샘플 값입니다 (공원 안 임시 보관함은 가상 예시). 실제 값은 행정안전부 한국지역정보개발원 공영 물품보관함 실시간 API를 노트북 02로 변환해 넣습니다." },
   en:{ app:"Olympic Park Show Day Guide",
-    homeH:"Which show are you here for?", homeSub:"Pick a show and see everything from arrival to heading home on one screen.",
+    homeH:"Which show are you here for?", homeSub:"Pick the show you are visiting to see everything you need in one place.", calLab:"Find by date", totalN:(n)=>`${n} total`,
     exData:"SAMPLE", exNote:"Show names are fictional examples.",
     crowdT:"Crowd level nearby", crowdLv:{"여유":"Relaxed","보통":"Normal","약간 붐빔":"Slightly busy","붐빔":"Crowded"},
     crowdMsg:{"여유":"Not many people around. Easy to move.","보통":"Some people around, but moving is easy.","약간 붐빔":"Crowds are building. Station exits and entry lines may be busy.","붐빔":"Very crowded. Try another route such as Mongchontoseong Stn and set a meeting spot with your group."},
@@ -1003,7 +1034,7 @@ const T = {
     tabs:["Shows","Today","Community","Parking","Map"], wxSafeT:"Weather and wait safety",
     noticeH:"Change notice", timeline:["Arrive by","Show starts","Ends"], endEst:"Ends (est.)", tlNote:(est)=>est?"End time is an estimate (2 h 30 min after the start) and may change on the day.":"Times may change on the day.",
     toDoors:"Doors open in", toShow:"Show starts in", min:"min", hr:"h", day:"d", inShow:"Show in progress", afterShow:"Show ended",
-    noPickH:"Pick a show first", noPickSub:"Once you pick a show, you will see entry times, weather, lockers and on-site reports for that show.", pickBtn:"Pick a show", todayRec:"Today's shows", nextRec:"Coming up", seeDash:"Open dashboard",
+    noPickH:"Pick a show first", noPickSub:"Pick the show you are visiting\nto see everything you need in one place.", pickBtn:"Pick a show", todayRec:"Today's shows", nextRec:"Coming up", seeDash:"Open dashboard",
     mapSubNo:"Turn on what you want to see with the buttons, then tap an icon.", mapPick:"Pick a show to center the map on your venue.", fromStn:(d,m)=>`About ${d} from Olympic Park Stn, ${m} min walk`,
     nowLab:"Do this now", seeMap:"See it on the map ›",
     todoLater:(s,n)=>`The show is on ${dayLabel(s.date)}, ${n === 1 ? "tomorrow" : `in ${n} days`}. Plan to arrive by ${fmtMin(timeline(s).arrive)} that day.`,
@@ -1062,7 +1093,7 @@ const T = {
     srcWxSample:"Sample values shown. Real values appear once GitHub Actions fetches the KMA API.",
     srcLocker:"Sample values shown (in-park pop-up lockers are fictional). Real values come from the MOIS / KLID nationwide public locker real-time API via notebook 02." },
   ja:{ app:"オリンピック公園 公演日ガイド", mtNote:"一部の表示は機械翻訳を含みます",
-    homeH:"どの公演に来ましたか？", homeSub:"公演を選ぶと、到着から帰りまで必要な情報を1画面にまとめて表示します。",
+    homeH:"どの公演に来ましたか？", homeSub:"訪れる公演を選ぶと、必要な情報を1か所で確認できます。", calLab:"日付で探す", totalN:(n)=>`全${n}件`,
     exData:"サンプル", exNote:"公演名は架空の例です。",
     crowdT:"周辺の混雑度", crowdLv:{"여유":"空いている","보통":"普通","약간 붐빔":"やや混雑","붐빔":"混雑"},
     crowdMsg:{"여유":"人が少なく、移動しやすいです。","보통":"人はいますが、移動に支障はありません。","약간 붐빔":"混み始めています。駅の出口や入場列が混雑する可能性があります。","붐빔":"とても混雑しています。夢村土城駅など別ルートを使い、同行者と待ち合わせ場所を決めておきましょう。"},
@@ -1082,7 +1113,7 @@ const T = {
     tabs:["公演","今日","コミュニティ","駐車場","地図"], wxSafeT:"天気と待機の安全",
     noticeH:"変更のお知らせ", timeline:["到着目安","開演","終演"], endEst:"終演（予想）", tlNote:(est)=>est?"終演時刻は開演の2時間30分後と仮定した予想で、当日変わる場合があります。":"時刻は当日変わる場合があります。",
     toDoors:"開場まで", toShow:"開演まで", min:"分", hr:"時間", day:"日", inShow:"公演中", afterShow:"終演",
-    noPickH:"まず公演を選んでください", noPickSub:"公演を選ぶと、その公演に合わせた入場時刻・天気・ロッカー・現地レポートを表示します。", pickBtn:"公演を選ぶ", todayRec:"今日の公演", nextRec:"今後の公演", seeDash:"今日タブを見る",
+    noPickH:"まず公演を選んでください", noPickSub:"訪れる公演を選ぶと\n必要な情報を1か所で確認できます。", pickBtn:"公演を選ぶ", todayRec:"今日の公演", nextRec:"今後の公演", seeDash:"今日タブを見る",
     mapSubNo:"見たい項目をボタンでオンにして、アイコンをタップしてください。", mapPick:"公演を選ぶと、あなたの会場を中心に表示します。", fromStn:(d,m)=>`オリンピック公園駅から約${d}、徒歩約${m}分`,
     nowLab:"今やること", seeMap:"地図で場所を見る ›",
     todoLater:(s,n)=>`公演は${dayLabel(s.date)}、${n === 1 ? "明日です" : `あと${n}日です`}。当日は${fmtMin(timeline(s).arrive)}までに着くように計画しましょう。`,
@@ -1141,7 +1172,7 @@ const T = {
     srcWxSample:"サンプル値を表示中。GitHub Actionsが気象庁APIを取得すると実際の値になります。",
     srcLocker:"サンプル値を表示中（公園内の臨時ロッカーは架空です）。実際の値はノートブック02で行政安全部・韓国地域情報開発院 全国公共ロッカー リアルタイムAPIから取得します。" },
   zh:{ app:"奥林匹克公园 演出日指南", mtNote:"部分内容为机器翻译",
-    homeH:"你来看哪场演出？", homeSub:"选好演出后，从到达到回家所需的信息都会显示在一个页面上。",
+    homeH:"你来看哪场演出？", homeSub:"选择要去的演出，即可在一处查看所需信息。", calLab:"按日期查找", totalN:(n)=>`共${n}场`,
     exData:"示例", exNote:"演出名称为虚构示例。",
     crowdT:"周边拥挤度", crowdLv:{"여유":"宽松","보통":"一般","약간 붐빔":"稍拥挤","붐빔":"拥挤"},
     crowdMsg:{"여유":"人不多，走动方便。","보통":"有一些人，但走动不受影响。","약간 붐빔":"人渐渐多起来，地铁站出口和入场队伍可能拥挤。","붐빔":"非常拥挤。建议改走梦村土城站等其他路线，并和同伴约好集合地点。"},
@@ -1161,7 +1192,7 @@ const T = {
     tabs:["演出","今天","社区","停车","地图"], wxSafeT:"天气与等候安全",
     noticeH:"变更通知", timeline:["建议到达","开演","结束"], endEst:"结束（预计）", tlNote:(est)=>est?"结束时间按开演后2小时30分钟估算，当天可能有变。":"时间当天可能有变。",
     toDoors:"距入场", toShow:"距开演", min:"分", hr:"小时", day:"天", inShow:"演出中", afterShow:"已结束",
-    noPickH:"请先选择演出", noPickSub:"选好演出后，会按该演出显示入场时间、天气、储物柜和现场动态。", pickBtn:"选择演出", todayRec:"今天的演出", nextRec:"即将上演", seeDash:"查看仪表板",
+    noPickH:"请先选择演出", noPickSub:"选择要去的演出\n即可在一处查看所需信息。", pickBtn:"选择演出", todayRec:"今天的演出", nextRec:"即将上演", seeDash:"查看仪表板",
     mapSubNo:"用按钮打开想看的类别，然后点击图标。", mapPick:"选好演出后，地图会以你的场馆为中心显示。", fromStn:(d,m)=>`距奥林匹克公园站约${d}，步行约${m}分钟`,
     nowLab:"现在要做的事", seeMap:"在地图上查看位置 ›",
     todoLater:(s,n)=>`演出在${dayLabel(s.date)}，${n === 1 ? "就是明天" : `还有${n}天`}。请计划当天 ${fmtMin(timeline(s).arrive)} 前到达。`,
@@ -1379,15 +1410,15 @@ function showListHTML(){
       <p style="margin:0 0 12px">${t().noUpcomingTip}</p>${pastBtn}</div>`;
   let last = "", out = "";
   list.forEach(s => {
-    if (s.date !== last){ last = s.date; out += `<div class="dayhd">${s.date === NOW.date ? `<span class="tag today">${t().today}</span>` : ""}${dayLabel(s.date)}</div>`; }
+    if (s.date !== last){ out += `<div class="dayhd">${s.date === NOW.date ? `<span class="tag today">${t().today}</span>` : ""}${dayLabel(s.date)}${last ? "" : `<span class="cnt">${t().totalN(list.length)}</span>`}</div>`; last = s.date; }
     const vn = shortName(place(s.venue));
     out += `
     <button class="card show" data-show="${esc(s.id)}">
       ${posterHTML(s, vn)}
       <div class="meta">
         ${SHOWS_SAMPLE ? `<span class="tag ex" style="align-self:flex-start">${t().exData}</span>` : ""}
-        ${s.genre && L(s.genre) ? `<span class="g">${esc(L(s.genre))}</span>` : ""}
-        <span class="t">${hl(L(s.title))}</span>
+        <span style="display:flex;flex-direction:column;gap:2px">${s.genre && L(s.genre) ? `<span class="g">${esc(L(s.genre))}</span>` : ""}
+        <span class="t">${hl(L(s.title))}</span></span>
         <span class="v">${vn}</span>
         <span class="d">${s.date}  ${s.start}</span>
       </div>
@@ -1399,21 +1430,24 @@ function showListHTML(){
 function updateList(){
   const box = document.getElementById("showlist"); if (!box) return;
   box.innerHTML = showListHTML();
-  document.getElementById("rescount").innerHTML = `<span>${t().resN(filteredShows().filter(s => state.past || !isPast(s)).length)}</span>${SHOWS_SAMPLE ? `<span>${t().exNote}</span>` : ""}`;
+  const rc = document.getElementById("rescount"); rc.innerHTML = SHOWS_SAMPLE ? `<span>${t().exNote}</span>` : ""; rc.hidden = !SHOWS_SAMPLE;
   document.getElementById("q-x").hidden = !state.q;
 }
 function viewHome(){
   const cnt = (v) => v === "all" ? SHOWS.length : SHOWS.filter(s => s.venue === v).length;
   const venues = ["all", ...["dome","hall","arena","lawn"].filter(v => cnt(v))];
   return `
-  <div><h2>${t().homeH}</h2><p class="sub">${t().homeSub}</p></div>
+  <div class="ptitle"><h2>${t().homeH}</h2><p>${t().homeSub}</p></div>
   <div class="finder">
-    <div class="sbox" role="search">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16 16l4.5 4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
-      <input type="search" id="q" value="${esc(state.q)}" placeholder="${t().searchPh}" aria-label="${t().searchLab}" autocomplete="off" enterkeyhint="search">
-      <button class="x" id="q-x" aria-label="${t().clear}" ${state.q ? "" : "hidden"}>×</button>
+    <div class="srow">
+      <div class="sbox" role="search">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="9.5" cy="9.5" r="6.65" stroke-width="1.7" stroke="currentColor"/><path d="M21.5 21.5L14.5 14.5" stroke-width="1.7" stroke-linecap="round" stroke="currentColor"/></svg>
+        <input type="search" id="q" value="${esc(state.q)}" placeholder="${t().searchPh}" aria-label="${t().searchLab}" autocomplete="off" enterkeyhint="search">
+        <button class="x" id="q-x" aria-label="${t().clear}" ${state.q ? "" : "hidden"}>×</button>
+      </div>
+      <label class="cal" title="${t().calLab}"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M15.75 13.5V16.5L17.25 18" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/><path d="M7.5 2.25V5.25" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/><path d="M16.5 2.25V5.25" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/><circle cx="15.75" cy="15.75" r="5.9" stroke-width="1.7" stroke="currentColor"/><path d="M21.75 7.5V4.5H2.25L2.25 21.75H7.5" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/></svg><input type="date" id="qdate" aria-label="${t().calLab}"></label>
     </div>
-    <div class="chips scroll">${venues.map(v => `<button class="chip" data-venue="${v}" aria-pressed="${state.venue===v}">${v === "all" ? t().allVenues : shortName(place(v))}<small>${cnt(v)}</small></button>`).join("")}</div>
+    <div class="chips scroll bfil">${venues.map(v => `<button class="chip" data-venue="${v}" aria-pressed="${state.venue===v}">${v === "all" ? t().allVenues : shortName(place(v))}<small>${cnt(v)}</small></button>`).join("")}</div>
     <div class="rescount" id="rescount" aria-live="polite"></div>
   </div>
   <div class="showlist" id="showlist"></div>`;
@@ -1583,21 +1617,20 @@ function viewNoShow(){
   const isToday = nextDate === NOW.date;
   return `
   <div class="nopick">
-    <div class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 7a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v2a2 2 0 0 0 0 4v2a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-2a2 2 0 0 0 0-4z" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M14 5v12" stroke="currentColor" stroke-width="1.6" stroke-dasharray="2 2"/></svg></div>
+    <div class="ic" aria-hidden="true"><img src="icons/ticket.svg" width="60" height="60" alt=""></div>
     <h2>${t().noPickH}</h2>
     <p class="sub">${t().noPickSub}</p>
-    <button class="btn-main" data-pick="dash">${t().pickBtn}</button>
+    <button class="btn-big" data-pick="dash">${t().pickBtn}</button>
   </div>
-  ${today.length ? `<div><div class="dayhd">${isToday ? `${t().todayRec}<span class="tag ex">${t().today}</span>` : `${t().nextRec}<span class="tag ex">${dayLabel(nextDate)}</span>`}</div>
+  ${today.length ? `<div class="nopick-list"><div class="dayhd"><span class="rec">${isToday ? t().todayRec : t().nextRec}</span>${dayLabel(nextDate)}</div>
     <div class="showlist">${today.map(s => { const vn = shortName(place(s.venue)); return `
     <button class="card show" data-show="${esc(s.id)}">
       ${posterHTML(s, vn)}
       <div class="meta">
-        ${s.genre && L(s.genre) ? `<span class="g">${esc(L(s.genre))}</span>` : ""}
-        <span class="t">${esc(L(s.title))}</span>
+        <span style="display:flex;flex-direction:column;gap:2px">${s.genre && L(s.genre) ? `<span class="g">${esc(L(s.genre))}</span>` : ""}
+        <span class="t">${esc(L(s.title))}</span></span>
         <span class="v">${vn}</span>
         <span class="d">${s.date}  ${s.start}</span>
-        <span class="go">${t().seeDash} ›</span>
       </div>
     </button>`; }).join("")}</div></div>` : ""}`;
 }
@@ -2043,6 +2076,7 @@ document.addEventListener("input", e => { if (e.target.id === "q"){ state.q = e.
 document.addEventListener("keydown", e => { if (e.target.id === "q" && e.key === "Enter") e.target.blur(); });
 addEventListener("resize", () => document.documentElement.style.setProperty("--toph", document.querySelector(".top").offsetHeight + "px"));
 document.addEventListener("change", e => {
+  if (e.target.id === "qdate" && e.target.value){ state.q = e.target.value; const q = document.getElementById("q"); if (q) q.value = state.q; updateList(); return; }
   if (e.target.id === "lang-sel" && LANGS.includes(e.target.value)){ state.lang = e.target.value; store.set("lang", state.lang); render(); }
 });
 addEventListener("hashchange", () => { render(); scrollTo(0, 0); });
