@@ -929,7 +929,7 @@ const T = {
     tileSafety:"지금 대기 안전", tileParking:"주차장", tileStation:"가까운 역", more:"자세히",
     lotsFull:(n)=>`3곳 중 ${n}곳 혼잡`, stationShort:"올림픽공원역 3번",
     parkH:"주차 혼잡 안내", parkSub:"지난해 공연일에는 몇 시에 차가 몰렸을까요?",
-    chartH:"시간대별 평균 입차 대수", chartK:(k)=>`${k} 평균 입차 대수`,
+    chartH:"시간대별 평균 입차 대수", chartK:(k)=>`2025 공연일 평균 입차 대수`,
     dayKind:{big_off:"대형 공연이 있는 휴일", big_wd:"대형 공연이 있는 평일", mid:"중소형 공연일", noshow_off:"공연 없는 휴일", noshow_wd:"공연 없는 평일", show_off:"공연이 있는 휴일", show_wd:"공연이 있는 평일", show:"공연일", off:"공연 없는 휴일", none:"공연 없는 날"},
     dayIs:(d,k)=>`오늘은 ${d}이에요. 그래프는 <b>${k}</b> 평균이에요.`,
     peak:(h,v)=>`보통 ${h}시에 가장 많이 들어와요 (시간당 평균 ${v}대)`,
@@ -1008,7 +1008,7 @@ const T = {
     tileSafety:"Wait safety now", tileParking:"Parking", tileStation:"Nearest station", more:"Details",
     lotsFull:(n)=>`${n} of 3 busy`, stationShort:"Olympic Park Exit 3",
     parkH:"Parking crowding", parkSub:"When did cars pile in on show days last year?",
-    chartH:"Average cars entering per hour", chartK:(k)=>`Avg cars per hour, ${k}`,
+    chartH:"Average cars entering per hour", chartK:(k)=>`Avg cars per hour on 2025 show days`,
     dayKind:{big_off:"weekend/holiday with a big show", big_wd:"weekday with a big show", mid:"day with a mid-size show", noshow_off:"weekend/holiday with no show", noshow_wd:"weekday with no show", show_off:"weekend/holiday with a show", show_wd:"weekday with a show", show:"show day", off:"weekend/holiday with no show", none:"day with no show"},
     dayIs:(d,k)=>`Today is ${d}. The chart shows the average for a <b>${k}</b>.`,
     peak:(h,v)=>`Most cars arrive at ${h}:00 (avg ${v} per hour).`,
@@ -1087,7 +1087,7 @@ const T = {
     tileSafety:"今の待機の安全", tileParking:"駐車場", tileStation:"最寄り駅", more:"詳しく",
     lotsFull:(n)=>`3か所中${n}か所が混雑`, stationShort:"オリンピック公園駅 3番",
     parkH:"駐車場の混雑案内", parkSub:"昨年の公演日は何時に車が集中したでしょうか？",
-    chartH:"時間帯別の平均入庫台数", chartK:(k)=>`${k}の平均入庫台数`,
+    chartH:"時間帯別の平均入庫台数", chartK:(k)=>`2025年 公演日の平均入庫台数`,
     dayKind:{big_off:"大型公演がある休日", big_wd:"大型公演がある平日", mid:"中小規模公演の日", noshow_off:"公演のない休日", noshow_wd:"公演のない平日", show_off:"公演がある休日", show_wd:"公演がある平日", show:"公演日", off:"公演のない休日", none:"公演のない日"},
     dayIs:(d,k)=>`今日は${d}です。グラフは<b>${k}</b>の平均です。`,
     peak:(h,v)=>`${h}時の入庫が最も多いです（1時間あたり平均${v}台）。`,
@@ -1166,7 +1166,7 @@ const T = {
     tileSafety:"当前等候安全", tileParking:"停车场", tileStation:"最近车站", more:"详情",
     lotsFull:(n)=>`3处中有${n}处拥挤`, stationShort:"奥林匹克公园站 3号",
     parkH:"停车场拥挤指南", parkSub:"去年的演出日几点车最多？",
-    chartH:"各时段平均入场车辆", chartK:(k)=>`${k}平均入场车辆`,
+    chartH:"各时段平均入场车辆", chartK:(k)=>`2025年演出日平均入场车辆`,
     dayKind:{big_off:"有大型演出的休息日", big_wd:"有大型演出的工作日", mid:"中小型演出日", noshow_off:"没有演出的休息日", noshow_wd:"没有演出的工作日", show_off:"有演出的休息日", show_wd:"有演出的工作日", show:"演出日", off:"没有演出的休息日", none:"没有演出的日子"},
     dayIs:(d,k)=>`今天是${d}。图表为<b>${k}</b>的平均值。`,
     peak:(h,v)=>`${h}点入场车辆最多（每小时平均${v}辆）。`,
@@ -1482,13 +1482,11 @@ function faqLinkHTML(){
 // 자주 묻는 질문 화면(#faq): 처음엔 공연 날 많이 찾는 질문(FAQ_TOP 개)만, '모두 보기'를 누르면 전체
 function viewFaq(){
   const pickL = (o) => o[state.lang] || o.en || o.ko || "";
-  const list = state.faqAll || !FAQ_TOP ? FAQ : FAQ.slice(0, FAQ_TOP);
-  const more = FAQ_TOP && FAQ_TOP < FAQ.length ? `<button type="button" class="faqmore" data-faqall="${state.faqAll ? 0 : 1}">${state.faqAll ? t().faqLess : t().faqMore(FAQ.length)} ${state.faqAll ? "▴" : "▾"}</button>` : "";
+  const list = FAQ;   // Figma 디자인: '모두 보기' 버튼과 아래 주의 문구 없이 전체 질문을 보여 줌
   return `
   <div class="ptitle"><h2>${t().faqH}</h2><p>${t().faqSub}</p></div>
   <div>
-    <div class="faq">${list.map(f => `<details><summary><span><b class="qmark">Q.</b><span>${esc(pickL(f.q))}</span></span></summary><div class="ans"><p>${esc(pickL(f.a))}</p>${f.check ? `<div class="old">${t().faqOld(esc(f.date))}</div>` : ""}</div></details>`).join("")}${more}</div>
-    <p class="faqnote">${t().faqNote}</p>
+    <div class="faq">${list.map(f => `<details><summary><span><b class="qmark">Q.</b><span>${esc(pickL(f.q))}</span></span></summary><div class="ans"><p>${esc(pickL(f.a))}</p>${f.check ? `<div class="old">${t().faqOld(esc(f.date))}</div>` : ""}</div></details>`).join("")}</div>
   </div>`;
 }
 function viewChats(){
@@ -1510,7 +1508,7 @@ function viewChats(){
   <div class="clist">${rows.map(({ s }) => `<button data-chat="${esc(s.id)}"><span><b>${esc(L(s.title))}</b></span><em>${boardClosed(s) ? "" : t().chatPeople(boardPosts(s).filter(m => !m.reported).length)}<i class="chev sm" aria-hidden="true"></i></em></button>`).join("")}</div>`;
 }
 function viewChat(){
-  const s = show(), nd = nextDay(s.date), closed = boardClosed(s), wc = state.writeCat;
+  const s = show(), closed = boardClosed(s), wc = state.writeCat;
   return `
   <div class="card room">
     <div style="min-width:0"><div class="rt">${L(s.title)}</div><div class="rs">${L(place(s.venue).name)}  |  ${s.date}  ${s.start}</div></div>
@@ -1525,7 +1523,6 @@ function viewChat(){
     <div class="tbox"><textarea id="chat-in" maxlength="200" placeholder="${t().chatPh}" aria-label="${t().chatPh}"></textarea><small id="wr-n">${t().wrHint(0)}</small></div>
     <div class="row"><button type="submit" id="chat-send" disabled>${t().chatSend}</button></div>
   </form>`}
-  <div class="expire">${closed ? "" : t().expire(nd.getMonth() + 1, nd.getDate())}</div>
   ${closed ? "" : `<div class="chips scroll bfil" id="bfilter">${boardFilterHTML()}</div>`}
   <div class="posts" id="msgs" aria-live="polite">${chatListHTML()}</div>
   `;
@@ -1971,7 +1968,7 @@ function viewMap(){
   ${hasShow() ? `<div class="mtop">${venueCardHTML()}<div class="near" id="mapnear">${mapNearHTML()}</div></div>`
     : `<div class="card mpick"><span>${mapT().mapPick}</span><button class="btn-lime" data-pick="map">${mapT().pickBtn}</button></div>`}
   <div class="mmap">
-    <div class="chips mfil">${Object.entries(mapT().filters).map(([k,v]) => `<button class="chip" data-filter="${k}" aria-pressed="${state.on.has(k)}"><i style="background:${TYPE_COLOR[k]}"></i>${v}</button>`).join("")}</div>
+    <div class="chips mfil">${Object.entries(mapT().filters).map(([k,v]) => `<button class="chip" data-filter="${k}" aria-pressed="${state.on.has(k)}"><i style="background:var(--bad)"></i>${v}</button>`).join("")}</div>
     <div class="mapbox"><div id="lmap" role="region" aria-label="${mapT().mapH}"></div></div>
     <div class="card minfo" id="mapinfo" lang="${mapLang()}">${mapInfoHTML()}</div>
     <div id="mappoi" lang="${mapLang()}">${mapPOIHTML()}</div>
