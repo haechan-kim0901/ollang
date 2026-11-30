@@ -928,11 +928,11 @@ const T = {
     lotShort:{e2:"동2문",s2:"남2문",n2:"북2문"}, walk:"도보 7분",
     tileSafety:"지금 대기 안전", tileParking:"주차장", tileStation:"가까운 역", more:"자세히",
     lotsFull:(n)=>`3곳 중 ${n}곳 혼잡`, stationShort:"올림픽공원역 3번",
-    parkH:"주차장 혼잡 안내", parkSub:"지난해 오늘 같은 날에는 몇 시에 차가 몰렸을까요?",
+    parkH:"주차 혼잡 안내", parkSub:"지난해 공연일에는 몇 시에 차가 몰렸을까요?",
     chartH:"시간대별 평균 입차 대수", chartK:(k)=>`${k} 평균 입차 대수`,
     dayKind:{big_off:"대형 공연이 있는 휴일", big_wd:"대형 공연이 있는 평일", mid:"중소형 공연일", noshow_off:"공연 없는 휴일", noshow_wd:"공연 없는 평일", show_off:"공연이 있는 휴일", show_wd:"공연이 있는 평일", show:"공연일", off:"공연 없는 휴일", none:"공연 없는 날"},
     dayIs:(d,k)=>`오늘은 ${d}이에요. 그래프는 <b>${k}</b> 평균이에요.`,
-    peak:(h,v)=>`${h}시에 가장 많이 들어와요 (시간당 평균 ${v}대).`,
+    peak:(h,v)=>`보통 ${h}시에 가장 많이 들어와요 (시간당 평균 ${v}대)`,
     liveH:"실시간 주차현황", predH:"주차장 혼잡 예상", asOf:(hm)=>`${hm} 기준`, updated:"업데이트", cars:"대", of:"/", st:{ok:"원활",warn:"혼잡",bad:"만차"}, parkTotal:"3개 주차장 합계", parkMiniH:"주차 혼잡 예상", approx:(n)=>`약 ${n}대`, gateEst:(n)=>`약 ${n}대 (추정)`, noPark:"주차 예상 값을 불러오지 못했어요.",
     tip:"지하철 5, 9호선 올림픽공원역 3번 출구를 이용하면 공연장까지 도보 5~7분입니다.",
     tipUp:(hm,l)=>`${hm}쯤 3개 주차장 합계가 '${l}' 수준이 될 것으로 예상돼요.`,
@@ -1007,7 +1007,7 @@ const T = {
     lotShort:{e2:"East 2",s2:"South 2",n2:"North 2"}, walk:"7 min walk",
     tileSafety:"Wait safety now", tileParking:"Parking", tileStation:"Nearest station", more:"Details",
     lotsFull:(n)=>`${n} of 3 busy`, stationShort:"Olympic Park Exit 3",
-    parkH:"Parking crowding", parkSub:"When did cars pile in on days like today last year?",
+    parkH:"Parking crowding", parkSub:"When did cars pile in on show days last year?",
     chartH:"Average cars entering per hour", chartK:(k)=>`Avg cars per hour, ${k}`,
     dayKind:{big_off:"weekend/holiday with a big show", big_wd:"weekday with a big show", mid:"day with a mid-size show", noshow_off:"weekend/holiday with no show", noshow_wd:"weekday with no show", show_off:"weekend/holiday with a show", show_wd:"weekday with a show", show:"show day", off:"weekend/holiday with no show", none:"day with no show"},
     dayIs:(d,k)=>`Today is ${d}. The chart shows the average for a <b>${k}</b>.`,
@@ -1086,7 +1086,7 @@ const T = {
     lotShort:{e2:"東2門",s2:"南2門",n2:"北2門"}, walk:"徒歩7分",
     tileSafety:"今の待機の安全", tileParking:"駐車場", tileStation:"最寄り駅", more:"詳しく",
     lotsFull:(n)=>`3か所中${n}か所が混雑`, stationShort:"オリンピック公園駅 3番",
-    parkH:"駐車場の混雑案内", parkSub:"昨年、今日のような日は何時に車が集中したでしょうか？",
+    parkH:"駐車場の混雑案内", parkSub:"昨年の公演日は何時に車が集中したでしょうか？",
     chartH:"時間帯別の平均入庫台数", chartK:(k)=>`${k}の平均入庫台数`,
     dayKind:{big_off:"大型公演がある休日", big_wd:"大型公演がある平日", mid:"中小規模公演の日", noshow_off:"公演のない休日", noshow_wd:"公演のない平日", show_off:"公演がある休日", show_wd:"公演がある平日", show:"公演日", off:"公演のない休日", none:"公演のない日"},
     dayIs:(d,k)=>`今日は${d}です。グラフは<b>${k}</b>の平均です。`,
@@ -1165,7 +1165,7 @@ const T = {
     lotShort:{e2:"东2门",s2:"南2门",n2:"北2门"}, walk:"步行7分钟",
     tileSafety:"当前等候安全", tileParking:"停车场", tileStation:"最近车站", more:"详情",
     lotsFull:(n)=>`3处中有${n}处拥挤`, stationShort:"奥林匹克公园站 3号",
-    parkH:"停车场拥挤指南", parkSub:"去年像今天这样的日子，几点车最多？",
+    parkH:"停车场拥挤指南", parkSub:"去年的演出日几点车最多？",
     chartH:"各时段平均入场车辆", chartK:(k)=>`${k}平均入场车辆`,
     dayKind:{big_off:"有大型演出的休息日", big_wd:"有大型演出的工作日", mid:"中小型演出日", noshow_off:"没有演出的休息日", noshow_wd:"没有演出的工作日", show_off:"有演出的休息日", show_wd:"有演出的工作日", show:"演出日", off:"没有演出的休息日", none:"没有演出的日子"},
     dayIs:(d,k)=>`今天是${d}。图表为<b>${k}</b>的平均值。`,
@@ -1678,8 +1678,7 @@ function viewParking(){
   </div>
   <div class="card pcard plive">
     ${parkCard()}
-  </div>
-  <div class="tip">${parkTip()}${t().tip}</div>`;
+  </div>`;   // 합계 줄과 안내 문구(parkTip)는 Figma 디자인에 맞춰 화면에서 뺌
 }
 
 // 주차 카드: 3문권역 합계(공식 안내 용량 대비) + 문별 추정
@@ -1687,13 +1686,11 @@ function parkCard(){
   const pt = parkNow(), live = PARK && PARK.mode === "anchored";
   const head = `<h3>${live ? t().liveH : t().predH}${pt ? `<small>${t().asOf(pt.t.slice(11))}</small>` : ""}</h3>`;
   if (!pt) return head + `<p class="sub" style="margin:0">${t().noPark}</p>`;
-  const cap = PARK.official_cap, r = Math.min(100, Math.round(pt.e / cap * 100));
   const row = (name, s, w, txt) => `
       <div class="lot"><div class="hd"><span class="n">${name}</span>${pill(s, t().st[s])}</div>
         <div class="bar"><i style="width:${w}%;background:${s === "ok" ? "var(--ok-ink)" : GC[s]}"></i></div>
         <span class="c">${txt}</span></div>`;
   return head + `<div class="lots">`
-    + row(t().parkTotal, pt.lv, r, `${pt.e.toLocaleString()}${t().cars} ${t().of} ${cap.toLocaleString()}${t().cars}  (${Math.round(pt.e / cap * 100)}%)`)
     + LOTS.map(l => { const i = lotInfo(l); return row(L(l.name), i.s, i.r, t().gateEst(i.n.toLocaleString())); }).join("") + `</div>`;
 }
 
