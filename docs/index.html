@@ -18,7 +18,7 @@
   --ok:#2f8a57; --ok-soft:#e1f2e8; --warn:#c98a0b; --warn-soft:#fdf1d6; --bad:#c43d32; --bad-soft:#fbe3e0;
   --bar-a:#0f4c5c; --bar-b:#b9c7cc; --locker:#6a4fc4; --wc:#1f6fb2; --fun:#c2477f; --amen:#2e7d74; --park:#dfeadf; --water:#cfe3ec; --road:#ffffff;
   --top-bg:#d6e750; --top-ink:#0f4c5c; --lime:#d6e750; --lime-ink:#14222b;
-  --lime-strong:#bece2f; --sec-green:#e7ecdd; --faint:#9da6aa;   /* Figma K-Guide: Key/Green/Nav, Key/Green/Section, BG/Gray300 */
+  --lime-strong:#bece2f; --sec-green:#e7ecdd; --faint:#9da6aa; --lime-100:#d9e669; --map-bg:#eff1f2; --ok-ink:#4a885b;   /* Figma K-Guide: Key/Green/Nav, Key/Green/Section, BG/Gray300 */
   --display:"IBM Plex Sans KR","Noto Sans KR",system-ui,sans-serif;
   --body:"Noto Sans KR",system-ui,-apple-system,"Apple SD Gothic Neo",sans-serif;
 }
@@ -26,12 +26,12 @@
   --ground:#0b1215; --bg:#111b20; --card:#18252b; --fg:#e6eef1; --muted:#97a8b0; --line:#2a3a41;
   --brand:#5fb3c6; --brand-ink:#0b1a1f; --accent:#f0b552; --accent-soft:#3a2f1b;
   --ok:#5cc28a; --ok-soft:#173226; --warn:#e7b245; --warn-soft:#382c12; --bad:#f07a6e; --bad-soft:#3d1f1c;
-  --bar-a:#5fb3c6; --bar-b:#3d5059; --locker:#a993f0; --wc:#6fb0ea; --fun:#ee8fb8; --amen:#6cc7bb; --park:#1c2e24; --water:#1b3440; --road:#2a3a41; --lime-strong:#bece2f; --sec-green:#25301f; --faint:#7d8c93; color-scheme:dark}}
+  --bar-a:#5fb3c6; --bar-b:#3d5059; --locker:#a993f0; --wc:#6fb0ea; --fun:#ee8fb8; --amen:#6cc7bb; --park:#1c2e24; --water:#1b3440; --road:#2a3a41; --lime-strong:#bece2f; --sec-green:#25301f; --faint:#7d8c93; --lime-100:#c9d65a; --map-bg:#1b2a30; --ok-ink:#5cc28a; color-scheme:dark}}
 :root[data-theme="dark"]{
   --ground:#0b1215; --bg:#111b20; --card:#18252b; --fg:#e6eef1; --muted:#97a8b0; --line:#2a3a41;
   --brand:#5fb3c6; --brand-ink:#0b1a1f; --accent:#f0b552; --accent-soft:#3a2f1b;
   --ok:#5cc28a; --ok-soft:#173226; --warn:#e7b245; --warn-soft:#382c12; --bad:#f07a6e; --bad-soft:#3d1f1c;
-  --bar-a:#5fb3c6; --bar-b:#3d5059; --locker:#a993f0; --wc:#6fb0ea; --fun:#ee8fb8; --amen:#6cc7bb; --park:#1c2e24; --water:#1b3440; --road:#2a3a41; --lime-strong:#bece2f; --sec-green:#25301f; --faint:#7d8c93; color-scheme:dark}
+  --bar-a:#5fb3c6; --bar-b:#3d5059; --locker:#a993f0; --wc:#6fb0ea; --fun:#ee8fb8; --amen:#6cc7bb; --park:#1c2e24; --water:#1b3440; --road:#2a3a41; --lime-strong:#bece2f; --sec-green:#25301f; --faint:#7d8c93; --lime-100:#c9d65a; --map-bg:#1b2a30; --ok-ink:#5cc28a; color-scheme:dark}
 *{box-sizing:border-box}
 html,body{height:100%}
 body{background:var(--ground);color:var(--fg);font-family:var(--body);font-size:15px;line-height:1.5}
@@ -188,6 +188,55 @@ h3{font-family:var(--display);font-size:15px;margin:0 0 8px}
 .faq .ans button{margin-top:8px;background:none;border:0;padding:0;font:600 13px var(--body);color:var(--brand);cursor:pointer}
 .faqnote{font-size:12px;color:var(--muted);margin:6px 2px 0}
 /* 제보 탭: 공연 제목 목록 */
+/* ===== 주차 (Figma: Parking) ===== */
+.pcard{display:flex;flex-direction:column;gap:12px;padding:16px}
+.pcard h3{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:0;font:500 16px/22px var(--body)}
+.pcard h3 small{font:400 13px/20px var(--body);color:var(--muted)}
+.pcard .pk{margin:0;font:500 12px/18px var(--body);color:var(--fg)}
+.pcard.plive{gap:20px}
+.pcard .lots{display:flex;flex-direction:column;gap:20px}
+.pcard .lot{display:flex;flex-direction:column;align-items:stretch;gap:8px;padding:0 0 8px;border:0;border-bottom:.5px solid var(--line)}
+.pcard .lot:last-child{border-bottom:0}
+.pcard .lot .hd{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:4px}
+.pcard .lot .n{font:500 16px/22px var(--body)}
+.pcard .lot .bar{height:8px;border-radius:4px;background:var(--line);overflow:hidden}
+.pcard .lot .c{font:400 11px/16px var(--body);color:var(--muted);font-variant-numeric:tabular-nums}
+.pcard .pill,.minfo .pill{font:500 12px/18px var(--body);padding:4px 8px;gap:4px}
+.pcard .pill::before,.minfo .pill::before{width:6px;height:6px}
+.pcard .pill.g-ok,.minfo .pill.g-ok{color:var(--ok-ink)}
+/* ===== 지도 (Figma: Parking_공연선택 / 공연미선택 / 공연장 / 편의시설) ===== */
+.mpick{display:flex;align-items:center;gap:8px;padding:16px}
+.mpick span{flex:1;font:400 13px/20px var(--body);color:var(--fg)}
+.btn-lime{flex:none;border:0;border-radius:999px;background:var(--lime-strong);color:#0f4c5c;font:500 13px/20px var(--body);padding:4px 16px;cursor:pointer}
+.mtop{display:flex;flex-direction:column;gap:8px}
+.venue{display:flex;flex-direction:column;gap:6px;padding:16px}
+.venue .vt{display:flex;align-items:center;gap:4px;flex-wrap:wrap}
+.venue .vt b{font:700 16px/22px var(--body)}
+.venue p{margin:0;font:400 13px/20px var(--body);color:var(--fg)}
+.mytag{display:inline-block;background:var(--warn-soft);color:var(--fg);border-radius:999px;padding:2px 8px;font:500 11px/16px var(--body);white-space:nowrap}
+.mfil{gap:4px}
+.mfil .chip{display:inline-flex;align-items:center;gap:4px;padding:6px 12px;font:500 13px/20px var(--body)}
+.mfil .chip i{width:6px;height:6px;margin:0;border-radius:50%}
+.mmap{display:flex;flex-direction:column;gap:16px}
+.mmap .mapbox{background:var(--map-bg)}
+.mmap #lmap{height:342px}
+.minfo{display:flex;flex-direction:column;gap:4px;padding:16px}
+.minfo:empty{display:none}
+.minfo b{font:700 16px/22px var(--body)}
+.minfo .ex{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.minfo .ds{margin:0;font:500 13px/20px var(--body);color:var(--fg)}
+.minfo .dist{margin:0;font:400 13px/20px var(--body);color:var(--muted)}
+.minfo .dirs{margin-top:4px;font:500 13px/20px var(--body);color:var(--brand);text-decoration:underline;text-underline-offset:2px}
+.poi-sec{display:flex;flex-direction:column;gap:12px}
+.poi-sec h3{display:flex;align-items:center;gap:6px;margin:0;font:500 16px/22px var(--body)}
+.poi-sec h3::after{content:none}
+.poi-sec h3 small{font:400 15px/20px var(--body);color:var(--fg)}
+.poi-sec h3 .dot,.poi-items .dot{width:3px;height:3px;border-radius:50%;background:currentColor;flex:none}
+.poi-sec .poi-items{gap:8px;max-height:none;padding:0}
+.poi-sec .poi-items button{justify-content:flex-start;align-items:center;gap:6px;padding:16px;border-radius:14px;font:400 15px/20px var(--body)}
+.poi-sec .poi-items button .k{flex:none;font-weight:500;letter-spacing:-.01em}
+.poi-sec .poi-items button>span:not(.k){min-width:0}
+.poi-sec .poi-items small{margin-left:auto}
 /* ===== 커뮤니티 (Figma 디자인) ===== */
 .ptitle h2{font:700 22px/32px var(--body)}
 .ptitle p{margin:4px 0 0;font:400 16px/22px var(--body);color:var(--muted)}
@@ -275,11 +324,13 @@ input[type=range]{width:100%;accent-color:var(--brand)}
 .pin.mine .pl{transform:translateX(-50%) scale(.77);transform-origin:top center}
 .pin.hl .pl{background:var(--accent);color:#1d1404}
 .near{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.near button{display:flex;flex-direction:column;gap:2px;text-align:left;border:1px solid var(--line);background:var(--card);color:var(--fg);border-radius:12px;padding:10px 12px;font:13px var(--body);cursor:pointer;min-width:0}
+.near button{display:flex;flex-direction:column;justify-content:space-between;gap:8px;text-align:left;border:1px solid var(--line);background:var(--card);color:var(--fg);border-radius:14px;padding:12px;font:500 13px var(--body);cursor:pointer;min-width:0}
+.near button>span{display:flex;flex-direction:column;gap:4px;min-width:0}
 .near button[aria-pressed="true"]{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent) inset}
-.near small{color:var(--muted);font-size:12px}
-.near b{font-size:14px;overflow:hidden;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-height:1.3}
-.near em{font-style:normal;font-size:12.5px;color:var(--brand);font-weight:700}
+.near small{color:var(--faint);font:500 11px/16px var(--body)}
+.near b{font:500 15px/21px var(--body);letter-spacing:-.01em;overflow:hidden;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2}
+.near em{font-style:normal;font:500 11px/16px var(--body);color:var(--brand);display:flex;align-items:center;gap:4px;flex-wrap:wrap}
+.near em i{width:2px;height:2px;border-radius:50%;background:currentColor}
 .dirs{display:inline-block;margin-top:8px;font-size:13.5px;font-weight:700;color:var(--brand)}
 .leaflet-container a{color:var(--brand)}
 .lmap-dark .leaflet-tile-pane{filter:brightness(.82) contrast(1.05)}
@@ -868,7 +919,7 @@ const T = {
     noticeH:"변경 공지", timeline:["도착 권장","공연 시작","퇴장"], endEst:"퇴장 (예상)", tlNote:(est)=>est?"퇴장 시각은 시작 후 2시간 30분으로 잡은 예상이에요. 공연 상황에 따라 바뀔 수 있어요.":"시각은 공연 상황에 따라 바뀔 수 있어요.",
     toDoors:"입장 시작까지", toShow:"공연 시작까지", min:"분", hr:"시간", day:"일", inShow:"공연 중", afterShow:"공연 종료",
     noPickH:"먼저 공연을 골라 주세요", noPickSub:"공연을 고르면 입장 시간, 날씨, 보관함, 현장 제보를 그 공연에 맞춰 보여 드려요.", pickBtn:"공연 고르기", todayRec:"오늘 공연 바로 보기", nextRec:"다가오는 공연", seeDash:"대시보드 보기",
-    mapSubNo:"보고 싶은 종류를 버튼으로 켜고 아이콘을 눌러 보세요.", mapPick:"공연을 고르면 내 공연장 기준으로 보여 드려요.", fromStn:(d,m)=>`올림픽공원역에서 약 ${d}, 도보 약 ${m}분`,
+    mapSubNo:"보고 싶은 종류를 버튼으로 켜고 아이콘을 눌러 보세요.", mapPick:"방문할 공연을 선택하면 내 공연장을 기준으로 보여줘요", fromStn:(d,m)=>`올림픽공원역에서 약 ${d}, 도보 약 ${m}분`,
     nowLab:"지금 할 일", seeMap:"지도에서 위치 보기 ›",
     todoLater:(s,n)=>`공연은 ${dayLabel(s.date)}${n === 1 ? ", 내일이에요" : `이에요. ${n}일 남았어요`}. 당일 ${fmtMin(timeline(s).arrive)}까지 도착하도록 계획하세요.`,
     todo:{before:(s)=>`${fmtMin(timeline(s).arrive)}까지 도착하도록 출발하세요. 지하철이 가장 빠릅니다.`, arrive:(s,n)=>n?`${L(n.to)}에서 팔찌를 받고 입장 줄로 이동하세요.`:`공연장 주변에 도착할 시간이에요. 입장 시각은 예매처 공지를 확인하고 입장 줄로 이동하세요.`, show:()=>`공연 중입니다. 퇴장 때 올림픽공원역이 가장 붐빕니다.`, after:()=>`공연이 끝났습니다. 몽촌토성역으로 가면 덜 붐빕니다.`},
@@ -878,7 +929,7 @@ const T = {
     tileSafety:"지금 대기 안전", tileParking:"주차장", tileStation:"가까운 역", more:"자세히",
     lotsFull:(n)=>`3곳 중 ${n}곳 혼잡`, stationShort:"올림픽공원역 3번",
     parkH:"주차장 혼잡 안내", parkSub:"지난해 오늘 같은 날에는 몇 시에 차가 몰렸을까요?",
-    chartH:"시간대별 평균 입차 대수",
+    chartH:"시간대별 평균 입차 대수", chartK:(k)=>`${k} 평균 입차 대수`,
     dayKind:{big_off:"대형 공연이 있는 휴일", big_wd:"대형 공연이 있는 평일", mid:"중소형 공연일", noshow_off:"공연 없는 휴일", noshow_wd:"공연 없는 평일", show_off:"공연이 있는 휴일", show_wd:"공연이 있는 평일", show:"공연일", off:"공연 없는 휴일", none:"공연 없는 날"},
     dayIs:(d,k)=>`오늘은 ${d}이에요. 그래프는 <b>${k}</b> 평균이에요.`,
     peak:(h,v)=>`${h}시에 가장 많이 들어와요 (시간당 평균 ${v}대).`,
@@ -896,7 +947,7 @@ const T = {
     prepH:"준비물", prep:{ok:["편한 신발","보조배터리"],warn:["물 500ml 이상","모자, 양산","보조배터리"],bad:["물 1L 이상","모자, 양산, 휴대용 선풍기","쿨링 타월","보조배터리"],danger:["물 1L 이상","모자, 양산, 휴대용 선풍기","쿨링 타월","보조배터리"],warnC:["두꺼운 외투","장갑, 목도리","보조배터리 (추우면 빨리 닳아요)"],badC:["두꺼운 외투, 모자","장갑, 목도리","핫팩","따뜻한 음료","보조배터리"],dangerC:["두꺼운 외투, 모자","장갑, 목도리","핫팩 여러 개","따뜻한 음료","보조배터리"]},
     tagKma:"기상청", airT:"기온", offRows:[["heat1","폭염주의보","체감온도 33도 이상"],["heat2","폭염경보","체감온도 35도 이상"],["heat3","폭염중대경보","체감온도 38도 이상"],["cold1","한파주의보","아침 최저기온 -12도 이하"],["cold2","한파경보","아침 최저기온 -15도 이하"],["cold3","한파 위험 단계","아침 최저기온 -20도 이하 (산업현장 기준)"]],
     offNow:(n)=>`지금 값이 기상청 ${n} 기준에 해당해요`, offNone:"지금은 기상청 특보 기준에 해당하지 않아요",
-    mapH:"현장 지도", mapSub:"내 공연장을 가운데에 두었어요. 보고 싶은 종류를 버튼으로 켜고 아이콘을 눌러 보세요.",
+    mapH:"올림픽공원 지도", mapSub:"내 공연장을 중심으로 지도에서 위치를 확인하세요.",
     filters:{venue:"공연장",station:"지하철",parking:"주차장",locker:"보관함",toilet:"화장실",fun:"볼거리/놀거리",amenity:"편의시설"}, mapHint:"위 버튼을 눌러 보고 싶은 것을 지도에 켜 보세요. 여러 개를 같이 켤 수 있어요.",
     nearLk:"공연장에서 가장 가까운 보관함", nearWc:"공연장에서 가장 가까운 화장실", noLk:"지금 빈 칸이 있는 보관함이 없어요", walk:(m)=>`도보 약 ${m}분`, walkS:(m)=>`${m}분`, fromVenue:(d,m)=>`내 공연장에서 약 ${d}, 도보 약 ${m}분`, dirs:"카카오맵으로 길찾기 ›", mapFail:"지도를 불러오지 못했어요. 인터넷 연결을 확인한 뒤 새로고침해 주세요.", hlLk:"빈 보관함", hlWc:"화장실",
     myVenue:"내 공연장", mapNote:"도보 시간은 직선거리로 어림한 값이라 실제와 조금 다를 수 있어요.",
@@ -957,7 +1008,7 @@ const T = {
     tileSafety:"Wait safety now", tileParking:"Parking", tileStation:"Nearest station", more:"Details",
     lotsFull:(n)=>`${n} of 3 busy`, stationShort:"Olympic Park Exit 3",
     parkH:"Parking crowding", parkSub:"When did cars pile in on days like today last year?",
-    chartH:"Average cars entering per hour",
+    chartH:"Average cars entering per hour", chartK:(k)=>`Avg cars per hour, ${k}`,
     dayKind:{big_off:"weekend/holiday with a big show", big_wd:"weekday with a big show", mid:"day with a mid-size show", noshow_off:"weekend/holiday with no show", noshow_wd:"weekday with no show", show_off:"weekend/holiday with a show", show_wd:"weekday with a show", show:"show day", off:"weekend/holiday with no show", none:"day with no show"},
     dayIs:(d,k)=>`Today is ${d}. The chart shows the average for a <b>${k}</b>.`,
     peak:(h,v)=>`Most cars arrive at ${h}:00 (avg ${v} per hour).`,
@@ -975,7 +1026,7 @@ const T = {
     prepH:"What to bring", prep:{ok:["Comfortable shoes","Power bank"],warn:["500 ml+ water","Hat or parasol","Power bank"],bad:["1 L+ water","Hat, parasol, handheld fan","Cooling towel","Power bank"],danger:["1 L+ water","Hat, parasol, handheld fan","Cooling towel","Power bank"],warnC:["Warm coat","Gloves, scarf","Power bank (drains fast in the cold)"],badC:["Warm coat, hat","Gloves, scarf","Hand warmers","Hot drink","Power bank"],dangerC:["Warm coat, hat","Gloves, scarf","Several hand warmers","Hot drink","Power bank"]},
     tagKma:"KMA", airT:"Air temp", offRows:[["heat1","Heat wave advisory","Feels-like 33°C and above"],["heat2","Heat wave warning","Feels-like 35°C and above"],["heat3","Severe heat wave warning","Feels-like 38°C and above"],["cold1","Cold wave advisory","Morning low -12°C and below"],["cold2","Cold wave warning","Morning low -15°C and below"],["cold3","Cold wave danger level","Morning low -20°C and below (workplace criteria)"]],
     offNow:(n)=>`Current values meet the KMA ${n} level`, offNone:"Current values are below all KMA warning levels",
-    mapH:"Site map", mapSub:"Your venue is in the middle. Turn on what you want to see with the buttons, then tap an icon.",
+    mapH:"Olympic Park map", mapSub:"Find places on the map around your venue.",
     filters:{venue:"Venues",station:"Subway",parking:"Parking",locker:"Lockers",toilet:"Restrooms",fun:"Things to do",amenity:"Facilities"}, mapHint:"Tap the buttons above to show places on the map. You can turn on several at once.",
     nearLk:"Nearest locker to the venue", nearWc:"Nearest restroom to the venue", noLk:"No locker has free space right now", walk:(m)=>`About ${m} min walk`, walkS:(m)=>`${m} min`, fromVenue:(d,m)=>`About ${d} from your venue, ${m} min walk`, dirs:"Directions in Google Maps ›", mapFail:"The map did not load. Check your connection and refresh.", hlLk:"Free locker", hlWc:"Restroom",
     myVenue:"Your venue", mapNote:"Walking times are estimated from straight-line distance.",
@@ -1036,7 +1087,7 @@ const T = {
     tileSafety:"今の待機の安全", tileParking:"駐車場", tileStation:"最寄り駅", more:"詳しく",
     lotsFull:(n)=>`3か所中${n}か所が混雑`, stationShort:"オリンピック公園駅 3番",
     parkH:"駐車場の混雑案内", parkSub:"昨年、今日のような日は何時に車が集中したでしょうか？",
-    chartH:"時間帯別の平均入庫台数",
+    chartH:"時間帯別の平均入庫台数", chartK:(k)=>`${k}の平均入庫台数`,
     dayKind:{big_off:"大型公演がある休日", big_wd:"大型公演がある平日", mid:"中小規模公演の日", noshow_off:"公演のない休日", noshow_wd:"公演のない平日", show_off:"公演がある休日", show_wd:"公演がある平日", show:"公演日", off:"公演のない休日", none:"公演のない日"},
     dayIs:(d,k)=>`今日は${d}です。グラフは<b>${k}</b>の平均です。`,
     peak:(h,v)=>`${h}時の入庫が最も多いです（1時間あたり平均${v}台）。`,
@@ -1115,7 +1166,7 @@ const T = {
     tileSafety:"当前等候安全", tileParking:"停车场", tileStation:"最近车站", more:"详情",
     lotsFull:(n)=>`3处中有${n}处拥挤`, stationShort:"奥林匹克公园站 3号",
     parkH:"停车场拥挤指南", parkSub:"去年像今天这样的日子，几点车最多？",
-    chartH:"各时段平均入场车辆",
+    chartH:"各时段平均入场车辆", chartK:(k)=>`${k}平均入场车辆`,
     dayKind:{big_off:"有大型演出的休息日", big_wd:"有大型演出的工作日", mid:"中小型演出日", noshow_off:"没有演出的休息日", noshow_wd:"没有演出的工作日", show_off:"有演出的休息日", show_wd:"有演出的工作日", show:"演出日", off:"没有演出的休息日", none:"没有演出的日子"},
     dayIs:(d,k)=>`今天是${d}。图表为<b>${k}</b>的平均值。`,
     peak:(h,v)=>`${h}点入场车辆最多（每小时平均${v}辆）。`,
@@ -1607,26 +1658,25 @@ function chartSVG(){
   const peakI = main.indexOf(Math.max(...main));
   HOURS.forEach((h, i) => {
     const x = pl + i * bw, w = bw - 6;
-    g += `<rect x="${x+3}" y="${y(main[i])}" width="${w}" height="${pt+ih-y(main[i])}" rx="2" fill="${i===peakI?"var(--accent)":"var(--bar-a)"}"/>`;
-    if (i % 2 === 0) g += `<text x="${x+bw/2}" y="${H-8}" font-size="10" text-anchor="middle" fill="var(--muted)">${h}${hSuf()}</text>`;
-    if (h === NOW.now) g += `<line x1="${x+bw/2}" x2="${x+bw/2}" y1="${pt}" y2="${pt+ih}" stroke="var(--fg)" stroke-dasharray="3 3" stroke-width="1"/>`;
+    g += `<rect x="${x+3}" y="${y(main[i])}" width="${w}" height="${pt+ih-y(main[i])}" rx="2" fill="${i===peakI?"var(--lime-100)":"var(--faint)"}"/>`;
+    if (i % 2 === 0) g += `<text x="${x+bw/2}" y="${H-8}" font-size="10" text-anchor="middle" fill="${h === NOW.now ? "var(--brand)" : "var(--muted)"}">${h}${hSuf()}</text>`;
+    if (h === NOW.now) g += `<line x1="${x+bw/2}" x2="${x+bw/2}" y1="${pt}" y2="${pt+ih}" stroke="var(--brand)" stroke-dasharray="3 3" stroke-width="1"/>`;
   });
   const px = pl + peakI * bw + bw/2;
-  g += `<text x="${px}" y="${y(main[peakI])-4}" font-size="10" font-weight="700" text-anchor="middle" fill="var(--fg)">${main[peakI]}</text>`;
+  g += `<text x="${px}" y="${y(main[peakI])-4}" font-size="10" font-weight="700" text-anchor="middle" fill="var(--brand)">${main[peakI]}</text>`;
   return `<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="${t().chartH}">${g}</svg>`;
 }
 function viewParking(){
   const e = entrySeries(), main = e.main, kn = t().dayKind[e.k];
   const peakI = main.indexOf(Math.max(...main));
   return `
-  <div><h2>${t().parkH}</h2><p class="sub">${t().parkSub}</p></div>
-  <div class="card">
-    <h3>${t().chartH}</h3>
-    <p style="margin:0 0 8px;font-size:14px;word-break:keep-all">${t().dayIs(dayLabel(NOW.date), kn)}</p>
+  <div class="ptitle"><h2>${t().parkH}</h2><p>${t().parkSub}</p></div>
+  <div class="card pcard">
+    <h3>${t().chartK(kn)}</h3>
     <div class="chartwrap">${chartSVG()}</div>
-    <p style="margin:8px 0 0;font-size:14px">${t().peak(HOURS[peakI], main[peakI])}</p>
+    <p class="pk">🚘 ${t().peak(HOURS[peakI], main[peakI])}</p>
   </div>
-  <div class="card">
+  <div class="card pcard plive">
     ${parkCard()}
   </div>
   <div class="tip">${parkTip()}${t().tip}</div>`;
@@ -1635,16 +1685,16 @@ function viewParking(){
 // 주차 카드: 3문권역 합계(공식 안내 용량 대비) + 문별 추정
 function parkCard(){
   const pt = parkNow(), live = PARK && PARK.mode === "anchored";
-  const head = `<h3 style="display:flex;justify-content:space-between;align-items:center;gap:8px">${live ? t().liveH : t().predH}${pt ? `<span class="sub" style="font-weight:400">${t().asOf(pt.t.slice(11))}</span>` : ""}</h3>`;
+  const head = `<h3>${live ? t().liveH : t().predH}${pt ? `<small>${t().asOf(pt.t.slice(11))}</small>` : ""}</h3>`;
   if (!pt) return head + `<p class="sub" style="margin:0">${t().noPark}</p>`;
   const cap = PARK.official_cap, r = Math.min(100, Math.round(pt.e / cap * 100));
   const row = (name, s, w, txt) => `
-      <div class="lot"><span class="n">${name}</span>${pill(s, t().st[s])}
-        <div class="bar"><i style="width:${w}%;background:${GC[s]}"></i></div>
+      <div class="lot"><div class="hd"><span class="n">${name}</span>${pill(s, t().st[s])}</div>
+        <div class="bar"><i style="width:${w}%;background:${s === "ok" ? "var(--ok-ink)" : GC[s]}"></i></div>
         <span class="c">${txt}</span></div>`;
-  return head
+  return head + `<div class="lots">`
     + row(t().parkTotal, pt.lv, r, `${pt.e.toLocaleString()}${t().cars} ${t().of} ${cap.toLocaleString()}${t().cars}  (${Math.round(pt.e / cap * 100)}%)`)
-    + LOTS.map(l => { const i = lotInfo(l); return row(L(l.name), i.s, i.r, t().gateEst(i.n.toLocaleString())); }).join("");
+    + LOTS.map(l => { const i = lotInfo(l); return row(L(l.name), i.s, i.r, t().gateEst(i.n.toLocaleString())); }).join("") + `</div>`;
 }
 
 // 주차 안내 문구: parking_live.json 의 앞으로 6시간 예측으로 만듦 (등급이 바뀌는 시각, 없으면 가장 붐비는 시각)
@@ -1739,14 +1789,14 @@ const POI_MAP_TEXT = {
     srcMap:"Map: OpenStreetMap. Lockers: Ministry of the Interior public locker real-time data. Venue, station and parking positions set by our team. Restrooms: Seoul public restroom data. Things to do and facilities: supplied park_poi data. See the original descriptions for current availability. Locker outline color shows free space" },
   ja:{ zoomIn:"拡大", zoomOut:"縮小", availN:(n)=>`利用可能\u00a0${n}個`, language:"地図の言語", missing:"位置情報なし", loading:"公園の場所情報を読み込み中です。", error:"場所情報を読み込めませんでした。再読み込みしてください。", count:(n)=>`${n}か所`,
     coverage:(n,m)=>`選択した公園の場所${n}か所のうち、座標のある${m}か所を地図に表示します。座標のない場所も下の一覧で説明を確認できます。`,
-    mapH:"現地マップ", mapSub:"公演会場を中心に表示しています。種類を選び、アイコンを押してください。", mapSubNo:"表示したい種類を選び、アイコンを押してください。", mapPick:"公演を選ぶと会場を基準に表示します。", pickBtn:"公演を選ぶ",
+    mapH:"オリンピック公園マップ", mapSub:"公演会場を中心に表示しています。種類を選び、アイコンを押してください。", mapSubNo:"表示したい種類を選び、アイコンを押してください。", mapPick:"公演を選ぶと会場を基準に表示します。", pickBtn:"公演を選ぶ",
     filters:{venue:"公演会場",station:"地下鉄",parking:"駐車場",locker:"ロッカー",toilet:"トイレ",fun:"見どころ／遊びどころ",amenity:"便利な施設"}, mapHint:"上のボタンで表示したい場所を選んでください。複数選択できます。",
     nearLk:"会場から最寄りのロッカー", nearWc:"会場から最寄りのトイレ", noLk:"現在空きロッカーはありません", walk:(m)=>`徒歩約${m}分`, walkS:(m)=>`${m}分`, fromVenue:(d,m)=>`公演会場から約${d}、徒歩約${m}分`, fromStn:(d,m)=>`オリンピック公園駅から約${d}、徒歩約${m}分`, dirs:"Google マップで経路を検索 ›",
     mapFail:"地図を読み込めませんでした。接続を確認して再読み込みしてください。", hlLk:"空きロッカー", hlWc:"トイレ", myVenue:"選択した会場", emptyN:(n)=>`空き${n}個`, mapNote:"徒歩時間は直線距離からの概算です。",
     srcMap:"地図：OpenStreetMap。ロッカー：韓国内務安全部のリアルタイム情報。会場・駅・駐車場：チームが整理した座標。トイレ：ソウル市 公衆トイレ情報。見どころ・便利な施設：提供された park_poi データ。現在の利用可否は元の説明をご確認ください。ロッカーの枠色は空き状況を示します。" },
   zh:{ zoomIn:"放大", zoomOut:"缩小", availN:(n)=>`可用\u00a0${n}格`, language:"地图语言", missing:"暂无位置信息", loading:"正在加载公园地点信息。", error:"无法加载地点信息，请刷新。", count:(n)=>`${n}处`,
     coverage:(n,m)=>`已选公园地点共${n}处，其中有坐标的${m}处显示在地图上。无坐标的地点也可在下方列表中查看说明。`,
-    mapH:"现场地图", mapSub:"以您的演出场馆为中心显示。请选择类别并点击图标。", mapSubNo:"请选择要显示的类别并点击图标。", mapPick:"选择演出后将以场馆为基准显示。", pickBtn:"选择演出",
+    mapH:"奥林匹克公园地图", mapSub:"以您的演出场馆为中心显示。请选择类别并点击图标。", mapSubNo:"请选择要显示的类别并点击图标。", mapPick:"选择演出后将以场馆为基准显示。", pickBtn:"选择演出",
     filters:{venue:"演出场馆",station:"地铁",parking:"停车场",locker:"储物柜",toilet:"洗手间",fun:"景点／游玩",amenity:"便利设施"}, mapHint:"点击上方按钮选择要显示的地点，可同时选择多个类别。",
     nearLk:"离场馆最近的储物柜", nearWc:"离场馆最近的洗手间", noLk:"目前没有空闲储物柜", walk:(m)=>`步行约${m}分钟`, walkS:(m)=>`${m}分钟`, fromVenue:(d,m)=>`距演出场馆约${d}，步行约${m}分钟`, fromStn:(d,m)=>`距奥林匹克公园站约${d}，步行约${m}分钟`, dirs:"在 Google 地图中查看路线 ›",
     mapFail:"地图加载失败，请检查网络连接后刷新。", hlLk:"空闲储物柜", hlWc:"洗手间", myVenue:"我的演出场馆", emptyN:(n)=>`空闲${n}格`, mapNote:"步行时间根据直线距离估算。",
@@ -1761,8 +1811,9 @@ function mapPOIHTML(){
   const selected = groups.flatMap(([, places]) => places);
   const withXY = selected.filter(hasMapCoords).length;   // 모두 좌표가 있으면 안내 문장 생략
   return (withXY < selected.length ? `<p class="sub" role="status">${text.coverage(selected.length, withXY)}</p>` : "") + groups.map(([key, places]) => `
-    <details class="poi-list" open><summary>${text.filters[key]} · ${text.count(places.length)}</summary>
-    <div class="poi-items">${places.map(p => `<button data-place="${esc(p.id)}" aria-pressed="${state.place === p.id}"><span>${esc(mapL(p.name))}</span>${hasMapCoords(p) ? "" : `<small>${text.missing}</small>`}</button>`).join("")}</div></details>`).join("");
+    <section class="poi-sec"><h3>${text.filters[key]}<i class="dot" aria-hidden="true"></i><small>${text.count(places.length)}</small></h3>
+    <div class="poi-items">${places.map(p => { const [k, ...r] = mapL(p.name).split(" · ");
+      return `<button data-place="${esc(p.id)}" aria-pressed="${state.place === p.id}">${r.length ? `<span class="k">${esc(k)}</span><i class="dot" aria-hidden="true"></i><span>${esc(r.join(" · "))}</span>` : `<span class="k">${esc(k)}</span>`}${hasMapCoords(p) ? "" : `<small>${text.missing}</small>`}</button>`; }).join("")}</div></section>`).join("");
 }
 // 원본 컬럼은 poi에 그대로 두고 기존 지도에서 쓰는 id/type/name/desc를 별도로 구성한다.
 function loadParkPOI(){
@@ -1893,35 +1944,41 @@ function updateMapInfo(){
 function mapNearHTML(){
   if (!hasShow()) return "";
   const { lk, wc } = mapHighlights();
-  const btn = (h, lab, empty) => h ? `<button data-place="${h.p.id}" aria-pressed="${state.place === h.p.id}"><small>${lab}</small><b>${esc(h.p.type === "toilet" ? mapL(h.p.name).replace(/^(화장실|Restroom|トイレ|卫生间)\s*·\s*/, "") : mapL(h.p.name))}</b><em>${mapT().walk(walkMin(h.d))}${h.p.type === "locker" ? `, ${mapT().availN(lkSum(h.p.locker).empty)}` : ""}</em></button>`
-    : `<button disabled><small>${lab}</small><b>${empty}</b></button>`;
+  const btn = (h, lab, empty) => h ? `<button data-place="${h.p.id}" aria-pressed="${state.place === h.p.id}"><span><small>${lab}</small><b>${esc(h.p.type === "toilet" ? mapL(h.p.name).replace(/^(화장실|Restroom|トイレ|卫生间)\s*·\s*/, "") : mapL(h.p.name))}</b></span><em>${mapT().walk(walkMin(h.d))}${h.p.type === "locker" ? `<i aria-hidden="true"></i>${mapT().availN(lkSum(h.p.locker).empty)}` : ""}</em></button>`
+    : `<button disabled><span><small>${lab}</small><b>${empty}</b></span></button>`;
   return btn(lk, mapT().nearLk, mapT().noLk) + btn(wc, mapT().nearWc, "-");
 }
 function mapInfoHTML(){
-  const v = mapOrigin(), p = state.place ? place(state.place) : hasShow() ? v : null;
-  if (!p) return `<span class="sw" style="background:var(--line)"></span><div style="min-width:0"><p style="margin:0;font-size:14px">${mapT().mapHint}</p></div>`;
+  const v = mapOrigin(), p = state.place ? place(state.place) : null;
+  if (!p) return "";
   let extra = "";
   if (p.type === "parking") { const l = LOTS.find(x => x.id === p.lot), s = l && lotState(l); if (s) extra = ` ${pill(s, mapT().st[s])}`; }
   if (p.type === "locker") { extra = ` ${lkPill(lockerState(p.locker))} <span class="sub" style="font-size:12.5px;white-space:nowrap">${mapT().availN(lkSum(p.locker).empty)}</span>`; }
-  if (hasShow() && p.id === v.id) extra += ` <span class="tag ex">${mapT().myVenue}</span>`;
+  if (hasShow() && p.id === v.id) extra += ` <span class="mytag">${mapT().myVenue}</span>`;
   let dist = "";
-  if (hasMapCoords(p) && p.id !== v.id){ const d = distM(v, p); dist = `<p class="sub" style="margin:4px 0 0;font-size:13px">${(hasShow() ? mapT().fromVenue : mapT().fromStn)(fmtDist(d), walkMin(d))}</p>`; }
+  if (hasMapCoords(p) && p.id !== v.id){ const d = distM(v, p); dist = `<p class="dist">${(hasShow() ? mapT().fromVenue : mapT().fromStn)(fmtDist(d), walkMin(d))}</p>`; }
   const nm = mapL(p.name), link = hasMapCoords(p) ? (mapLang() === "ko"
     ? `https://map.kakao.com/link/to/${encodeURIComponent(nm)},${p.lat},${p.lon}`
     : `https://www.google.com/maps/dir/?api=1&destination=${p.lat},${p.lon}&travelmode=walking`) : "";
-  return `<span class="sw" style="background:${TYPE_COLOR[p.type]}"></span>
-    <div style="min-width:0"><b>${esc(nm)}</b>${extra}${mapL(p.desc) ? `<p style="margin:4px 0 0;font-size:14px">${esc(mapL(p.desc))}</p>` : ""}${p.poi && !hasMapCoords(p) ? `<p class="sub" style="margin:4px 0 0">${mapT().missing}</p>` : ""}${dist}
-    ${link ? `<a class="dirs" href="${link}" target="_blank" rel="noopener">${mapT().dirs}</a>` : ""}</div>`;
+  return `<div class="ex"><b>${esc(nm)}</b>${extra}</div>${mapL(p.desc) ? `<p class="ds">${esc(mapL(p.desc))}</p>` : ""}${p.poi && !hasMapCoords(p) ? `<p class="dist">${mapT().missing}</p>` : ""}${dist}
+    ${link ? `<a class="dirs" href="${link}" target="_blank" rel="noopener">${mapT().dirs.replace(/\s*›$/, "")}</a>` : ""}`;
+}
+// 내 공연장 카드 (지도 위)
+function venueCardHTML(){
+  const v = mapOrigin();
+  return `<div class="card venue" lang="${mapLang()}"><div class="vt"><span class="mytag">${mapT().myVenue}</span><b>${esc(mapL(v.name))}</b></div>${mapL(v.desc) ? `<p>${esc(mapL(v.desc))}</p>` : ""}</div>`;
 }
 function viewMap(){
   return `
-  <div><h2>${mapT().mapH}</h2><p class="sub">${hasShow() ? mapT().mapSub : mapT().mapSubNo}</p></div>
-  ${hasShow() ? "" : `<div class="nopick-bar"><span>${mapT().mapPick}</span><button class="chip" data-pick="map">${mapT().pickBtn}</button></div>`}
-  ${hasShow() ? `<div class="near" id="mapnear">${mapNearHTML()}</div>` : ""}
-  <div class="chips">${Object.entries(mapT().filters).map(([k,v]) => `<button class="chip" data-filter="${k}" aria-pressed="${state.on.has(k)}"><i style="background:${TYPE_COLOR[k]}"></i>${v}</button>`).join("")}</div>
-  <div class="mapbox"><div id="lmap" role="region" aria-label="${mapT().mapH}"></div></div>
-  <div class="card info" id="mapinfo" lang="${mapLang()}">${mapInfoHTML()}</div>
-  <div id="mappoi" lang="${mapLang()}">${mapPOIHTML()}</div>
+  <div class="ptitle"><h2>${mapT().mapH}</h2><p>${mapT().mapSub}</p></div>
+  ${hasShow() ? `<div class="mtop">${venueCardHTML()}<div class="near" id="mapnear">${mapNearHTML()}</div></div>`
+    : `<div class="card mpick"><span>${mapT().mapPick}</span><button class="btn-lime" data-pick="map">${mapT().pickBtn}</button></div>`}
+  <div class="mmap">
+    <div class="chips mfil">${Object.entries(mapT().filters).map(([k,v]) => `<button class="chip" data-filter="${k}" aria-pressed="${state.on.has(k)}"><i style="background:${TYPE_COLOR[k]}"></i>${v}</button>`).join("")}</div>
+    <div class="mapbox"><div id="lmap" role="region" aria-label="${mapT().mapH}"></div></div>
+    <div class="card minfo" id="mapinfo" lang="${mapLang()}">${mapInfoHTML()}</div>
+    <div id="mappoi" lang="${mapLang()}">${mapPOIHTML()}</div>
+  </div>
   <p class="sub">${mapT().mapNote}</p>
   `;   // 출처 문구는 화면에서 뺌
 }
