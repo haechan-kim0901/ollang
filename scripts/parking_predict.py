@@ -92,6 +92,7 @@ def _repo_dirs():
         pass
     cwd = os.getcwd()
     out += [os.path.join(cwd, rel), os.path.join(os.path.dirname(cwd), rel), cwd,
+            os.path.join("/content", "ollang", rel),
             os.path.join("/content", "olpark-onestop-guide", rel)]
     return out
 
