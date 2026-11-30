@@ -193,6 +193,31 @@ h3{font-family:var(--display);font-size:15px;margin:0 0 8px}
 .faq .ans button{margin-top:8px;background:none;border:0;padding:0;font:600 13px var(--body);color:var(--brand);cursor:pointer}
 .faqnote{font-size:12px;color:var(--muted);margin:6px 2px 0}
 /* 제보 탭: 공연 제목 목록 */
+/* ===== 물품보관함 (Figma: DashBoard_물품보관함) ===== */
+.lkc{background:var(--card);border:1px solid var(--lime-strong);border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:12px}
+.lkc.off{opacity:.6}
+.lkc .lt{font:500 16px/22px var(--body);color:#1e1e1e}
+.lkc .nm{display:flex;flex-direction:column;gap:2px}
+.lkc .nm b{font:700 13px/19px var(--body);color:#1e1e1e}
+.lkc .nm small{font:400 11px/16px var(--body);color:var(--muted)}
+.lkc .hd{display:flex;align-items:center;gap:8px}
+.lkc .hd .pill{font:500 12px/18px var(--body);padding:4px 8px;gap:4px}
+.lkc .hd .pill::before{width:6px;height:6px}
+.lkc .hd .pill.g-ok{color:var(--ok-ink)}
+.lkc .sp{font:400 13px/19px var(--body);color:#1e1e1e}
+.lkc details{font:400 11px/16px var(--body);color:var(--muted);margin-top:-8px}
+.lkc details>summary{list-style:none;display:inline-flex;align-items:center;gap:4px;cursor:pointer}
+.lkc details>summary::-webkit-details-marker{display:none}
+.lkc details>summary::after{content:"";width:5px;height:5px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:translateY(-2px) rotate(45deg)}
+.lkc details[open]>summary::after{transform:translateY(1px) rotate(-135deg)}
+.lkz{display:flex;gap:8px}
+.lkz div{flex:1;min-width:0;display:flex;justify-content:space-between;align-items:center;background:var(--bg);border:1px solid transparent;border-radius:8px;padding:12px}
+.lkz span{font:400 11px/16px var(--body);color:var(--muted)}
+.lkz b{font:700 16px/22px var(--body);color:#1e1e1e;font-variant-numeric:tabular-nums}
+.lkz div.zero{background:var(--card);border-color:var(--line)}
+.lkz div.zero span,.lkz div.zero b{color:color-mix(in srgb,var(--faint) 60%,transparent)}
+.lkc .go{align-self:flex-end;display:inline-flex;align-items:center;background:none;border:0;padding:0;font:500 11px/16px var(--body);color:#1e1e1e;cursor:pointer}
+.lkh{margin:4px 0 0;font:700 16px/22px var(--body)}
 /* ===== 대시보드 (Figma: DashBoard / DashBoard_날씨) ===== */
 .dhero{background:var(--sec-green);border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:20px;color:var(--fg)}
 .dhero .ht{font:700 24px/36px var(--body);text-wrap:balance}
@@ -1169,11 +1194,11 @@ const T = {
     myVenue:"내 공연장", mapNote:"도보 시간은 직선거리로 어림한 값이라 실제와 조금 다를 수 있어요.",
     srcMap:"지도: OpenStreetMap. 보관함: 행정안전부 공영 물품보관함 실시간 정보. 공연장, 역, 주차장 위치는 팀이 정리한 좌표, 화장실, 볼거리/놀거리, 편의시설은 샘플 위치(데이터 반영 예정). 보관함 테두리 색은 빈 칸 상태",
     lake:"몽촌호", pick:"표시를 눌러 정보를 확인하세요.",
-    lockerT:"물품보관함", lockerH:"물품보관함 현황", lockerSub:"공연장 주변 보관함의 빈 칸 수를 크기별로 보여 드립니다.",
+    lockerT:"물품보관함", lockerH:"물품보관함", lockerSub:"공연장 주변 물품보관함 현황을 알려드려요.",
     size:{S:"소형",M:"중형",L:"대형"}, sizeHint:{S:"가방, 겉옷",M:"백팩, 쇼핑백",L:"캐리어"},
-    emptyN:(n)=>`빈 칸 ${n}`, lkSt:{ok:"여유",warn:"얼마 안 남음",bad:"만석",off:"운영 안 함"},
+    emptyN:(n)=>`빈 칸 ${n}`, lkSt:{ok:"여유",warn:"얼마 안 남음",bad:"가득참",off:"운영 안 함"},
     recH:"내 공연장에서 가장 가까운 빈 보관함", recNone:"근처 보관함이 모두 찼습니다. 역 보관함을 이용하세요.",
-    hoursLab:"운영", feeLab:"요금 보기", feeWd:"평일 (월~금)", feeWe:"주말 (토·일)", feeNote:(h)=>`단위 원. 위 숫자는 ${h}시간 기본요금, 아래 +는 그 뒤 1시간마다 추가요금. 맡길 때 기본요금, 찾을 때 추가요금을 냅니다.`, live:"실시간", lastUpd:(m,d,hm)=>`마지막 갱신 ${m}월 ${d}일 ${hm}`, staleMsg:"1시간 30분 넘게 갱신되지 않아 실제와 다를 수 있어요", lkNear:"근처", lkAll:"전체 보관함",
+    hoursLab:"운영", feeLab:"요금 보기", feeWd:"평일 (월~금)", feeWe:"주말 (토·일)", feeNote:(h)=>`단위 원. 위 숫자는 ${h}시간 기본요금, 아래 +는 그 뒤 1시간마다 추가요금. 맡길 때 기본요금, 찾을 때 추가요금을 냅니다.`, live:"실시간", lastUpd:(m,d,hm)=>`마지막 갱신 ${m}월 ${d}일 ${hm}`, staleMsg:"1시간 30분 넘게 갱신되지 않아 실제와 다를 수 있어요", lkNear:"근처", lkAll:"전체 물품보관함",
     srcLockerLive:"데이터: 행정안전부 한국지역정보개발원 '(전국 통합데이터) 공영 물품보관함 현황 실시간 정보' (공공데이터포털). 표시된 시각 기준 빈 칸 수이며, 전체 칸 수는 제공되지 않습니다.",
     lkTip:"공연 1~2시간 전부터 보관함이 빠르게 찹니다. 큰 짐은 역 보관함에 먼저 맡기고 오시면 편합니다.",
     wxT:"지금 올림픽공원 날씨", wxSub:"기상청 실시간 관측과 6시간 예보입니다. 30분마다 새 값으로 바뀝니다.",
@@ -1250,7 +1275,7 @@ const T = {
     myVenue:"Your venue", mapNote:"Walking times are estimated from straight-line distance.",
     srcMap:"Map: OpenStreetMap. Lockers: Ministry of the Interior public locker real-time data. Venue, station and parking positions set by our team; restrooms, things to do and facilities are sample positions for now. Locker outline color shows free space",
     lake:"Mongchon Lake", pick:"Tap a marker for details.",
-    lockerT:"Lockers", lockerH:"Locker availability", lockerSub:"Free locker spaces near the venues, by size.",
+    lockerT:"Lockers", lockerH:"Lockers", lockerSub:"Locker status around the venues.",
     size:{S:"Small",M:"Medium",L:"Large"}, sizeHint:{S:"Bag, jacket",M:"Backpack",L:"Suitcase"},
     emptyN:(n)=>`${n} free`, lkSt:{ok:"Spaces",warn:"Few left",bad:"Full",off:"Closed"},
     recH:"Closest lockers with space", recNone:"Lockers near your venue are full. Try the station lockers.",
@@ -1331,7 +1356,7 @@ const T = {
     myVenue:"あなたの会場", mapNote:"徒歩時間は直線距離から推定しています。",
     srcMap:"地図：OpenStreetMap。ロッカー：行政安全部 公共ロッカー リアルタイムデータ。会場・駅・駐車場の位置はチームで設定、トイレ・見どころ・施設は現在サンプル位置です。ロッカーの枠の色は空き状況を示します",
     lake:"夢村湖", pick:"マーカーをタップすると詳細が表示されます。",
-    lockerT:"ロッカー", lockerH:"ロッカーの空き状況", lockerSub:"会場周辺の空きロッカーをサイズ別に表示します。",
+    lockerT:"ロッカー", lockerH:"ロッカー", lockerSub:"会場周辺のロッカー状況をお知らせします。",
     size:{S:"小",M:"中",L:"大"}, sizeHint:{S:"かばん・上着",M:"リュック",L:"スーツケース"},
     emptyN:(n)=>`空き ${n}`, lkSt:{ok:"空きあり",warn:"残りわずか",bad:"満杯",off:"営業時間外"},
     recH:"空きのある一番近いロッカー", recNone:"会場近くのロッカーは満杯です。駅のロッカーを利用してください。",
@@ -1412,7 +1437,7 @@ const T = {
     myVenue:"你的场馆", mapNote:"步行时间按直线距离估算。",
     srcMap:"地图：OpenStreetMap。储物柜：行政安全部 公共储物柜实时数据。场馆、车站、停车场位置由团队设定，洗手间、看点与游玩、便民设施目前为示例位置。储物柜边框颜色表示空位情况",
     lake:"梦村湖", pick:"点击标记查看详情。",
-    lockerT:"储物柜", lockerH:"储物柜空位", lockerSub:"按尺寸显示场馆周边的空储物柜。",
+    lockerT:"储物柜", lockerH:"储物柜", lockerSub:"为您显示场馆周边的储物柜情况。",
     size:{S:"小",M:"中",L:"大"}, sizeHint:{S:"包、外套",M:"背包",L:"行李箱"},
     emptyN:(n)=>`空 ${n}`, lkSt:{ok:"有空位",warn:"所剩不多",bad:"已满",off:"未营业"},
     recH:"有空位的最近储物柜", recNone:"场馆附近的储物柜已满，请使用车站的储物柜。",
@@ -2080,27 +2105,29 @@ function feeHTML(txt){
     <p style="margin:6px 0 0">${t().feeNote(f.h)}</p>`;
 }
 function viewLocker(){
-  const v = show()?.venue, rec = recLocker();
-  const card = (k) => { const st = lockerState(k), sum = lkSum(k); return `
-    <div class="card lk ${st==="off"?"off":""}">
-      <div class="hd"><div><b>${L(k.name)}</b><div class="meta">${L(k.spot)}</div></div>${lkPill(st)}</div>
-      ${sizesHTML(k)}
-      ${k.fee ? `<details class="meta"><summary>${t().feeLab}</summary>${feeHTML(k.fee)}</details>` : ""}
-      <div class="lkline"><span class="meta">${k.hours ? `${t().hoursLab} ${k.hours}  |  ` : ""}${t().emptyN(sum.empty)}${sum.total != null ? ` / ${sum.total}` : ""}</span>
-        <button class="linkbtn" style="margin:0" data-goplace="${k.id}">${t().seeMap}</button></div>
+  const rec = recLocker();
+  // 크기별 빈 칸: 왼쪽 이름, 오른쪽 숫자. 0칸이면 흐리게
+  const zs = (k) => `<div class="lkz">${["S","M","L"].map(z => { const d = k.sizes[z]; return d ? `<div class="${d.empty ? "" : "zero"}"><span>${t().size[z]}</span><b>${d.empty}</b></div>` : ""; }).join("")}</div>`;
+  const asOf = (!LOCKERS_SAMPLE && LOCKERS_FETCHED) ? (() => { const [ymd, hm] = LOCKERS_FETCHED.split(" "), [, mo, da] = ymd.split("-").map(Number); return t().wxAsOf(mo, da, hm); })() : lkStamp();
+  const card = (k) => { const st = lockerState(k); return `
+    <div class="lkc ${st==="off"?"off":""}">
+      <div class="hd">${lkPill(st)}<b class="lt">${L(k.name)}</b></div>
+      <div class="sp">${L(k.spot)}${k.hours ? ` | ${t().hoursLab} ${k.hours}` : ""}</div>
+      ${k.fee ? `<details><summary>${t().feeLab}</summary>${feeHTML(k.fee)}</details>` : ""}
+      ${zs(k)}
+      <button class="go" data-goplace="${k.id}">${t().seeMap.replace(/\s*›$/, "")}<i class="chev sm" aria-hidden="true"></i></button>
     </div>`; };
   return `
-  <div><h2>${t().lockerH}</h2><p class="sub">${t().lockerSub}</p></div>
-  <div class="card" style="border-color:${rec ? "var(--ok)" : "var(--bad)"}">
-    <h3 style="margin-bottom:2px">${t().recH}</h3>
-    <p class="sub" style="margin:0 0 8px;font-size:12.5px${lkStale() ? ";color:var(--bad)" : ""}">${lkStamp()}${LOCKERS_SAMPLE ? "" : ` <span class="live">${t().live}</span>`}</p>
-    ${lkStale() ? `<p class="sub" style="margin:0 0 6px;color:var(--bad)">${t().staleMsg}</p>` : ""}
-    ${rec ? `<div class="lkline"><b>${L(rec.name)}</b>${LOCKERS_SAMPLE ? `<span class="tag ex">${t().exData}</span>` : ""}</div><div class="meta sub" style="margin:2px 0 8px">${L(rec.spot)}</div>${sizesHTML(rec)}` : `<p style="margin:0">${t().recNone}</p>`}
+  <div class="ptitle"><h2>${t().lockerH}</h2><p>${t().lockerSub}</p></div>
+  <div class="lkc">
+    <div><span class="rt">${LOCKERS_SAMPLE ? t().exData : t().live}</span></div>
+    <b class="lt" style="margin-top:-4px">${t().recH}</b>
+    ${rec ? `<div class="nm"><b>${L(rec.name)}</b><small>${L(rec.spot)}</small></div>${zs(rec)}` : `<p class="sp" style="margin:0">${t().recNone}</p>`}
+    <span class="dst${lkStale() ? " bad" : ""}">${asOf}${lkStale() ? `, ${t().staleMsg}` : ""}</span>
   </div>
-  <h3 style="margin:4px 0 0">${t().lkAll}</h3>
+  <h3 class="lkh">${t().lkAll}</h3>
   ${lockersSorted().map(card).join("")}
-  <div class="tip">${t().lkTip}</div>
-  `;   // 출처 문구는 화면에서 뺌
+  `;   // 안내 팁(lkTip)과 출처 문구는 Figma 디자인에 맞춰 화면에서 뺌
 }
 
 /* ===== 화면 4: 현장 지도 (Leaflet + OpenStreetMap, 키 없이 무료) =====
