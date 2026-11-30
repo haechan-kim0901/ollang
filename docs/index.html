@@ -18,6 +18,7 @@
   --ok:#2f8a57; --ok-soft:#e1f2e8; --warn:#c98a0b; --warn-soft:#fdf1d6; --bad:#c43d32; --bad-soft:#fbe3e0;
   --bar-a:#0f4c5c; --bar-b:#b9c7cc; --locker:#6a4fc4; --wc:#1f6fb2; --fun:#c2477f; --amen:#2e7d74; --park:#dfeadf; --water:#cfe3ec; --road:#ffffff;
   --top-bg:#d6e750; --top-ink:#0f4c5c; --lime:#d6e750; --lime-ink:#14222b;
+  --lime-strong:#bece2f; --sec-green:#e7ecdd; --faint:#9da6aa;   /* Figma K-Guide: Key/Green/Nav, Key/Green/Section, BG/Gray300 */
   --display:"IBM Plex Sans KR","Noto Sans KR",system-ui,sans-serif;
   --body:"Noto Sans KR",system-ui,-apple-system,"Apple SD Gothic Neo",sans-serif;
 }
@@ -25,12 +26,12 @@
   --ground:#0b1215; --bg:#111b20; --card:#18252b; --fg:#e6eef1; --muted:#97a8b0; --line:#2a3a41;
   --brand:#5fb3c6; --brand-ink:#0b1a1f; --accent:#f0b552; --accent-soft:#3a2f1b;
   --ok:#5cc28a; --ok-soft:#173226; --warn:#e7b245; --warn-soft:#382c12; --bad:#f07a6e; --bad-soft:#3d1f1c;
-  --bar-a:#5fb3c6; --bar-b:#3d5059; --locker:#a993f0; --wc:#6fb0ea; --fun:#ee8fb8; --amen:#6cc7bb; --park:#1c2e24; --water:#1b3440; --road:#2a3a41; color-scheme:dark}}
+  --bar-a:#5fb3c6; --bar-b:#3d5059; --locker:#a993f0; --wc:#6fb0ea; --fun:#ee8fb8; --amen:#6cc7bb; --park:#1c2e24; --water:#1b3440; --road:#2a3a41; --lime-strong:#bece2f; --sec-green:#25301f; --faint:#7d8c93; color-scheme:dark}}
 :root[data-theme="dark"]{
   --ground:#0b1215; --bg:#111b20; --card:#18252b; --fg:#e6eef1; --muted:#97a8b0; --line:#2a3a41;
   --brand:#5fb3c6; --brand-ink:#0b1a1f; --accent:#f0b552; --accent-soft:#3a2f1b;
   --ok:#5cc28a; --ok-soft:#173226; --warn:#e7b245; --warn-soft:#382c12; --bad:#f07a6e; --bad-soft:#3d1f1c;
-  --bar-a:#5fb3c6; --bar-b:#3d5059; --locker:#a993f0; --wc:#6fb0ea; --fun:#ee8fb8; --amen:#6cc7bb; --park:#1c2e24; --water:#1b3440; --road:#2a3a41; color-scheme:dark}
+  --bar-a:#5fb3c6; --bar-b:#3d5059; --locker:#a993f0; --wc:#6fb0ea; --fun:#ee8fb8; --amen:#6cc7bb; --park:#1c2e24; --water:#1b3440; --road:#2a3a41; --lime-strong:#bece2f; --sec-green:#25301f; --faint:#7d8c93; color-scheme:dark}
 *{box-sizing:border-box}
 html,body{height:100%}
 body{background:var(--ground);color:var(--fg);font-family:var(--body);font-size:15px;line-height:1.5}
@@ -84,6 +85,10 @@ h3{font-family:var(--display);font-size:15px;margin:0 0 8px}
 .chips.scroll::-webkit-scrollbar{display:none}
 .chips.scroll .chip{flex:none}
 .chip small{opacity:.75;margin-left:3px;font-variant-numeric:tabular-nums}
+.bfil{gap:4px}
+.bfil .chip{padding:6px 12px;line-height:20px}
+.bfil .chip small{opacity:1;margin-left:8px;font-size:inherit;color:var(--muted)}
+.bfil .chip[aria-pressed="true"] small{color:#d9e1e4}
 .rescount{font-size:12.5px;color:var(--muted);display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 8px}
 .showlist{display:flex;flex-direction:column;gap:10px}
 .dayhd{font:700 13px var(--display);color:var(--muted);margin:6px 0 -2px;font-variant-numeric:tabular-nums}
@@ -117,29 +122,40 @@ h3{font-family:var(--display);font-size:15px;margin:0 0 8px}
 .cprev div{display:flex;gap:6px;align-items:center;min-width:0}
 .cprev .tx{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--muted)}
 .cprev time{flex:none;font-size:11px;color:var(--muted);font-variant-numeric:tabular-nums}
-.room{display:flex;justify-content:space-between;align-items:center;gap:10px}
-.room .rt{font-weight:700;font-size:15px;line-height:1.35}
-.room .rs{font-size:12.5px;color:var(--muted)}
+.room{display:flex;justify-content:space-between;align-items:center;gap:12px;background:var(--sec-green);border:0;padding:16px}
+.room .rt{font-weight:700;font-size:16px;line-height:22px}
+.room .rs{font-size:13px;line-height:20px;color:var(--muted)}
+.btn-s{flex:none;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:4px 16px;font:500 13px/20px var(--body);color:var(--fg);cursor:pointer}
 .ctag{flex:none;display:inline-block;font:700 11px/1.5 var(--body);padding:1px 8px;border-radius:999px;background:color-mix(in srgb,var(--c) 16%,transparent);color:color-mix(in srgb,var(--c) 75%,var(--fg))}
 .ctag.c-line{--c:#2f6fd6}.ctag.c-goods{--c:#9a3fc2}.ctag.c-lost{--c:#c2571f}.ctag.c-transit{--c:#1f8a5b}.ctag.c-etc{--c:#6b7280}
-.write{display:flex;flex-direction:column;gap:10px}
-.write .lab{font-size:12.5px;color:var(--muted);font-weight:500}
-.write textarea{width:100%;box-sizing:border-box;min-height:72px;resize:vertical;font:500 16px/1.45 var(--body);color:var(--fg);background:var(--bg);border:1.5px solid var(--line);border-radius:12px;padding:9px 12px}
-.write textarea:focus,.write .nick:focus{outline:none;border-color:var(--brand)}
-.write .nick{width:100%;box-sizing:border-box;font:500 16px/1.3 var(--body);color:var(--fg);background:var(--bg);border:1.5px solid var(--line);border-radius:12px;padding:9px 12px;margin-top:-4px}
+.write{display:flex;flex-direction:column;gap:8px;padding:16px}
+.write h3{font:700 16px/22px var(--body);margin:0 0 4px}
+.write .lab{font:500 13px/20px var(--body);color:var(--muted)}
+.write .chips{gap:4px}
+.write .chip{font:500 11px/16px var(--body);padding:5px 10px}
+.tbox{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px;min-height:72px;display:flex;flex-direction:column}
+.tbox:focus-within{border-color:var(--brand)}
+.tbox small{align-self:flex-end;font:400 11px/16px var(--body);color:var(--faint)}
+.write textarea{width:100%;box-sizing:border-box;min-height:40px;resize:vertical;font:400 15px/20px var(--body);color:var(--fg);background:none;border:0;padding:0}
+.write textarea::placeholder,.write .nick::placeholder{color:color-mix(in srgb,var(--fg) 28%,transparent)}
+.write textarea:focus{outline:none}
+.write .nick:focus{outline:none;border-color:var(--brand)}
+.write .nick{width:100%;box-sizing:border-box;font:400 15px/20px var(--body);color:var(--fg);background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px;margin-top:-4px}
 .post .meta .metag{font:600 10.5px/1.4 var(--body);color:var(--brand);background:color-mix(in srgb,var(--brand) 12%,transparent);border-radius:999px;padding:1px 6px;margin-left:2px}
-.write .row{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.write .row{display:flex;justify-content:flex-end;align-items:center;gap:10px}
 .write .row small{font-size:12px;color:var(--muted)}
-.write button[type=submit]{flex:none;border:0;border-radius:999px;background:var(--brand);color:var(--brand-ink);font:700 14px var(--body);padding:9px 18px;cursor:pointer}
+.write button[type=submit]{flex:none;border:0;border-radius:999px;background:var(--lime-strong);color:#0f4c5c;font:500 13px/20px var(--body);padding:4px 16px;cursor:pointer}
 .write button[type=submit]:disabled{opacity:.45;cursor:default}
 .posts{display:flex;flex-direction:column;gap:8px}
-.post{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;display:flex;flex-direction:column;gap:6px}
+.post{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:6px}
 .post.me{border-color:color-mix(in srgb,var(--brand) 45%,var(--line))}
-.post p{margin:0;font-size:14.5px;line-height:1.5;white-space:pre-wrap;overflow-wrap:anywhere}
-.post .meta{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--muted)}
-.post .meta b{color:var(--fg);font-weight:600}
+.post p{margin:0;font-size:16px;line-height:22px;white-space:pre-wrap;overflow-wrap:anywhere}
+.post .meta{display:flex;align-items:center;gap:4px;font-size:13px;line-height:20px;color:var(--faint)}
+.post .meta .pcat{display:flex;align-items:center;gap:6px;margin-right:2px;font:500 16px/22px var(--body);color:var(--fg)}
+.post .meta .pcat::after{content:"";width:3px;height:3px;border-radius:50%;background:currentColor}
+.post .meta b{color:var(--fg);font-weight:400;font-size:15px}
 .post .meta .act{margin-left:auto}
-.post .act{background:none;border:0;padding:0;font:500 12px var(--body);color:var(--muted);cursor:pointer;text-decoration:underline;text-underline-offset:2px}
+.post .act{background:none;border:0;padding:0;font:500 12px/18px var(--body);color:var(--muted);cursor:pointer;text-decoration:underline;text-underline-offset:2px}
 .post.hidden{background:none;border-style:dashed;flex-direction:row;justify-content:space-between;align-items:center;font-size:13px;color:var(--muted)}
 .bempty{text-align:center;color:var(--muted);font-size:14px;padding:18px 8px;border:1px dashed var(--line);border-radius:14px}
 .expire{font-size:12.5px;color:var(--muted);display:flex;gap:6px;align-items:center}
@@ -157,27 +173,42 @@ h3{font-family:var(--display);font-size:15px;margin:0 0 8px}
 .faq{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
 .faq details{border-top:1px solid var(--line)}
 .faq details:first-child{border-top:0}
-.faq details>summary{list-style:none;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:13px 14px;font:600 14.5px/1.4 var(--body);cursor:pointer}
+.faq details>summary{list-style:none;display:flex;justify-content:space-between;align-items:center;gap:4px;padding:16px;font:500 15px/21px var(--body);letter-spacing:-.01em;cursor:pointer}
+.faq details[open]>summary{border-bottom:1px solid var(--line)}
 .faq details>summary::-webkit-details-marker{display:none}
-.faq .qmark{color:var(--brand);font-weight:800;margin-right:2px}
-.faq details>summary::after{content:"";flex:none;width:7px;height:7px;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:translateY(-2px) rotate(45deg);transition:transform .15s}
+.faq .qmark{flex:none;white-space:nowrap;color:var(--brand);font-weight:500;margin-right:2px}
+.faq details>summary>span{display:flex;gap:4px}
+.faq details>summary::after{content:"";flex:none;width:8px;height:8px;margin:0 8px;border-right:2px solid var(--fg);border-bottom:2px solid var(--fg);transform:translateY(-2px) rotate(45deg);transition:transform .15s}
 .faq details[open]>summary::after{transform:translateY(2px) rotate(-135deg)}
 .faq details>summary:hover,.faq details>summary:focus-visible{background:color-mix(in srgb,var(--brand) 6%,transparent)}
-.faq .ans{padding:0 14px 13px;font-size:13.5px;line-height:1.55;color:var(--muted)}
+.faq .ans{padding:16px;background:var(--ground);font-size:13px;line-height:20px;color:var(--fg)}
 .faq .ans p{margin:0;white-space:pre-line;overflow-wrap:anywhere}
 .faq .ans .old{margin-top:6px;font-size:12px;color:var(--warn)}
 .faqmore{display:block;width:100%;background:none;border:0;border-top:1px solid var(--line);padding:11px 14px;font:600 13px var(--body);color:var(--brand);cursor:pointer;text-align:left}
 .faq .ans button{margin-top:8px;background:none;border:0;padding:0;font:600 13px var(--body);color:var(--brand);cursor:pointer}
 .faqnote{font-size:12px;color:var(--muted);margin:6px 2px 0}
 /* 제보 탭: 공연 제목 목록 */
+/* ===== 커뮤니티 (Figma 디자인) ===== */
+.ptitle h2{font:700 22px/32px var(--body)}
+.ptitle p{margin:4px 0 0;font:400 16px/22px var(--body);color:var(--muted)}
+.faqlink{display:flex;align-items:center;gap:8px;width:100%;padding:16px;text-align:left;font:inherit;color:inherit;cursor:pointer}
+.faqlink:hover,.faqlink:focus-visible{border-color:var(--brand)}
+.faqlink .tx{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.faqlink b{font:700 16px/22px var(--body);color:var(--brand)}
+.faqlink small{font:400 13px/20px var(--body);color:var(--muted)}
+.faqlink em{flex:none;display:flex;align-items:center;font:500 11px/16px var(--body);font-style:normal;color:var(--fg)}
+.chev{flex:none;display:inline-block;width:24px;height:24px;position:relative}
+.chev::after{content:"";position:absolute;left:50%;top:50%;width:8px;height:8px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:translate(-70%,-50%) rotate(-45deg)}
+.chev.sm{width:16px;height:16px}
+.chev.sm::after{width:6px;height:6px;border-width:1.5px}
 .clist{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
-.clist button{display:flex;justify-content:space-between;align-items:center;gap:10px;width:100%;text-align:left;background:none;border:0;border-top:1px solid var(--line);padding:14px;font:500 15px var(--body);color:var(--fg);cursor:pointer}
+.clist button{display:flex;justify-content:space-between;align-items:center;gap:10px;width:100%;text-align:left;background:none;border:0;border-top:1px solid var(--line);padding:16px;font:500 15px/21px var(--body);letter-spacing:-.01em;color:var(--fg);cursor:pointer}
 .clist button:first-child{border-top:0}
 .clist button:hover,.clist button:focus-visible{background:color-mix(in srgb,var(--brand) 6%,transparent)}
 .clist button span{min-width:0}
-.clist button span b{font-weight:500;overflow:hidden;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-height:1.35}
+.clist button span b{font-weight:500;overflow:hidden;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-height:21px}
 .clist button span small{display:block;margin-top:2px;font-size:12.5px;font-weight:400;color:var(--muted)}
-.clist button em{font-style:normal;color:var(--muted);flex:none;font-size:13px}
+.clist button em{font-style:normal;color:var(--faint);flex:none;font-size:13px;display:flex;align-items:center;gap:4px}
 /* notice */
 .notice{background:var(--bad-soft);border:1px solid color-mix(in srgb,var(--bad) 40%,transparent);border-radius:14px;padding:12px 14px;display:flex;gap:10px}
 .notice .ic{width:22px;height:22px;flex:none;border-radius:50%;background:var(--bad);color:var(--card);display:grid;place-items:center;font-weight:700;font-size:13px}
@@ -822,11 +853,11 @@ const T = {
     crowdMsg:{"여유":"사람이 많지 않아 편하게 이동할 수 있어요.","보통":"사람이 조금 있지만 이동에 큰 불편은 없어요.","약간 붐빔":"사람이 몰리기 시작했어요. 역 출구와 입장 줄이 붐빌 수 있어요.","붐빔":"매우 붐벼요. 몽촌토성역 등 다른 길로 오고, 일행과 만날 곳을 미리 정하세요."},
     crowdPp:(a,b)=>`추정 ${fmtMan(a)}~${fmtMan(b)}명`, crowdNext:"앞으로 예상", crowdAt:(m,d,hm)=>`${m}월 ${d}일 ${hm} 기준`, crowdStale:"1시간 넘게 갱신되지 않아 실제와 다를 수 있어요",
     srcCrowd:"서울시 실시간 인구데이터 (올림픽공원)", srcCrowdSample:"샘플 값 (서울시 인증키 등록 전)",
-    commT:"커뮤니티", faqH:"자주 묻는 질문", faqSub:"올림픽공원 자주 묻는 질문 중 공연 날 많이 찾는 것부터 보여 드려요. 질문을 누르면 답이 펼쳐져요.", faqNote:"입장, 재입장 규칙은 공연마다 다르니 예매처와 주최 측 공지를 확인하세요.", faqMore:(n)=>`질문 ${n}개 모두 보기`, faqLess:"공연 날 질문만 보기", faqOld:(d)=>`${d} 등록된 안내라 지금과 다를 수 있어요.`, faqGo:(tab)=>`${tab} 탭 보기`,
+    commT:"커뮤니티", faqH:"자주 묻는 질문", faqSub:"많이 찾는 공연 관련 질문을 보여드려요.", faqAllBtn:"전체보기", commSub:"현장 상황을 볼 공연을 고르세요.", faqNote:"입장, 재입장 규칙은 공연마다 다르니 예매처와 주최 측 공지를 확인하세요.", faqMore:(n)=>`질문 ${n}개 모두 보기`, faqLess:"공연 날 질문만 보기", faqOld:(d)=>`${d} 등록된 안내라 지금과 다를 수 있어요.`, faqGo:(tab)=>`${tab} 탭 보기`,
     chatT:"현장 제보", chatsH:"공연별 현장 제보", chatsSub:"제보 게시판을 볼 공연을 고르세요.", chatOpen:"게시판 보기", chatPeople:(n)=>`글 ${n}개`, chatMe:"나",
     cats:{all:"전체", line:"입장", goods:"굿즈", lost:"분실물", transit:"교통", etc:"기타"},
     chatRoomSub:"같은 공연을 보는 관객끼리 입장, 굿즈, 분실물, 교통 등 현장 상황을 알려 줘요.", chatChange:"공연 바꾸기",
-    wrH:"제보 쓰기", wrCat:"말머리 고르기", wrNick:"닉네임 (비워 두면 자동)", autoNick:(n)=>`관객${n}`, chatPh:"지금 현장 상황을 알려 주세요", chatSend:"올리기", wrHint:(n)=>`${n}/200`,
+    wrH:"지금 공연장은", wrCat:"말머리 고르기", wrNick:"닉네임", autoNick:(n)=>`관객${n}`, chatPh:"지금 현장 상황을 알려 주세요", chatSend:"올리기", wrHint:(n)=>`${n}/200`,
     chatReport:"신고", chatReported:"신고한 글이라 가렸어요.", chatUndo:"되돌리기", chatDel:"삭제", justNow:"방금", minAgo:(n)=>`${n}분 전`,
     expire:(m,d)=>`이 게시판 글은 공연 다음 날인 ${m}월 ${d}일 0시에 모두 지워져요.`, closed:"공연이 끝나 이 게시판의 글이 모두 지워졌어요.",
     chatDemo:"데모: 위 글은 샘플이고, 내가 쓴 글은 이 기기에만 저장됩니다.", chatEmpty:"아직 글이 없어요. 공연 당일에 관객 제보가 올라와요.", catEmpty:"이 말머리의 글이 아직 없어요.",
@@ -901,11 +932,11 @@ const T = {
     crowdMsg:{"여유":"Not many people around. Easy to move.","보통":"Some people around, but moving is easy.","약간 붐빔":"Crowds are building. Station exits and entry lines may be busy.","붐빔":"Very crowded. Try another route such as Mongchontoseong Stn and set a meeting spot with your group."},
     crowdPp:(a,b)=>`Est. ${a.toLocaleString("en-US")} to ${b.toLocaleString("en-US")} people`, crowdNext:"Coming hours", crowdAt:(m,d,hm)=>`As of ${m}/${d} ${hm}`, crowdStale:"Not updated for over an hour, may be out of date",
     srcCrowd:"Seoul real-time population data (Olympic Park)", srcCrowdSample:"Sample values (before Seoul API key is added)",
-    commT:"Community", faqH:"FAQ", faqSub:"Olympic Park FAQ, starting with what fans ask most on show days. Tap a question to see the answer.", faqNote:"Entry and re-entry rules differ by show, so check the ticketing site and organizer notices.", faqMore:(n)=>`See all ${n} questions`, faqLess:"Show-day questions only", faqOld:(d)=>`Posted on ${d}, so it may be out of date.`, faqGo:(tab)=>`Open ${tab}`,
+    commT:"Community", faqH:"FAQ", faqSub:"Common questions fans ask about shows.", faqAllBtn:"See all", commSub:"Pick a show to see what is happening on site.", faqNote:"Entry and re-entry rules differ by show, so check the ticketing site and organizer notices.", faqMore:(n)=>`See all ${n} questions`, faqLess:"Show-day questions only", faqOld:(d)=>`Posted on ${d}, so it may be out of date.`, faqGo:(tab)=>`Open ${tab}`,
     chatT:"On-site reports", chatsH:"On-site reports by show", chatsSub:"Pick a show to see its report board.", chatOpen:"Open board", chatPeople:(n)=>`${n} post${n===1?"":"s"}`, chatMe:"Me",
     cats:{all:"All", line:"Entry", goods:"Merch", lost:"Lost & found", transit:"Getting here", etc:"Other"},
     chatRoomSub:"Fans at the same show post updates on entry, merch, lost items, transport and more.", chatChange:"Change show",
-    wrH:"Post a report", wrCat:"Pick a topic", wrNick:"Nickname (leave blank for auto)", autoNick:(n)=>`Fan${n}`, chatPh:"What is happening on site right now?", chatSend:"Post", wrHint:(n)=>`${n}/200`,
+    wrH:"At the venue now", wrCat:"Pick a topic", wrNick:"Nickname", autoNick:(n)=>`Fan${n}`, chatPh:"What is happening on site right now?", chatSend:"Post", wrHint:(n)=>`${n}/200`,
     chatReport:"Report", chatReported:"Hidden because you reported it.", chatUndo:"Undo", chatDel:"Delete", justNow:"Just now", minAgo:(n)=>`${n} min ago`,
     expire:(m,d)=>`All posts on this board are deleted at midnight on ${m}/${d}, the day after the show.`, closed:"The show is over, so all posts on this board have been deleted.",
     chatDemo:"Demo: the posts above are samples. Your posts are saved on this device only.", chatEmpty:"No posts yet. Fans post updates on the show day.", catEmpty:"No posts with this topic yet.",
@@ -980,11 +1011,11 @@ const T = {
     crowdMsg:{"여유":"人が少なく、移動しやすいです。","보통":"人はいますが、移動に支障はありません。","약간 붐빔":"混み始めています。駅の出口や入場列が混雑する可能性があります。","붐빔":"とても混雑しています。夢村土城駅など別ルートを使い、同行者と待ち合わせ場所を決めておきましょう。"},
     crowdPp:(a,b)=>`推定 ${a.toLocaleString("ja-JP")}〜${b.toLocaleString("ja-JP")}人`, crowdNext:"今後の予想", crowdAt:(m,d,hm)=>`${m}月${d}日 ${hm} 時点`, crowdStale:"1時間以上更新されておらず、実際と異なる場合があります",
     srcCrowd:"ソウル市リアルタイム都市データ（オリンピック公園）", srcCrowdSample:"サンプル値（ソウル市APIキー登録前）",
-    commT:"コミュニティ", faqH:"よくある質問", faqSub:"オリンピック公園のよくある質問を、公演日によく聞かれる順に表示します。質問を押すと答えが開きます。", faqNote:"入場、再入場のルールは公演ごとに異なるので、チケットサイトと主催者のお知らせを確認してください。", faqMore:(n)=>`${n}件すべて見る`, faqLess:"公演日の質問だけ見る", faqOld:(d)=>`${d}登録の案内のため、現在と異なる場合があります。`, faqGo:(tab)=>`${tab}タブを見る`,
+    commT:"コミュニティ", faqH:"よくある質問", faqSub:"公演に関してよくある質問をまとめました。", faqAllBtn:"すべて見る", commSub:"現地の様子を見る公演を選んでください。", faqNote:"入場、再入場のルールは公演ごとに異なるので、チケットサイトと主催者のお知らせを確認してください。", faqMore:(n)=>`${n}件すべて見る`, faqLess:"公演日の質問だけ見る", faqOld:(d)=>`${d}登録の案内のため、現在と異なる場合があります。`, faqGo:(tab)=>`${tab}タブを見る`,
     chatT:"現地レポート", chatsH:"公演別 現地レポート", chatsSub:"公演を選ぶとその掲示板が開きます。", chatOpen:"掲示板を開く", chatPeople:(n)=>`投稿 ${n}件`, chatMe:"自分",
     cats:{all:"すべて", line:"入場", goods:"グッズ", lost:"落とし物", transit:"交通", etc:"その他"},
     chatRoomSub:"同じ公演のファンが入場・グッズ・落とし物・交通などの情報を共有します。", chatChange:"公演を変更",
-    wrH:"レポートを書く", wrCat:"トピックを選択", wrNick:"ニックネーム（空欄なら自動）", autoNick:(n)=>`観客${n}`, chatPh:"今、現地はどんな様子ですか？", chatSend:"投稿", wrHint:(n)=>`${n}/200`,
+    wrH:"今の会場は", wrCat:"トピックを選択", wrNick:"ニックネーム", autoNick:(n)=>`観客${n}`, chatPh:"今、現地はどんな様子ですか？", chatSend:"投稿", wrHint:(n)=>`${n}/200`,
     chatReport:"通報", chatReported:"通報したため非表示にしました。", chatUndo:"元に戻す", chatDel:"削除", justNow:"たった今", minAgo:(n)=>`${n}分前`,
     expire:(m,d)=>`この掲示板の投稿は、公演翌日の${m}月${d}日 0時にすべて削除されます。`, closed:"公演が終了したため、この掲示板の投稿はすべて削除されました。",
     chatDemo:"デモ：上の投稿はサンプルです。あなたの投稿はこの端末にのみ保存されます。", chatEmpty:"まだ投稿はありません。公演当日にファンが情報を共有します。", catEmpty:"このトピックの投稿はまだありません。",
@@ -1059,11 +1090,11 @@ const T = {
     crowdMsg:{"여유":"人不多，走动方便。","보통":"有一些人，但走动不受影响。","약간 붐빔":"人渐渐多起来，地铁站出口和入场队伍可能拥挤。","붐빔":"非常拥挤。建议改走梦村土城站等其他路线，并和同伴约好集合地点。"},
     crowdPp:(a,b)=>`预计 ${a.toLocaleString("zh-CN")}～${b.toLocaleString("zh-CN")} 人`, crowdNext:"未来预计", crowdAt:(m,d,hm)=>`截至 ${m}月${d}日 ${hm}`, crowdStale:"已超过1小时未更新，可能与实际不符",
     srcCrowd:"首尔市实时城市数据（奥林匹克公园）", srcCrowdSample:"示例数据（尚未登记首尔市 API 密钥）",
-    commT:"社区", faqH:"常见问题", faqSub:"奥林匹克公园常见问题，按演出当天观众最常问的顺序显示。点击问题即可展开答案。", faqNote:"入场、再入场规定因演出而异，请确认购票平台和主办方公告。", faqMore:(n)=>`查看全部 ${n} 个问题`, faqLess:"只看演出当天的问题", faqOld:(d)=>`此说明登记于 ${d}，可能与现在不同。`, faqGo:(tab)=>`查看${tab}`,
+    commT:"社区", faqH:"常见问题", faqSub:"整理了观众常问的演出相关问题。", faqAllBtn:"查看全部", commSub:"选择演出，查看现场情况。", faqNote:"入场、再入场规定因演出而异，请确认购票平台和主办方公告。", faqMore:(n)=>`查看全部 ${n} 个问题`, faqLess:"只看演出当天的问题", faqOld:(d)=>`此说明登记于 ${d}，可能与现在不同。`, faqGo:(tab)=>`查看${tab}`,
     chatT:"现场动态", chatsH:"各演出现场动态", chatsSub:"选择演出即可打开对应的留言板。", chatOpen:"打开留言板", chatPeople:(n)=>`${n} 条`, chatMe:"我",
     cats:{all:"全部", line:"入场", goods:"周边", lost:"失物", transit:"交通", etc:"其他"},
     chatRoomSub:"同场演出的粉丝在这里分享入场、周边、失物、交通等信息。", chatChange:"更换演出",
-    wrH:"发布动态", wrCat:"选择话题", wrNick:"昵称（留空则自动生成）", autoNick:(n)=>`观众${n}`, chatPh:"现场现在情况怎么样？", chatSend:"发布", wrHint:(n)=>`${n}/200`,
+    wrH:"现场现在", wrCat:"选择话题", wrNick:"昵称", autoNick:(n)=>`观众${n}`, chatPh:"现场现在情况怎么样？", chatSend:"发布", wrHint:(n)=>`${n}/200`,
     chatReport:"举报", chatReported:"已举报，内容已隐藏。", chatUndo:"撤销", chatDel:"删除", justNow:"刚刚", minAgo:(n)=>`${n}分钟前`,
     expire:(m,d)=>`本留言板的内容将在演出次日 ${m}月${d}日 0点全部删除。`, closed:"演出已结束，本留言板的内容已全部删除。",
     chatDemo:"演示：上面的内容为示例。你发布的内容只保存在这台设备上。", chatEmpty:"还没有动态。演出当天粉丝们会分享信息。", catEmpty:"这个话题还没有动态。",
@@ -1139,8 +1170,8 @@ const store = { get(k,d){ try{ return localStorage.getItem(k) ?? d }catch(e){ re
 const pick = { get(){ try{ return sessionStorage.getItem("show") }catch(e){ return null } }, set(v){ try{ sessionStorage.setItem("show", v) }catch(e){} } };
 const state = { lang: store.get("lang","ko"), show: pick.get(), on:new Set(), place:null, q:"", venue:"all", past:false };
 const VIEWS = ["home","dash","chats","parking","map"];   // 아래 탭에 보이는 화면
-const SUBVIEWS = ["locker","safety","chat"];      // 탭 없이 들어가는 화면. 아래 탭은 부모 탭에 불이 들어옴
-const PARENT = { locker:"dash", safety:"dash", chat:"chats" };   // chat = 공연 하나의 제보 게시판, chats = 커뮤니티 탭(공연 제목 목록 + 자주 묻는 질문)
+const SUBVIEWS = ["locker","safety","chat","faq"];      // 탭 없이 들어가는 화면. 아래 탭은 부모 탭에 불이 들어옴
+const PARENT = { locker:"dash", safety:"dash", chat:"chats", faq:"chats" };   // chat = 공연 하나의 제보 게시판, chats = 커뮤니티 탭(공연 제목 목록 + 자주 묻는 질문)
 const LANGS = ["ko","en","ja","zh"];
 const HTML_LANG = { ko:"ko", en:"en", ja:"ja", zh:"zh-CN" };   // 같은 한자도 일본어/중국어 글자 모양이 달라서 페이지 언어를 정확히 표시
 if (!LANGS.includes(state.lang)) state.lang = "ko";
@@ -1380,29 +1411,34 @@ function chatListHTML(){
     if (m.reported) return `<div class="post hidden"><span>${t().chatReported}</span><button class="act" data-unrep="${m.id}">${t().chatUndo}</button></div>`;
     const who = m.mine && m.nick !== "me" ? `${nickOf(m)} <span class="metag">${t().chatMe}</span>` : nickOf(m);
     const act = m.mine ? `<button class="act" data-del="${m.id}">${t().chatDel}</button>` : `<button class="act" data-rep="${m.id}">${t().chatReport}</button>`;
-    return `<article class="post${m.mine ? " me" : ""}"><div class="meta">${catTag(m.cat)}<b>${who}</b><span>${postTime(m)}</span>${act}</div><p>${esc(m.text)}</p></article>`;
+    return `<article class="post${m.mine ? " me" : ""}"><div class="meta"><span class="pcat">${t().cats[m.cat]}</span><b>${who}</b><span>${postTime(m)}</span>${act}</div><p>${esc(m.text)}</p></article>`;
   }).join("");
 }
 function boardFilterHTML(){
   const posts = boardPosts(show()).filter(m => !m.reported), f = state.boardCat || "all";
   return ["all", ...BOARD_CATS].map(c => {
     const n = c === "all" ? posts.length : posts.filter(m => m.cat === c).length;
-    return `<button class="chip" data-bcat="${c}" aria-pressed="${c === f}">${t().cats[c]} ${n}</button>`;
+    return `<button class="chip" data-bcat="${c}" aria-pressed="${c === f}">${t().cats[c]}<small>${n}</small></button>`;
   }).join("");
 }
 document.addEventListener("toggle", (e) => { if (e.target.classList && e.target.classList.contains("faqbox")) state.faqOpen = e.target.open; }, true);
 // 자주 묻는 질문: docs/data/faq.json (scripts/build_faq.py 가 data/09_자주 묻는 질문/ CSV 로 만듦)
 // 처음엔 공연 날 많이 찾는 질문(show_day 개)만, '모두 보기'를 누르면 전체
-function faqHTML(){
+function faqLinkHTML(){
   if (!FAQ.length) return "";
+  return `<button type="button" class="card faqlink" data-go="faq"><span class="tx"><b>${t().faqH}</b><small>${t().faqSub}</small></span><em>${t().faqAllBtn}<i class="chev" aria-hidden="true"></i></em></button>`;
+}
+// 자주 묻는 질문 화면(#faq): 처음엔 공연 날 많이 찾는 질문(FAQ_TOP 개)만, '모두 보기'를 누르면 전체
+function viewFaq(){
   const pickL = (o) => o[state.lang] || o.en || o.ko || "";
   const list = state.faqAll || !FAQ_TOP ? FAQ : FAQ.slice(0, FAQ_TOP);
   const more = FAQ_TOP && FAQ_TOP < FAQ.length ? `<button type="button" class="faqmore" data-faqall="${state.faqAll ? 0 : 1}">${state.faqAll ? t().faqLess : t().faqMore(FAQ.length)} ${state.faqAll ? "▴" : "▾"}</button>` : "";
-  return `<details class="faqbox"${state.faqOpen ? " open" : ""}><summary><span>${t().faqH}<small>${t().faqSub}</small></span><em>${FAQ.length}</em></summary>
-    <div class="faq">${list.map(f => `<details><summary><span><b class="qmark">Q.</b> ${esc(pickL(f.q))}</span></summary><div class="ans"><p>${esc(pickL(f.a))}</p>${f.check ? `<div class="old">${t().faqOld(esc(f.date))}</div>` : ""}</div></details>`).join("")}</div>
-    ${more}
+  return `
+  <div class="ptitle"><h2>${t().faqH}</h2><p>${t().faqSub}</p></div>
+  <div>
+    <div class="faq">${list.map(f => `<details><summary><span><b class="qmark">Q.</b><span>${esc(pickL(f.q))}</span></span></summary><div class="ans"><p>${esc(pickL(f.a))}</p>${f.check ? `<div class="old">${t().faqOld(esc(f.date))}</div>` : ""}</div></details>`).join("")}${more}</div>
     <p class="faqnote">${t().faqNote}</p>
-  </details>`;
+  </div>`;
 }
 function viewChats(){
   // 아직 열려 있는 게시판(오늘, 다가오는 공연)을 위에, 닫힌 지난 공연은 아래에
@@ -1418,29 +1454,28 @@ function viewChats(){
   const rows = [...seen.values()].filter(r => !boardClosed(r.s));   // 모든 회차 게시판이 닫힌(끝난) 공연은 빼기
   // 자주 묻는 질문: 평소엔 한 줄로 접혀 있고, 누르면 질문 목록, 질문을 누르면 답이 펼쳐짐
   return `
-  ${faqHTML()}
-  <div><h2>${t().chatsH}</h2><p class="sub">${t().chatsSub}</p></div>
-  <div class="clist">${rows.map(({ s, a, b }) => `<button data-chat="${esc(s.id)}"><span><b>${esc(L(s.title))}</b><small>${a === b ? dayLabel(a) : `${dayLabel(a)} ~ ${dayLabel(b)}`}</small></span><em aria-hidden="true">${boardClosed(s) ? "" : t().chatPeople(boardPosts(s).filter(m => !m.reported).length) + " "}›</em></button>`).join("")}</div>`;
+  <div class="ptitle"><h2>${t().commT}</h2><p>${t().commSub}</p></div>
+  ${faqLinkHTML()}
+  <div class="clist">${rows.map(({ s }) => `<button data-chat="${esc(s.id)}"><span><b>${esc(L(s.title))}</b></span><em>${boardClosed(s) ? "" : t().chatPeople(boardPosts(s).filter(m => !m.reported).length)}<i class="chev sm" aria-hidden="true"></i></em></button>`).join("")}</div>`;
 }
 function viewChat(){
   const s = show(), nd = nextDay(s.date), closed = boardClosed(s), wc = state.writeCat;
   return `
   <div class="card room">
     <div style="min-width:0"><div class="rt">${L(s.title)}</div><div class="rs">${L(place(s.venue).name)}  |  ${s.date}  ${s.start}</div></div>
-    <button class="chip" data-go="chats" style="flex:none">${t().chatChange}</button>
+    <button class="btn-s" data-go="chats">${t().chatChange}</button>
   </div>
-  <p class="sub" style="margin:-6px 0 0">${t().chatRoomSub}</p>
+  <div class="ptitle"><h2>${t().commT}</h2><p>${t().chatRoomSub}</p></div>
   ${closed ? "" : `<form class="card write" id="composer" autocomplete="off">
-    <h3 style="margin:0">${t().wrH}</h3>
-    <div class="lab">${t().wrCat}</div>
-    <div class="chips">${BOARD_CATS.map(c => `<button type="button" class="chip" data-wcat="${c}" aria-pressed="${c === wc}">${t().cats[c]}</button>`).join("")}</div>
+    <h3>${t().wrH}</h3>
     <label class="lab" for="nick-in">${t().wrNick}</label>
     <input id="nick-in" class="nick" type="text" maxlength="${NICK_MAX}" value="${esc(store.get("board:nick", ""))}" placeholder="${t().autoNick(autoNickNo())}" autocomplete="nickname">
-    <textarea id="chat-in" maxlength="200" placeholder="${t().chatPh}" aria-label="${t().chatPh}"></textarea>
-    <div class="row"><small id="wr-n">${t().wrHint(0)}</small><button type="submit" id="chat-send" disabled>${t().chatSend}</button></div>
+    <div class="chips" role="group" aria-label="${t().wrCat}">${BOARD_CATS.map(c => `<button type="button" class="chip" data-wcat="${c}" aria-pressed="${c === wc}">${t().cats[c]}</button>`).join("")}</div>
+    <div class="tbox"><textarea id="chat-in" maxlength="200" placeholder="${t().chatPh}" aria-label="${t().chatPh}"></textarea><small id="wr-n">${t().wrHint(0)}</small></div>
+    <div class="row"><button type="submit" id="chat-send" disabled>${t().chatSend}</button></div>
   </form>`}
   <div class="expire">${closed ? "" : t().expire(nd.getMonth() + 1, nd.getDate())}</div>
-  ${closed ? "" : `<div class="chips scroll" id="bfilter">${boardFilterHTML()}</div>`}
+  ${closed ? "" : `<div class="chips scroll bfil" id="bfilter">${boardFilterHTML()}</div>`}
   <div class="posts" id="msgs" aria-live="polite">${chatListHTML()}</div>
   `;
 }
@@ -1904,7 +1939,7 @@ function render(){
   // 제보 게시판(chat)은 공연이 있어야 함. 안 골랐으면 공연 제목 목록(chats)으로
   if (v === "chat" && !hasShow()){ history.replaceState(null, "", "#chats"); v = "chats"; }
   document.documentElement.lang = HTML_LANG[state.lang] || "ko";
-  document.getElementById("title").textContent = v === "home" ? t().app : v === "locker" ? t().lockerT : v === "safety" ? t().wxSafeT : v === "chats" ? t().commT : hasShow() ? L(show().title) : t().tabs[Math.max(0, VIEWS.indexOf(v))];
+  document.getElementById("title").textContent = v === "home" ? t().app : v === "locker" ? t().lockerT : v === "safety" ? t().wxSafeT : v === "chats" || v === "faq" ? t().commT : hasShow() ? L(show().title) : t().tabs[Math.max(0, VIEWS.indexOf(v))];
   document.getElementById("back").hidden = v === "home";
   // 일본어, 중국어일 때만 "기계 번역 포함" 안내 띠를 보여 줌
   const mt = document.getElementById("mtnote"); mt.textContent = t().mtNote || ""; mt.hidden = !t().mtNote;
@@ -1912,7 +1947,7 @@ function render(){
   document.getElementById("tabs").innerHTML = VIEWS.map((x,i) =>
     `<a href="#${x}" ${x===v||PARENT[v]===x?'aria-current="page"':""}><svg viewBox="0 0 24 24" aria-hidden="true">${ICONS[i]}</svg>${t().tabs[i]}</a>`).join("");
   if (MAP){ try { MAP.remove(); } catch(e){} MAP = null; }
-  document.getElementById("view").innerHTML = { home:viewHome, dash:viewDash, parking:viewParking, chat:viewChat, chats:viewChats, safety:viewSafety, map:viewMap, locker:viewLocker }[v]();
+  document.getElementById("view").innerHTML = { home:viewHome, dash:viewDash, parking:viewParking, chat:viewChat, chats:viewChats, faq:viewFaq, safety:viewSafety, map:viewMap, locker:viewLocker }[v]();
   document.documentElement.style.setProperty("--toph", document.querySelector(".top").offsetHeight + "px");
   if (v === "home") updateList();
   if (v === "map") mountMap();
@@ -1939,7 +1974,7 @@ document.addEventListener("click", e => {
   else if (el.dataset.filter){ const g = el.dataset.filter; if (state.on.has(g)) state.on.delete(g); else state.on.add(g); if (state.place && !state.on.has(groupOf(place(state.place)?.type))) state.place = null; if (MAP){ el.setAttribute("aria-pressed", state.on.has(g)); drawMarkers(true); updateMapInfo(); } else render(); }
   else if (el.dataset.place){ if (MAP) selectPlace(el.dataset.place); else { state.place = el.dataset.place; render(); } }
   else if (el.dataset.l){ state.lang = el.dataset.l; store.set("lang", state.lang); render(); }
-  else if (el.id === "back"){ const v = currentView(); go(v === "dash" ? "home" : v === "chat" ? (state.chatFrom || "chats") : "dash"); }
+  else if (el.id === "back"){ const v = currentView(); go(v === "dash" ? "home" : v === "chat" ? (state.chatFrom || "chats") : v === "faq" ? "chats" : "dash"); }
 });
 document.addEventListener("keydown", e => {
   const g = e.target.closest && e.target.closest(".mk");
