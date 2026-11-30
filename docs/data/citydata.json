@@ -9,10 +9,10 @@
    "zh": "人少"
   },
   "message": "사람이 몰려있을 가능성이 낮고 붐빔은 거의 느껴지지 않아요. 도보 이동이 자유로워요.",
-  "population_min": 3500,
-  "population_max": 4000,
-  "non_resident_rate": 35.1,
-  "time": "2026-12-01 02:10",
+  "population_min": 4000,
+  "population_max": 4500,
+  "non_resident_rate": 37.0,
+  "time": "2026-12-01 02:25",
   "forecast": [
    {
     "time": "2026-12-01 03:00",
@@ -101,10 +101,10 @@
   ]
  },
  "weather": {
-  "time": "2026-12-01 02:40",
-  "temp": 13.6,
+  "time": "2026-12-01 02:50",
+  "temp": 13.3,
   "humidity": 80,
-  "wind": 1.9,
+  "wind": 2.1,
   "precip_type": "없음",
   "precip_message": "비 또는 눈 소식이 없어요.",
   "pm10": 64,
@@ -132,7 +132,7 @@
    },
    {
     "time": "2026-12-01 05:00",
-    "temp": 10.0,
+    "temp": 11.0,
     "rain_chance": 20,
     "precip_type": "없음",
     "sky": "흐림"
@@ -156,7 +156,7 @@
     "temp": 8.0,
     "rain_chance": 0,
     "precip_type": "없음",
-    "sky": "맑음"
+    "sky": "흐림"
    },
    {
     "time": "2026-12-01 09:00",
@@ -297,26 +297,14 @@
    "elevators": [
     {
      "type": "escalator",
-     "location": "5번 출입구",
-     "section": "1F-BM1",
+     "location": "1번 출입구",
+     "section": "BM1-B1",
      "available": true
     },
     {
      "type": "escalator",
-     "location": "대합실(개찰구 측)",
-     "section": "B1-B2",
-     "available": true
-    },
-    {
-     "type": "elevator",
-     "location": "대합실(B1, 4번 출입구 화장실 앞)",
-     "section": "B1-1F",
-     "available": true
-    },
-    {
-     "type": "escalator",
-     "location": "대합실(B2, E/L 앞)",
-     "section": "B2-B1",
+     "location": "2,3번 출입구 사이",
+     "section": "BM1-B1",
      "available": true
     },
     {
@@ -328,7 +316,7 @@
     {
      "type": "escalator",
      "location": "1번 출입구",
-     "section": "BM1-B1",
+     "section": "B1-BM1",
      "available": true
     },
     {
@@ -345,14 +333,26 @@
     },
     {
      "type": "escalator",
-     "location": "1번 출입구",
-     "section": "B1-BM1",
+     "location": "대합실(B2, E/L 앞)",
+     "section": "B2-B1",
      "available": true
     },
     {
      "type": "escalator",
-     "location": "2,3번 출입구 사이",
-     "section": "BM1-B1",
+     "location": "5번 출입구",
+     "section": "1F-BM1",
+     "available": true
+    },
+    {
+     "type": "escalator",
+     "location": "대합실(개찰구 측)",
+     "section": "B1-B2",
+     "available": true
+    },
+    {
+     "type": "elevator",
+     "location": "대합실(B1, 4번 출입구 화장실 앞)",
+     "section": "B1-1F",
      "available": true
     },
     {
@@ -375,50 +375,8 @@
    "line": "9",
    "lat": 37.516404,
    "lon": 127.116503,
-   "arrivals": [
-    {
-     "line": "9호선",
-     "direction": "상행",
-     "route": "중앙보훈병원행 - 올림픽공원방면 (막차)",
-     "terminal": "중앙보훈병원",
-     "eta_min": 38.0,
-     "status": "운행중",
-     "message": "38분 후 (흑석)"
-    },
-    {
-     "line": "9호선",
-     "direction": "하행",
-     "route": "김포공항행 - 송파나루방면 (막차)",
-     "terminal": "김포공항",
-     "eta_min": 46.6,
-     "status": "운행중",
-     "message": "46분 35초 후 (여의도)"
-    }
-   ],
-   "next_by_direction": {
-    "상행": [
-     {
-      "line": "9호선",
-      "direction": "상행",
-      "route": "중앙보훈병원행 - 올림픽공원방면 (막차)",
-      "terminal": "중앙보훈병원",
-      "eta_min": 38.0,
-      "status": "운행중",
-      "message": "38분 후 (흑석)"
-     }
-    ],
-    "하행": [
-     {
-      "line": "9호선",
-      "direction": "하행",
-      "route": "김포공항행 - 송파나루방면 (막차)",
-      "terminal": "김포공항",
-      "eta_min": 46.6,
-      "status": "운행중",
-      "message": "46분 35초 후 (여의도)"
-     }
-    ]
-   },
+   "arrivals": [],
+   "next_by_direction": {},
    "elevators": [],
    "elevators_out_of_service": 0
   },
@@ -427,50 +385,8 @@
    "line": "9",
    "lat": 37.516269,
    "lon": 127.130288,
-   "arrivals": [
-    {
-     "line": "9호선",
-     "direction": "상행",
-     "route": "중앙보훈병원행 - 둔촌오륜방면 (막차)",
-     "terminal": "중앙보훈병원",
-     "eta_min": 40.5,
-     "status": "운행중",
-     "message": "40분 30초 후 (흑석)"
-    },
-    {
-     "line": "9호선",
-     "direction": "하행",
-     "route": "김포공항행 - 한성백제방면 (막차)",
-     "terminal": "김포공항",
-     "eta_min": 49.1,
-     "status": "운행중",
-     "message": "49분 5초 후 (여의도)"
-    }
-   ],
-   "next_by_direction": {
-    "상행": [
-     {
-      "line": "9호선",
-      "direction": "상행",
-      "route": "중앙보훈병원행 - 둔촌오륜방면 (막차)",
-      "terminal": "중앙보훈병원",
-      "eta_min": 40.5,
-      "status": "운행중",
-      "message": "40분 30초 후 (흑석)"
-     }
-    ],
-    "하행": [
-     {
-      "line": "9호선",
-      "direction": "하행",
-      "route": "김포공항행 - 한성백제방면 (막차)",
-      "terminal": "김포공항",
-      "eta_min": 49.1,
-      "status": "운행중",
-      "message": "49분 5초 후 (여의도)"
-     }
-    ]
-   },
+   "arrivals": [],
+   "next_by_direction": {},
    "elevators": [],
    "elevators_out_of_service": 0
   },
@@ -483,6 +399,24 @@
    "next_by_direction": {},
    "elevators": [
     {
+     "type": "elevator",
+     "location": "2번 출입구",
+     "section": "B2-1F",
+     "available": true
+    },
+    {
+     "type": "escalator",
+     "location": "방이 방면3-4",
+     "section": "B3-B2",
+     "available": true
+    },
+    {
+     "type": "elevator",
+     "location": "둔촌동 방면3-2",
+     "section": "B2-B3",
+     "available": true
+    },
+    {
      "type": "escalator",
      "location": "둔촌동 방면6-1",
      "section": "B3-B2",
@@ -491,12 +425,6 @@
     {
      "type": "escalator",
      "location": "둔촌동 방면6-1",
-     "section": "B2-B3",
-     "available": true
-    },
-    {
-     "type": "elevator",
-     "location": "둔촌동 방면3-2",
      "section": "B2-B3",
      "available": true
     },
@@ -507,21 +435,9 @@
      "available": true
     },
     {
-     "type": "elevator",
-     "location": "2번 출입구",
-     "section": "B2-1F",
-     "available": true
-    },
-    {
      "type": "escalator",
      "location": "방이 방면3-4",
      "section": "B2-B3",
-     "available": true
-    },
-    {
-     "type": "escalator",
-     "location": "방이 방면3-4",
-     "section": "B3-B2",
      "available": true
     }
    ],
@@ -645,6 +561,16 @@
  },
  "bike": [
   {
+   "spot": "올림픽공원 남2문 앞",
+   "spot_no": "1267",
+   "spot_id": "ST-1086",
+   "bikes": 14,
+   "racks": 14,
+   "status": "여유",
+   "lat": 37.51424026,
+   "lon": 127.12306976
+  },
+  {
    "spot": "몽촌토성역 1번출구 옆",
    "spot_no": "1268",
    "spot_id": "ST-1087",
@@ -653,16 +579,6 @@
    "status": "여유",
    "lat": 37.51728821,
    "lon": 127.11419678
-  },
-  {
-   "spot": "올림픽공원 남2문 앞",
-   "spot_no": "1267",
-   "spot_id": "ST-1086",
-   "bikes": 13,
-   "racks": 14,
-   "status": "여유",
-   "lat": 37.51424026,
-   "lon": 127.12306976
   },
   {
    "spot": "한성백제역 2번 출구",
@@ -824,13 +740,13 @@
  ],
  "alerts": [],
  "data_time": {
-  "crowd": "2026-12-01 02:10",
-  "weather": "2026-12-01 02:40"
+  "crowd": "2026-12-01 02:25",
+  "weather": "2026-12-01 02:50"
  },
  "area": {
   "name": "올림픽공원",
   "code": "POI127"
  },
- "updated_at": "2026-12-01 02:42",
+ "updated_at": "2026-12-01 02:57",
  "stale": false
 }
