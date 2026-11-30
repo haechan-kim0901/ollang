@@ -672,7 +672,7 @@ const BOARD_POOL = [
   ["etc", "Hui", "场馆旁边有自动售货机，饮料种类很多。"],
   ["lost", "솜사탕", "아이 모자(노란색) 잃어버렸어요. 보신 분 안내소에 알려 주세요"]
 ];
-// 샘플 글 번역 [일본어, 중국어, 영어, 한국어] (BOARD_POOL 과 같은 순서). 각 언어 화면에서는 그 언어로 보여 줌
+// 샘플 글 번역 [일본어, 중국어, 영어, 한국어] (BOARD_POOL 과 같은 순서). 글쓴이 언어(SEED_LANG)의 문장 하나만 씀
 const BOARD_POOL_TR = [
   ["{v}の入場待機用フェンスの設置が始まりました。まだ列は短いです", "{v}入场排队的围栏开始搭了，现在队伍还很短", "The entry queue fence at {v} is going up. The line is still short", "{v} 입장 대기 펜스 설치 시작했어요. 아직 줄은 짧아요"],
   ["{v}前のグッズ列は今200mくらいです。1時間は待ちそう", "{v}前面的周边队伍现在大约200米，估计要等1个小时", "The merch line in front of {v} is about 200 m now. Probably an hour's wait", "{v} 앞 굿즈 줄 지금 200m 정도예요. 1시간은 기다려야 할 듯"],
@@ -790,14 +790,21 @@ function seedPlan(){
   ids.forEach(id => { const n = 4 + Math.floor(seedRng(id)() * 6); SEED_PLAN[id] = order.slice(at, at + n); at += n; });
   SEED_PLAN_N = SHOWS.length; return SEED_PLAN;
 }
+// 샘플 글을 쓴 사람의 언어 (여기 없는 닉네임은 한국어). 한국어 글 사이에 영어, 일본어, 중국어 글이 섞여 보임
+const SEED_LANG = {};
+"Haru Kenji Sora Aiko Yui Mika Hana もも まりな ひかり".split(" ").forEach(n => SEED_LANG[n] = "ja");
+"Lin Mei Xiao Chen Wang Hui".split(" ").forEach(n => SEED_LANG[n] = "zh");
+"Mia_LA Jay Leo Ryan Dan Nora Tom Ann Yuna Mina".split(" ").forEach(n => SEED_LANG[n] = "en");
 // 공연 시작 약 3시간 전부터 몇 분 간격으로 올라온 글처럼 시각을 붙임
 function seedPosts(s){
   const idx = seedPlan()[String(s.id).split("_")[0]] || [], r = seedRng(s.id + ":t");
   const [hh, mm] = String(s.start || "18:00").split(":").map(Number);
   let m = hh * 60 + mm - 180;
   return idx.map((k, i) => { m += 6 + Math.floor(r() * 14); const [cat, nick, text] = BOARD_POOL[k];
-    const tr = BOARD_POOL_TR[k], li = { ja:0, zh:1, en:2, ko:3 }[state.lang], txt = tr && li != null ? tr[li] : text;
-    return { id:"seed" + k, seed:true, time:`${String(Math.floor(m / 60)).padStart(2, "0")}:${String(m % 60).padStart(2, "0")}`, cat, nick, text:txt.replaceAll("{v}", L(place(s.venue).name)) }; });
+    // 실제 관객 글처럼 쓴 사람의 언어로 고정 (화면 언어를 바꿔도 번역하지 않음). 닉네임으로 언어를 정함
+    const lang = SEED_LANG[nick] || "ko", tr = BOARD_POOL_TR[k], txt = lang !== "ko" && tr ? tr[{ ja:0, zh:1, en:2 }[lang]] : text;
+    const vn = place(s.venue).name || {}, venue = vn[lang] ?? vn.en ?? vn.ko ?? "";
+    return { id:"seed" + k, seed:true, lang, time:`${String(Math.floor(m / 60)).padStart(2, "0")}:${String(m % 60).padStart(2, "0")}`, cat, nick, text:txt.replaceAll("{v}", venue) }; });
 }
 // 닉네임: 직접 쓴 이름은 이 기기에 기억(다음 글에 미리 채움). 비워 두면 기기마다 정해지는 자동 번호(관객1234 등)
 const NICK_MAX = 12;
@@ -1600,7 +1607,7 @@ function chatListHTML(){
     if (m.reported) return `<div class="post hidden"><span>${t().chatReported}</span><button class="act" data-unrep="${m.id}">${t().chatUndo}</button></div>`;
     const who = m.mine && m.nick !== "me" ? `${nickOf(m)} <span class="metag">${t().chatMe}</span>` : nickOf(m);
     const act = m.mine ? `<button class="act" data-del="${m.id}">${t().chatDel}</button>` : `<button class="act" data-rep="${m.id}">${t().chatReport}</button>`;
-    return `<article class="post${m.mine ? " me" : ""}"><div class="meta"><span class="pcat">${t().cats[m.cat]}</span><b>${who}</b><span>${postTime(m)}</span>${act}</div><p>${esc(m.text)}</p></article>`;
+    return `<article class="post${m.mine ? " me" : ""}"><div class="meta"><span class="pcat">${t().cats[m.cat]}</span><b>${who}</b><span>${postTime(m)}</span>${act}</div><p${m.lang ? ` lang="${HTML_LANG[m.lang] || m.lang}"` : ""}>${esc(m.text)}</p></article>`;
   }).join("");
 }
 function boardFilterHTML(){
