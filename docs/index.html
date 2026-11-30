@@ -51,6 +51,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .lang select{appearance:none;-webkit-appearance:none;background:transparent;color:inherit;border:1.5px solid currentColor;border-radius:999px;font:700 12px var(--body);padding:5px 24px 5px 10px;cursor:pointer;max-width:92px}
 .lang select option{color:#111;background:#fff}
 .lang::after{content:"";position:absolute;right:10px;top:50%;width:6px;height:6px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:translateY(-70%) rotate(45deg);pointer-events:none}
+.mtnote[hidden]{display:none}
 .mtnote{background:var(--accent-soft);color:var(--fg);font-size:12px;padding-block:6px;
   padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;flex-wrap:wrap;gap:2px 8px}
 main{padding-block:16px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:16px}
@@ -125,7 +126,7 @@ h3{font-family:var(--display);font-size:15px;margin:0 0 8px}
 .cprev .tx{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--muted)}
 .cprev time{flex:none;font-size:11px;color:var(--muted);font-variant-numeric:tabular-nums}
 .room{display:flex;justify-content:space-between;align-items:center;gap:12px;background:var(--sec-green);border:0;padding:16px}
-.room .rt{font-weight:700;font-size:16px;line-height:22px}
+.room .rt{font-weight:700;font-size:16px;line-height:22px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .room .rs{font-size:13px;line-height:20px;color:var(--muted)}
 .btn-s{flex:none;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:4px 16px;font:500 13px/20px var(--body);color:var(--fg);cursor:pointer}
 .ctag{flex:none;display:inline-block;font:700 11px/1.5 var(--body);padding:1px 8px;border-radius:999px;background:color-mix(in srgb,var(--c) 16%,transparent);color:color-mix(in srgb,var(--c) 75%,var(--fg))}
@@ -246,7 +247,7 @@ button.dcard{cursor:pointer}
 button.dcard:hover,button.dcard:focus-visible{border-color:var(--brand)}
 .dcard .dh{display:flex;justify-content:space-between;align-items:center;gap:8px}
 .dcard .dtt{display:flex;align-items:center;gap:4px;font:500 16px/22px var(--body);color:#1e1e1e}
-.rt{display:inline-block;background:var(--warn-soft);color:#1e1e1e;border-radius:999px;padding:2px 8px;font:500 11px/16px var(--body);white-space:nowrap}
+.rtag{display:inline-block;background:var(--warn-soft);color:#1e1e1e;border-radius:999px;padding:2px 8px;font:500 11px/16px var(--body);white-space:nowrap}
 .dmore{display:inline-flex;align-items:center;font:500 11px/16px var(--body);font-style:normal;color:#1e1e1e}
 .dcard .dnow{display:flex;align-items:flex-end;gap:16px}
 .dcard .gi{display:flex;flex-direction:column;align-items:center;gap:4px;flex:none}
@@ -1570,7 +1571,7 @@ function airRow(){
       ${airPill(AIR.grade)}</div>`;
 }
 // 날씨 카드 (Figma): compact = 대시보드 (누르면 날씨 화면), 아니면 날씨 화면의 '지금 올림픽공원 날씨' 카드
-const liveChip = (sample) => sample ? `<span class="tag ex">${t().exData}</span>` : `<span class="rt">${t().live}</span>`;
+const liveChip = (sample) => sample ? `<span class="tag ex">${t().exData}</span>` : `<span class="rtag">${t().live}</span>`;
 const moreLink = () => `<em class="dmore">${t().more}<i class="chev sm" aria-hidden="true"></i></em>`;
 function wxNowHTML(){
   const n = WEATHER.now;
@@ -2120,7 +2121,7 @@ function viewLocker(){
   return `
   <div class="ptitle"><h2>${t().lockerH}</h2><p>${t().lockerSub}</p></div>
   <div class="lkc">
-    <div><span class="rt">${LOCKERS_SAMPLE ? t().exData : t().live}</span></div>
+    <div><span class="rtag">${LOCKERS_SAMPLE ? t().exData : t().live}</span></div>
     <b class="lt" style="margin-top:-4px">${t().recH}</b>
     ${rec ? `<div class="nm"><b>${L(rec.name)}</b><small>${L(rec.spot)}</small></div>${zs(rec)}` : `<p class="sp" style="margin:0">${t().recNone}</p>`}
     <span class="dst${lkStale() ? " bad" : ""}">${asOf}${lkStale() ? `, ${t().staleMsg}` : ""}</span>
