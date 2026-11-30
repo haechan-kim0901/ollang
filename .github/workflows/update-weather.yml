@@ -3,6 +3,7 @@
 # 팀 확인용 CSV(data/03_날씨/ 폴더: 전처리 전 raw/, 전처리 후 processed/weather_*.csv)도 함께 저장하고,
 # 바뀐 내용이 있으면 main 에 커밋합니다. 그러면 GitHub Pages 데모에 1~2분 뒤 반영됩니다.
 # 기상청 자료는 한 시간에 한 번 바뀌므로, 커밋도 보통 한 시간에 한 번 생깁니다.
+# 미세먼지(scripts/update_air.py → docs/data/air.json)도 날씨와 같은 주기로 같이 만듭니다.
 # 인증키는 물품보관함과 같은 Secret(DATA_GO_KR_KEY)을 씁니다.
 # Actions 탭에서 "Run workflow" 버튼으로 바로 실행할 수도 있습니다.
 name: 날씨 자동 갱신
@@ -35,9 +36,12 @@ jobs:
           DATA_GO_KR_KEY: ${{ secrets.DATA_GO_KR_KEY }}
         run: python scripts/update_weather.py
 
+      - name: 미세먼지 만들기 (서울시 도시데이터 citydata.json 에서, 인증키 필요 없음, 실패해도 날씨는 저장)
+        run: python scripts/update_air.py || echo "⚠️ 미세먼지 실패, 기존 값 유지"
+
       - name: 바뀌었으면 커밋
         run: |
-          git add docs/data/weather.json "data/03_날씨"
+          git add docs/data/weather.json docs/data/air.json "data/03_날씨"
           if git diff --cached --quiet; then
             echo "변경 없음"
             exit 0

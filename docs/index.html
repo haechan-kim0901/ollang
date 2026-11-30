@@ -873,9 +873,10 @@ let WEATHER = { sample:true, fetched_at:"", now:{ temp:4.1, feels:1.6, humidity:
           {time:"19:00",temp:2.2,feels:-0.7,sky:4,pty:1,rain_mm:0.5}, {time:"20:00",temp:1.9,feels:-1.1,sky:4,pty:1,rain_mm:1},
           {time:"21:00",temp:1.5,feels:-1.6,sky:4,pty:0,rain_mm:0}, {time:"22:00",temp:1.0,feels:-2.2,sky:3,pty:0,rain_mm:0} ] };
 
-// 미세먼지 (서울시 실시간 도시데이터, 올림픽공원). data/air.json 이 있으면 그 값으로 바뀜 (scripts/update_air.py, 도시데이터와 같이 15분마다)
+// 미세먼지 (서울시 실시간 도시데이터, 올림픽공원). data/air.json 을 읽음 (scripts/update_air.py, 날씨와 같은 주기로 갱신)
 // grade: 1 좋음, 2 보통, 3 나쁨, 4 매우나쁨 (환경부 기준. PM10 30/80/150, PM2.5 15/35/75)
-let AIR = { sample:true, fetched_at:"", station:"올림픽공원", pm10:42, pm25:21, pm10_grade:2, pm25_grade:2, grade:2 };
+// 샘플 값은 두지 않음: 파일을 못 읽으면 미세먼지 줄을 숨김
+let AIR = null;
 
 // 물품보관함 현황 (실시간 API 응답 형식 흉내, 샘플 값)
 // data/lockers.json 이 있으면 그 값으로 바뀜. 칸 수와 빈 칸은 가상 값, 공원 안 보관함은 가상 예시.
@@ -1351,7 +1352,7 @@ function wxHints(){
   if (n.pty > 0) out.push(t().hint.rainNow);
   else if (wet) out.push(t().hint.rainAt(wet.time));
   if ([3,7].includes(n.pty) || hs.some(h => [3,7].includes(h.pty))) out.push(t().hint.snow);
-  if (AIR.grade >= 4) out.push(t().hint.maskBad); else if (AIR.grade === 3) out.push(t().hint.mask);
+  if (AIR?.grade >= 4) out.push(t().hint.maskBad); else if (AIR?.grade === 3) out.push(t().hint.mask);
   const fs = [n.feels, ...hs.map(h => h.feels)].filter(v => v != null);
   const lo = Math.min(...fs), hi = Math.max(...fs);
   if (lo <= -10) out.push(t().hint.freeze); else if (lo <= 0) out.push(t().hint.cold); else if (lo <= 8) out.push(t().hint.chilly);
@@ -1364,11 +1365,12 @@ function wxHints(){
 const AIR_CLS = { 1:"g-ok", 2:"g-mid", 3:"g-warn", 4:"g-bad" };
 const airPill = (g) => `<span class="pill ${AIR_CLS[g]}">${t().airG[g]}</span>`;
 function airRow(){
+  if (!AIR) return "";
   const v = (x) => x == null ? "-" : `<b>${x}</b>`;
   const hm = (AIR.fetched_at || "").split(" ")[1] || "";
   return `<div class="air"><span class="aic" aria-hidden="true">😷</span>
       <div style="flex:1;min-width:0"><div class="ds">${t().pm10} ${v(AIR.pm10)}  |  ${t().pm25} ${v(AIR.pm25)} <small style="white-space:nowrap">㎍/㎥</small></div>
-        <div style="font-size:11.5px;color:var(--muted)">${AIR.sample ? `<span class="tag ex">${t().exData}</span> ` : ""}${t().airAtSeoul(AIR.sample ? "" : hm)}</div></div>
+        <div style="font-size:11.5px;color:var(--muted)">${t().airAtSeoul(hm)}</div></div>
       ${airPill(AIR.grade)}</div>`;
 }
 function wxCard(compact){
@@ -2129,9 +2131,9 @@ function loadLockers(){
 function loadWeather(){
   return getJSON("data/weather.json").then(d => { if (d.now && typeof d.now.temp === "number"){ WEATHER = { ...d, hours: Array.isArray(d.hours) ? d.hours : [], sample: d.sample !== false }; } });
 }
-// 미세먼지: 도시데이터 갱신 작업이 docs/data/air.json 도 갱신 (scripts/update_air.py)
+// 미세먼지: 날씨와 같은 작업이 docs/data/air.json 도 갱신 (scripts/update_air.py)
 function loadAir(){
-  return getJSON("data/air.json").then(d => { if (d && [1,2,3,4].includes(d.grade)){ AIR = { ...d, sample: d.sample !== false }; } });
+  return getJSON("data/air.json").then(d => { if (d && [1,2,3,4].includes(d.grade)){ AIR = d.sample === true ? null : d; } });
 }
 setInterval(() => { Promise.allSettled([loadWeather(), loadAir()]).then(() => { if (["dash","safety"].includes(currentView())){ const y = scrollY; render(); scrollTo(0, y); } }).catch(() => {}); }, 5 * 60 * 1000);
 setInterval(() => { loadLockers().then(() => { applyLockerI18n(); if (MAP){ drawMarkers(false); updateMapInfo(); } else if (["dash","locker"].includes(currentView())){ const y = scrollY; render(); scrollTo(0, y); } }).catch(() => {}); }, 5 * 60 * 1000);
