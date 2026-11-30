@@ -54,9 +54,9 @@ jobs:
             git pull --rebase --autostash -q origin main || true
 
             python scripts/update_weather.py   || echo "⚠️ 날씨 실패, 다음 회차에 다시"
-            python scripts/update_air.py       || echo "⚠️ 미세먼지 실패, 다음 회차에 다시"
             python scripts/update_lockers.py   || echo "⚠️ 보관함 실패, 다음 회차에 다시"
             python scripts/export_citydata.py  || echo "⚠️ 인구 밀집도 실패, 다음 회차에 다시"
+            python scripts/update_air.py       || echo "⚠️ 미세먼지 실패, 다음 회차에 다시"   # 서울시 도시데이터를 대신 쓸 수 있어 그 뒤에
 
             git add docs/data/weather.json docs/data/air.json "data/03_날씨" \
                     docs/data/lockers.json "data/04_물품보관함" \
