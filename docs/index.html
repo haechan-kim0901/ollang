@@ -193,6 +193,96 @@ h3{font-family:var(--display);font-size:15px;margin:0 0 8px}
 .faq .ans button{margin-top:8px;background:none;border:0;padding:0;font:600 13px var(--body);color:var(--brand);cursor:pointer}
 .faqnote{font-size:12px;color:var(--muted);margin:6px 2px 0}
 /* 제보 탭: 공연 제목 목록 */
+/* ===== 대시보드 (Figma: DashBoard / DashBoard_날씨) ===== */
+.dhero{background:var(--sec-green);border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:20px;color:var(--fg)}
+.dhero .ht{font:700 24px/36px var(--body);text-wrap:balance}
+.dhero .hv{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font:500 16px/22px var(--body);color:var(--brand);opacity:.9;font-variant-numeric:tabular-nums}
+.dhero .hv i{width:1px;height:12px;background:currentColor}
+.dhero .db{display:flex;flex-direction:column;gap:16px}
+.dhero .cd{display:flex;justify-content:space-between;align-items:center;gap:8px;background:rgba(255,255,255,.45);border-radius:12px;padding:8px 16px}
+.dhero .cd span{font:500 13px/19px var(--body);opacity:1}
+.dhero .cd b{font:700 22px/32px var(--body);color:var(--fg)}
+.dhero .tlw{display:flex;flex-direction:column;gap:8px}
+.dhero .prog{height:6px;border-radius:3px;background:#d9e1e4}
+.dhero .prog i{background:var(--lime-100)}
+.dhero .steps{display:flex;justify-content:space-between;font-size:11px;opacity:1}
+.dhero .steps>div{display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center;font:500 11px/16px var(--body);color:var(--faint);text-decoration:none}
+.dhero .steps .tm{background:#d9e1e4;border-radius:999px;padding:2px 8px;color:var(--faint)}
+.dhero .steps .on{color:#1e1e1e;font-weight:500}
+.dhero .steps .on .tm{background:var(--lime-100);color:#1e1e1e}
+.dhero .tlnote{margin:0;font:500 12px/18px var(--body);opacity:1;color:#1e1e1e}
+.dhero .tag{background:rgba(255,255,255,.6);color:var(--fg)}
+.dtodo{background:var(--card);border:1px solid var(--lime-strong);border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:6px}
+.dtodo .lab{font:700 13px/19px var(--body);color:#234b5a}
+.dtodo p{margin:0;font:500 15px/21px var(--body);letter-spacing:-.01em;color:var(--fg);text-wrap:pretty}
+.dtodo small{font:400 12px/18px var(--body);color:var(--faint)}
+.dcard{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:16px;text-align:left;font:inherit;color:inherit;min-width:0;width:100%}
+button.dcard{cursor:pointer}
+button.dcard:hover,button.dcard:focus-visible{border-color:var(--brand)}
+.dcard .dh{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.dcard .dtt{display:flex;align-items:center;gap:4px;font:500 16px/22px var(--body);color:#1e1e1e}
+.rt{display:inline-block;background:var(--warn-soft);color:#1e1e1e;border-radius:999px;padding:2px 8px;font:500 11px/16px var(--body);white-space:nowrap}
+.dmore{display:inline-flex;align-items:center;font:500 11px/16px var(--body);font-style:normal;color:#1e1e1e}
+.dcard .dnow{display:flex;align-items:flex-end;gap:16px}
+.dcard .gi{display:flex;flex-direction:column;align-items:center;gap:4px;flex:none}
+.dcard .gi .ic{font-size:48px;line-height:48px}
+.dcard .gi small{font:400 12px/18px var(--body);color:var(--faint)}
+.dcard .tvw{display:flex;flex-direction:column;gap:8px;min-width:0}
+.dcard .tvw b{font:600 32px/36px var(--body);color:var(--fg);font-variant-numeric:tabular-nums}
+.dcard .tvw span{font:400 13px/19px var(--body);color:var(--fg)}
+.dsec{background:var(--bg);border-radius:12px;padding:12px;display:flex;flex-direction:column;align-items:flex-start;gap:6px}
+.dsec b{font:700 13px/19px var(--body);color:var(--brand)}
+.dsec span{font:400 13px/19px var(--body);color:var(--muted)}
+.dcard .pill{font:500 12px/18px var(--body);padding:4px 8px;gap:4px}
+.dcard .pill::before{width:6px;height:6px}
+.dcard .pill.g-ok{color:var(--ok-ink)}
+.dst{font:500 11px/16px var(--body);color:var(--faint)}
+.dst.bad{color:var(--bad)}
+.cap{font:500 12px/18px var(--body);color:#757575}
+.dhrs{display:flex;flex-direction:column;gap:8px}
+.wxh2{display:flex;gap:4px}
+.wxh2>div{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;border:1px solid var(--line);border-radius:8px;padding:8px 0;background:var(--card);text-align:center}
+.wxh2 .h{font:400 11px/16px var(--body);color:#1e1e1e}
+.wxh2 .e{font-size:20px;line-height:27px}
+.wxh2 b{font:700 13px/19px var(--body);color:var(--muted)}
+.dair{flex-direction:row;align-items:center;gap:12px}
+.dair>div{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.dair>div b{margin-bottom:4px}
+.dair em{font-style:normal;font-weight:500}
+.dfeel{display:flex;align-items:flex-start;gap:16px}
+.dfeel .ic{font-size:40px;line-height:40px}
+.dfeel>div{display:flex;flex-direction:column;gap:4px}
+.dfeel b{font:600 32px/36px var(--body);font-variant-numeric:tabular-nums}
+.dfeel small{font:400 12px/18px var(--body);color:var(--faint)}
+.dlv{display:flex;justify-content:space-between;align-items:center;gap:8px;background:var(--bg);border-radius:12px;padding:8px 16px}
+.dlv span{font:500 11px/16px var(--body);color:var(--muted)}
+.dlv b{font:700 22px/32px var(--body)}
+.dexp{display:flex;flex-direction:column;gap:12px}
+.cstrip2{display:flex;gap:20px;align-items:flex-end;height:40px;border-bottom:1px solid var(--line)}
+.cstrip2 i{flex:1;border-radius:6px 6px 0 0}
+.clab2{display:flex;gap:20px;margin-top:-8px}
+.clab2 span{flex:1;text-align:center;font:400 11px/16px var(--body);color:var(--muted)}
+.dpair{display:flex;gap:8px;align-items:stretch}
+.dpair>.dcard{flex:1;gap:12px;justify-content:space-between}
+.dcard .dt2{font:500 16px/22px var(--body);color:#1e1e1e}
+.dlots{display:flex;flex-direction:column;gap:12px}
+.dlots>div{display:flex;flex-direction:column;gap:2px}
+.dlots .n{font:500 11px/16px var(--body)}
+.dlots .r{display:flex;align-items:center;gap:6px}
+.dlots .b{flex:1;height:8px;border-radius:10px;background:var(--line);overflow:hidden}
+.dlots .b i{display:block;height:100%}
+.dlots .c{font:400 11px/16px var(--body);white-space:nowrap}
+.dlk{display:flex;flex-direction:column;gap:4px}
+.dlk .r{display:flex;justify-content:space-between;align-items:center;gap:4px;flex-wrap:wrap}
+.dlk .lkn{font:700 13px/19px var(--body);color:#1e1e1e}
+.dcnt{background:var(--bg);border-radius:8px;padding:8px 12px;display:flex;flex-direction:column;gap:4px;font:400 11px/16px var(--body)}
+.dcnt div{display:flex;justify-content:space-between}
+.dcnt b{font-weight:700}
+.dcp{display:flex;flex-direction:column;gap:6px}
+.dcp div{display:flex;align-items:center;gap:6px;min-width:0;font:400 13px/19px var(--body)}
+.dcp .k{flex:none;color:#1e1e1e}
+.dcp i{flex:none;width:1px;height:12px;background:var(--line)}
+.dcp .tx{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#757575}
 /* ===== 메인 (Figma: Main / Main_공연미선택) ===== */
 .srow{display:flex;gap:4px;align-items:stretch}
 .srow .sbox{flex:1;min-width:0}
@@ -1041,7 +1131,7 @@ const T = {
     searchPh:"공연명, 공연장, 날짜로 검색", searchLab:"공연 검색", allVenues:"전체", clear:"지우기",
     resN:(n)=>`공연 ${n}개`, noRes:(q)=>`"${q}"에 맞는 공연이 없어요.`, noResTip:"철자를 확인하거나 공연장 필터를 '전체'로 바꿔 보세요.", resetAll:"검색 초기화", pastShow:(n)=>`지난 공연 ${n}개도 보기`, pastHide:"지난 공연 숨기기", noUpcoming:"다가오는 공연이 아직 없어요.", noUpcomingTip:"새 공연 정보가 올라오면 여기에 보여요. 지난 공연은 아래 버튼으로 볼 수 있어요.",
     today:"오늘", wd:["일","월","화","수","목","금","토"], dayFmt:(y,m,d,w)=>`${m}월 ${d}일 (${w})`,
-    tabs:["공연","대시보드","커뮤니티","주차","지도"], wxSafeT:"날씨, 대기 안전",
+    tabs:["공연","대시보드","커뮤니티","주차","지도"], wxSafeT:"날씨, 대기 안전", wxShortT:"날씨", airNowT:"지금 올림픽공원 미세먼지", feelT:"체감 온도", feelNote:"실제 기온과는 차이가 있을 수 있습니다",
     noticeH:"변경 공지", timeline:["도착 권장","공연 시작","퇴장"], endEst:"퇴장 (예상)", tlNote:(est)=>est?"퇴장 시각은 시작 후 2시간 30분으로 잡은 예상이에요. 공연 상황에 따라 바뀔 수 있어요.":"시각은 공연 상황에 따라 바뀔 수 있어요.",
     toDoors:"입장 시작까지", toShow:"공연 시작까지", min:"분", hr:"시간", day:"일", inShow:"공연 중", afterShow:"공연 종료",
     noPickH:"공연을 먼저 선택해 주세요", noPickSub:"방문할 공연을 선택하면\n필요한 정보를 한 곳에서 확인할 수 있어요.", pickBtn:"공연 고르기", todayRec:"오늘 공연 바로 보기", nextRec:"다가오는 공연", seeDash:"대시보드 보기",
@@ -1059,14 +1149,14 @@ const T = {
     dayKind:{big_off:"대형 공연이 있는 휴일", big_wd:"대형 공연이 있는 평일", mid:"중소형 공연일", noshow_off:"공연 없는 휴일", noshow_wd:"공연 없는 평일", show_off:"공연이 있는 휴일", show_wd:"공연이 있는 평일", show:"공연일", off:"공연 없는 휴일", none:"공연 없는 날"},
     dayIs:(d,k)=>`오늘은 ${d}이에요. 그래프는 <b>${k}</b> 평균이에요.`,
     peak:(h,v)=>`보통 ${h}시에 가장 많이 들어와요 (시간당 평균 ${v}대)`,
-    liveH:"실시간 주차현황", predH:"주차장 혼잡 예상", asOf:(hm)=>`${hm} 기준`, updated:"업데이트", cars:"대", of:"/", st:{ok:"여유",warn:"혼잡",bad:"만차 임박"}, parkTotal:"3개 주차장 합계", parkMiniH:"주차 혼잡 예상", approx:(n)=>`약 ${n}대`, gateEst:(n)=>`약 ${n}대 (추정)`, noPark:"주차 예상 값을 불러오지 못했어요.",
+    liveH:"실시간 주차현황", predH:"주차장 혼잡 예상", asOf:(hm)=>`${hm} 기준`, updated:"업데이트", cars:"대", of:"/", st:{ok:"여유",warn:"혼잡",bad:"만차 임박"}, parkTotal:"3개 주차장 합계", parkMiniH:"주차장 혼잡 예상", approx:(n)=>`약 ${n}대`, gateEst:(n)=>`약 ${n}대 (추정)`, noPark:"주차 예상 값을 불러오지 못했어요.",
     tip:"지하철 5, 9호선 올림픽공원역 3번 출구를 이용하면 공연장까지 도보 5~7분입니다.",
     tipUp:(hm,l)=>`${hm}쯤 3개 주차장 합계가 '${l}' 수준이 될 것으로 예상돼요.`,
     tipDown:(hm,l)=>`${hm}쯤부터 '${l}' 수준으로 내려갈 것으로 예상돼요.`,
     tipPeak:(hm,n)=>`앞으로 6시간 중 ${hm}쯤 가장 붐벼요 (약 ${n}대).`,
     tipCalm:"앞으로 6시간은 지금보다 붐비지 않을 것으로 예상돼요.",
     tipGate:(g)=>` 지금은 ${g}이 상대적으로 여유 있어요.`,
-    safeH:"날씨와 대기 안전", safeSub:"야외에서 기다리는 동안의 더위, 추위 위험을 알려 드립니다.",
+    safeH:"날씨", safeSub:"지금 올림픽공원의 기상 상황을 알려드려요.",
     feels:"체감온도", nowAt:(hm)=>`${hm} 관측`, nowLab:"지금", hourly:"앞으로 6시간 등급",
     grade:{ok:"안전",warn:"주의",bad:"경고",danger:"위험"},
     gradeMsg:{ok:"야외 대기에 큰 위험이 없습니다.",warn:"그늘에서 자주 쉬고 물을 자주 마시세요.",bad:"2시간마다 20분 이상 그늘이나 실내에서 쉬세요. 물을 충분히 마시세요.",danger:"야외 대기를 피하세요. 실내에서 기다리다 입장 시각에 맞춰 이동하세요.",warnC:"따뜻하게 입고, 가끔 따뜻한 곳에서 몸을 녹이세요.",badC:"야외 대기를 줄이고 따뜻한 곳에서 자주 쉬세요.",dangerC:"야외 대기를 피하세요. 실내에서 기다리다 입장 시각에 맞춰 이동하세요."},
@@ -1122,7 +1212,7 @@ const T = {
     searchPh:"Search by show, venue or date", searchLab:"Search shows", allVenues:"All", clear:"Clear",
     resN:(n)=>`${n} show${n===1?"":"s"}`, noRes:(q)=>`No shows match "${q}".`, noResTip:"Check the spelling or set the venue filter to All.", resetAll:"Reset search", pastShow:(n)=>`Show ${n} past show${n===1?"":"s"}`, pastHide:"Hide past shows", noUpcoming:"No upcoming shows yet.", noUpcomingTip:"New shows will appear here once they are announced. Use the button below to see past shows.",
     today:"Today", wd:["Sun","Mon","Tue","Wed","Thu","Fri","Sat"], dayFmt:(y,m,d,w)=>`${w}, ${["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"][m-1]} ${d}`,
-    tabs:["Shows","Today","Community","Parking","Map"], wxSafeT:"Weather and wait safety",
+    tabs:["Shows","Today","Community","Parking","Map"], wxSafeT:"Weather and wait safety", wxShortT:"Weather", airNowT:"Fine dust at Olympic Park now", feelT:"Feels like", feelNote:"May differ from the actual temperature",
     noticeH:"Change notice", timeline:["Arrive by","Show starts","Ends"], endEst:"Ends (est.)", tlNote:(est)=>est?"End time is an estimate (2 h 30 min after the start) and may change on the day.":"Times may change on the day.",
     toDoors:"Doors open in", toShow:"Show starts in", min:"min", hr:"h", day:"d", inShow:"Show in progress", afterShow:"Show ended",
     noPickH:"Pick a show first", noPickSub:"Pick the show you are visiting\nto see everything you need in one place.", pickBtn:"Pick a show", todayRec:"Today's shows", nextRec:"Coming up", seeDash:"Open dashboard",
@@ -1140,14 +1230,14 @@ const T = {
     dayKind:{big_off:"weekend/holiday with a big show", big_wd:"weekday with a big show", mid:"day with a mid-size show", noshow_off:"weekend/holiday with no show", noshow_wd:"weekday with no show", show_off:"weekend/holiday with a show", show_wd:"weekday with a show", show:"show day", off:"weekend/holiday with no show", none:"day with no show"},
     dayIs:(d,k)=>`Today is ${d}. The chart shows the average for a <b>${k}</b>.`,
     peak:(h,v)=>`Most cars arrive at ${h}:00 (avg ${v} per hour).`,
-    liveH:"Live parking status", predH:"Expected parking crowding", asOf:(hm)=>`as of ${hm}`, updated:"Updated", cars:"", of:"/", st:{ok:"Plenty",warn:"Busy",bad:"Almost full"}, parkTotal:"3 lots total", parkMiniH:"Parking (expected)", approx:(n)=>`~${n}`, gateEst:(n)=>`about ${n} cars (estimate)`, noPark:"Could not load the parking estimate.",
+    liveH:"Live parking status", predH:"Expected parking crowding", asOf:(hm)=>`as of ${hm}`, updated:"Updated", cars:"", of:"/", st:{ok:"Plenty",warn:"Busy",bad:"Almost full"}, parkTotal:"3 lots total", parkMiniH:"Parking forecast", approx:(n)=>`~${n}`, gateEst:(n)=>`about ${n} cars (estimate)`, noPark:"Could not load the parking estimate.",
     tip:"Take Subway Line 5 or 9 to Olympic Park Station, Exit 3: about a 5-7 minute walk to the venues.",
     tipUp:(hm,l)=>`The 3 lots are expected to reach '${l}' around ${hm}.`,
     tipDown:(hm,l)=>`Expected to ease to '${l}' from around ${hm}.`,
     tipPeak:(hm,n)=>`Busiest in the next 6 hours around ${hm} (about ${n} cars).`,
     tipCalm:"The next 6 hours are not expected to get busier than now.",
     tipGate:(g)=>` ${g} has relatively more room right now.`,
-    safeH:"Weather and wait safety", safeSub:"Heat and cold risk while you wait outdoors.",
+    safeH:"Weather", safeSub:"Current weather at Olympic Park.",
     feels:"Feels like", nowAt:(hm)=>`observed ${hm}`, nowLab:"Now", hourly:"Next 6 hours",
     grade:{ok:"Safe",warn:"Caution",bad:"Warning",danger:"Danger"},
     gradeMsg:{ok:"No major risk for waiting outdoors.",warn:"Rest in the shade often and drink water often.",bad:"Rest 20+ minutes in shade or indoors every 2 hours. Drink plenty of water.",danger:"Avoid waiting outdoors. Stay indoors and come back at door time.",warnC:"Dress warmly and warm up indoors now and then.",badC:"Limit outdoor waiting and warm up indoors often.",dangerC:"Avoid waiting outdoors. Stay indoors and come back at door time."},
@@ -1203,7 +1293,7 @@ const T = {
     searchPh:"公演名・会場・日付で検索", searchLab:"公演を検索", allVenues:"すべて", clear:"クリア",
     resN:(n)=>`公演 ${n}件`, noRes:(q)=>`「${q}」に一致する公演はありません。`, noResTip:"綴りを確認するか、会場フィルターを「すべて」にしてください。", resetAll:"検索をリセット", pastShow:(n)=>`終了した公演${n}件も表示`, pastHide:"終了した公演を隠す", noUpcoming:"今後の公演はまだありません。", noUpcomingTip:"新しい公演情報が出るとここに表示されます。終了した公演は下のボタンで見られます。",
     today:"今日", wd:["日","月","火","水","木","金","土"], dayFmt:(y,m,d,w)=>`${m}月${d}日（${w}）`,
-    tabs:["公演","今日","コミュニティ","駐車場","地図"], wxSafeT:"天気と待機の安全",
+    tabs:["公演","今日","コミュニティ","駐車場","地図"], wxSafeT:"天気と待機の安全", wxShortT:"天気", airNowT:"今のオリンピック公園のPM", feelT:"体感温度", feelNote:"実際の気温とは異なる場合があります",
     noticeH:"変更のお知らせ", timeline:["到着目安","開演","終演"], endEst:"終演（予想）", tlNote:(est)=>est?"終演時刻は開演の2時間30分後と仮定した予想で、当日変わる場合があります。":"時刻は当日変わる場合があります。",
     toDoors:"開場まで", toShow:"開演まで", min:"分", hr:"時間", day:"日", inShow:"公演中", afterShow:"終演",
     noPickH:"まず公演を選んでください", noPickSub:"訪れる公演を選ぶと\n必要な情報を1か所で確認できます。", pickBtn:"公演を選ぶ", todayRec:"今日の公演", nextRec:"今後の公演", seeDash:"今日タブを見る",
@@ -1228,7 +1318,7 @@ const T = {
     tipPeak:(hm,n)=>`今後6時間では${hm}頃が最も混みます（約${n}台）。`,
     tipCalm:"今後6時間は今より混まない見込みです。",
     tipGate:(g)=>`今は${g}が比較的空いています。`,
-    safeH:"天気と待機の安全", safeSub:"屋外で待つ間の暑さ・寒さのリスクをお知らせします。",
+    safeH:"天気", safeSub:"今のオリンピック公園の気象状況をお知らせします。",
     feels:"体感温度", nowAt:(hm)=>`${hm} 観測`, nowLab:"現在", hourly:"今後6時間",
     grade:{ok:"安全",warn:"注意",bad:"警戒",danger:"危険"},
     gradeMsg:{ok:"屋外での待機に大きな危険はありません。",warn:"こまめに日陰で休み、水分をとってください。",bad:"2時間ごとに日陰か屋内で20分以上休み、水を十分に飲んでください。",danger:"屋外での待機は避け、屋内にいて開場時刻に来てください。",warnC:"暖かい服装で、ときどき屋内で体を温めてください。",badC:"屋外での待機を減らし、こまめに屋内で体を温めてください。",dangerC:"屋外での待機は避け、屋内にいて開場時刻に来てください。"},
@@ -1284,7 +1374,7 @@ const T = {
     searchPh:"按演出名、场馆、日期搜索", searchLab:"搜索演出", allVenues:"全部", clear:"清除",
     resN:(n)=>`共 ${n} 场演出`, noRes:(q)=>`没有与“${q}”匹配的演出。`, noResTip:"请检查拼写，或把场馆筛选设为“全部”。", resetAll:"重置搜索", pastShow:(n)=>`同时显示${n}场已结束的演出`, pastHide:"隐藏已结束的演出", noUpcoming:"暂时没有即将上演的演出。", noUpcomingTip:"新的演出信息发布后会显示在这里。已结束的演出可通过下方按钮查看。",
     today:"今天", wd:["日","一","二","三","四","五","六"], dayFmt:(y,m,d,w)=>`${m}月${d}日（周${w}）`,
-    tabs:["演出","今天","社区","停车","地图"], wxSafeT:"天气与等候安全",
+    tabs:["演出","今天","社区","停车","地图"], wxSafeT:"天气与等候安全", wxShortT:"天气", airNowT:"奥林匹克公园当前颗粒物", feelT:"体感温度", feelNote:"可能与实际气温有所不同",
     noticeH:"变更通知", timeline:["建议到达","开演","结束"], endEst:"结束（预计）", tlNote:(est)=>est?"结束时间按开演后2小时30分钟估算，当天可能有变。":"时间当天可能有变。",
     toDoors:"距入场", toShow:"距开演", min:"分", hr:"小时", day:"天", inShow:"演出中", afterShow:"已结束",
     noPickH:"请先选择演出", noPickSub:"选择要去的演出\n即可在一处查看所需信息。", pickBtn:"选择演出", todayRec:"今天的演出", nextRec:"即将上演", seeDash:"查看仪表板",
@@ -1309,7 +1399,7 @@ const T = {
     tipPeak:(hm,n)=>`未来6小时内${hm}左右最拥挤（约${n}辆）。`,
     tipCalm:"预计未来6小时不会比现在更拥挤。",
     tipGate:(g)=>`目前${g}相对宽松。`,
-    safeH:"天气与等候安全", safeSub:"提示在户外等候时的高温和寒冷风险。",
+    safeH:"天气", safeSub:"为您显示奥林匹克公园当前的天气情况。",
     feels:"体感温度", nowAt:(hm)=>`${hm} 观测`, nowLab:"现在", hourly:"未来6小时",
     grade:{ok:"安全",warn:"注意",bad:"警戒",danger:"危险"},
     gradeMsg:{ok:"户外等候没有大的风险。",warn:"请经常在阴凉处休息并多喝水。",bad:"每2小时在阴凉处或室内休息20分钟以上，并充分补水。",danger:"请避免在户外等候，留在室内，到入场时间再过来。",warnC:"请穿暖和一些，不时到室内取暖。",badC:"请减少户外等候，经常到室内取暖。",dangerC:"请避免在户外等候，留在室内，到入场时间再过来。"},
@@ -1454,7 +1544,36 @@ function airRow(){
       <div style="flex:1;min-width:0"><div class="ds">${t().pm10} ${v(AIR.pm10)}  |  ${t().pm25} ${v(AIR.pm25)} <small style="white-space:nowrap">㎍/㎥</small></div></div>
       ${airPill(AIR.grade)}</div>`;
 }
+// 날씨 카드 (Figma): compact = 대시보드 (누르면 날씨 화면), 아니면 날씨 화면의 '지금 올림픽공원 날씨' 카드
+const liveChip = (sample) => sample ? `<span class="tag ex">${t().exData}</span>` : `<span class="rt">${t().live}</span>`;
+const moreLink = () => `<em class="dmore">${t().more}<i class="chev sm" aria-hidden="true"></i></em>`;
+function wxNowHTML(){
+  const n = WEATHER.now;
+  return `<div class="dnow"><div class="gi"><span class="ic" aria-hidden="true">${wxIcon(n.sky, n.pty)}</span><small>${wxDesc(n.sky, n.pty)}</small></div>
+    <div class="tvw"><b>${n.temp.toFixed(1)}°C</b><span>${t().feels} ${(n.feels ?? n.temp).toFixed(1)}° | ${t().humid} ${Math.round(n.humidity ?? 0)}% | ${t().wind} ${(n.wind_ms ?? 0).toFixed(1)}m/s${n.rain_1h_mm ? ` | ${t().rain1h} ${n.rain_1h_mm}mm` : ""}</span></div></div>`;
+}
+function wxGradeSec(){
+  const n = WEATHER.now, g = gradeOf(n.feels ?? n.temp, n.temp), gk = gKey(g, coldOf(n.feels ?? n.temp, n.temp));
+  return `<div class="dsec">${pill(g, t().grade[g])}<b>${t().gradeMsg[gk]}</b><span>${wxHints()[0]}</span></div>`;
+}
+const wxStampHTML = () => `<span class="dst${wxStale() ? " bad" : ""}">${wxStamp()}${wxStale() ? `, ${t().wxStale}` : ""}</span>`;
 function wxCard(compact){
+  if (compact) return `
+    <button class="dcard" data-go="safety">
+      <div class="dh"><span class="dtt">${liveChip(WEATHER.sample)}${t().wxShortT}</span>${moreLink()}</div>
+      ${wxNowHTML()}${wxGradeSec()}${wxStampHTML()}
+    </button>`;
+  const hs = (WEATHER.hours || []).slice(0, 6);
+  const air = AIR ? `<div class="dsec dair"><div><b>${t().airNowT}</b><span>${t().pm10} <em>${AIR.pm10 ?? "-"}</em> ㎍/㎥</span><span>${t().pm25} <em>${AIR.pm25 ?? "-"}</em> ㎍/㎥</span></div>${airPill(AIR.grade)}</div>` : "";
+  return `
+  <div class="dcard">
+    <div class="dh"><span class="dtt">${liveChip(WEATHER.sample)}${t().wxT}</span></div>
+    ${wxNowHTML()}
+    ${hs.length ? `<div class="dhrs"><span class="cap">${t().crowdNext}</span><div class="wxh2">${hs.map(h => `<div><span class="h">${h.time.slice(0,2)}${hSuf(true)}</span><span class="e" aria-hidden="true">${wxIcon(h.sky, h.pty)}</span><b>${Math.round(h.temp)}°</b></div>`).join("")}</div></div>` : ""}
+    ${air}${wxStampHTML()}
+  </div>`;
+}
+function wxCardOld(compact){
   const n = WEATHER.now, g = gradeOf(n.feels ?? n.temp, n.temp), gk = gKey(g, coldOf(n.feels ?? n.temp, n.temp)), hints = wxHints();
   const tag = WEATHER.sample ? `<span class="tag ex">${t().exData}</span>` : `<span class="live">${t().live}</span>`;
   const stamp = `<span style="font-size:12px${wxStale() ? ";color:var(--bad)" : ";color:var(--muted)"}">${wxStamp()}${wxStale() ? `, ${t().wxStale}` : ""}</span>`;
@@ -1576,6 +1695,16 @@ function crowdCard(){
   let stamp = t().srcCrowdSample;
   if (!c.sample && c.fetched_at){ const [ymd, hm] = c.fetched_at.split(" "), [, mo, da] = ymd.split("-").map(Number); stamp = t().crowdAt(mo, da, hm); }  const msg = state.lang === "ko" && c.message ? c.message : t().crowdMsg[c.level] || "";
   return `
+    <div class="dcard">
+      <div class="dh"><span class="dtt">${liveChip(c.sample)}${t().crowdT}</span></div>
+      <div class="dlv"><span>${c.min ? t().crowdPp(c.min, c.max || c.min) : ""}</span><b style="color:${crowdColor(c.level)}">${t().crowdLv[c.level] || c.level}</b></div>
+      ${fc.length ? `<div class="dexp"><span class="cap">${t().crowdNext}</span>
+        <div class="cstrip2">${fc.map(f => `<i title="${f.time} ${t().crowdLv[f.level] || f.level}" style="height:${25 + crowdIdx(f.level)*25}%;background:${crowdColor(f.level)}"></i>`).join("")}</div>
+        <div class="clab2">${fc.map(f => `<span>${f.time.slice(0,2)}${hSuf()}</span>`).join("")}</div></div>` : ""}
+      <span class="dst${crowdStale() ? " bad" : ""}">${stamp}${crowdStale() ? `, ${t().crowdStale}` : ""}</span>
+    </div>`;
+  /* 예전 카드 */
+  return `
     <div class="sc wide crowd" style="cursor:default">
       <div class="hd"><span>${t().crowdT} ${tag}</span></div>
       <div class="lv"><b style="color:${crowdColor(c.level)}">${t().crowdLv[c.level] || c.level}</b>${c.min ? `<span class="pp">${t().crowdPp(c.min, c.max || c.min)}</span>` : ""}</div>
@@ -1600,6 +1729,12 @@ function postTime(m){
 }
 function chatPreview(){
   const s = show(), all = boardPosts(s).filter(m => !m.reported), list = all.slice(0, 3);
+  return `
+    <button class="dcard" data-go="chat">
+      <div class="dh"><span class="dtt">${liveChip(SHOWS_SAMPLE)}${t().commT}</span>${moreLink()}</div>
+      <div class="dcp">${list.length ? list.map(m => `<div><span class="k">${t().cats[m.cat]}</span><i aria-hidden="true"></i><span class="tx">${esc(m.text)}</span></div>`).join("") : `<div><span class="tx">${boardClosed(s) ? t().closed : t().chatEmpty}</span></div>`}</div>
+    </button>`;
+  /* 예전 카드 */
   return `
     <button class="sc wide" data-go="chat">
       <div class="hd"><span>${t().chatT} ${SHOWS_SAMPLE ? `<span class="tag ex">${t().exData}</span>` : ""}</span><em>${t().chatPeople(all.length)} ›</em></div>
@@ -1791,38 +1926,46 @@ function viewDash(){
   const cd = phase === "before" || phase === "arrive" ? [t().toShow, dur(marks[1]-nowM)] : [phase === "show" ? t().inShow : t().afterShow, ""];
   let todo = dd > 0 ? t().todoLater(s, dd) : t().todo[phase](s);
   const add = (g === "bad" || g === "danger") ? (cold ? t().coldAdd : t().heatAdd) : "";
+  const pt = parkNow();
+  const pStamp = pt ? (() => { const [ymd, hm] = pt.t.split(" "), [, mo, da] = ymd.split("-").map(Number); return t().wxAsOf(mo, da, hm); })() : "";
+  const k = recLocker();
+  const lkAsOf = (!LOCKERS_SAMPLE && LOCKERS_FETCHED) ? (() => { const [ymd, hm] = LOCKERS_FETCHED.split(" "), [, mo, da] = ymd.split("-").map(Number); return t().wxAsOf(mo, da, hm); })() : lkStamp();
   return `
-  <section class="hero" style="background:linear-gradient(150deg,${s.poster[0]},${s.poster[1]})">
-    <div class="row"><div>${SHOWS_SAMPLE ? `<span class="tag">${t().exData}</span>` : ""}
-      <div class="ht">${L(s.title)}</div><div class="hv">${L(place(s.venue).name)}  |  ${s.date}  ${s.start}</div></div></div>
-    <div class="cd"><span>${cd[0]}</span><b>${cd[1]}</b></div>
-    <div><div class="prog"><i style="width:${pct}%"></i></div></div>
-    <div class="steps">${marks.map((m,i)=>`<div class="${i===idx?"on":""}"><b>${i===2&&tl.endEst?"~":""}${fmtMin(m)}</b>${i===2&&tl.endEst?t().endEst:t().timeline[i]}</div>`).join("")}</div>
-    <p class="tlnote">${t().tlNote(tl.endEst)}</p>
+  <section class="dhero">
+    <div>${SHOWS_SAMPLE ? `<span class="tag">${t().exData}</span>` : ""}
+      <div class="ht">${L(s.title)}</div><div class="hv"><span>${L(place(s.venue).name)}</span><i aria-hidden="true"></i><span>${s.date} ${s.start}</span></div></div>
+    <div class="db">
+      <div class="cd"><span>${cd[0]}</span><b>${cd[1]}</b></div>
+      <div class="tlw"><div class="prog"><i style="width:${pct}%"></i></div>
+        <div class="steps">${marks.map((m,i)=>`<div class="${i===idx?"on":""}"><span class="tm">${i===2&&tl.endEst?"~":""}${fmtMin(m)}</span>${i===2&&tl.endEst?t().endEst:t().timeline[i]}</div>`).join("")}</div></div>
+      <p class="tlnote">📢 ${t().tlNote(tl.endEst)}</p>
+    </div>
   </section>
 
-  <div class="todo"><div class="lab">${t().nowLab}</div><p>${todo}</p>${add?`<small>${add}</small>`:""}</div>
+  <div class="dtodo"><div class="lab">${t().nowLab}</div><p>${todo}</p>${add?`<small>✅ ${add}</small>`:""}</div>
 
-  <div class="stat">${wxCard(true)}</div>
+  ${wxCard(true)}
 
-  <div class="stat">${crowdCard()}</div>
+  ${crowdCard()}
 
-  <div class="stat">
-    <button class="sc" data-go="parking">
-      <div class="hd"><span>${t().parkMiniH}</span><em>›</em></div>
-      <div class="mini">${parkNow() ? LOTS.map(l=>{const i=lotInfo(l);return `<div><span>${t().lotShort[l.id]}</span><span class="b"><i style="width:${i.r}%;background:${GC[i.s]}"></i></span><span>${t().approx(i.n)}</span></div>`}).join("") : `<div class="sub">${t().noPark}</div>`}</div>
+  <div class="dpair">
+    <button class="dcard" data-go="parking">
+      <b class="dt2">${t().parkMiniH}</b>
+      ${pt ? `<div class="dlots">${LOTS.map(l => { const i = lotInfo(l); return `<div><span class="n">${t().lotShort[l.id]}</span><div class="r"><span class="b"><i style="width:${i.r}%;background:${i.s === "ok" ? "var(--ok-ink)" : GC[i.s]}"></i></span><span class="c">${t().approx(i.n)}</span></div></div>`; }).join("")}</div>
+      <span class="dst">${pStamp}</span>` : `<span class="dst">${t().noPark}</span>`}
+      ${moreLink()}
     </button>
-    ${(() => { const k = recLocker(); return `
-    <button class="sc lkmini" data-go="locker">
-      <div class="hd"><span>${t().lockerT}${LOCKERS_SAMPLE ? "" : ` <span class="live">${t().live}</span>`}</span><em>›</em></div>
-      ${k ? `<div class="nm"><b>${L(k.name)}</b>${lkPill(lockerState(k))}</div>
-      <div class="zs">${["S","M","L"].map(z => { const d = k.sizes[z]; return d ? `<div class="s-${sizeState(d)}"><span>${t().size[z]}</span><b>${d.empty}</b></div>` : ""; }).join("")}</div>`
-          : `<div class="sub" style="margin:0;font-size:12.5px">${t().recNone}</div>`}
-      <div class="st${lkStale() ? " bad" : ""}">${lkStamp()}${lkStale() ? `, ${t().staleMsg}` : ""}</div>
-    </button>`; })()}
+    <button class="dcard" data-go="locker">
+      <div class="dlk"><span>${liveChip(LOCKERS_SAMPLE)}</span><div class="r"><b class="dt2">${t().lockerT}</b>${k ? lkPill(lockerState(k)) : ""}</div></div>
+      ${k ? `<div class="dlk"><b class="lkn">${L(k.name)}</b>
+        <div class="dcnt">${["S","M","L"].map(z => { const d = k.sizes[z]; return d ? `<div><span>${t().size[z]}</span><b>${d.empty}</b></div>` : ""; }).join("")}</div>
+        <span class="dst${lkStale() ? " bad" : ""}">${lkAsOf}${lkStale() ? `, ${t().staleMsg}` : ""}</span></div>`
+          : `<span class="dst">${t().recNone}</span>`}
+      ${moreLink()}
+    </button>
   </div>
 
-  <div class="stat">${chatPreview()}</div>`;
+  ${chatPreview()}`;
 }
 
 /* ===== 화면 2: 주차장 혼잡 안내 ===== */
@@ -1897,8 +2040,15 @@ function viewSafety(){
   const c = feelNow(), a = tempNow(), g = gradeOf(c, a), gk = gKey(g, coldOf(c, a)), off = officialOf(c, a), offName = off ? t().offRows.find(r => r[0] === off)[1] : "";
   const tag = () => `<span class="tag kma">${t().tagKma}</span>`;
   return `
-  <div><h2>${t().safeH}</h2><p class="sub">${t().safeSub}</p></div>
+  <div class="ptitle"><h2>${t().safeH}</h2><p>${t().safeSub}</p></div>
   ${wxCard(false)}
+  <div class="dcard">
+    <div class="dh"><span class="dtt">${liveChip(WEATHER.sample)}${t().feelT}</span></div>
+    <div class="dfeel"><span class="ic" aria-hidden="true">🌡️</span><div><b>${c.toFixed(1)}°C</b><small>${t().feelNote}</small></div></div>
+    ${wxGradeSec()}${wxStampHTML()}
+  </div>`;
+  /* 아래는 예전 체감온도 카드 (Figma 디자인으로 바꾸며 화면에서 뺌) */
+  return `
   <div class="card" style="border-color:${GC[g]}">
     <div class="big">
       <div class="temp">${c.toFixed(1)}<small>°C</small></div>
@@ -2177,7 +2327,7 @@ function render(){
   // 제보 게시판(chat)은 공연이 있어야 함. 안 골랐으면 공연 제목 목록(chats)으로
   if (v === "chat" && !hasShow()){ history.replaceState(null, "", "#chats"); v = "chats"; }
   document.documentElement.lang = HTML_LANG[state.lang] || "ko";
-  document.getElementById("title").textContent = v === "home" ? t().app : v === "locker" ? t().lockerT : v === "safety" ? t().wxSafeT : v === "chats" || v === "faq" ? t().commT : hasShow() ? L(show().title) : t().tabs[Math.max(0, VIEWS.indexOf(v))];
+  document.getElementById("title").textContent = v === "home" ? t().app : v === "locker" ? t().lockerT : v === "safety" ? t().wxShortT : v === "chats" || v === "faq" ? t().commT : hasShow() ? L(show().title) : t().tabs[Math.max(0, VIEWS.indexOf(v))];
   document.getElementById("back").hidden = v === "home";
   // 일본어, 중국어일 때만 "기계 번역 포함" 안내 띠를 보여 줌
   const mt = document.getElementById("mtnote"); mt.textContent = t().mtNote || ""; mt.hidden = !t().mtNote;
