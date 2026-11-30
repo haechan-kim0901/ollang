@@ -18,6 +18,7 @@ API 가 실패하면 기존 air.json 을 그대로 두고 오류로 끝납니다
 import json
 import os
 import sys
+import urllib.error
 import urllib.parse
 import urllib.request
 from pathlib import Path
@@ -54,8 +55,13 @@ def fetch(key):
     params = {"serviceKey": key, "returnType": "json", "numOfRows": 3, "pageNo": 1,
               "stationName": STATION, "dataTerm": "DAILY", "ver": "1.3"}
     url = f"{API}?{urllib.parse.urlencode(params)}"
-    with urllib.request.urlopen(url, timeout=30) as r:
-        raw = r.read().decode("utf-8")
+    try:
+        with urllib.request.urlopen(url, timeout=30) as r:
+            raw = r.read().decode("utf-8")
+    except urllib.error.HTTPError as e:
+        # 승인 전 키, 잘못된 요청 등. 응답 본문에 이유가 들어 있어 같이 보여 줌 (주소는 키가 있어 안 보여 줌)
+        detail = e.read().decode("utf-8", "replace")[:300]
+        raise RuntimeError(f"HTTP {e.code} {e.reason}: {detail}")
     try:
         body = json.loads(raw)["response"]
     except (ValueError, KeyError):
