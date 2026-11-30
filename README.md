@@ -4,14 +4,14 @@
 
 올림픽공원 공연 관객이 **공지, 주차 혼잡, 대기 안전(체감온도), 물품보관함 빈 칸, 현장 지도**를 한 화면에서 한국어와 영어로 확인하는 모바일 웹 서비스의 MVP 데모입니다.
 
-- 데모 링크: `https://<계정이름>.github.io/olpark-onestop-guide/` (GitHub Pages 설정 후 생김, 아래 4번)
+- 데모 링크: https://haechan-kim0901.github.io/ollang/
 - 팀: 조소영, 김해찬, 정한솔, 한성우, 차승우
 - **GitHub 처음이면 먼저 읽기**: [GitHub 사용 가이드 (PDF)](guide/GitHub_사용가이드.pdf)
 
 ## 폴더 구조
 
 ```
-olpark-onestop-guide/
+ollang/
 ├─ docs/                      ← 웹 데모 (GitHub Pages 가 이 폴더를 그대로 보여 줌)
 │  ├─ index.html              ← 화면 전체가 들어 있는 파일 하나 (HTML, CSS, JS)
 │  └─ data/
@@ -92,7 +92,7 @@ JSON 까지 반영된 화면은 아래 4번 GitHub Pages 링크에서 확인하�
 1. 저장소 **Settings → Pages**
 2. Build and deployment 의 Source: **Deploy from a branch**
 3. Branch: **main**, 폴더: **/docs** → **Save**
-4. 1~2분 뒤 같은 화면 위쪽에 `https://<계정이름>.github.io/olpark-onestop-guide/` 링크가 뜸
+4. 1~2분 뒤 같은 화면 위쪽에 `https://haechan-kim0901.github.io/ollang/` 링크가 뜸
 5. 이 링크를 기획서의 **서비스 확인 방법** 칸에 적기
 
 ## 사용 데이터
@@ -134,7 +134,7 @@ JSON 까지 반영된 화면은 아래 4번 GitHub Pages 링크에서 확인하�
 **처리 과정 보기:** `notebooks/02_lockers_api.ipynb` 를 GitHub 에서 클릭하면 실행 결과(표, 숫자)가 저장된 채로 보입니다. 실행하지 않아도 됩니다.
 가져오기, 정리(1.5km 고르기, 세 표 합치기, 화면 형식), 안정성(오류 대비, 점검표), 결과 형태 순서이고, 마지막에 자동 갱신 스크립트와 결과가 같은지 확인합니다.
 
-직접 돌려 보려면 [Colab 에서 바로 열기](https://colab.research.google.com/github/haechan-kim0901/olpark-onestop-guide/blob/main/notebooks/02_lockers_api.ipynb) → **런타임 → 모두 실행** ("Google 이 만들지 않은 노트북" 경고는 무시하고 실행).
+직접 돌려 보려면 [Colab 에서 바로 열기](https://colab.research.google.com/github/haechan-kim0901/ollang/blob/main/notebooks/02_lockers_api.ipynb) → **런타임 → 모두 실행** ("Google 이 만들지 않은 노트북" 경고는 무시하고 실행).
 - 기본 `MODE = "saved"`: Actions 가 올려 둔 최근 원본으로 실행, **인증키 필요 없음**
 - `MODE = "live"`: 지금 API 를 부름. 인증키는 환경 변수 `DATA_GO_KR_KEY` 에서 읽고, 없으면 입력 칸이 뜸 (화면, 파일 어디에도 남지 않음)
 - 화면 값은 Actions 가 30분마다 자동으로 바꾸므로, 파일을 직접 올릴 필요는 없습니다
@@ -179,7 +179,7 @@ JSON 까지 반영된 화면은 아래 4번 GitHub Pages 링크에서 확인하�
 - `.github/workflows/update-weather.yml` 이 30분마다 `scripts/update_weather.py` 실행 → `docs/data/weather.json` 저장 → 바뀌었으면 main 에 커밋. 기상청 자료가 한 시간에 한 번 바뀌어 커밋도 보통 한 시간에 하나
 - 인증키는 보관함과 같은 `DATA_GO_KR_KEY` Secret 을 그대로 씁니다 (공공데이터포털 인증키는 계정마다 하나)
 - 화면은 5분마다 파일을 다시 읽고, 관측 시각이 2시간 넘게 지나면 빨간 글씨로 알려 줌. 파일이 아직 없으면 '예시' 표시와 함께 샘플 값
-- **처리 과정 보기**: `notebooks/03_weather_api.ipynb` ([Colab 에서 열기](https://colab.research.google.com/github/haechan-kim0901/olpark-onestop-guide/blob/main/notebooks/03_weather_api.ipynb)). 격자 변환, 발표 시각 고르기, 세로 표를 시각별 표로, 강수량 글자를 숫자로, 체감온도, 안정성 점검을 단계별로 보여 줌. 실행 결과가 저장돼 있어 GitHub 에서 바로 읽을 수 있고, 기본 `saved` 모드는 인증키 없이 돌아감
+- **처리 과정 보기**: `notebooks/03_weather_api.ipynb` ([Colab 에서 열기](https://colab.research.google.com/github/haechan-kim0901/ollang/blob/main/notebooks/03_weather_api.ipynb)). 격자 변환, 발표 시각 고르기, 세로 표를 시각별 표로, 강수량 글자를 숫자로, 체감온도, 안정성 점검을 단계별로 보여 줌. 실행 결과가 저장돼 있어 GitHub 에서 바로 읽을 수 있고, 기본 `saved` 모드는 인증키 없이 돌아감
 
 **처음 한 번 실행해 보기**: **Actions** 탭 → 왼쪽 `날씨 자동 갱신` → **Run workflow**. 초록 체크면 성공. 빨간 X 면 로그의 `날씨 데이터 받기` 단계를 열어 보세요. `SERVICE_KEY_IS_NOT_REGISTERED_ERROR` 는 기상청 API 활용 승인이 막 났을 때 키가 퍼지기까지(보통 1시간 안팎) 기다리면 해결됩니다.
 

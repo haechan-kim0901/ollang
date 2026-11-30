@@ -68,7 +68,7 @@ MYEONGJEOL = ["2025-01-25", "2025-01-26", "2025-01-27", "2025-01-28", "2025-01-2
 BIG_VENUES = ["KSPO_DOME"]            # 대형 공연장 (공연 일정의 venue 값)
 
 # 공연 일정 파일이 현재 폴더/저장소에 없으면 팀 GitHub 저장소(승우 브랜치)에서 바로 읽음
-SCHEDULE_URL = ("https://raw.githubusercontent.com/haechan-kim0901/olpark-onestop-guide/"
+SCHEDULE_URL = ("https://raw.githubusercontent.com/haechan-kim0901/ollang/"
                 "%EC%8A%B9%EC%9A%B0/data/05_%EC%A3%BC%EC%B0%A8%EC%9E%A5/processed/"
                 "05_%EC%A3%BC%EC%B0%A8%EC%9E%A5%EA%B3%B5%EC%97%B0%EC%9D%BC%EC%A0%95_20261127.csv")
 
