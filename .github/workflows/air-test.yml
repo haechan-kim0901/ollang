@@ -1,0 +1,18 @@
+# 임시 진단용 (머지 전에 지움): 이 브랜치에 push 하면 미세먼지 API 만 호출해 결과를 로그로 보여 줌. 커밋 안 함
+name: 미세먼지 API 진단 (임시)
+on:
+  push:
+    branches: [claude/project-thread-sxk3b8]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: 미세먼지 호출
+        env:
+          DATA_GO_KR_KEY: ${{ secrets.DATA_GO_KR_KEY }}
+        run: python scripts/update_air.py || true
