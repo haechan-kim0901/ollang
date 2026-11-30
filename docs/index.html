@@ -877,16 +877,21 @@ setInterval(() => {
   if (SB_LIVE || document.hidden || !["chat","chats","dash"].includes(currentView())) return;
   loadBoard().then(refreshBoardView);
 }, 20 * 1000);
-// 공연 다음 날 0시에 글이 지워짐. 지금 날짜(NOW.date, 한국 시간) 기준으로 판단
+// 여러 날 하는 공연(같은 이름, 같은 공연장)은 한 게시판: 공연 기간 내내 전날 글도 보이고,
+// 마지막 공연 다음 날 0시에 글이 지워짐. 지금 날짜(NOW.date, 한국 시간) 기준으로 판단
 const nextDay = (date) => { const d = new Date(date + "T00:00:00"); d.setDate(d.getDate() + 1); return d; };
-const boardClosed = (s) => new Date(NOW.date + "T00:00:00") >= nextDay(s.date);
+const runKey = (s) => String(s.title && s.title.ko || L(s.title)).replace(/\s+/g, " ").trim() + "|" + s.venue;
+const boardRuns = (s) => { const k = runKey(s), r = SHOWS.filter(x => runKey(x) === k); return r.length ? r : [s]; };
+const boardLastDate = (s) => boardRuns(s).reduce((m, x) => x.date > m ? x.date : m, s.date);
+const boardClosed = (s) => new Date(NOW.date + "T00:00:00") >= nextDay(boardLastDate(s));
 function boardPosts(s){
-  if (boardClosed(s)){ store.set(boardKey(s.id), "[]"); return []; }
-  const seed = seedPosts(s);   // 열려 있는 모든 공연 게시판에 샘플 글
-  const mine = readJSON(boardKey(s.id), []).filter(m => BOARD_CATS.includes(m.cat));
-  const rep = new Set(readJSON(repKey(s.id), []));
-  // 최신순: 서버 글(모든 사람이 쓴 글)과 이 기기에만 저장된 글을 시각 역순으로, 그다음 샘플 글
-  const real = [...(SB_POSTS[s.id] || []), ...mine].sort((a, b) => (b.ts || 0) - (a.ts || 0));
+  const runs = boardRuns(s);
+  if (boardClosed(s)){ runs.forEach(x => store.set(boardKey(x.id), "[]")); return []; }
+  const seed = seedPosts(s);   // 샘플 글은 고른 회차 것만 (회차마다 같은 글이라 겹치지 않게)
+  const mine = runs.flatMap(x => readJSON(boardKey(x.id), [])).filter(m => BOARD_CATS.includes(m.cat));
+  const rep = new Set(runs.flatMap(x => readJSON(repKey(x.id), [])));
+  // 최신순: 공연 기간 모든 회차의 서버 글(모든 사람이 쓴 글)과 이 기기에만 저장된 글을 시각 역순으로, 그다음 샘플 글
+  const real = [...runs.flatMap(x => SB_POSTS[x.id] || []), ...mine].sort((a, b) => (b.ts || 0) - (a.ts || 0));
   return [...real, ...seed.reverse()].map(m => ({ ...m, reported: rep.has(m.id) }));
 }
 
@@ -1587,7 +1592,11 @@ const catTag = (c) => `<span class="ctag c-${c}">${t().cats[c]}</span>`;
 function postTime(m){
   if (!m.ts) return m.time;   // 샘플 글
   const ago = Math.floor((Date.now() - (m.ts || 0)) / 60000);
-  return ago < 1 ? t().justNow : ago < 60 ? t().minAgo(ago) : m.time;
+  if (ago < 1) return t().justNow;
+  if (ago < 60) return t().minAgo(ago);
+  // 오늘(한국 시간) 글이 아니면 날짜를 붙임. 예: 12/4 17:20
+  const d = new Date(m.ts).toLocaleDateString("en-CA", { timeZone:"Asia/Seoul" });
+  return d === NOW.date ? m.time : `${Number(d.slice(5, 7))}/${Number(d.slice(8, 10))} ${m.time}`;
 }
 function chatPreview(){
   const s = show(), all = boardPosts(s).filter(m => !m.reported), list = all.slice(0, 3);
@@ -1644,7 +1653,7 @@ function viewChats(){
     const g = seen.get(k);
     if (!g) seen.set(k, { s, a:s.date, b:s.date });
     else { if (s.date < g.a) g.a = s.date; if (s.date > g.b) g.b = s.date;
-           if (boardClosed(g.s) && boardClosed(s)) g.s = s; } });   // 다 닫힌 공연은 가장 최근 회차
+           if (g.s.date < NOW.date) g.s = s; } });   // 오늘 또는 다음 회차 (모두 지났으면 가장 최근 회차). 게시판은 공연 기간 전체가 하나
   const rows = [...seen.values()].filter(r => !boardClosed(r.s));   // 모든 회차 게시판이 닫힌(끝난) 공연은 빼기
   // 자주 묻는 질문: 평소엔 한 줄로 접혀 있고, 누르면 질문 목록, 질문을 누르면 답이 펼쳐짐
   return `
@@ -1731,7 +1740,8 @@ function toggleReport(id, on){
 }
 function deleteMine(id){
   const s = show();
-  if (String(id).startsWith("s")){   // 서버 글: 글을 쓸 때 이 기기에 받아 둔 비밀 값이 있어야 지울 수 있음
+  if (!String(id).startsWith("s")){ boardRuns(s).forEach(x => store.set(boardKey(x.id), JSON.stringify(readJSON(boardKey(x.id), []).filter(m => m.id !== id)))); updateChat(); return; }
+  {   // 서버 글: 글을 쓸 때 이 기기에 받아 둔 비밀 값이 있어야 지울 수 있음
     const toks = sbToks(), tok = toks[id];
     if (!tok) return;
     sbFetch("/rest/v1/rpc/delete_my_post", { method:"POST", body:JSON.stringify({ p_id:Number(String(id).slice(1)), p_token:tok }) })
@@ -1739,8 +1749,6 @@ function deleteMine(id){
       .catch(() => wrMsg(sbT().delFail));
     return;
   }
-  store.set(boardKey(s.id), JSON.stringify(readJSON(boardKey(s.id), []).filter(m => m.id !== id)));
-  updateChat();
 }
 
 /* ===== 화면 1-2: 공연 대시보드 ===== */
