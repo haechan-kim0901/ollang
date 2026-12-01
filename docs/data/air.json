@@ -3,10 +3,10 @@
  "sample": false,
  "source": "서울시 실시간 도시데이터 (올림픽공원), 원자료 한국환경공단 에어코리아",
  "station": "올림픽공원",
- "fetched_at": "2026-12-01 18:40",
- "pm10": 32,
- "pm25": 6,
- "pm10_grade": 2,
+ "fetched_at": "2026-12-01 18:50",
+ "pm10": 30,
+ "pm25": 7,
+ "pm10_grade": 1,
  "pm25_grade": 1,
- "grade": 2
+ "grade": 1
 }
