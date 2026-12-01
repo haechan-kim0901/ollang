@@ -39,7 +39,8 @@ body{background:var(--ground);color:var(--fg);font-family:var(--body);font-size:
 /* 한글 단어(예: 콘서트)가 줄 끝에서 쪼개지지 않게: 띄어쓰기에서만 줄바꿈. 아주 긴 영문·주소만 예외로 끊음 */
 body{word-break:keep-all;overflow-wrap:anywhere}
 html:lang(ja) body,html:lang(zh-CN) body{word-break:normal}   /* 일본어·중국어는 띄어쓰기가 없어 원래대로 */
-.app{max-width:440px;margin:0 auto;min-height:100%;background:var(--bg);position:relative;padding-bottom:calc(72px + env(safe-area-inset-bottom,0px))}
+/* overflow-x:clip: 가로로 넘치는 요소가 있어도 페이지가 넓어져(사파리가 축소해) 오른쪽에 회색 틈이 생기지 않게 */
+.app{max-width:440px;margin:0 auto;min-height:100%;background:var(--bg);position:relative;overflow-x:clip;padding-bottom:calc(72px + env(safe-area-inset-bottom,0px))}
 @media (min-width:500px){.app{box-shadow:0 0 0 1px var(--line)}}
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--top-bg)}
 .top{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--top-bg);color:var(--top-ink);
@@ -316,10 +317,10 @@ button.dcard:hover,button.dcard:focus-visible{border-color:var(--brand)}
 .sbox input{font:500 16px/22px var(--body);border:1px solid var(--line);border-radius:12px;padding:9px 40px 9px 44px}
 .sbox input::placeholder{color:color-mix(in srgb,var(--fg) 28%,transparent)}
 .sbox svg{left:12px;width:24px;height:24px;color:var(--fg)}
-.cal{position:relative;flex:none;display:grid;place-items:center;width:44px;background:var(--card);border:1px solid var(--line);border-radius:12px;color:var(--fg);cursor:pointer}
+.cal{position:relative;flex:none;display:grid;place-items:center;width:44px;overflow:hidden;background:var(--card);border:1px solid var(--line);border-radius:12px;color:var(--fg);cursor:pointer}
 .cal:focus-within{border-color:var(--brand)}
 .cal svg{width:24px;height:24px}
-.cal input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;border:0;padding:0}
+.cal input{position:absolute;inset:0;width:100%;height:100%;min-width:0;max-width:100%;opacity:0;cursor:pointer;border:0;padding:0;-webkit-appearance:none;appearance:none;font-size:16px}   /* iOS: 날짜 입력칸이 버튼 밖으로 넓어지지 않게, 눌러도 화면 확대 안 되게 */
 .showlist{gap:12px}
 .dayhd{display:flex;align-items:center;gap:4px;font:700 13px/19px var(--body);color:var(--muted);margin:8px 0 0}
 .showlist>.dayhd:first-child{margin-top:0}
@@ -2391,7 +2392,8 @@ function render(){
   if (v === "chat" && !hasShow()){ history.replaceState(null, "", "#chats"); v = "chats"; }
   document.documentElement.lang = HTML_LANG[state.lang] || "ko";
   document.getElementById("title").textContent = state.lang === "ko" ? "올랑" : "Ollang";   // Figma 헤더: 앱 이름 고정
-  document.getElementById("back").hidden = v === "home";
+  // 뒤로 가기 버튼: 공연을 골랐을 때 대시보드와 그 하위 화면(날씨·물품보관함)에서만 보임
+  document.getElementById("back").hidden = !(hasShow() && ["dash","safety","locker"].includes(v));
   // 일본어, 중국어일 때만 "기계 번역 포함" 안내 띠를 보여 줌
   const mt = document.getElementById("mtnote"); mt.textContent = t().mtNote || ""; mt.hidden = !t().mtNote;
   const ls = document.getElementById("lang-sel"); if (ls) ls.value = state.lang;
