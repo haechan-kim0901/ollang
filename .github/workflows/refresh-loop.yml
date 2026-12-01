@@ -1,7 +1,7 @@
-# 날씨·물품보관함·인구 밀집도 연속 자동 갱신 (계속 실행 방식)
+# 날씨·물품보관함·인구 밀집도·주차 혼잡 예상 연속 자동 갱신 (계속 실행 방식)
 #
 # 왜 필요한가: GitHub 예약 실행(schedule)은 시각을 보장하지 않아 몇 시간씩 멈추기도 해요.
-# 이 작업은 한 번 시작하면 약 5시간 20분 동안 15분마다 세 데이터를 갱신하고,
+# 이 작업은 한 번 시작하면 약 5시간 20분 동안 15분마다 데이터를 갱신하고,
 # 끝나기 직전에 자기 자신을 다시 실행해서 계속 이어져요.
 #
 # 처음 시작: Actions 탭 → "연속 자동 갱신" → Run workflow (브랜치 main)
@@ -10,6 +10,7 @@
 #
 # 비용: 공개 저장소 + 표준 실행기(ubuntu-latest)라 무료
 # 키:   저장소 Secrets의 SEOUL_API_KEY(서울시), DATA_GO_KR_KEY(공공데이터포털)를 그대로 씀
+#       주차 실시간 합계를 쓰려면 PARKING_LIVE_URL 도 등록 (없으면 2025 패턴 + 공연 일정으로 예상)
 name: 연속 자동 갱신
 
 on:
@@ -37,12 +38,13 @@ jobs:
           python-version: "3.12"
 
       - name: 필요한 라이브러리 설치
-        run: pip install requests
+        run: pip install requests pandas numpy holidays   # pandas·numpy·holidays 는 주차 예측용
 
       - name: 15분마다 갱신 (약 5시간 20분)
         env:
           SEOUL_API_KEY: ${{ secrets.SEOUL_API_KEY }}
           DATA_GO_KR_KEY: ${{ secrets.DATA_GO_KR_KEY }}
+          PARKING_LIVE_URL: ${{ secrets.PARKING_LIVE_URL }}
           GH_TOKEN: ${{ github.token }}
           REDEPLOY_PAGES: "0"   # 화면이 안 바뀌면 "1"로 (아래 '화면 반영' 참고)
         run: |
@@ -53,20 +55,22 @@ jobs:
             echo "===== $(TZ=Asia/Seoul date '+%Y-%m-%d %H:%M') 갱신 시작"
             git pull --rebase --autostash -q origin main || true
 
-            python scripts/update_weather.py   || echo "⚠️ 날씨 실패, 다음 회차에 다시"
-            python scripts/update_lockers.py   || echo "⚠️ 보관함 실패, 다음 회차에 다시"
-            python scripts/export_citydata.py  || echo "⚠️ 인구 밀집도 실패, 다음 회차에 다시"
-            python scripts/update_air.py       || echo "⚠️ 미세먼지 실패, 다음 회차에 다시"   # 날씨와 같은 회차, 방금 받은 도시데이터를 읽어서
+            python scripts/update_weather.py      || echo "⚠️ 날씨 실패, 다음 회차에 다시"
+            python scripts/update_lockers.py      || echo "⚠️ 보관함 실패, 다음 회차에 다시"
+            python scripts/export_citydata.py     || echo "⚠️ 인구 밀집도 실패, 다음 회차에 다시"
+            python scripts/update_air.py          || echo "⚠️ 미세먼지 실패, 다음 회차에 다시"   # 날씨와 같은 회차, 방금 받은 도시데이터를 읽어서
+            python scripts/build_parking_live.py  || echo "⚠️ 주차 예상 실패, 다음 회차에 다시"
 
             git add docs/data/weather.json docs/data/air.json "data/03_날씨" \
                     docs/data/lockers.json "data/04_물품보관함" \
-                    docs/data/crowd.json "data/08_인구밀집도" 2>/dev/null || true
+                    docs/data/crowd.json "data/08_인구밀집도" \
+                    docs/data/parking_live.json 2>/dev/null || true
             [ -f docs/data/citydata.json ] && git add docs/data/citydata.json
 
             if git diff --cached --quiet; then
               echo "변경 없음"
             else
-              git commit -qm "연속 자동 갱신 (날씨·보관함·인구 밀집도)"
+              git commit -qm "연속 자동 갱신 (날씨·보관함·인구 밀집도·주차)"
               git push -q || { git pull --rebase -q origin main && git push -q; } || echo "⚠️ 푸시 실패, 다음 회차에 다시"
               if [ "$REDEPLOY_PAGES" = "1" ]; then
                 gh workflow run pages-deploy.yml --ref main || echo "⚠️ 화면 배포 요청 실패"
