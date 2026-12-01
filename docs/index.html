@@ -44,10 +44,10 @@ html:lang(ja) body,html:lang(zh-CN) body{word-break:normal}   /* 일본어·중�
 @media (min-width:500px){.app{box-shadow:0 0 0 1px var(--line)}}
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--top-bg)}
 .top{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--top-bg);color:var(--top-ink);
-  padding-block:12px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));
+  padding-block:12px;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px));   /* 헤더 좌우 여백 20px (뒤로 가기 버튼 유무와 상관없이) */
   display:flex;align-items:center;gap:10px}
 .top h1{font-family:var(--body);font-size:18px;line-height:24px;letter-spacing:-.02em;font-weight:700;margin:0;flex:1;min-width:0;overflow:hidden;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;word-break:keep-all;overflow-wrap:anywhere}
-.back{background:none;border:0;color:inherit;font-size:20px;padding:0 4px;cursor:pointer;line-height:1}
+.back{background:none;border:0;color:inherit;font-size:20px;padding:0 4px 0 0;cursor:pointer;line-height:1}   /* 왼쪽 여백 없이: 버튼이 헤더 20px 여백에 바로 붙게 */
 .lang{position:relative;flex:none;display:flex;align-items:center}
 .lang select{appearance:none;-webkit-appearance:none;background:transparent;color:inherit;border:1.5px solid currentColor;border-radius:999px;font:700 12px var(--body);padding:5px 24px 5px 10px;cursor:pointer;max-width:92px}
 .lang select option{color:#111;background:#fff}
