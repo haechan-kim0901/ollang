@@ -50,6 +50,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .back{background:none;border:0;color:inherit;padding:0;margin-left:-4px;cursor:pointer;line-height:0;width:32px;height:29px;display:flex;align-items:center;justify-content:center}
 .back[hidden]{display:none}
 .top h1 .logo{display:block;width:82px;height:29px}   /* 뒤로 가기 버튼이 없을 때만 로고 */
+.top h1 .home-link{display:block;width:max-content;color:inherit;border-radius:6px}   /* 로고를 누르면 공연 탭으로 */
 .lang{position:relative;flex:none;display:flex;align-items:center}
 .lang select{appearance:none;-webkit-appearance:none;background:transparent;color:inherit;border:1.5px solid currentColor;border-radius:999px;font:700 12px var(--body);padding:5px 24px 5px 10px;cursor:pointer;max-width:92px}
 .lang select option{color:#111;background:#fff}
@@ -2399,7 +2400,7 @@ function render(){
   const showBack = hasShow() && ["dash","safety","locker"].includes(v);
   document.getElementById("back").hidden = !showBack;
   // 헤더 왼쪽: 뒤로 가기 버튼이 있으면 버튼만, 없으면 올랑 로고만
-  document.getElementById("title").innerHTML = showBack ? "" : LOGO_SVG;
+  document.getElementById("title").innerHTML = showBack ? "" : `<a class="home-link" href="#home">${LOGO_SVG}</a>`;   // 로고를 누르면 공연 탭으로
   // 일본어, 중국어일 때만 "기계 번역 포함" 안내 띠를 보여 줌
   const mt = document.getElementById("mtnote"); mt.textContent = t().mtNote || ""; mt.hidden = !t().mtNote;
   const ls = document.getElementById("lang-sel"); if (ls) ls.value = state.lang;
@@ -2448,6 +2449,8 @@ document.addEventListener("change", e => {
   if (e.target.id === "lang-sel" && LANGS.includes(e.target.value)){ state.lang = e.target.value; store.set("lang", state.lang); render(); }
 });
 addEventListener("hashchange", () => { render(); scrollTo(0, 0); });
+// 이미 공연 탭에서 로고를 누르면 맨 위로
+document.getElementById("title").addEventListener("click", e => { if (e.target.closest(".home-link") && currentView() === "home"){ e.preventDefault(); scrollTo(0, 0); } });
 // 제보 쓰기: 말머리를 고르고 글자가 있을 때만 올리기 버튼 켜기
 document.addEventListener("input", e => { if (e.target.id === "chat-in") updateSend(); });
 document.addEventListener("submit", e => { if (e.target.id === "composer"){ e.preventDefault(); sendChat(); } });
