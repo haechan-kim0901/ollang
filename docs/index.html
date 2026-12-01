@@ -913,15 +913,49 @@ const SEED_LANG = {};
 "Lin Mei Xiao Chen Wang Hui".split(" ").forEach(n => SEED_LANG[n] = "zh");
 "Mia_LA Jay Leo Ryan Dan Nora Tom Ann Yuna Mina".split(" ").forEach(n => SEED_LANG[n] = "en");
 // 공연 시작 약 3시간 전부터 몇 분 간격으로 올라온 글처럼 시각을 붙임
+// 공연 전 질문 글 [말머리, 닉네임, 언어, 글]. 공연 날 전에는 이런 질문만 있고, 현장 제보 글은 공연 당일 시각이 되면 하나씩 보임
+const BOARD_Q = [
+  ["goods", "첫콘설렘", "ko", "굿즈 판매 몇 시부터인지 아시는 분 있나요?"],
+  ["etc", "짐많은사람", "ko", "공연장 근처에 짐 맡길 곳 있을까요? 캐리어 들고 가요"],
+  ["transit", "지방러", "ko", "공연 끝나고 9호선 막차 탈 수 있을까요? 보통 몇 시에 끝나요?"],
+  ["line", "입장궁금", "ko", "입장 줄은 보통 몇 시간 전부터 서나요?"],
+  ["transit", "운전해서감", "ko", "공연 날 주차장 금방 차나요? 대중교통이 나을까요"],
+  ["etc", "응원봉챙김", "ko", "공연장 안에 물 들고 들어갈 수 있나요?"],
+  ["goods", "포카교환", "ko", "현장에서 포카 교환하시는 분들 보통 어디 모이세요?"],
+  ["etc", "혼자가요", "ko", "공연 전에 근처에서 밥 먹을 만한 곳 추천해 주세요"],
+  ["line", "티켓수령", "ko", "현장 티켓 수령은 어디서 하나요? 몇 시부터예요?"],
+  ["etc", "날씨걱정", "ko", "당일 비 온다던데 대기 줄에 비 피할 곳 있나요?"],
+  ["lost", "꼼꼼이", "ko", "혹시 분실물 생기면 어디로 가면 되나요?"],
+  ["etc", "Emma", "en", "Is there a place to store luggage near the venue? Coming straight from the airport"],
+  ["transit", "Jake", "en", "What's the easiest way to get here from Myeongdong by subway?"],
+  ["goods", "Saki", "ja", "グッズ販売は何時からですか？"],
+  ["line", "Rina", "ja", "入場列は何時間前から並びますか？"],
+  ["etc", "Lili", "zh", "场馆附近有寄存行李的地方吗？"],
+  ["transit", "Ming", "zh", "演出结束后还有地铁吗？"]
+];
+const hm = (m) => `${String(Math.floor(m / 60)).padStart(2, "0")}:${String(m % 60).padStart(2, "0")}`;
 function seedPosts(s){
-  const idx = seedPlan()[String(s.id).split("_")[0]] || [], r = seedRng(s.id + ":t");
+  // 1) 공연 전 질문 글 3~5개: 공연 이틀 전 저녁(그날이 아직 안 왔으면 어제 저녁)에 올라온 글처럼 날짜를 붙임. 공연 당일에도 그대로 남음
+  const pf = String(s.id).split("_")[0], qr = seedRng(pf + ":q"), qo = BOARD_Q.map((_, i) => i);
+  for (let i = qo.length - 1; i > 0; i--){ const k = Math.floor(qr() * (i + 1)); [qo[i], qo[k]] = [qo[k], qo[i]]; }
+  const y = new Date(s.date + "T00:00:00"); y.setDate(y.getDate() - 2);
+  const yd = new Date(NOW.date + "T00:00:00"); yd.setDate(yd.getDate() - 1);
+  if (y > yd) y.setTime(yd.getTime());
+  const yLabel = `${y.getMonth() + 1}/${y.getDate()}`;
+  let qm = 19 * 60;
+  const qs = qo.slice(0, 3 + Math.floor(qr() * 3)).map(k => { qm += 10 + Math.floor(qr() * 40); const [cat, nick, lang, text] = BOARD_Q[k];
+    return { id:"seedq" + k, seed:true, lang, time:`${yLabel} ${hm(qm)}`, cat, nick, text }; });
+  // 2) 현장 제보 글: 공연 당일에는 지금 시각까지 올라온 것만, 공연 날 전에는 없음 (지난 회차는 모두)
+  if (s.date > NOW.date) return qs;
+  const idx = seedPlan()[pf] || [], r = seedRng(s.id + ":t");
   const [hh, mm] = String(s.start || "18:00").split(":").map(Number);
   let m = hh * 60 + mm - 180;
-  return idx.map((k, i) => { m += 6 + Math.floor(r() * 14); const [cat, nick, text] = BOARD_POOL[k];
+  const field = idx.map((k, i) => { m += 6 + Math.floor(r() * 14); const [cat, nick, text] = BOARD_POOL[k];
     // 실제 관객 글처럼 쓴 사람의 언어로 고정 (화면 언어를 바꿔도 번역하지 않음). 닉네임으로 언어를 정함
     const lang = SEED_LANG[nick] || "ko", tr = BOARD_POOL_TR[k], txt = lang !== "ko" && tr ? tr[{ ja:0, zh:1, en:2 }[lang]] : text;
     const vn = place(s.venue).name || {}, venue = vn[lang] ?? vn.en ?? vn.ko ?? "";
-    return { id:"seed" + k, seed:true, lang, time:`${String(Math.floor(m / 60)).padStart(2, "0")}:${String(m % 60).padStart(2, "0")}`, cat, nick, text:txt.replaceAll("{v}", venue) }; });
+    return { id:"seed" + k, seed:true, lang, at:m, time:hm(m), cat, nick, text:txt.replaceAll("{v}", venue) }; });
+  return [...qs, ...(s.date === NOW.date ? field.filter(x => x.at <= NOW.min) : field)];
 }
 // 닉네임: 직접 쓴 이름은 이 기기에 기억(다음 글에 미리 채움). 비워 두면 기기마다 정해지는 자동 번호(관객1234 등)
 const NICK_MAX = 12;
