@@ -8,7 +8,7 @@
   "name": "서울 송파구 방이동 (올림픽공원)"
  },
  "fetched_at": "2026-12-02 08:00",
- "forecast_base": "2026-12-02 07:30",
+ "forecast_base": "2026-12-02 08:30",
  "now": {
   "temp": 5.1,
   "feels": 5.1,
@@ -20,25 +20,17 @@
  },
  "hours": [
   {
-   "time": "08:00",
-   "temp": 5.0,
-   "feels": 5.0,
-   "sky": 1,
-   "pty": 0,
-   "rain_mm": 0.0
-  },
-  {
    "time": "09:00",
-   "temp": 5.0,
-   "feels": 5.0,
+   "temp": 6.0,
+   "feels": 6.0,
    "sky": 1,
    "pty": 0,
    "rain_mm": 0.0
   },
   {
    "time": "10:00",
-   "temp": 8.0,
-   "feels": 8.0,
+   "temp": 9.0,
+   "feels": 9.0,
    "sky": 1,
    "pty": 0,
    "rain_mm": 0.0
@@ -63,6 +55,14 @@
    "time": "13:00",
    "temp": 14.0,
    "feels": 14.0,
+   "sky": 1,
+   "pty": 0,
+   "rain_mm": 0.0
+  },
+  {
+   "time": "14:00",
+   "temp": 15.0,
+   "feels": 15.0,
    "sky": 1,
    "pty": 0,
    "rain_mm": 0.0
