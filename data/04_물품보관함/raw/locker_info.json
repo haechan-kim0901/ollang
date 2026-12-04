@@ -4,7 +4,7 @@
   "type": "JSON",
   "numOfRows": 1000
  },
- "fetched_at": "2026-12-05 08:10",
+ "fetched_at": "2026-12-05 08:30",
  "count": 386,
  "items": [
   {
@@ -9872,8 +9872,8 @@
    "sggNm": "통영시",
    "fcltRoadNmAddr": "경상남도 통영시 중앙시장1길 23-1(중앙동)",
    "fcltLotnoAddr": "통영시 새터길 12-1",
-   "lat": "0E-10",
-   "lot": "0E-10",
+   "lat": "0.0000000000",
+   "lot": "0.0000000000",
    "wkdyOperBgngTm": "000000",
    "wkdyOperEndTm": "240000",
    "satOperBgngTm": "000000",
@@ -9898,8 +9898,8 @@
    "sggNm": "통영시",
    "fcltRoadNmAddr": "경상남도 통영시 새터길 74-9(서호동)",
    "fcltLotnoAddr": "통영시 새터길 12-1",
-   "lat": "0E-10",
-   "lot": "0E-10",
+   "lat": "0.0000000000",
+   "lot": "0.0000000000",
    "wkdyOperBgngTm": "000000",
    "wkdyOperEndTm": "240000",
    "satOperBgngTm": "000000",
