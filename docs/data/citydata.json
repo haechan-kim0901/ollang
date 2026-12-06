@@ -12,28 +12,21 @@
   "population_min": 4000,
   "population_max": 4500,
   "non_resident_rate": 39.7,
-  "time": "2026-12-07 00:20",
+  "time": "2026-12-07 00:35",
   "forecast": [
    {
-    "time": "2026-12-07 01:00",
+    "time": "2026-12-07 02:00",
     "level": "여유",
     "level_rank": 1,
     "population_min": 4000,
     "population_max": 4500
    },
    {
-    "time": "2026-12-07 02:00",
-    "level": "여유",
-    "level_rank": 1,
-    "population_min": 3500,
-    "population_max": 4000
-   },
-   {
     "time": "2026-12-07 03:00",
     "level": "여유",
     "level_rank": 1,
-    "population_min": 3500,
-    "population_max": 4000
+    "population_min": 4000,
+    "population_max": 4500
    },
    {
     "time": "2026-12-07 04:00",
@@ -46,8 +39,8 @@
     "time": "2026-12-07 05:00",
     "level": "여유",
     "level_rank": 1,
-    "population_min": 4000,
-    "population_max": 4500
+    "population_min": 3500,
+    "population_max": 4000
    },
    {
     "time": "2026-12-07 06:00",
@@ -60,29 +53,29 @@
     "time": "2026-12-07 07:00",
     "level": "여유",
     "level_rank": 1,
-    "population_min": 5000,
-    "population_max": 5500
+    "population_min": 4500,
+    "population_max": 5000
    },
    {
     "time": "2026-12-07 08:00",
     "level": "여유",
     "level_rank": 1,
-    "population_min": 6000,
-    "population_max": 6500
+    "population_min": 5500,
+    "population_max": 6000
    },
    {
     "time": "2026-12-07 09:00",
     "level": "여유",
     "level_rank": 1,
-    "population_min": 7000,
-    "population_max": 7500
+    "population_min": 6500,
+    "population_max": 7000
    },
    {
     "time": "2026-12-07 10:00",
     "level": "여유",
     "level_rank": 1,
-    "population_min": 7000,
-    "population_max": 7500
+    "population_min": 6500,
+    "population_max": 7000
    },
    {
     "time": "2026-12-07 11:00",
@@ -95,13 +88,20 @@
     "time": "2026-12-07 12:00",
     "level": "여유",
     "level_rank": 1,
-    "population_min": 6500,
-    "population_max": 7000
+    "population_min": 7000,
+    "population_max": 7500
+   },
+   {
+    "time": "2026-12-07 13:00",
+    "level": "여유",
+    "level_rank": 1,
+    "population_min": 7000,
+    "population_max": 7500
    }
   ]
  },
  "weather": {
-  "time": "2026-12-07 00:50",
+  "time": "2026-12-07 01:00",
   "temp": 12.9,
   "humidity": 64,
   "wind": 1.6,
@@ -116,13 +116,6 @@
   "uv_level": "낮음",
   "sunset": "17:13",
   "forecast": [
-   {
-    "time": "2026-12-07 01:00",
-    "temp": 13.0,
-    "rain_chance": 30,
-    "precip_type": "없음",
-    "sky": "흐림"
-   },
    {
     "time": "2026-12-07 02:00",
     "temp": 12.0,
@@ -283,6 +276,13 @@
     "rain_chance": 60,
     "precip_type": "비",
     "sky": "흐림"
+   },
+   {
+    "time": "2026-12-08 01:00",
+    "temp": 10.0,
+    "rain_chance": 60,
+    "precip_type": "비",
+    "sky": "흐림"
    }
   ]
  },
@@ -296,15 +296,21 @@
    "next_by_direction": {},
    "elevators": [
     {
-     "type": "elevator",
-     "location": "잠실 방면3-4",
-     "section": "B3-B2",
+     "type": "escalator",
+     "location": "5번 출입구",
+     "section": "BM1-1F",
      "available": true
     },
     {
-     "type": "elevator",
-     "location": "대합실",
-     "section": "B2-B1",
+     "type": "escalator",
+     "location": "2,3번 출입구 사이",
+     "section": "BM1-B1",
+     "available": true
+    },
+    {
+     "type": "escalator",
+     "location": "2,3번 출입구 사이",
+     "section": "B1-BM1",
      "available": true
     },
     {
@@ -314,15 +320,27 @@
      "available": true
     },
     {
-     "type": "elevator",
-     "location": "대합실(B1, 4번 출입구 화장실 앞)",
-     "section": "B1-1F",
+     "type": "escalator",
+     "location": "대합실(B2, E/L 앞)",
+     "section": "B2-B1",
      "available": true
     },
     {
      "type": "escalator",
-     "location": "대합실(B2, E/L 앞)",
+     "location": "1번 출입구",
+     "section": "BM1-B1",
+     "available": true
+    },
+    {
+     "type": "elevator",
+     "location": "대합실",
      "section": "B2-B1",
+     "available": true
+    },
+    {
+     "type": "elevator",
+     "location": "대합실(B1, 4번 출입구 화장실 앞)",
+     "section": "B1-1F",
      "available": true
     },
     {
@@ -333,37 +351,19 @@
     },
     {
      "type": "escalator",
-     "location": "2,3번 출입구 사이",
-     "section": "BM1-B1",
-     "available": true
-    },
-    {
-     "type": "escalator",
-     "location": "1번 출입구",
-     "section": "BM1-B1",
-     "available": true
-    },
-    {
-     "type": "escalator",
      "location": "5번 출입구",
      "section": "1F-BM1",
      "available": true
     },
     {
+     "type": "elevator",
+     "location": "잠실 방면3-4",
+     "section": "B3-B2",
+     "available": true
+    },
+    {
      "type": "escalator",
      "location": "1번 출입구",
-     "section": "B1-BM1",
-     "available": true
-    },
-    {
-     "type": "escalator",
-     "location": "5번 출입구",
-     "section": "BM1-1F",
-     "available": true
-    },
-    {
-     "type": "escalator",
-     "location": "2,3번 출입구 사이",
      "section": "B1-BM1",
      "available": true
     }
@@ -400,14 +400,26 @@
    "elevators": [
     {
      "type": "elevator",
-     "location": "2번 출입구",
-     "section": "B2-1F",
+     "location": "방이 방면6-3",
+     "section": "B2-B3",
+     "available": true
+    },
+    {
+     "type": "escalator",
+     "location": "둔촌동 방면6-1",
+     "section": "B3-B2",
+     "available": true
+    },
+    {
+     "type": "escalator",
+     "location": "둔촌동 방면6-1",
+     "section": "B2-B3",
      "available": true
     },
     {
      "type": "escalator",
      "location": "방이 방면3-4",
-     "section": "B2-B3",
+     "section": "B3-B2",
      "available": true
     },
     {
@@ -417,26 +429,14 @@
      "available": true
     },
     {
-     "type": "escalator",
-     "location": "둔촌동 방면6-1",
-     "section": "B2-B3",
+     "type": "elevator",
+     "location": "2번 출입구",
+     "section": "B2-1F",
      "available": true
     },
     {
      "type": "escalator",
      "location": "방이 방면3-4",
-     "section": "B3-B2",
-     "available": true
-    },
-    {
-     "type": "escalator",
-     "location": "둔촌동 방면6-1",
-     "section": "B3-B2",
-     "available": true
-    },
-    {
-     "type": "elevator",
-     "location": "방이 방면6-3",
      "section": "B2-B3",
      "available": true
     }
@@ -556,12 +556,12 @@
    },
    "last_30min": {
     "board": {
-     "min": 20,
-     "max": 30
+     "min": 10,
+     "max": 20
     },
     "alight": {
-     "min": 20,
-     "max": 30
+     "min": 10,
+     "max": 20
     }
    },
    "today": {
@@ -579,16 +579,6 @@
  },
  "bike": [
   {
-   "spot": "올림픽공원 남2문 앞",
-   "spot_no": "1267",
-   "spot_id": "ST-1086",
-   "bikes": 2,
-   "racks": 14,
-   "status": "적음",
-   "lat": 37.51424026,
-   "lon": 127.12306976
-  },
-  {
    "spot": "몽촌토성역 1번출구 옆",
    "spot_no": "1268",
    "spot_id": "ST-1087",
@@ -597,6 +587,16 @@
    "status": "여유",
    "lat": 37.51728821,
    "lon": 127.11419678
+  },
+  {
+   "spot": "올림픽공원 남2문 앞",
+   "spot_no": "1267",
+   "spot_id": "ST-1086",
+   "bikes": 1,
+   "racks": 14,
+   "status": "적음",
+   "lat": 37.51424026,
+   "lon": 127.12306976
   },
   {
    "spot": "올림픽공원역 3번출구",
@@ -622,7 +622,7 @@
    "spot": "한성백제역 1번출구 뒤",
    "spot_no": "4865",
    "spot_id": "ST-2797",
-   "bikes": 20,
+   "bikes": 19,
    "racks": 5,
    "status": "여유",
    "lat": 37.51647949,
@@ -747,13 +747,13 @@
  ],
  "alerts": [],
  "data_time": {
-  "crowd": "2026-12-07 00:20",
-  "weather": "2026-12-07 00:50"
+  "crowd": "2026-12-07 00:35",
+  "weather": "2026-12-07 01:00"
  },
  "area": {
   "name": "올림픽공원",
   "code": "POI127"
  },
- "updated_at": "2026-12-07 00:50",
+ "updated_at": "2026-12-07 01:06",
  "stale": false
 }
