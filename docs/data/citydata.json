@@ -296,32 +296,26 @@
    "next_by_direction": {},
    "elevators": [
     {
-     "type": "escalator",
-     "location": "5번 출입구",
-     "section": "1F-BM1",
-     "available": true
-    },
-    {
-     "type": "elevator",
-     "location": "대합실(B1, 4번 출입구 화장실 앞)",
-     "section": "B1-1F",
-     "available": true
-    },
-    {
-     "type": "escalator",
-     "location": "대합실(B2, E/L 앞)",
-     "section": "B2-B1",
-     "available": true
-    },
-    {
      "type": "elevator",
      "location": "강동구청 방면3-4",
      "section": "B3-B2",
      "available": true
     },
     {
+     "type": "escalator",
+     "location": "2,3번 출입구 사이",
+     "section": "BM1-B1",
+     "available": true
+    },
+    {
      "type": "elevator",
      "location": "대합실",
+     "section": "B2-B1",
+     "available": true
+    },
+    {
+     "type": "escalator",
+     "location": "대합실(B2, E/L 앞)",
      "section": "B2-B1",
      "available": true
     },
@@ -333,8 +327,20 @@
     },
     {
      "type": "escalator",
-     "location": "2,3번 출입구 사이",
+     "location": "1번 출입구",
      "section": "B1-BM1",
+     "available": true
+    },
+    {
+     "type": "escalator",
+     "location": "5번 출입구",
+     "section": "BM1-1F",
+     "available": true
+    },
+    {
+     "type": "elevator",
+     "location": "대합실(B1, 4번 출입구 화장실 앞)",
+     "section": "B1-1F",
      "available": true
     },
     {
@@ -351,20 +357,14 @@
     },
     {
      "type": "escalator",
-     "location": "2,3번 출입구 사이",
-     "section": "BM1-B1",
-     "available": true
-    },
-    {
-     "type": "escalator",
-     "location": "1번 출입구",
-     "section": "B1-BM1",
-     "available": true
-    },
-    {
-     "type": "escalator",
      "location": "5번 출입구",
-     "section": "BM1-1F",
+     "section": "1F-BM1",
+     "available": true
+    },
+    {
+     "type": "escalator",
+     "location": "2,3번 출입구 사이",
+     "section": "B1-BM1",
      "available": true
     }
    ],
@@ -399,8 +399,8 @@
    "next_by_direction": {},
    "elevators": [
     {
-     "type": "elevator",
-     "location": "둔촌동 방면3-2",
+     "type": "escalator",
+     "location": "둔촌동 방면6-1",
      "section": "B2-B3",
      "available": true
     },
@@ -411,8 +411,8 @@
      "available": true
     },
     {
-     "type": "escalator",
-     "location": "방이 방면3-4",
+     "type": "elevator",
+     "location": "둔촌동 방면3-2",
      "section": "B2-B3",
      "available": true
     },
@@ -420,12 +420,6 @@
      "type": "elevator",
      "location": "2번 출입구",
      "section": "B2-1F",
-     "available": true
-    },
-    {
-     "type": "escalator",
-     "location": "둔촌동 방면6-1",
-     "section": "B2-B3",
      "available": true
     },
     {
@@ -438,6 +432,12 @@
      "type": "escalator",
      "location": "둔촌동 방면6-1",
      "section": "B3-B2",
+     "available": true
+    },
+    {
+     "type": "escalator",
+     "location": "방이 방면3-4",
+     "section": "B2-B3",
      "available": true
     }
    ],
@@ -736,6 +736,6 @@
   "name": "올림픽공원",
   "code": "POI127"
  },
- "updated_at": "2026-12-07 02:35",
+ "updated_at": "2026-12-07 02:37",
  "stale": false
 }
