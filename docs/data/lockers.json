@@ -2,8 +2,8 @@
  "_설명": "scripts/update_lockers.py 가 공영 물품보관함 실시간 API 를 받아 자동 생성 (GitHub Actions 30분마다). total 은 API 에 없어 비움.",
  "sample": false,
  "source": "행정안전부 한국지역정보개발원_(전국 통합데이터) 공영 물품보관함 현황 실시간 정보 (공공데이터포털)",
- "fetched_at": "2026-12-07 03:20",
- "updated": "03:20",
+ "fetched_at": "2026-12-07 03:30",
+ "updated": "03:30",
  "lockers": [
   {
    "id": "TL935",
