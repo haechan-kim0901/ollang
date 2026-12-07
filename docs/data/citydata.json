@@ -11,8 +11,8 @@
   "message": "사람이 몰려있을 가능성이 낮고 붐빔은 거의 느껴지지 않아요. 도보 이동이 자유로워요.",
   "population_min": 4000,
   "population_max": 4500,
-  "non_resident_rate": 37.6,
-  "time": "2026-12-08 00:40",
+  "non_resident_rate": 40.2,
+  "time": "2026-12-08 00:45",
   "forecast": [
    {
     "time": "2026-12-08 02:00",
@@ -53,8 +53,8 @@
     "time": "2026-12-08 07:00",
     "level": "여유",
     "level_rank": 1,
-    "population_min": 4500,
-    "population_max": 5000
+    "population_min": 5000,
+    "population_max": 5500
    },
    {
     "time": "2026-12-08 08:00",
@@ -67,8 +67,8 @@
     "time": "2026-12-08 09:00",
     "level": "여유",
     "level_rank": 1,
-    "population_min": 6000,
-    "population_max": 6500
+    "population_min": 6500,
+    "population_max": 7000
    },
    {
     "time": "2026-12-08 10:00",
@@ -292,17 +292,7 @@
    "line": "8",
    "lat": 37.517409,
    "lon": 127.112359,
-   "arrivals": [
-    {
-     "line": "8호선",
-     "direction": "하행",
-     "route": "가락시장행 - 잠실방면",
-     "terminal": "가락시장",
-     "eta_min": null,
-     "status": "도착",
-     "message": "몽촌토성(평화의문) 출발"
-    }
-   ],
+   "arrivals": [],
    "next_by_direction": {},
    "elevators": [
     {
@@ -313,50 +303,8 @@
     },
     {
      "type": "escalator",
-     "location": "대합실(개찰구 측)",
-     "section": "B1-B2",
-     "available": true
-    },
-    {
-     "type": "escalator",
-     "location": "2,3번 출입구 사이",
-     "section": "BM1-B1",
-     "available": true
-    },
-    {
-     "type": "escalator",
      "location": "2,3번 출입구 사이",
      "section": "B1-BM1",
-     "available": true
-    },
-    {
-     "type": "escalator",
-     "location": "1번 출입구",
-     "section": "B1-BM1",
-     "available": true
-    },
-    {
-     "type": "escalator",
-     "location": "1번 출입구",
-     "section": "BM1-B1",
-     "available": true
-    },
-    {
-     "type": "elevator",
-     "location": "대합실(B1, 4번 출입구 화장실 앞)",
-     "section": "B1-1F",
-     "available": true
-    },
-    {
-     "type": "escalator",
-     "location": "5번 출입구",
-     "section": "BM1-1F",
-     "available": true
-    },
-    {
-     "type": "elevator",
-     "location": "강동구청 방면3-4",
-     "section": "B3-B2",
      "available": true
     },
     {
@@ -367,14 +315,56 @@
     },
     {
      "type": "escalator",
-     "location": "대합실(B2, E/L 앞)",
-     "section": "B2-B1",
+     "location": "1번 출입구",
+     "section": "BM1-B1",
+     "available": true
+    },
+    {
+     "type": "elevator",
+     "location": "강동구청 방면3-4",
+     "section": "B3-B2",
+     "available": true
+    },
+    {
+     "type": "elevator",
+     "location": "대합실(B1, 4번 출입구 화장실 앞)",
+     "section": "B1-1F",
+     "available": true
+    },
+    {
+     "type": "escalator",
+     "location": "대합실(개찰구 측)",
+     "section": "B1-B2",
+     "available": true
+    },
+    {
+     "type": "escalator",
+     "location": "1번 출입구",
+     "section": "B1-BM1",
      "available": true
     },
     {
      "type": "elevator",
      "location": "대합실",
      "section": "B2-B1",
+     "available": true
+    },
+    {
+     "type": "escalator",
+     "location": "대합실(B2, E/L 앞)",
+     "section": "B2-B1",
+     "available": true
+    },
+    {
+     "type": "escalator",
+     "location": "2,3번 출입구 사이",
+     "section": "BM1-B1",
+     "available": true
+    },
+    {
+     "type": "escalator",
+     "location": "5번 출입구",
+     "section": "BM1-1F",
      "available": true
     }
    ],
@@ -385,30 +375,8 @@
    "line": "9",
    "lat": 37.516404,
    "lon": 127.116503,
-   "arrivals": [
-    {
-     "line": "9호선",
-     "direction": "상행",
-     "route": "중앙보훈병원행 - 올림픽공원방면 (막차)",
-     "terminal": "중앙보훈병원",
-     "eta_min": 0.3,
-     "status": "도착",
-     "message": "한성백제 도착"
-    }
-   ],
-   "next_by_direction": {
-    "상행": [
-     {
-      "line": "9호선",
-      "direction": "상행",
-      "route": "중앙보훈병원행 - 올림픽공원방면 (막차)",
-      "terminal": "중앙보훈병원",
-      "eta_min": 0.3,
-      "status": "도착",
-      "message": "한성백제 도착"
-     }
-    ]
-   },
+   "arrivals": [],
+   "next_by_direction": {},
    "elevators": [],
    "elevators_out_of_service": 0
   },
@@ -453,33 +421,15 @@
    "next_by_direction": {},
    "elevators": [
     {
-     "type": "escalator",
-     "location": "방이 방면3-4",
-     "section": "B2-B3",
-     "available": true
-    },
-    {
-     "type": "escalator",
-     "location": "둔촌동 방면6-1",
-     "section": "B3-B2",
-     "available": true
-    },
-    {
-     "type": "escalator",
-     "location": "방이 방면3-4",
-     "section": "B3-B2",
-     "available": true
-    },
-    {
-     "type": "escalator",
-     "location": "둔촌동 방면6-1",
-     "section": "B2-B3",
-     "available": true
-    },
-    {
      "type": "elevator",
-     "location": "방이 방면6-3",
-     "section": "B2-B3",
+     "location": "2번 출입구",
+     "section": "B2-1F",
+     "available": true
+    },
+    {
+     "type": "escalator",
+     "location": "방이 방면3-4",
+     "section": "B3-B2",
      "available": true
     },
     {
@@ -490,8 +440,26 @@
     },
     {
      "type": "elevator",
-     "location": "2번 출입구",
-     "section": "B2-1F",
+     "location": "방이 방면6-3",
+     "section": "B2-B3",
+     "available": true
+    },
+    {
+     "type": "escalator",
+     "location": "둔촌동 방면6-1",
+     "section": "B3-B2",
+     "available": true
+    },
+    {
+     "type": "escalator",
+     "location": "방이 방면3-4",
+     "section": "B2-B3",
+     "available": true
+    },
+    {
+     "type": "escalator",
+     "location": "둔촌동 방면6-1",
+     "section": "B2-B3",
      "available": true
     }
    ],
@@ -620,8 +588,8 @@
    },
    "today": {
     "board": {
-     "min": 5700,
-     "max": 5800
+     "min": 5800,
+     "max": 5900
     },
     "alight": {
      "min": 6200,
@@ -673,6 +641,16 @@
    "lon": 127.11625671
   },
   {
+   "spot": "올림픽공원 북2문 A",
+   "spot_no": "4464",
+   "spot_id": "ST-2580",
+   "bikes": 15,
+   "racks": 15,
+   "status": "여유",
+   "lat": 37.52357483,
+   "lon": 127.12804413
+  },
+  {
    "spot": "성내교 남단",
    "spot_no": "4862",
    "spot_id": "ST-2756",
@@ -681,16 +659,6 @@
    "status": "여유",
    "lat": 37.52301788,
    "lon": 127.11588287
-  },
-  {
-   "spot": "올림픽공원 북2문 A",
-   "spot_no": "4464",
-   "spot_id": "ST-2580",
-   "bikes": 14,
-   "racks": 15,
-   "status": "여유",
-   "lat": 37.52357483,
-   "lon": 127.12804413
   },
   {
    "spot": "올림픽공원 서1문 앞",
@@ -801,13 +769,13 @@
  ],
  "alerts": [],
  "data_time": {
-  "crowd": "2026-12-08 00:40",
+  "crowd": "2026-12-08 00:45",
   "weather": "2026-12-08 01:10"
  },
  "area": {
   "name": "올림픽공원",
   "code": "POI127"
  },
- "updated_at": "2026-12-08 01:12",
+ "updated_at": "2026-12-08 01:16",
  "stale": false
 }
