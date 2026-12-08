@@ -9,10 +9,10 @@
    "zh": "人少"
   },
   "message": "사람이 몰려있을 가능성이 낮고 붐빔은 거의 느껴지지 않아요. 도보 이동이 자유로워요.",
-  "population_min": 3500,
-  "population_max": 4000,
-  "non_resident_rate": 34.8,
-  "time": "2026-12-09 01:45",
+  "population_min": 4000,
+  "population_max": 4500,
+  "non_resident_rate": 33.4,
+  "time": "2026-12-09 02:00",
   "forecast": [
    {
     "time": "2026-12-09 03:00",
@@ -46,22 +46,22 @@
     "time": "2026-12-09 07:00",
     "level": "여유",
     "level_rank": 1,
-    "population_min": 4500,
-    "population_max": 5000
+    "population_min": 5000,
+    "population_max": 5500
    },
    {
     "time": "2026-12-09 08:00",
     "level": "여유",
     "level_rank": 1,
-    "population_min": 5500,
-    "population_max": 6000
+    "population_min": 6000,
+    "population_max": 6500
    },
    {
     "time": "2026-12-09 09:00",
     "level": "여유",
     "level_rank": 1,
-    "population_min": 6500,
-    "population_max": 7000
+    "population_min": 7000,
+    "population_max": 7500
    },
    {
     "time": "2026-12-09 10:00",
@@ -74,15 +74,15 @@
     "time": "2026-12-09 11:00",
     "level": "여유",
     "level_rank": 1,
-    "population_min": 7000,
-    "population_max": 7500
+    "population_min": 7500,
+    "population_max": 8000
    },
    {
     "time": "2026-12-09 12:00",
     "level": "여유",
     "level_rank": 1,
-    "population_min": 7000,
-    "population_max": 7500
+    "population_min": 6500,
+    "population_max": 7000
    },
    {
     "time": "2026-12-09 13:00",
@@ -101,7 +101,7 @@
   ]
  },
  "weather": {
-  "time": "2026-12-09 02:10",
+  "time": "2026-12-09 02:30",
   "temp": 8.9,
   "humidity": 64,
   "wind": 1.1,
@@ -116,27 +116,6 @@
   "uv_level": "낮음",
   "sunset": "17:14",
   "forecast": [
-   {
-    "time": "2026-12-09 00:00",
-    "temp": 7.0,
-    "rain_chance": 30,
-    "precip_type": "없음",
-    "sky": "흐림"
-   },
-   {
-    "time": "2026-12-09 01:00",
-    "temp": 7.0,
-    "rain_chance": 30,
-    "precip_type": "없음",
-    "sky": "흐림"
-   },
-   {
-    "time": "2026-12-09 02:00",
-    "temp": 9.0,
-    "rain_chance": 30,
-    "precip_type": "비",
-    "sky": "흐림"
-   },
    {
     "time": "2026-12-09 03:00",
     "temp": 8.0,
@@ -283,6 +262,27 @@
     "rain_chance": 60,
     "precip_type": "비",
     "sky": "흐림"
+   },
+   {
+    "time": "2026-12-10 00:00",
+    "temp": 5.0,
+    "rain_chance": 60,
+    "precip_type": "비",
+    "sky": "흐림"
+   },
+   {
+    "time": "2026-12-10 01:00",
+    "temp": 5.0,
+    "rain_chance": 60,
+    "precip_type": "비",
+    "sky": "흐림"
+   },
+   {
+    "time": "2026-12-10 02:00",
+    "temp": 5.0,
+    "rain_chance": 60,
+    "precip_type": "비",
+    "sky": "흐림"
    }
   ]
  },
@@ -302,21 +302,9 @@
      "available": true
     },
     {
-     "type": "elevator",
-     "location": "대합실(B1, 4번 출입구 화장실 앞)",
-     "section": "B1-1F",
-     "available": true
-    },
-    {
      "type": "escalator",
-     "location": "5번 출입구",
-     "section": "BM1-1F",
-     "available": true
-    },
-    {
-     "type": "escalator",
-     "location": "5번 출입구",
-     "section": "1F-BM1",
+     "location": "1번 출입구",
+     "section": "B1-BM1",
      "available": true
     },
     {
@@ -326,33 +314,9 @@
      "available": true
     },
     {
-     "type": "escalator",
-     "location": "대합실(개찰구 측)",
-     "section": "B1-B2",
-     "available": true
-    },
-    {
-     "type": "escalator",
-     "location": "2,3번 출입구 사이",
-     "section": "B1-BM1",
-     "available": true
-    },
-    {
-     "type": "elevator",
-     "location": "강동구청 방면3-4",
-     "section": "B3-B2",
-     "available": true
-    },
-    {
      "type": "elevator",
      "location": "잠실 방면3-4",
      "section": "B3-B2",
-     "available": true
-    },
-    {
-     "type": "escalator",
-     "location": "대합실(B2, E/L 앞)",
-     "section": "B2-B1",
      "available": true
     },
     {
@@ -363,7 +327,43 @@
     },
     {
      "type": "escalator",
-     "location": "1번 출입구",
+     "location": "5번 출입구",
+     "section": "1F-BM1",
+     "available": true
+    },
+    {
+     "type": "escalator",
+     "location": "대합실(B2, E/L 앞)",
+     "section": "B2-B1",
+     "available": true
+    },
+    {
+     "type": "escalator",
+     "location": "대합실(개찰구 측)",
+     "section": "B1-B2",
+     "available": true
+    },
+    {
+     "type": "escalator",
+     "location": "5번 출입구",
+     "section": "BM1-1F",
+     "available": true
+    },
+    {
+     "type": "elevator",
+     "location": "대합실(B1, 4번 출입구 화장실 앞)",
+     "section": "B1-1F",
+     "available": true
+    },
+    {
+     "type": "elevator",
+     "location": "강동구청 방면3-4",
+     "section": "B3-B2",
+     "available": true
+    },
+    {
+     "type": "escalator",
+     "location": "2,3번 출입구 사이",
      "section": "B1-BM1",
      "available": true
     }
@@ -406,8 +406,8 @@
     },
     {
      "type": "escalator",
-     "location": "방이 방면3-4",
-     "section": "B2-B3",
+     "location": "둔촌동 방면6-1",
+     "section": "B3-B2",
      "available": true
     },
     {
@@ -417,9 +417,9 @@
      "available": true
     },
     {
-     "type": "escalator",
-     "location": "둔촌동 방면6-1",
-     "section": "B3-B2",
+     "type": "elevator",
+     "location": "2번 출입구",
+     "section": "B2-1F",
      "available": true
     },
     {
@@ -435,9 +435,9 @@
      "available": true
     },
     {
-     "type": "elevator",
-     "location": "2번 출입구",
-     "section": "B2-1F",
+     "type": "escalator",
+     "location": "방이 방면3-4",
+     "section": "B2-B3",
      "available": true
     }
    ],
@@ -729,13 +729,13 @@
  ],
  "alerts": [],
  "data_time": {
-  "crowd": "2026-12-09 01:45",
-  "weather": "2026-12-09 02:10"
+  "crowd": "2026-12-09 02:00",
+  "weather": "2026-12-09 02:30"
  },
  "area": {
   "name": "올림픽공원",
   "code": "POI127"
  },
- "updated_at": "2026-12-09 02:16",
+ "updated_at": "2026-12-09 02:31",
  "stale": false
 }
