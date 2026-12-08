@@ -2,12 +2,12 @@
  "_설명": "scripts/export_citydata.py 가 서울시 실시간 도시데이터(citydata, 올림픽공원 POI127)의 인구 항목으로 자동 생성 (GitHub Actions 15분마다). fetched_at 은 서울시 자료 기준 시각(KST).",
  "sample": false,
  "area": "올림픽공원",
- "fetched_at": "2026-12-08 18:10",
+ "fetched_at": "2026-12-08 18:25",
  "level": "여유",
  "level_idx": 0,
  "message": "사람이 몰려있을 가능성이 낮고 붐빔은 거의 느껴지지 않아요. 도보 이동이 자유로워요.",
- "min": 8000,
- "max": 8500,
+ "min": 7500,
+ "max": 8000,
  "forecast": [
   {
    "time": "19:00",
