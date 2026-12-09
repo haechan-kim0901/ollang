@@ -5,26 +5,15 @@
   "numOfRows": 1000,
   "nx": 62,
   "ny": 126,
-  "base_date": "20261209",
-  "base_time": "2330"
+  "base_date": "20261210",
+  "base_time": "0030"
  },
- "fetched_at": "2026-12-09 23:30",
+ "fetched_at": "2026-12-10 00:30",
  "count": 66,
  "items": [
   {
-   "baseDate": "20261209",
-   "baseTime": "2300",
-   "category": "LGT",
-   "fcstDate": "20261210",
-   "fcstTime": "0000",
-   "fcstValue": "0",
-   "nx": 62,
-   "ny": 126,
-   "category_ko": "낙뢰(kA)"
-  },
-  {
-   "baseDate": "20261209",
-   "baseTime": "2300",
+   "baseDate": "20261210",
+   "baseTime": "0000",
    "category": "LGT",
    "fcstDate": "20261210",
    "fcstTime": "0100",
@@ -34,8 +23,8 @@
    "category_ko": "낙뢰(kA)"
   },
   {
-   "baseDate": "20261209",
-   "baseTime": "2300",
+   "baseDate": "20261210",
+   "baseTime": "0000",
    "category": "LGT",
    "fcstDate": "20261210",
    "fcstTime": "0200",
@@ -45,8 +34,8 @@
    "category_ko": "낙뢰(kA)"
   },
   {
-   "baseDate": "20261209",
-   "baseTime": "2300",
+   "baseDate": "20261210",
+   "baseTime": "0000",
    "category": "LGT",
    "fcstDate": "20261210",
    "fcstTime": "0300",
@@ -56,8 +45,8 @@
    "category_ko": "낙뢰(kA)"
   },
   {
-   "baseDate": "20261209",
-   "baseTime": "2300",
+   "baseDate": "20261210",
+   "baseTime": "0000",
    "category": "LGT",
    "fcstDate": "20261210",
    "fcstTime": "0400",
@@ -67,8 +56,8 @@
    "category_ko": "낙뢰(kA)"
   },
   {
-   "baseDate": "20261209",
-   "baseTime": "2300",
+   "baseDate": "20261210",
+   "baseTime": "0000",
    "category": "LGT",
    "fcstDate": "20261210",
    "fcstTime": "0500",
@@ -78,19 +67,19 @@
    "category_ko": "낙뢰(kA)"
   },
   {
-   "baseDate": "20261209",
-   "baseTime": "2300",
-   "category": "PTY",
+   "baseDate": "20261210",
+   "baseTime": "0000",
+   "category": "LGT",
    "fcstDate": "20261210",
-   "fcstTime": "0000",
-   "fcstValue": "1",
+   "fcstTime": "0600",
+   "fcstValue": "0",
    "nx": 62,
    "ny": 126,
-   "category_ko": "강수형태(코드)"
+   "category_ko": "낙뢰(kA)"
   },
   {
-   "baseDate": "20261209",
-   "baseTime": "2300",
+   "baseDate": "20261210",
+   "baseTime": "0000",
    "category": "PTY",
    "fcstDate": "20261210",
    "fcstTime": "0100",
@@ -100,8 +89,8 @@
    "category_ko": "강수형태(코드)"
   },
   {
-   "baseDate": "20261209",
-   "baseTime": "2300",
+   "baseDate": "20261210",
+   "baseTime": "0000",
    "category": "PTY",
    "fcstDate": "20261210",
    "fcstTime": "0200",
@@ -111,8 +100,8 @@
    "category_ko": "강수형태(코드)"
   },
   {
-   "baseDate": "20261209",
-   "baseTime": "2300",
+   "baseDate": "20261210",
+   "baseTime": "0000",
    "category": "PTY",
    "fcstDate": "20261210",
    "fcstTime": "0300",
@@ -122,8 +111,8 @@
    "category_ko": "강수형태(코드)"
   },
   {
-   "baseDate": "20261209",
-   "baseTime": "2300",
+   "baseDate": "20261210",
+   "baseTime": "0000",
    "category": "PTY",
    "fcstDate": "20261210",
    "fcstTime": "0400",
@@ -133,8 +122,8 @@
    "category_ko": "강수형태(코드)"
   },
   {
-   "baseDate": "20261209",
-   "baseTime": "2300",
+   "baseDate": "20261210",
+   "baseTime": "0000",
    "category": "PTY",
    "fcstDate": "20261210",
    "fcstTime": "0500",
@@ -144,19 +133,19 @@
    "category_ko": "강수형태(코드)"
   },
   {
-   "baseDate": "20261209",
-   "baseTime": "2300",
-   "category": "RN1",
+   "baseDate": "20261210",
+   "baseTime": "0000",
+   "category": "PTY",
    "fcstDate": "20261210",
-   "fcstTime": "0000",
-   "fcstValue": "1mm 미만",
+   "fcstTime": "0600",
+   "fcstValue": "1",
    "nx": 62,
    "ny": 126,
-   "category_ko": "1시간 강수량(mm)"
+   "category_ko": "강수형태(코드)"
   },
   {
-   "baseDate": "20261209",
-   "baseTime": "2300",
+   "baseDate": "20261210",
+   "baseTime": "0000",
    "category": "RN1",
    "fcstDate": "20261210",
    "fcstTime": "0100",
@@ -166,8 +155,8 @@
    "category_ko": "1시간 강수량(mm)"
   },
   {
-   "baseDate": "20261209",
-   "baseTime": "2300",
+   "baseDate": "20261210",
+   "baseTime": "0000",
    "category": "RN1",
    "fcstDate": "20261210",
    "fcstTime": "0200",
@@ -177,8 +166,8 @@
    "category_ko": "1시간 강수량(mm)"
   },
   {
-   "baseDate": "20261209",
-   "baseTime": "2300",
+   "baseDate": "20261210",
+   "baseTime": "0000",
    "category": "RN1",
    "fcstDate": "20261210",
    "fcstTime": "0300",
@@ -188,19 +177,19 @@
    "category_ko": "1시간 강수량(mm)"
   },
   {
-   "baseDate": "20261209",
-   "baseTime": "2300",
+   "baseDate": "20261210",
+   "baseTime": "0000",
    "category": "RN1",
    "fcstDate": "20261210",
    "fcstTime": "0400",
-   "fcstValue": "1mm 미만",
+   "fcstValue": "1.0mm",
    "nx": 62,
    "ny": 126,
    "category_ko": "1시간 강수량(mm)"
   },
   {
-   "baseDate": "20261209",
-   "baseTime": "2300",
+   "baseDate": "20261210",
+   "baseTime": "0000",
    "category": "RN1",
    "fcstDate": "20261210",
    "fcstTime": "0500",
@@ -210,19 +199,19 @@
    "category_ko": "1시간 강수량(mm)"
   },
   {
-   "baseDate": "20261209",
-   "baseTime": "2300",
-   "category": "SKY",
+   "baseDate": "20261210",
+   "baseTime": "0000",
+   "category": "RN1",
    "fcstDate": "20261210",
-   "fcstTime": "0000",
-   "fcstValue": "4",
+   "fcstTime": "0600",
+   "fcstValue": "1.0mm",
    "nx": 62,
    "ny": 126,
-   "category_ko": "하늘상태(코드)"
+   "category_ko": "1시간 강수량(mm)"
   },
   {
-   "baseDate": "20261209",
-   "baseTime": "2300",
+   "baseDate": "20261210",
+   "baseTime": "0000",
    "category": "SKY",
    "fcstDate": "20261210",
    "fcstTime": "0100",
@@ -232,8 +221,8 @@
    "category_ko": "하늘상태(코드)"
   },
   {
-   "baseDate": "20261209",
-   "baseTime": "2300",
+   "baseDate": "20261210",
+   "baseTime": "0000",
    "category": "SKY",
    "fcstDate": "20261210",
    "fcstTime": "0200",
@@ -243,8 +232,8 @@
    "category_ko": "하늘상태(코드)"
   },
   {
-   "baseDate": "20261209",
-   "baseTime": "2300",
+   "baseDate": "20261210",
+   "baseTime": "0000",
    "category": "SKY",
    "fcstDate": "20261210",
    "fcstTime": "0300",
@@ -254,8 +243,8 @@
    "category_ko": "하늘상태(코드)"
   },
   {
-   "baseDate": "20261209",
-   "baseTime": "2300",
+   "baseDate": "20261210",
+   "baseTime": "0000",
    "category": "SKY",
    "fcstDate": "20261210",
    "fcstTime": "0400",
@@ -265,8 +254,8 @@
    "category_ko": "하늘상태(코드)"
   },
   {
-   "baseDate": "20261209",
-   "baseTime": "2300",
+   "baseDate": "20261210",
+   "baseTime": "0000",
    "category": "SKY",
    "fcstDate": "20261210",
    "fcstTime": "0500",
@@ -276,19 +265,19 @@
    "category_ko": "하늘상태(코드)"
   },
   {
-   "baseDate": "20261209",
-   "baseTime": "2300",
-   "category": "T1H",
+   "baseDate": "20261210",
+   "baseTime": "0000",
+   "category": "SKY",
    "fcstDate": "20261210",
-   "fcstTime": "0000",
-   "fcstValue": "6",
+   "fcstTime": "0600",
+   "fcstValue": "4",
    "nx": 62,
    "ny": 126,
-   "category_ko": "기온(도)"
+   "category_ko": "하늘상태(코드)"
   },
   {
-   "baseDate": "20261209",
-   "baseTime": "2300",
+   "baseDate": "20261210",
+   "baseTime": "0000",
    "category": "T1H",
    "fcstDate": "20261210",
    "fcstTime": "0100",
@@ -298,19 +287,19 @@
    "category_ko": "기온(도)"
   },
   {
-   "baseDate": "20261209",
-   "baseTime": "2300",
+   "baseDate": "20261210",
+   "baseTime": "0000",
    "category": "T1H",
    "fcstDate": "20261210",
    "fcstTime": "0200",
-   "fcstValue": "6",
+   "fcstValue": "5",
    "nx": 62,
    "ny": 126,
    "category_ko": "기온(도)"
   },
   {
-   "baseDate": "20261209",
-   "baseTime": "2300",
+   "baseDate": "20261210",
+   "baseTime": "0000",
    "category": "T1H",
    "fcstDate": "20261210",
    "fcstTime": "0300",
@@ -320,8 +309,8 @@
    "category_ko": "기온(도)"
   },
   {
-   "baseDate": "20261209",
-   "baseTime": "2300",
+   "baseDate": "20261210",
+   "baseTime": "0000",
    "category": "T1H",
    "fcstDate": "20261210",
    "fcstTime": "0400",
@@ -331,8 +320,8 @@
    "category_ko": "기온(도)"
   },
   {
-   "baseDate": "20261209",
-   "baseTime": "2300",
+   "baseDate": "20261210",
+   "baseTime": "0000",
    "category": "T1H",
    "fcstDate": "20261210",
    "fcstTime": "0500",
@@ -342,30 +331,30 @@
    "category_ko": "기온(도)"
   },
   {
-   "baseDate": "20261209",
-   "baseTime": "2300",
-   "category": "REH",
+   "baseDate": "20261210",
+   "baseTime": "0000",
+   "category": "T1H",
    "fcstDate": "20261210",
-   "fcstTime": "0000",
-   "fcstValue": "70",
+   "fcstTime": "0600",
+   "fcstValue": "4",
    "nx": 62,
    "ny": 126,
-   "category_ko": "습도(%)"
+   "category_ko": "기온(도)"
   },
   {
-   "baseDate": "20261209",
-   "baseTime": "2300",
+   "baseDate": "20261210",
+   "baseTime": "0000",
    "category": "REH",
    "fcstDate": "20261210",
    "fcstTime": "0100",
-   "fcstValue": "75",
+   "fcstValue": "80",
    "nx": 62,
    "ny": 126,
    "category_ko": "습도(%)"
   },
   {
-   "baseDate": "20261209",
-   "baseTime": "2300",
+   "baseDate": "20261210",
+   "baseTime": "0000",
    "category": "REH",
    "fcstDate": "20261210",
    "fcstTime": "0200",
@@ -375,8 +364,8 @@
    "category_ko": "습도(%)"
   },
   {
-   "baseDate": "20261209",
-   "baseTime": "2300",
+   "baseDate": "20261210",
+   "baseTime": "0000",
    "category": "REH",
    "fcstDate": "20261210",
    "fcstTime": "0300",
@@ -386,19 +375,19 @@
    "category_ko": "습도(%)"
   },
   {
-   "baseDate": "20261209",
-   "baseTime": "2300",
+   "baseDate": "20261210",
+   "baseTime": "0000",
    "category": "REH",
    "fcstDate": "20261210",
    "fcstTime": "0400",
-   "fcstValue": "85",
+   "fcstValue": "80",
    "nx": 62,
    "ny": 126,
    "category_ko": "습도(%)"
   },
   {
-   "baseDate": "20261209",
-   "baseTime": "2300",
+   "baseDate": "20261210",
+   "baseTime": "0000",
    "category": "REH",
    "fcstDate": "20261210",
    "fcstTime": "0500",
@@ -408,63 +397,63 @@
    "category_ko": "습도(%)"
   },
   {
-   "baseDate": "20261209",
-   "baseTime": "2300",
-   "category": "UUU",
+   "baseDate": "20261210",
+   "baseTime": "0000",
+   "category": "REH",
    "fcstDate": "20261210",
-   "fcstTime": "0000",
-   "fcstValue": "-1.3",
+   "fcstTime": "0600",
+   "fcstValue": "90",
    "nx": 62,
    "ny": 126,
-   "category_ko": "동서바람성분(m/s)"
+   "category_ko": "습도(%)"
   },
   {
-   "baseDate": "20261209",
-   "baseTime": "2300",
+   "baseDate": "20261210",
+   "baseTime": "0000",
    "category": "UUU",
    "fcstDate": "20261210",
    "fcstTime": "0100",
-   "fcstValue": "-1.4",
-   "nx": 62,
-   "ny": 126,
-   "category_ko": "동서바람성분(m/s)"
-  },
-  {
-   "baseDate": "20261209",
-   "baseTime": "2300",
-   "category": "UUU",
-   "fcstDate": "20261210",
-   "fcstTime": "0200",
    "fcstValue": "-1.8",
    "nx": 62,
    "ny": 126,
    "category_ko": "동서바람성분(m/s)"
   },
   {
-   "baseDate": "20261209",
-   "baseTime": "2300",
+   "baseDate": "20261210",
+   "baseTime": "0000",
+   "category": "UUU",
+   "fcstDate": "20261210",
+   "fcstTime": "0200",
+   "fcstValue": "-2",
+   "nx": 62,
+   "ny": 126,
+   "category_ko": "동서바람성분(m/s)"
+  },
+  {
+   "baseDate": "20261210",
+   "baseTime": "0000",
    "category": "UUU",
    "fcstDate": "20261210",
    "fcstTime": "0300",
-   "fcstValue": "-1.7",
+   "fcstValue": "-1.8",
    "nx": 62,
    "ny": 126,
    "category_ko": "동서바람성분(m/s)"
   },
   {
-   "baseDate": "20261209",
-   "baseTime": "2300",
+   "baseDate": "20261210",
+   "baseTime": "0000",
    "category": "UUU",
    "fcstDate": "20261210",
    "fcstTime": "0400",
-   "fcstValue": "-1.9",
+   "fcstValue": "-1.8",
    "nx": 62,
    "ny": 126,
    "category_ko": "동서바람성분(m/s)"
   },
   {
-   "baseDate": "20261209",
-   "baseTime": "2300",
+   "baseDate": "20261210",
+   "baseTime": "0000",
    "category": "UUU",
    "fcstDate": "20261210",
    "fcstTime": "0500",
@@ -474,19 +463,19 @@
    "category_ko": "동서바람성분(m/s)"
   },
   {
-   "baseDate": "20261209",
-   "baseTime": "2300",
-   "category": "VVV",
+   "baseDate": "20261210",
+   "baseTime": "0000",
+   "category": "UUU",
    "fcstDate": "20261210",
-   "fcstTime": "0000",
-   "fcstValue": "0.3",
+   "fcstTime": "0600",
+   "fcstValue": "-2.1",
    "nx": 62,
    "ny": 126,
-   "category_ko": "남북바람성분(m/s)"
+   "category_ko": "동서바람성분(m/s)"
   },
   {
-   "baseDate": "20261209",
-   "baseTime": "2300",
+   "baseDate": "20261210",
+   "baseTime": "0000",
    "category": "VVV",
    "fcstDate": "20261210",
    "fcstTime": "0100",
@@ -496,41 +485,41 @@
    "category_ko": "남북바람성분(m/s)"
   },
   {
-   "baseDate": "20261209",
-   "baseTime": "2300",
+   "baseDate": "20261210",
+   "baseTime": "0000",
    "category": "VVV",
    "fcstDate": "20261210",
    "fcstTime": "0200",
-   "fcstValue": "0",
+   "fcstValue": "0.1",
    "nx": 62,
    "ny": 126,
    "category_ko": "남북바람성분(m/s)"
   },
   {
-   "baseDate": "20261209",
-   "baseTime": "2300",
+   "baseDate": "20261210",
+   "baseTime": "0000",
    "category": "VVV",
    "fcstDate": "20261210",
    "fcstTime": "0300",
+   "fcstValue": "-0.2",
+   "nx": 62,
+   "ny": 126,
+   "category_ko": "남북바람성분(m/s)"
+  },
+  {
+   "baseDate": "20261210",
+   "baseTime": "0000",
+   "category": "VVV",
+   "fcstDate": "20261210",
+   "fcstTime": "0400",
    "fcstValue": "-0.4",
    "nx": 62,
    "ny": 126,
    "category_ko": "남북바람성분(m/s)"
   },
   {
-   "baseDate": "20261209",
-   "baseTime": "2300",
-   "category": "VVV",
-   "fcstDate": "20261210",
-   "fcstTime": "0400",
-   "fcstValue": "-0.5",
-   "nx": 62,
-   "ny": 126,
-   "category_ko": "남북바람성분(m/s)"
-  },
-  {
-   "baseDate": "20261209",
-   "baseTime": "2300",
+   "baseDate": "20261210",
+   "baseTime": "0000",
    "category": "VVV",
    "fcstDate": "20261210",
    "fcstTime": "0500",
@@ -540,63 +529,63 @@
    "category_ko": "남북바람성분(m/s)"
   },
   {
-   "baseDate": "20261209",
-   "baseTime": "2300",
-   "category": "VEC",
+   "baseDate": "20261210",
+   "baseTime": "0000",
+   "category": "VVV",
    "fcstDate": "20261210",
-   "fcstTime": "0000",
-   "fcstValue": "102",
+   "fcstTime": "0600",
+   "fcstValue": "-0.3",
    "nx": 62,
    "ny": 126,
-   "category_ko": "풍향(도)"
+   "category_ko": "남북바람성분(m/s)"
   },
   {
-   "baseDate": "20261209",
-   "baseTime": "2300",
+   "baseDate": "20261210",
+   "baseTime": "0000",
    "category": "VEC",
    "fcstDate": "20261210",
    "fcstTime": "0100",
-   "fcstValue": "98",
+   "fcstValue": "96",
    "nx": 62,
    "ny": 126,
    "category_ko": "풍향(도)"
   },
   {
-   "baseDate": "20261209",
-   "baseTime": "2300",
+   "baseDate": "20261210",
+   "baseTime": "0000",
    "category": "VEC",
    "fcstDate": "20261210",
    "fcstTime": "0200",
-   "fcstValue": "90",
+   "fcstValue": "93",
    "nx": 62,
    "ny": 126,
    "category_ko": "풍향(도)"
   },
   {
-   "baseDate": "20261209",
-   "baseTime": "2300",
+   "baseDate": "20261210",
+   "baseTime": "0000",
    "category": "VEC",
    "fcstDate": "20261210",
    "fcstTime": "0300",
-   "fcstValue": "74",
+   "fcstValue": "81",
    "nx": 62,
    "ny": 126,
    "category_ko": "풍향(도)"
   },
   {
-   "baseDate": "20261209",
-   "baseTime": "2300",
+   "baseDate": "20261210",
+   "baseTime": "0000",
    "category": "VEC",
    "fcstDate": "20261210",
    "fcstTime": "0400",
-   "fcstValue": "73",
+   "fcstValue": "75",
    "nx": 62,
    "ny": 126,
    "category_ko": "풍향(도)"
   },
   {
-   "baseDate": "20261209",
-   "baseTime": "2300",
+   "baseDate": "20261210",
+   "baseTime": "0000",
    "category": "VEC",
    "fcstDate": "20261210",
    "fcstTime": "0500",
@@ -606,19 +595,19 @@
    "category_ko": "풍향(도)"
   },
   {
-   "baseDate": "20261209",
-   "baseTime": "2300",
-   "category": "WSD",
+   "baseDate": "20261210",
+   "baseTime": "0000",
+   "category": "VEC",
    "fcstDate": "20261210",
-   "fcstTime": "0000",
-   "fcstValue": "1",
+   "fcstTime": "0600",
+   "fcstValue": "80",
    "nx": 62,
    "ny": 126,
-   "category_ko": "풍속(m/s)"
+   "category_ko": "풍향(도)"
   },
   {
-   "baseDate": "20261209",
-   "baseTime": "2300",
+   "baseDate": "20261210",
+   "baseTime": "0000",
    "category": "WSD",
    "fcstDate": "20261210",
    "fcstTime": "0100",
@@ -628,8 +617,8 @@
    "category_ko": "풍속(m/s)"
   },
   {
-   "baseDate": "20261209",
-   "baseTime": "2300",
+   "baseDate": "20261210",
+   "baseTime": "0000",
    "category": "WSD",
    "fcstDate": "20261210",
    "fcstTime": "0200",
@@ -639,8 +628,8 @@
    "category_ko": "풍속(m/s)"
   },
   {
-   "baseDate": "20261209",
-   "baseTime": "2300",
+   "baseDate": "20261210",
+   "baseTime": "0000",
    "category": "WSD",
    "fcstDate": "20261210",
    "fcstTime": "0300",
@@ -650,8 +639,8 @@
    "category_ko": "풍속(m/s)"
   },
   {
-   "baseDate": "20261209",
-   "baseTime": "2300",
+   "baseDate": "20261210",
+   "baseTime": "0000",
    "category": "WSD",
    "fcstDate": "20261210",
    "fcstTime": "0400",
@@ -661,8 +650,8 @@
    "category_ko": "풍속(m/s)"
   },
   {
-   "baseDate": "20261209",
-   "baseTime": "2300",
+   "baseDate": "20261210",
+   "baseTime": "0000",
    "category": "WSD",
    "fcstDate": "20261210",
    "fcstTime": "0500",
@@ -672,19 +661,19 @@
    "category_ko": "풍속(m/s)"
   },
   {
-   "baseDate": "20261209",
-   "baseTime": "2300",
-   "category": "POP",
+   "baseDate": "20261210",
+   "baseTime": "0000",
+   "category": "WSD",
    "fcstDate": "20261210",
-   "fcstTime": "0000",
-   "fcstValue": "60",
+   "fcstTime": "0600",
+   "fcstValue": "2",
    "nx": 62,
    "ny": 126,
-   "category_ko": ""
+   "category_ko": "풍속(m/s)"
   },
   {
-   "baseDate": "20261209",
-   "baseTime": "2300",
+   "baseDate": "20261210",
+   "baseTime": "0000",
    "category": "POP",
    "fcstDate": "20261210",
    "fcstTime": "0100",
@@ -694,8 +683,8 @@
    "category_ko": ""
   },
   {
-   "baseDate": "20261209",
-   "baseTime": "2300",
+   "baseDate": "20261210",
+   "baseTime": "0000",
    "category": "POP",
    "fcstDate": "20261210",
    "fcstTime": "0200",
@@ -705,8 +694,8 @@
    "category_ko": ""
   },
   {
-   "baseDate": "20261209",
-   "baseTime": "2300",
+   "baseDate": "20261210",
+   "baseTime": "0000",
    "category": "POP",
    "fcstDate": "20261210",
    "fcstTime": "0300",
@@ -716,8 +705,8 @@
    "category_ko": ""
   },
   {
-   "baseDate": "20261209",
-   "baseTime": "2300",
+   "baseDate": "20261210",
+   "baseTime": "0000",
    "category": "POP",
    "fcstDate": "20261210",
    "fcstTime": "0400",
@@ -727,11 +716,22 @@
    "category_ko": ""
   },
   {
-   "baseDate": "20261209",
-   "baseTime": "2300",
+   "baseDate": "20261210",
+   "baseTime": "0000",
    "category": "POP",
    "fcstDate": "20261210",
    "fcstTime": "0500",
+   "fcstValue": "60",
+   "nx": 62,
+   "ny": 126,
+   "category_ko": ""
+  },
+  {
+   "baseDate": "20261210",
+   "baseTime": "0000",
+   "category": "POP",
+   "fcstDate": "20261210",
+   "fcstTime": "0600",
    "fcstValue": "60",
    "nx": 62,
    "ny": 126,
