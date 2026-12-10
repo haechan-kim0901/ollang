@@ -4,7 +4,7 @@
   "type": "JSON",
   "numOfRows": 1000
  },
- "fetched_at": "2026-12-11 08:00",
+ "fetched_at": "2026-12-11 08:10",
  "count": 386,
  "items": [
   {
@@ -9417,7 +9417,7 @@
    "custCntrTelno": "18771265",
    "mngInstNm": "서울도시철도엔지니어링(주)",
    "mngInstTelno": "18771265",
-   "totCrtrYmd": "20261210"
+   "totCrtrYmd": "20261211"
   },
   {
    "stdgCd": "4121000000",
@@ -9443,7 +9443,7 @@
    "custCntrTelno": "18771265",
    "mngInstNm": "서울도시철도엔지니어링(주)",
    "mngInstTelno": "18771265",
-   "totCrtrYmd": "20261210"
+   "totCrtrYmd": "20261211"
   },
   {
    "stdgCd": "4128000000",
@@ -9469,7 +9469,7 @@
    "custCntrTelno": "18771265",
    "mngInstNm": "서울도시철도엔지니어링(주)",
    "mngInstTelno": "18771265",
-   "totCrtrYmd": "20261210"
+   "totCrtrYmd": "20261211"
   },
   {
    "stdgCd": "4131000000",
