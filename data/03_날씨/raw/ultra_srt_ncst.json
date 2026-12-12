@@ -6,14 +6,14 @@
   "nx": 62,
   "ny": 126,
   "base_date": "20261213",
-  "base_time": "0600"
+  "base_time": "0700"
  },
- "fetched_at": "2026-12-13 06:00",
+ "fetched_at": "2026-12-13 07:00",
  "count": 8,
  "items": [
   {
    "baseDate": "20261213",
-   "baseTime": "0600",
+   "baseTime": "0700",
    "category": "PTY",
    "nx": 62,
    "ny": 126,
@@ -22,16 +22,16 @@
   },
   {
    "baseDate": "20261213",
-   "baseTime": "0600",
+   "baseTime": "0700",
    "category": "REH",
    "nx": 62,
    "ny": 126,
-   "obsrValue": "66",
+   "obsrValue": "67",
    "category_ko": "습도(%)"
   },
   {
    "baseDate": "20261213",
-   "baseTime": "0600",
+   "baseTime": "0700",
    "category": "RN1",
    "nx": 62,
    "ny": 126,
@@ -40,16 +40,16 @@
   },
   {
    "baseDate": "20261213",
-   "baseTime": "0600",
+   "baseTime": "0700",
    "category": "T1H",
    "nx": 62,
    "ny": 126,
-   "obsrValue": "4.4",
+   "obsrValue": "4.2",
    "category_ko": "기온(도)"
   },
   {
    "baseDate": "20261213",
-   "baseTime": "0600",
+   "baseTime": "0700",
    "category": "UUU",
    "nx": 62,
    "ny": 126,
@@ -58,29 +58,29 @@
   },
   {
    "baseDate": "20261213",
-   "baseTime": "0600",
+   "baseTime": "0700",
    "category": "VEC",
    "nx": 62,
    "ny": 126,
-   "obsrValue": "10",
+   "obsrValue": "11",
    "category_ko": "풍향(도)"
   },
   {
    "baseDate": "20261213",
-   "baseTime": "0600",
+   "baseTime": "0700",
    "category": "VVV",
    "nx": 62,
    "ny": 126,
-   "obsrValue": "-1",
+   "obsrValue": "-0.9",
    "category_ko": "남북바람성분(m/s)"
   },
   {
    "baseDate": "20261213",
-   "baseTime": "0600",
+   "baseTime": "0700",
    "category": "WSD",
    "nx": 62,
    "ny": 126,
-   "obsrValue": "1.1",
+   "obsrValue": "1",
    "category_ko": "풍속(m/s)"
   }
  ]
