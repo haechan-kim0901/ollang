@@ -11,8 +11,8 @@
   "message": "사람이 몰려있을 가능성이 낮고 붐빔은 거의 느껴지지 않아요. 도보 이동이 자유로워요.",
   "population_min": 4000,
   "population_max": 4500,
-  "non_resident_rate": 42.8,
-  "time": "2026-12-13 00:00",
+  "non_resident_rate": 45.0,
+  "time": "2026-12-13 00:15",
   "forecast": [
    {
     "time": "2026-12-13 01:00",
@@ -101,7 +101,7 @@
   ]
  },
  "weather": {
-  "time": "2026-12-13 00:20",
+  "time": "2026-12-13 00:40",
   "temp": 4.6,
   "humidity": 61,
   "wind": 0.7,
@@ -297,26 +297,8 @@
    "elevators": [
     {
      "type": "escalator",
-     "location": "2,3번 출입구 사이",
-     "section": "B1-BM1",
-     "available": true
-    },
-    {
-     "type": "escalator",
-     "location": "1번 출입구",
-     "section": "BM1-B1",
-     "available": true
-    },
-    {
-     "type": "escalator",
-     "location": "2,3번 출입구 사이",
-     "section": "BM1-B1",
-     "available": true
-    },
-    {
-     "type": "escalator",
      "location": "5번 출입구",
-     "section": "BM1-1F",
+     "section": "1F-BM1",
      "available": true
     },
     {
@@ -327,20 +309,8 @@
     },
     {
      "type": "escalator",
-     "location": "대합실(B2, E/L 앞)",
-     "section": "B2-B1",
-     "available": true
-    },
-    {
-     "type": "escalator",
-     "location": "5번 출입구",
-     "section": "1F-BM1",
-     "available": true
-    },
-    {
-     "type": "elevator",
-     "location": "대합실",
-     "section": "B2-B1",
+     "location": "2,3번 출입구 사이",
+     "section": "B1-BM1",
      "available": true
     },
     {
@@ -351,20 +321,50 @@
     },
     {
      "type": "escalator",
+     "location": "5번 출입구",
+     "section": "BM1-1F",
+     "available": true
+    },
+    {
+     "type": "elevator",
+     "location": "대합실",
+     "section": "B2-B1",
+     "available": true
+    },
+    {
+     "type": "escalator",
      "location": "대합실(개찰구 측)",
      "section": "B1-B2",
      "available": true
     },
     {
      "type": "escalator",
+     "location": "대합실(B2, E/L 앞)",
+     "section": "B2-B1",
+     "available": true
+    },
+    {
+     "type": "escalator",
      "location": "1번 출입구",
-     "section": "B1-BM1",
-     "available": false
+     "section": "BM1-B1",
+     "available": true
+    },
+    {
+     "type": "escalator",
+     "location": "2,3번 출입구 사이",
+     "section": "BM1-B1",
+     "available": true
     },
     {
      "type": "elevator",
      "location": "강동구청 방면3-4",
      "section": "B3-B2",
+     "available": false
+    },
+    {
+     "type": "escalator",
+     "location": "1번 출입구",
+     "section": "B1-BM1",
      "available": false
     }
    ],
@@ -401,6 +401,24 @@
     {
      "type": "escalator",
      "location": "둔촌동 방면6-1",
+     "section": "B2-B3",
+     "available": true
+    },
+    {
+     "type": "escalator",
+     "location": "둔촌동 방면6-1",
+     "section": "B3-B2",
+     "available": true
+    },
+    {
+     "type": "elevator",
+     "location": "둔촌동 방면3-2",
+     "section": "B2-B3",
+     "available": true
+    },
+    {
+     "type": "escalator",
+     "location": "방이 방면3-4",
      "section": "B3-B2",
      "available": true
     },
@@ -417,26 +435,8 @@
      "available": true
     },
     {
-     "type": "escalator",
-     "location": "방이 방면3-4",
-     "section": "B3-B2",
-     "available": true
-    },
-    {
-     "type": "elevator",
-     "location": "둔촌동 방면3-2",
-     "section": "B2-B3",
-     "available": true
-    },
-    {
      "type": "elevator",
      "location": "방이 방면6-3",
-     "section": "B2-B3",
-     "available": true
-    },
-    {
-     "type": "escalator",
-     "location": "둔촌동 방면6-1",
      "section": "B2-B3",
      "available": true
     }
@@ -551,13 +551,13 @@
     },
     "alight": {
      "min": 0,
-     "max": 10
+     "max": 0
     }
    },
    "last_30min": {
     "board": {
-     "min": 30,
-     "max": 40
+     "min": 40,
+     "max": 50
     },
     "alight": {
      "min": 40,
@@ -570,8 +570,8 @@
      "max": 5100
     },
     "alight": {
-     "min": 5000,
-     "max": 5100
+     "min": 5100,
+     "max": 5200
     }
    },
    "stop_count": 17
@@ -612,9 +612,9 @@
    "spot": "올림픽공원역 3번출구",
    "spot_no": "2622",
    "spot_id": "ST-1720",
-   "bikes": 0,
+   "bikes": 1,
    "racks": 20,
-   "status": "없음",
+   "status": "적음",
    "lat": 37.51625824,
    "lon": 127.13059235
   },
@@ -659,26 +659,6 @@
    "lon": 127.1149826
   },
   {
-   "spot": "올림픽공원 북2문 A",
-   "spot_no": "4464",
-   "spot_id": "ST-2580",
-   "bikes": 6,
-   "racks": 15,
-   "status": "여유",
-   "lat": 37.52357483,
-   "lon": 127.12804413
-  },
-  {
-   "spot": "송파여성축구장",
-   "spot_no": "5751",
-   "spot_id": "ST-3069",
-   "bikes": 6,
-   "racks": 10,
-   "status": "여유",
-   "lat": 37.52471542,
-   "lon": 127.11743927
-  },
-  {
    "spot": "올림픽공원 수영장",
    "spot_no": "5781",
    "spot_id": "ST-3300",
@@ -687,6 +667,26 @@
    "status": "여유",
    "lat": 37.52157211,
    "lon": 127.12688446
+  },
+  {
+   "spot": "송파여성축구장",
+   "spot_no": "5751",
+   "spot_id": "ST-3069",
+   "bikes": 3,
+   "racks": 10,
+   "status": "여유",
+   "lat": 37.52471542,
+   "lon": 127.11743927
+  },
+  {
+   "spot": "올림픽공원 북2문 A",
+   "spot_no": "4464",
+   "spot_id": "ST-2580",
+   "bikes": 5,
+   "racks": 15,
+   "status": "여유",
+   "lat": 37.52357483,
+   "lon": 127.12804413
   },
   {
    "spot": "성내교 남단",
@@ -747,13 +747,13 @@
  ],
  "alerts": [],
  "data_time": {
-  "crowd": "2026-12-13 00:00",
-  "weather": "2026-12-13 00:20"
+  "crowd": "2026-12-13 00:15",
+  "weather": "2026-12-13 00:40"
  },
  "area": {
   "name": "올림픽공원",
   "code": "POI127"
  },
- "updated_at": "2026-12-13 00:29",
+ "updated_at": "2026-12-13 00:44",
  "stale": false
 }
