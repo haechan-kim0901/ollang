@@ -7,13 +7,13 @@
   "ny": 126,
   "name": "서울 송파구 방이동 (올림픽공원)"
  },
- "fetched_at": "2026-12-14 10:00",
+ "fetched_at": "2026-12-14 11:00",
  "forecast_base": "2026-12-14 10:30",
  "now": {
-  "temp": 8.2,
-  "feels": 7.4,
-  "humidity": 52.0,
-  "wind_ms": 1.7,
+  "temp": 8.5,
+  "feels": 7.9,
+  "humidity": 51.0,
+  "wind_ms": 1.5,
   "rain_1h_mm": 0.0,
   "pty": 0,
   "sky": 4
