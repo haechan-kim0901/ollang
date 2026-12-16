@@ -11,8 +11,8 @@
   "message": "사람이 몰려있을 가능성이 낮고 붐빔은 거의 느껴지지 않아요. 도보 이동이 자유로워요.",
   "population_min": 4000,
   "population_max": 4500,
-  "non_resident_rate": 37.8,
-  "time": "2026-12-17 01:05",
+  "non_resident_rate": 36.6,
+  "time": "2026-12-17 01:20",
   "forecast": [
    {
     "time": "2026-12-17 02:00",
@@ -101,15 +101,15 @@
   ]
  },
  "weather": {
-  "time": "2026-12-17 01:30",
-  "temp": 5.9,
-  "humidity": 94,
-  "wind": 0.5,
+  "time": "2026-12-17 01:50",
+  "temp": 6.0,
+  "humidity": 93,
+  "wind": 0.8,
   "precip_type": "비",
   "precip_message": "약한 비가 내리고 있어요.외출 시 우산을 챙기세요.",
-  "pm10": 6,
+  "pm10": 7,
   "pm10_level": "좋음",
-  "pm25": 3,
+  "pm25": 5,
   "pm25_level": "좋음",
   "air_level": "좋음",
   "air_message": "대기질에 이상이 없어요.",
@@ -141,7 +141,7 @@
     "time": "2026-12-17 05:00",
     "temp": 5.0,
     "rain_chance": 60,
-    "precip_type": "비",
+    "precip_type": "빗방울",
     "sky": "흐림"
    },
    {
@@ -297,19 +297,25 @@
    "elevators": [
     {
      "type": "escalator",
-     "location": "대합실(개찰구 측)",
-     "section": "B1-B2",
+     "location": "1번 출입구",
+     "section": "BM1-B1",
      "available": true
     },
     {
      "type": "elevator",
-     "location": "대합실(B1, 4번 출입구 화장실 앞)",
-     "section": "B1-1F",
+     "location": "대합실",
+     "section": "B2-B1",
      "available": true
     },
     {
      "type": "escalator",
      "location": "1번 출입구",
+     "section": "B1-BM1",
+     "available": true
+    },
+    {
+     "type": "escalator",
+     "location": "2,3번 출입구 사이",
      "section": "B1-BM1",
      "available": true
     },
@@ -321,20 +327,20 @@
     },
     {
      "type": "escalator",
-     "location": "5번 출입구",
-     "section": "1F-BM1",
-     "available": true
-    },
-    {
-     "type": "escalator",
-     "location": "2,3번 출입구 사이",
-     "section": "B1-BM1",
+     "location": "대합실(개찰구 측)",
+     "section": "B1-B2",
      "available": true
     },
     {
      "type": "escalator",
      "location": "5번 출입구",
      "section": "BM1-1F",
+     "available": true
+    },
+    {
+     "type": "escalator",
+     "location": "대합실(B2, E/L 앞)",
+     "section": "B2-B1",
      "available": true
     },
     {
@@ -351,20 +357,14 @@
     },
     {
      "type": "elevator",
-     "location": "대합실",
-     "section": "B2-B1",
+     "location": "대합실(B1, 4번 출입구 화장실 앞)",
+     "section": "B1-1F",
      "available": true
     },
     {
      "type": "escalator",
-     "location": "대합실(B2, E/L 앞)",
-     "section": "B2-B1",
-     "available": true
-    },
-    {
-     "type": "escalator",
-     "location": "1번 출입구",
-     "section": "BM1-B1",
+     "location": "5번 출입구",
+     "section": "1F-BM1",
      "available": true
     }
    ],
@@ -400,14 +400,8 @@
    "elevators": [
     {
      "type": "escalator",
-     "location": "방이 방면3-4",
+     "location": "둔촌동 방면6-1",
      "section": "B3-B2",
-     "available": true
-    },
-    {
-     "type": "elevator",
-     "location": "2번 출입구",
-     "section": "B2-1F",
      "available": true
     },
     {
@@ -419,13 +413,13 @@
     {
      "type": "escalator",
      "location": "둔촌동 방면6-1",
-     "section": "B3-B2",
+     "section": "B2-B3",
      "available": true
     },
     {
      "type": "escalator",
-     "location": "둔촌동 방면6-1",
-     "section": "B2-B3",
+     "location": "방이 방면3-4",
+     "section": "B3-B2",
      "available": true
     },
     {
@@ -438,6 +432,12 @@
      "type": "elevator",
      "location": "방이 방면6-3",
      "section": "B2-B3",
+     "available": true
+    },
+    {
+     "type": "elevator",
+     "location": "2번 출입구",
+     "section": "B2-1F",
      "available": true
     }
    ],
@@ -634,7 +634,7 @@
    "spot": "올림픽공원 서1문 앞",
    "spot_no": "4856",
    "spot_id": "ST-2608",
-   "bikes": 25,
+   "bikes": 24,
    "racks": 10,
    "status": "여유",
    "lat": 37.5202179,
@@ -751,13 +751,13 @@
  ],
  "alerts": [],
  "data_time": {
-  "crowd": "2026-12-17 01:05",
-  "weather": "2026-12-17 01:30"
+  "crowd": "2026-12-17 01:20",
+  "weather": "2026-12-17 01:50"
  },
  "area": {
   "name": "올림픽공원",
   "code": "POI127"
  },
- "updated_at": "2026-12-17 01:37",
+ "updated_at": "2026-12-17 01:52",
  "stale": false
 }
