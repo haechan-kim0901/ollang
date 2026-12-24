@@ -4,7 +4,7 @@
   "type": "JSON",
   "numOfRows": 1000
  },
- "fetched_at": "2026-12-24 16:20",
+ "fetched_at": "2026-12-24 20:40",
  "count": 354,
  "items": [
   {
@@ -14,7 +14,7 @@
    "usePsbltyLrgszStlckCnt": "3",
    "usePsbltyMdmszStlckCnt": "0",
    "usePsbltySmlszStlckCnt": "9",
-   "totDt": "20261224162011"
+   "totDt": "20261224204014"
   },
   {
    "stdgCd": "1100000000",
@@ -22,26 +22,26 @@
    "stlckId": "A042B",
    "usePsbltyLrgszStlckCnt": "1",
    "usePsbltyMdmszStlckCnt": "4",
-   "usePsbltySmlszStlckCnt": "6",
-   "totDt": "20261224162011"
+   "usePsbltySmlszStlckCnt": "9",
+   "totDt": "20261224204014"
   },
   {
    "stdgCd": "1100000000",
    "lclgvNm": "서울특별시",
    "stlckId": "A042C",
    "usePsbltyLrgszStlckCnt": "1",
-   "usePsbltyMdmszStlckCnt": "3",
-   "usePsbltySmlszStlckCnt": "8",
-   "totDt": "20261224162011"
+   "usePsbltyMdmszStlckCnt": "4",
+   "usePsbltySmlszStlckCnt": "9",
+   "totDt": "20261224204014"
   },
   {
    "stdgCd": "1100000000",
    "lclgvNm": "서울특별시",
    "stlckId": "A042D",
    "usePsbltyLrgszStlckCnt": "1",
-   "usePsbltyMdmszStlckCnt": "3",
-   "usePsbltySmlszStlckCnt": "9",
-   "totDt": "20261224162011"
+   "usePsbltyMdmszStlckCnt": "4",
+   "usePsbltySmlszStlckCnt": "8",
+   "totDt": "20261224204014"
   },
   {
    "stdgCd": "1100000000",
@@ -50,7 +50,7 @@
    "usePsbltyLrgszStlckCnt": "1",
    "usePsbltyMdmszStlckCnt": "4",
    "usePsbltySmlszStlckCnt": "8",
-   "totDt": "20261224162011"
+   "totDt": "20261224204014"
   },
   {
    "stdgCd": "1100000000",
@@ -59,7 +59,7 @@
    "usePsbltyLrgszStlckCnt": "0",
    "usePsbltyMdmszStlckCnt": "0",
    "usePsbltySmlszStlckCnt": "0",
-   "totDt": "20261224162011"
+   "totDt": "20261224204014"
   },
   {
    "stdgCd": "1100000000",
@@ -68,25 +68,25 @@
    "usePsbltyLrgszStlckCnt": "0",
    "usePsbltyMdmszStlckCnt": "0",
    "usePsbltySmlszStlckCnt": "0",
-   "totDt": "20261224162011"
+   "totDt": "20261224204014"
   },
   {
    "stdgCd": "1100000000",
    "lclgvNm": "서울특별시",
    "stlckId": "TL120",
-   "usePsbltyLrgszStlckCnt": "0",
+   "usePsbltyLrgszStlckCnt": "1",
    "usePsbltyMdmszStlckCnt": "2",
-   "usePsbltySmlszStlckCnt": "6",
-   "totDt": "20261224162011"
+   "usePsbltySmlszStlckCnt": "5",
+   "totDt": "20261224204014"
   },
   {
    "stdgCd": "1100000000",
    "lclgvNm": "서울특별시",
    "stlckId": "TL124",
-   "usePsbltyLrgszStlckCnt": "1",
-   "usePsbltyMdmszStlckCnt": "2",
-   "usePsbltySmlszStlckCnt": "11",
-   "totDt": "20261224162011"
+   "usePsbltyLrgszStlckCnt": "2",
+   "usePsbltyMdmszStlckCnt": "0",
+   "usePsbltySmlszStlckCnt": "10",
+   "totDt": "20261224204014"
   },
   {
    "stdgCd": "1100000000",
@@ -95,7 +95,7 @@
    "usePsbltyLrgszStlckCnt": "1",
    "usePsbltyMdmszStlckCnt": "2",
    "usePsbltySmlszStlckCnt": "6",
-   "totDt": "20261224162011"
+   "totDt": "20261224204014"
   },
   {
    "stdgCd": "1100000000",
@@ -103,188 +103,188 @@
    "stlckId": "TL126A",
    "usePsbltyLrgszStlckCnt": "1",
    "usePsbltyMdmszStlckCnt": "1",
-   "usePsbltySmlszStlckCnt": "4",
-   "totDt": "20261224162011"
+   "usePsbltySmlszStlckCnt": "6",
+   "totDt": "20261224204014"
   },
   {
    "stdgCd": "1100000000",
    "lclgvNm": "서울특별시",
    "stlckId": "TL126B",
-   "usePsbltyLrgszStlckCnt": "0",
+   "usePsbltyLrgszStlckCnt": "1",
    "usePsbltyMdmszStlckCnt": "2",
    "usePsbltySmlszStlckCnt": "6",
-   "totDt": "20261224162011"
+   "totDt": "20261224204014"
   },
   {
    "stdgCd": "1100000000",
    "lclgvNm": "서울특별시",
    "stlckId": "TL127A",
-   "usePsbltyLrgszStlckCnt": "0",
-   "usePsbltyMdmszStlckCnt": "1",
-   "usePsbltySmlszStlckCnt": "2",
-   "totDt": "20261224162011"
+   "usePsbltyLrgszStlckCnt": "1",
+   "usePsbltyMdmszStlckCnt": "2",
+   "usePsbltySmlszStlckCnt": "4",
+   "totDt": "20261224204014"
   },
   {
    "stdgCd": "1100000000",
    "lclgvNm": "서울특별시",
    "stlckId": "TL127B",
-   "usePsbltyLrgszStlckCnt": "1",
+   "usePsbltyLrgszStlckCnt": "2",
    "usePsbltyMdmszStlckCnt": "1",
-   "usePsbltySmlszStlckCnt": "10",
-   "totDt": "20261224162011"
+   "usePsbltySmlszStlckCnt": "12",
+   "totDt": "20261224204014"
   },
   {
    "stdgCd": "1100000000",
    "lclgvNm": "서울특별시",
    "stlckId": "TL128A",
-   "usePsbltyLrgszStlckCnt": "3",
+   "usePsbltyLrgszStlckCnt": "4",
    "usePsbltyMdmszStlckCnt": "2",
-   "usePsbltySmlszStlckCnt": "13",
-   "totDt": "20261224162011"
+   "usePsbltySmlszStlckCnt": "15",
+   "totDt": "20261224204014"
   },
   {
    "stdgCd": "1100000000",
    "lclgvNm": "서울특별시",
    "stlckId": "TL128B",
-   "usePsbltyLrgszStlckCnt": "4",
-   "usePsbltyMdmszStlckCnt": "1",
-   "usePsbltySmlszStlckCnt": "11",
-   "totDt": "20261224162011"
+   "usePsbltyLrgszStlckCnt": "5",
+   "usePsbltyMdmszStlckCnt": "3",
+   "usePsbltySmlszStlckCnt": "15",
+   "totDt": "20261224204014"
   },
   {
    "stdgCd": "1100000000",
    "lclgvNm": "서울특별시",
    "stlckId": "TL128C",
-   "usePsbltyLrgszStlckCnt": "0",
-   "usePsbltyMdmszStlckCnt": "2",
-   "usePsbltySmlszStlckCnt": "5",
-   "totDt": "20261224162011"
+   "usePsbltyLrgszStlckCnt": "1",
+   "usePsbltyMdmszStlckCnt": "0",
+   "usePsbltySmlszStlckCnt": "13",
+   "totDt": "20261224204014"
   },
   {
    "stdgCd": "1100000000",
    "lclgvNm": "서울특별시",
    "stlckId": "TL129A",
-   "usePsbltyLrgszStlckCnt": "0",
-   "usePsbltyMdmszStlckCnt": "2",
+   "usePsbltyLrgszStlckCnt": "2",
+   "usePsbltyMdmszStlckCnt": "1",
    "usePsbltySmlszStlckCnt": "7",
-   "totDt": "20261224162011"
+   "totDt": "20261224204014"
   },
   {
    "stdgCd": "1100000000",
    "lclgvNm": "서울특별시",
    "stlckId": "TL129B",
-   "usePsbltyLrgszStlckCnt": "0",
-   "usePsbltyMdmszStlckCnt": "2",
-   "usePsbltySmlszStlckCnt": "8",
-   "totDt": "20261224162011"
+   "usePsbltyLrgszStlckCnt": "2",
+   "usePsbltyMdmszStlckCnt": "1",
+   "usePsbltySmlszStlckCnt": "9",
+   "totDt": "20261224204014"
   },
   {
    "stdgCd": "1100000000",
    "lclgvNm": "서울특별시",
    "stlckId": "TL130A",
-   "usePsbltyLrgszStlckCnt": "1",
-   "usePsbltyMdmszStlckCnt": "1",
-   "usePsbltySmlszStlckCnt": "3",
-   "totDt": "20261224162011"
+   "usePsbltyLrgszStlckCnt": "0",
+   "usePsbltyMdmszStlckCnt": "2",
+   "usePsbltySmlszStlckCnt": "8",
+   "totDt": "20261224204014"
   },
   {
    "stdgCd": "1100000000",
    "lclgvNm": "서울특별시",
    "stlckId": "TL130B",
-   "usePsbltyLrgszStlckCnt": "0",
+   "usePsbltyLrgszStlckCnt": "1",
    "usePsbltyMdmszStlckCnt": "2",
-   "usePsbltySmlszStlckCnt": "3",
-   "totDt": "20261224162011"
+   "usePsbltySmlszStlckCnt": "4",
+   "totDt": "20261224204014"
   },
   {
    "stdgCd": "1100000000",
    "lclgvNm": "서울특별시",
    "stlckId": "TL130C",
-   "usePsbltyLrgszStlckCnt": "1",
-   "usePsbltyMdmszStlckCnt": "2",
-   "usePsbltySmlszStlckCnt": "6",
-   "totDt": "20261224162011"
+   "usePsbltyLrgszStlckCnt": "2",
+   "usePsbltyMdmszStlckCnt": "1",
+   "usePsbltySmlszStlckCnt": "8",
+   "totDt": "20261224204014"
   },
   {
    "stdgCd": "1100000000",
    "lclgvNm": "서울특별시",
    "stlckId": "TL130D",
-   "usePsbltyLrgszStlckCnt": "0",
-   "usePsbltyMdmszStlckCnt": "1",
-   "usePsbltySmlszStlckCnt": "1",
-   "totDt": "20261224162011"
+   "usePsbltyLrgszStlckCnt": "1",
+   "usePsbltyMdmszStlckCnt": "2",
+   "usePsbltySmlszStlckCnt": "4",
+   "totDt": "20261224204014"
   },
   {
    "stdgCd": "1100000000",
    "lclgvNm": "서울특별시",
    "stlckId": "TL131A",
-   "usePsbltyLrgszStlckCnt": "2",
+   "usePsbltyLrgszStlckCnt": "5",
    "usePsbltyMdmszStlckCnt": "1",
-   "usePsbltySmlszStlckCnt": "10",
-   "totDt": "20261224162011"
+   "usePsbltySmlszStlckCnt": "6",
+   "totDt": "20261224204014"
   },
   {
    "stdgCd": "1100000000",
    "lclgvNm": "서울특별시",
    "stlckId": "TL131B",
-   "usePsbltyLrgszStlckCnt": "0",
-   "usePsbltyMdmszStlckCnt": "0",
-   "usePsbltySmlszStlckCnt": "4",
-   "totDt": "20261224162011"
+   "usePsbltyLrgszStlckCnt": "1",
+   "usePsbltyMdmszStlckCnt": "1",
+   "usePsbltySmlszStlckCnt": "7",
+   "totDt": "20261224204014"
   },
   {
    "stdgCd": "1100000000",
    "lclgvNm": "서울특별시",
    "stlckId": "TL132A",
-   "usePsbltyLrgszStlckCnt": "0",
-   "usePsbltyMdmszStlckCnt": "3",
+   "usePsbltyLrgszStlckCnt": "1",
+   "usePsbltyMdmszStlckCnt": "1",
    "usePsbltySmlszStlckCnt": "5",
-   "totDt": "20261224162011"
+   "totDt": "20261224204014"
   },
   {
    "stdgCd": "1100000000",
    "lclgvNm": "서울특별시",
    "stlckId": "TL132B",
    "usePsbltyLrgszStlckCnt": "2",
-   "usePsbltyMdmszStlckCnt": "1",
-   "usePsbltySmlszStlckCnt": "5",
-   "totDt": "20261224162011"
+   "usePsbltyMdmszStlckCnt": "2",
+   "usePsbltySmlszStlckCnt": "7",
+   "totDt": "20261224204014"
   },
   {
    "stdgCd": "1100000000",
    "lclgvNm": "서울특별시",
    "stlckId": "TL132C",
-   "usePsbltyLrgszStlckCnt": "0",
+   "usePsbltyLrgszStlckCnt": "2",
    "usePsbltyMdmszStlckCnt": "2",
-   "usePsbltySmlszStlckCnt": "5",
-   "totDt": "20261224162011"
+   "usePsbltySmlszStlckCnt": "12",
+   "totDt": "20261224204014"
   },
   {
    "stdgCd": "1100000000",
    "lclgvNm": "서울특별시",
    "stlckId": "TL133A",
-   "usePsbltyLrgszStlckCnt": "0",
-   "usePsbltyMdmszStlckCnt": "0",
-   "usePsbltySmlszStlckCnt": "0",
-   "totDt": "20261224162011"
+   "usePsbltyLrgszStlckCnt": "2",
+   "usePsbltyMdmszStlckCnt": "1",
+   "usePsbltySmlszStlckCnt": "2",
+   "totDt": "20261224204014"
   },
   {
    "stdgCd": "1100000000",
    "lclgvNm": "서울특별시",
    "stlckId": "TL133B",
-   "usePsbltyLrgszStlckCnt": "2",
-   "usePsbltyMdmszStlckCnt": "1",
-   "usePsbltySmlszStlckCnt": "10",
-   "totDt": "20261224162011"
+   "usePsbltyLrgszStlckCnt": "0",
+   "usePsbltyMdmszStlckCnt": "2",
+   "usePsbltySmlszStlckCnt": "12",
+   "totDt": "20261224204014"
   },
   {
    "stdgCd": "1100000000",
    "lclgvNm": "서울특별시",
    "stlckId": "TL133C",
-   "usePsbltyLrgszStlckCnt": "0",
+   "usePsbltyLrgszStlckCnt": "2",
    "usePsbltyMdmszStlckCnt": "1",
-   "usePsbltySmlszStlckCnt": "4",
-   "totDt": "20261224162011"
+   "usePsbltySmlszStlckCnt": "8",
+   "totDt": "20261224204014"
   },
   {
    "stdgCd": "1100000000",
@@ -292,71 +292,71 @@
    "stlckId": "TL133D",
    "usePsbltyLrgszStlckCnt": "1",
    "usePsbltyMdmszStlckCnt": "0",
-   "usePsbltySmlszStlckCnt": "1",
-   "totDt": "20261224162011"
+   "usePsbltySmlszStlckCnt": "3",
+   "totDt": "20261224204014"
   },
   {
    "stdgCd": "1100000000",
    "lclgvNm": "서울특별시",
    "stlckId": "TL145",
    "usePsbltyLrgszStlckCnt": "2",
-   "usePsbltyMdmszStlckCnt": "1",
+   "usePsbltyMdmszStlckCnt": "2",
    "usePsbltySmlszStlckCnt": "9",
-   "totDt": "20261224162011"
+   "totDt": "20261224204014"
   },
   {
    "stdgCd": "1100000000",
    "lclgvNm": "서울특별시",
    "stlckId": "TL202A",
-   "usePsbltyLrgszStlckCnt": "2",
+   "usePsbltyLrgszStlckCnt": "0",
    "usePsbltyMdmszStlckCnt": "0",
-   "usePsbltySmlszStlckCnt": "15",
-   "totDt": "20261224162011"
+   "usePsbltySmlszStlckCnt": "5",
+   "totDt": "20261224204014"
   },
   {
    "stdgCd": "1100000000",
    "lclgvNm": "서울특별시",
    "stlckId": "TL202B",
-   "usePsbltyLrgszStlckCnt": "0",
+   "usePsbltyLrgszStlckCnt": "1",
    "usePsbltyMdmszStlckCnt": "0",
-   "usePsbltySmlszStlckCnt": "1",
-   "totDt": "20261224162011"
+   "usePsbltySmlszStlckCnt": "2",
+   "totDt": "20261224204014"
   },
   {
    "stdgCd": "1100000000",
    "lclgvNm": "서울특별시",
    "stlckId": "TL202C",
-   "usePsbltyLrgszStlckCnt": "5",
+   "usePsbltyLrgszStlckCnt": "3",
    "usePsbltyMdmszStlckCnt": "0",
-   "usePsbltySmlszStlckCnt": "23",
-   "totDt": "20261224162011"
+   "usePsbltySmlszStlckCnt": "19",
+   "totDt": "20261224204014"
   },
   {
    "stdgCd": "1100000000",
    "lclgvNm": "서울특별시",
    "stlckId": "TL203A",
-   "usePsbltyLrgszStlckCnt": "3",
+   "usePsbltyLrgszStlckCnt": "0",
    "usePsbltyMdmszStlckCnt": "2",
-   "usePsbltySmlszStlckCnt": "13",
-   "totDt": "20261224162011"
+   "usePsbltySmlszStlckCnt": "11",
+   "totDt": "20261224204014"
   },
   {
    "stdgCd": "1100000000",
    "lclgvNm": "서울특별시",
    "stlckId": "TL203B",
    "usePsbltyLrgszStlckCnt": "2",
-   "usePsbltyMdmszStlckCnt": "2",
-   "usePsbltySmlszStlckCnt": "2",
-   "totDt": "20261224162011"
+   "usePsbltyMdmszStlckCnt": "0",
+   "usePsbltySmlszStlckCnt": "0",
+   "totDt": "20261224204014"
   },
   {
    "stdgCd": "1100000000",
    "lclgvNm": "서울특별시",
    "stlckId": "TL204A",
-   "usePsbltyLrgszStlckCnt": "2",
+   "usePsbltyLrgszStlckCnt": "4",
    "usePsbltyMdmszStlckCnt": "2",
    "usePsbltySmlszStlckCnt": "6",
-   "totDt": "20261224162011"
+   "totDt": "20261224204014"
   },
   {
    "stdgCd": "1100000000",
@@ -365,34 +365,34 @@
    "usePsbltyLrgszStlckCnt": "2",
    "usePsbltyMdmszStlckCnt": "0",
    "usePsbltySmlszStlckCnt": "9",
-   "totDt": "20261224162011"
+   "totDt": "20261224204014"
   },
   {
    "stdgCd": "1100000000",
    "lclgvNm": "서울특별시",
    "stlckId": "TL205A",
-   "usePsbltyLrgszStlckCnt": "3",
-   "usePsbltyMdmszStlckCnt": "0",
-   "usePsbltySmlszStlckCnt": "20",
-   "totDt": "20261224162011"
+   "usePsbltyLrgszStlckCnt": "6",
+   "usePsbltyMdmszStlckCnt": "1",
+   "usePsbltySmlszStlckCnt": "17",
+   "totDt": "20261224204014"
   },
   {
    "stdgCd": "1100000000",
    "lclgvNm": "서울특별시",
    "stlckId": "TL205B",
-   "usePsbltyLrgszStlckCnt": "4",
+   "usePsbltyLrgszStlckCnt": "5",
    "usePsbltyMdmszStlckCnt": "4",
    "usePsbltySmlszStlckCnt": "14",
-   "totDt": "20261224162011"
+   "totDt": "20261224204014"
   },
   {
    "stdgCd": "1100000000",
    "lclgvNm": "서울특별시",
    "stlckId": "TL205C",
-   "usePsbltyLrgszStlckCnt": "3",
-   "usePsbltyMdmszStlckCnt": "1",
-   "usePsbltySmlszStlckCnt": "15",
-   "totDt": "20261224162011"
+   "usePsbltyLrgszStlckCnt": "2",
+   "usePsbltyMdmszStlckCnt": "2",
+   "usePsbltySmlszStlckCnt": "12",
+   "totDt": "20261224204014"
   },
   {
    "stdgCd": "1100000000",
@@ -401,7 +401,7 @@
    "usePsbltyLrgszStlckCnt": "1",
    "usePsbltyMdmszStlckCnt": "2",
    "usePsbltySmlszStlckCnt": "6",
-   "totDt": "20261224162011"
+   "totDt": "20261224204014"
   },
   {
    "stdgCd": "1100000000",
@@ -409,53 +409,53 @@
    "stlckId": "TL205E",
    "usePsbltyLrgszStlckCnt": "3",
    "usePsbltyMdmszStlckCnt": "0",
-   "usePsbltySmlszStlckCnt": "8",
-   "totDt": "20261224162011"
+   "usePsbltySmlszStlckCnt": "9",
+   "totDt": "20261224204014"
   },
   {
    "stdgCd": "1100000000",
    "lclgvNm": "서울특별시",
    "stlckId": "TL206A",
    "usePsbltyLrgszStlckCnt": "0",
-   "usePsbltyMdmszStlckCnt": "1",
-   "usePsbltySmlszStlckCnt": "8",
-   "totDt": "20261224162011"
+   "usePsbltyMdmszStlckCnt": "0",
+   "usePsbltySmlszStlckCnt": "5",
+   "totDt": "20261224204014"
   },
   {
    "stdgCd": "1100000000",
    "lclgvNm": "서울특별시",
    "stlckId": "TL206B",
-   "usePsbltyLrgszStlckCnt": "1",
+   "usePsbltyLrgszStlckCnt": "0",
    "usePsbltyMdmszStlckCnt": "1",
-   "usePsbltySmlszStlckCnt": "3",
-   "totDt": "20261224162011"
+   "usePsbltySmlszStlckCnt": "0",
+   "totDt": "20261224204014"
   },
   {
    "stdgCd": "1100000000",
    "lclgvNm": "서울특별시",
    "stlckId": "TL207",
-   "usePsbltyLrgszStlckCnt": "1",
+   "usePsbltyLrgszStlckCnt": "0",
    "usePsbltyMdmszStlckCnt": "2",
-   "usePsbltySmlszStlckCnt": "4",
-   "totDt": "20261224162011"
+   "usePsbltySmlszStlckCnt": "6",
+   "totDt": "20261224204014"
   },
   {
    "stdgCd": "1100000000",
    "lclgvNm": "서울특별시",
    "stlckId": "TL208A",
    "usePsbltyLrgszStlckCnt": "0",
-   "usePsbltyMdmszStlckCnt": "1",
+   "usePsbltyMdmszStlckCnt": "0",
    "usePsbltySmlszStlckCnt": "8",
-   "totDt": "20261224162011"
+   "totDt": "20261224204014"
   },
   {
    "stdgCd": "1100000000",
    "lclgvNm": "서울특별시",
    "stlckId": "TL208B",
-   "usePsbltyLrgszStlckCnt": "1",
+   "usePsbltyLrgszStlckCnt": "2",
    "usePsbltyMdmszStlckCnt": "1",
    "usePsbltySmlszStlckCnt": "7",
-   "totDt": "20261224162011"
+   "totDt": "20261224204014"
   },
   {
    "stdgCd": "1100000000",
@@ -464,25 +464,25 @@
    "usePsbltyLrgszStlckCnt": "1",
    "usePsbltyMdmszStlckCnt": "2",
    "usePsbltySmlszStlckCnt": "8",
-   "totDt": "20261224162011"
+   "totDt": "20261224204014"
   },
   {
    "stdgCd": "1100000000",
    "lclgvNm": "서울특별시",
    "stlckId": "TL209",
    "usePsbltyLrgszStlckCnt": "1",
-   "usePsbltyMdmszStlckCnt": "1",
-   "usePsbltySmlszStlckCnt": "5",
-   "totDt": "20261224162011"
+   "usePsbltyMdmszStlckCnt": "2",
+   "usePsbltySmlszStlckCnt": "6",
+   "totDt": "20261224204014"
   },
   {
    "stdgCd": "1100000000",
    "lclgvNm": "서울특별시",
    "stlckId": "TL210A",
    "usePsbltyLrgszStlckCnt": "3",
-   "usePsbltyMdmszStlckCnt": "3",
-   "usePsbltySmlszStlckCnt": "7",
-   "totDt": "20261224162011"
+   "usePsbltyMdmszStlckCnt": "5",
+   "usePsbltySmlszStlckCnt": "19",
+   "totDt": "20261224204014"
   },
   {
    "stdgCd": "1100000000",
@@ -491,7 +491,7 @@
    "usePsbltyLrgszStlckCnt": "1",
    "usePsbltyMdmszStlckCnt": "2",
    "usePsbltySmlszStlckCnt": "6",
-   "totDt": "20261224162011"
+   "totDt": "20261224204014"
   },
   {
    "stdgCd": "1100000000",
@@ -500,7 +500,7 @@
    "usePsbltyLrgszStlckCnt": "1",
    "usePsbltyMdmszStlckCnt": "2",
    "usePsbltySmlszStlckCnt": "6",
-   "totDt": "20261224162011"
+   "totDt": "20261224204014"
   },
   {
    "stdgCd": "1100000000",
@@ -509,16 +509,16 @@
    "usePsbltyLrgszStlckCnt": "1",
    "usePsbltyMdmszStlckCnt": "2",
    "usePsbltySmlszStlckCnt": "6",
-   "totDt": "20261224162011"
+   "totDt": "20261224204014"
   },
   {
    "stdgCd": "1100000000",
    "lclgvNm": "서울특별시",
    "stlckId": "TL211A",
-   "usePsbltyLrgszStlckCnt": "1",
+   "usePsbltyLrgszStlckCnt": "0",
    "usePsbltyMdmszStlckCnt": "1",
-   "usePsbltySmlszStlckCnt": "4",
-   "totDt": "20261224162011"
+   "usePsbltySmlszStlckCnt": "2",
+   "totDt": "20261224204014"
   },
   {
    "stdgCd": "1100000000",
@@ -526,8 +526,8 @@
    "stlckId": "TL211B",
    "usePsbltyLrgszStlckCnt": "0",
    "usePsbltyMdmszStlckCnt": "0",
-   "usePsbltySmlszStlckCnt": "0",
-   "totDt": "20261224162011"
+   "usePsbltySmlszStlckCnt": "3",
+   "totDt": "20261224204014"
   },
   {
    "stdgCd": "1100000000",
@@ -535,98 +535,98 @@
    "stlckId": "TL212A",
    "usePsbltyLrgszStlckCnt": "0",
    "usePsbltyMdmszStlckCnt": "0",
-   "usePsbltySmlszStlckCnt": "10",
-   "totDt": "20261224162011"
+   "usePsbltySmlszStlckCnt": "4",
+   "totDt": "20261224204014"
   },
   {
    "stdgCd": "1100000000",
    "lclgvNm": "서울특별시",
    "stlckId": "TL212B",
-   "usePsbltyLrgszStlckCnt": "1",
-   "usePsbltyMdmszStlckCnt": "1",
-   "usePsbltySmlszStlckCnt": "9",
-   "totDt": "20261224162011"
+   "usePsbltyLrgszStlckCnt": "0",
+   "usePsbltyMdmszStlckCnt": "2",
+   "usePsbltySmlszStlckCnt": "7",
+   "totDt": "20261224204014"
   },
   {
    "stdgCd": "1100000000",
    "lclgvNm": "서울특별시",
    "stlckId": "TL212C",
    "usePsbltyLrgszStlckCnt": "0",
-   "usePsbltyMdmszStlckCnt": "2",
-   "usePsbltySmlszStlckCnt": "12",
-   "totDt": "20261224162011"
+   "usePsbltyMdmszStlckCnt": "3",
+   "usePsbltySmlszStlckCnt": "7",
+   "totDt": "20261224204014"
   },
   {
    "stdgCd": "1100000000",
    "lclgvNm": "서울특별시",
    "stlckId": "TL212D",
    "usePsbltyLrgszStlckCnt": "0",
-   "usePsbltyMdmszStlckCnt": "1",
+   "usePsbltyMdmszStlckCnt": "0",
    "usePsbltySmlszStlckCnt": "8",
-   "totDt": "20261224162011"
+   "totDt": "20261224204014"
   },
   {
    "stdgCd": "1100000000",
    "lclgvNm": "서울특별시",
    "stlckId": "TL212E",
-   "usePsbltyLrgszStlckCnt": "2",
-   "usePsbltyMdmszStlckCnt": "4",
-   "usePsbltySmlszStlckCnt": "12",
-   "totDt": "20261224162011"
+   "usePsbltyLrgszStlckCnt": "3",
+   "usePsbltyMdmszStlckCnt": "3",
+   "usePsbltySmlszStlckCnt": "15",
+   "totDt": "20261224204014"
   },
   {
    "stdgCd": "1100000000",
    "lclgvNm": "서울특별시",
    "stlckId": "TL213",
-   "usePsbltyLrgszStlckCnt": "0",
+   "usePsbltyLrgszStlckCnt": "2",
    "usePsbltyMdmszStlckCnt": "1",
    "usePsbltySmlszStlckCnt": "3",
-   "totDt": "20261224162011"
+   "totDt": "20261224204014"
   },
   {
    "stdgCd": "1100000000",
    "lclgvNm": "서울특별시",
    "stlckId": "TL214A",
-   "usePsbltyLrgszStlckCnt": "1",
-   "usePsbltyMdmszStlckCnt": "0",
-   "usePsbltySmlszStlckCnt": "5",
-   "totDt": "20261224162011"
+   "usePsbltyLrgszStlckCnt": "3",
+   "usePsbltyMdmszStlckCnt": "1",
+   "usePsbltySmlszStlckCnt": "12",
+   "totDt": "20261224204014"
   },
   {
    "stdgCd": "1100000000",
    "lclgvNm": "서울특별시",
    "stlckId": "TL214B",
    "usePsbltyLrgszStlckCnt": "1",
-   "usePsbltyMdmszStlckCnt": "0",
-   "usePsbltySmlszStlckCnt": "19",
-   "totDt": "20261224162011"
+   "usePsbltyMdmszStlckCnt": "1",
+   "usePsbltySmlszStlckCnt": "23",
+   "totDt": "20261224204014"
   },
   {
    "stdgCd": "1100000000",
    "lclgvNm": "서울특별시",
    "stlckId": "TL215",
-   "usePsbltyLrgszStlckCnt": "2",
-   "usePsbltyMdmszStlckCnt": "1",
-   "usePsbltySmlszStlckCnt": "8",
-   "totDt": "20261224162011"
+   "usePsbltyLrgszStlckCnt": "1",
+   "usePsbltyMdmszStlckCnt": "2",
+   "usePsbltySmlszStlckCnt": "7",
+   "totDt": "20261224204014"
   },
   {
    "stdgCd": "1100000000",
    "lclgvNm": "서울특별시",
    "stlckId": "TL216A",
-   "usePsbltyLrgszStlckCnt": "0",
-   "usePsbltyMdmszStlckCnt": "0",
-   "usePsbltySmlszStlckCnt": "0",
-   "totDt": "20261224162011"
+   "usePsbltyLrgszStlckCnt": "2",
+   "usePsbltyMdmszStlckCnt": "1",
+   "usePsbltySmlszStlckCnt": "11",
+   "totDt": "20261224204014"
   },
   {
    "stdgCd": "1100000000",
    "lclgvNm": "서울특별시",
    "stlckId": "TL216B",
    "usePsbltyLrgszStlckCnt": "0",
-   "usePsbltyMdmszStlckCnt": "0",
-   "usePsbltySmlszStlckCnt": "0",
-   "totDt": "20261224162011"
+   "usePsbltyMdmszStlckCnt": "1",
+   "usePsbltySmlszStlckCnt": "3",
+   "totDt": "20261224204014"
   },
   {
    "stdgCd": "1100000000",
@@ -634,8 +634,8 @@
    "stlckId": "TL216C",
    "usePsbltyLrgszStlckCnt": "0",
    "usePsbltyMdmszStlckCnt": "1",
-   "usePsbltySmlszStlckCnt": "0",
-   "totDt": "20261224162011"
+   "usePsbltySmlszStlckCnt": "8",
+   "totDt": "20261224204014"
   },
   {
    "stdgCd": "1100000000",
@@ -643,35 +643,35 @@
    "stlckId": "TL216D",
    "usePsbltyLrgszStlckCnt": "0",
    "usePsbltyMdmszStlckCnt": "0",
-   "usePsbltySmlszStlckCnt": "0",
-   "totDt": "20261224162011"
+   "usePsbltySmlszStlckCnt": "4",
+   "totDt": "20261224204014"
   },
   {
    "stdgCd": "1100000000",
    "lclgvNm": "서울특별시",
    "stlckId": "TL216F",
-   "usePsbltyLrgszStlckCnt": "0",
-   "usePsbltyMdmszStlckCnt": "1",
-   "usePsbltySmlszStlckCnt": "0",
-   "totDt": "20261224162011"
+   "usePsbltyLrgszStlckCnt": "1",
+   "usePsbltyMdmszStlckCnt": "0",
+   "usePsbltySmlszStlckCnt": "2",
+   "totDt": "20261224204014"
   },
   {
    "stdgCd": "1100000000",
    "lclgvNm": "서울특별시",
    "stlckId": "TL217",
-   "usePsbltyLrgszStlckCnt": "2",
+   "usePsbltyLrgszStlckCnt": "3",
    "usePsbltyMdmszStlckCnt": "1",
    "usePsbltySmlszStlckCnt": "12",
-   "totDt": "20261224162011"
+   "totDt": "20261224204014"
   },
   {
    "stdgCd": "1100000000",
    "lclgvNm": "서울특별시",
    "stlckId": "TL218A",
    "usePsbltyLrgszStlckCnt": "6",
-   "usePsbltyMdmszStlckCnt": "5",
-   "usePsbltySmlszStlckCnt": "24",
-   "totDt": "20261224162011"
+   "usePsbltyMdmszStlckCnt": "6",
+   "usePsbltySmlszStlckCnt": "27",
+   "totDt": "20261224204014"
   },
   {
    "stdgCd": "1100000000",
@@ -680,223 +680,223 @@
    "usePsbltyLrgszStlckCnt": "6",
    "usePsbltyMdmszStlckCnt": "9",
    "usePsbltySmlszStlckCnt": "36",
-   "totDt": "20261224162011"
+   "totDt": "20261224204014"
   },
   {
    "stdgCd": "1100000000",
    "lclgvNm": "서울특별시",
    "stlckId": "TL218C",
-   "usePsbltyLrgszStlckCnt": "0",
-   "usePsbltyMdmszStlckCnt": "0",
+   "usePsbltyLrgszStlckCnt": "1",
+   "usePsbltyMdmszStlckCnt": "1",
    "usePsbltySmlszStlckCnt": "5",
-   "totDt": "20261224162011"
+   "totDt": "20261224204014"
   },
   {
    "stdgCd": "1100000000",
    "lclgvNm": "서울특별시",
    "stlckId": "TL219A",
-   "usePsbltyLrgszStlckCnt": "0",
-   "usePsbltyMdmszStlckCnt": "0",
-   "usePsbltySmlszStlckCnt": "2",
-   "totDt": "20261224162011"
+   "usePsbltyLrgszStlckCnt": "1",
+   "usePsbltyMdmszStlckCnt": "2",
+   "usePsbltySmlszStlckCnt": "14",
+   "totDt": "20261224204014"
   },
   {
    "stdgCd": "1100000000",
    "lclgvNm": "서울특별시",
    "stlckId": "TL219B",
-   "usePsbltyLrgszStlckCnt": "1",
-   "usePsbltyMdmszStlckCnt": "0",
-   "usePsbltySmlszStlckCnt": "7",
-   "totDt": "20261224162011"
+   "usePsbltyLrgszStlckCnt": "3",
+   "usePsbltyMdmszStlckCnt": "1",
+   "usePsbltySmlszStlckCnt": "11",
+   "totDt": "20261224204014"
   },
   {
    "stdgCd": "1100000000",
    "lclgvNm": "서울특별시",
    "stlckId": "TL219C",
-   "usePsbltyLrgszStlckCnt": "0",
-   "usePsbltyMdmszStlckCnt": "0",
-   "usePsbltySmlszStlckCnt": "0",
-   "totDt": "20261224162011"
+   "usePsbltyLrgszStlckCnt": "1",
+   "usePsbltyMdmszStlckCnt": "2",
+   "usePsbltySmlszStlckCnt": "4",
+   "totDt": "20261224204014"
   },
   {
    "stdgCd": "1100000000",
    "lclgvNm": "서울특별시",
    "stlckId": "TL220A",
-   "usePsbltyLrgszStlckCnt": "0",
-   "usePsbltyMdmszStlckCnt": "0",
-   "usePsbltySmlszStlckCnt": "2",
-   "totDt": "20261224162011"
+   "usePsbltyLrgszStlckCnt": "3",
+   "usePsbltyMdmszStlckCnt": "2",
+   "usePsbltySmlszStlckCnt": "8",
+   "totDt": "20261224204014"
   },
   {
    "stdgCd": "1100000000",
    "lclgvNm": "서울특별시",
    "stlckId": "TL220B",
-   "usePsbltyLrgszStlckCnt": "2",
-   "usePsbltyMdmszStlckCnt": "1",
-   "usePsbltySmlszStlckCnt": "4",
-   "totDt": "20261224162011"
+   "usePsbltyLrgszStlckCnt": "1",
+   "usePsbltyMdmszStlckCnt": "2",
+   "usePsbltySmlszStlckCnt": "8",
+   "totDt": "20261224204014"
   },
   {
    "stdgCd": "1100000000",
    "lclgvNm": "서울특별시",
    "stlckId": "TL221",
-   "usePsbltyLrgszStlckCnt": "0",
+   "usePsbltyLrgszStlckCnt": "2",
    "usePsbltyMdmszStlckCnt": "2",
-   "usePsbltySmlszStlckCnt": "8",
-   "totDt": "20261224162011"
+   "usePsbltySmlszStlckCnt": "18",
+   "totDt": "20261224204014"
   },
   {
    "stdgCd": "1100000000",
    "lclgvNm": "서울특별시",
    "stlckId": "TL222A",
-   "usePsbltyLrgszStlckCnt": "4",
+   "usePsbltyLrgszStlckCnt": "5",
    "usePsbltyMdmszStlckCnt": "2",
-   "usePsbltySmlszStlckCnt": "26",
-   "totDt": "20261224162011"
+   "usePsbltySmlszStlckCnt": "28",
+   "totDt": "20261224204014"
   },
   {
    "stdgCd": "1100000000",
    "lclgvNm": "서울특별시",
    "stlckId": "TL222B",
-   "usePsbltyLrgszStlckCnt": "0",
-   "usePsbltyMdmszStlckCnt": "0",
-   "usePsbltySmlszStlckCnt": "2",
-   "totDt": "20261224162011"
+   "usePsbltyLrgszStlckCnt": "2",
+   "usePsbltyMdmszStlckCnt": "3",
+   "usePsbltySmlszStlckCnt": "6",
+   "totDt": "20261224204014"
   },
   {
    "stdgCd": "1100000000",
    "lclgvNm": "서울특별시",
    "stlckId": "TL223A",
    "usePsbltyLrgszStlckCnt": "1",
-   "usePsbltyMdmszStlckCnt": "1",
-   "usePsbltySmlszStlckCnt": "9",
-   "totDt": "20261224162011"
+   "usePsbltyMdmszStlckCnt": "3",
+   "usePsbltySmlszStlckCnt": "15",
+   "totDt": "20261224204014"
   },
   {
    "stdgCd": "1100000000",
    "lclgvNm": "서울특별시",
    "stlckId": "TL223B",
-   "usePsbltyLrgszStlckCnt": "0",
+   "usePsbltyLrgszStlckCnt": "2",
    "usePsbltyMdmszStlckCnt": "1",
-   "usePsbltySmlszStlckCnt": "8",
-   "totDt": "20261224162011"
+   "usePsbltySmlszStlckCnt": "9",
+   "totDt": "20261224204014"
   },
   {
    "stdgCd": "1100000000",
    "lclgvNm": "서울특별시",
    "stlckId": "TL224",
    "usePsbltyLrgszStlckCnt": "2",
-   "usePsbltyMdmszStlckCnt": "2",
+   "usePsbltyMdmszStlckCnt": "1",
    "usePsbltySmlszStlckCnt": "7",
-   "totDt": "20261224162011"
+   "totDt": "20261224204014"
   },
   {
    "stdgCd": "1100000000",
    "lclgvNm": "서울특별시",
    "stlckId": "TL225",
    "usePsbltyLrgszStlckCnt": "1",
-   "usePsbltyMdmszStlckCnt": "0",
+   "usePsbltyMdmszStlckCnt": "1",
    "usePsbltySmlszStlckCnt": "8",
-   "totDt": "20261224162011"
+   "totDt": "20261224204014"
   },
   {
    "stdgCd": "1100000000",
    "lclgvNm": "서울특별시",
    "stlckId": "TL226A",
-   "usePsbltyLrgszStlckCnt": "2",
+   "usePsbltyLrgszStlckCnt": "1",
    "usePsbltyMdmszStlckCnt": "3",
-   "usePsbltySmlszStlckCnt": "11",
-   "totDt": "20261224162011"
+   "usePsbltySmlszStlckCnt": "6",
+   "totDt": "20261224204014"
   },
   {
    "stdgCd": "1100000000",
    "lclgvNm": "서울특별시",
    "stlckId": "TL226B",
-   "usePsbltyLrgszStlckCnt": "2",
-   "usePsbltyMdmszStlckCnt": "1",
+   "usePsbltyLrgszStlckCnt": "1",
+   "usePsbltyMdmszStlckCnt": "2",
    "usePsbltySmlszStlckCnt": "6",
-   "totDt": "20261224162011"
+   "totDt": "20261224204014"
   },
   {
    "stdgCd": "1100000000",
    "lclgvNm": "서울특별시",
    "stlckId": "TL226C",
-   "usePsbltyLrgszStlckCnt": "1",
+   "usePsbltyLrgszStlckCnt": "2",
    "usePsbltyMdmszStlckCnt": "1",
    "usePsbltySmlszStlckCnt": "6",
-   "totDt": "20261224162011"
+   "totDt": "20261224204014"
   },
   {
    "stdgCd": "1100000000",
    "lclgvNm": "서울특별시",
    "stlckId": "TL227",
    "usePsbltyLrgszStlckCnt": "0",
-   "usePsbltyMdmszStlckCnt": "0",
-   "usePsbltySmlszStlckCnt": "6",
-   "totDt": "20261224162011"
+   "usePsbltyMdmszStlckCnt": "1",
+   "usePsbltySmlszStlckCnt": "4",
+   "totDt": "20261224204014"
   },
   {
    "stdgCd": "1100000000",
    "lclgvNm": "서울특별시",
    "stlckId": "TL228",
-   "usePsbltyLrgszStlckCnt": "1",
+   "usePsbltyLrgszStlckCnt": "0",
    "usePsbltyMdmszStlckCnt": "2",
-   "usePsbltySmlszStlckCnt": "11",
-   "totDt": "20261224162011"
+   "usePsbltySmlszStlckCnt": "9",
+   "totDt": "20261224204014"
   },
   {
    "stdgCd": "1100000000",
    "lclgvNm": "서울특별시",
    "stlckId": "TL229",
    "usePsbltyLrgszStlckCnt": "2",
-   "usePsbltyMdmszStlckCnt": "2",
+   "usePsbltyMdmszStlckCnt": "1",
    "usePsbltySmlszStlckCnt": "9",
-   "totDt": "20261224162011"
+   "totDt": "20261224204014"
   },
   {
    "stdgCd": "1100000000",
    "lclgvNm": "서울특별시",
    "stlckId": "TL230A",
-   "usePsbltyLrgszStlckCnt": "4",
+   "usePsbltyLrgszStlckCnt": "2",
    "usePsbltyMdmszStlckCnt": "0",
-   "usePsbltySmlszStlckCnt": "11",
-   "totDt": "20261224162011"
+   "usePsbltySmlszStlckCnt": "9",
+   "totDt": "20261224204014"
   },
   {
    "stdgCd": "1100000000",
    "lclgvNm": "서울특별시",
    "stlckId": "TL230B",
    "usePsbltyLrgszStlckCnt": "5",
-   "usePsbltyMdmszStlckCnt": "1",
-   "usePsbltySmlszStlckCnt": "14",
-   "totDt": "20261224162011"
+   "usePsbltyMdmszStlckCnt": "2",
+   "usePsbltySmlszStlckCnt": "15",
+   "totDt": "20261224204013"
   },
   {
    "stdgCd": "1100000000",
    "lclgvNm": "서울특별시",
    "stlckId": "TL231",
-   "usePsbltyLrgszStlckCnt": "0",
+   "usePsbltyLrgszStlckCnt": "1",
    "usePsbltyMdmszStlckCnt": "1",
    "usePsbltySmlszStlckCnt": "4",
-   "totDt": "20261224162011"
+   "totDt": "20261224204014"
   },
   {
    "stdgCd": "1100000000",
    "lclgvNm": "서울특별시",
    "stlckId": "TL232",
    "usePsbltyLrgszStlckCnt": "3",
-   "usePsbltyMdmszStlckCnt": "1",
-   "usePsbltySmlszStlckCnt": "4",
-   "totDt": "20261224162011"
+   "usePsbltyMdmszStlckCnt": "2",
+   "usePsbltySmlszStlckCnt": "8",
+   "totDt": "20261224204014"
   },
   {
    "stdgCd": "1100000000",
    "lclgvNm": "서울특별시",
    "stlckId": "TL233A",
    "usePsbltyLrgszStlckCnt": "1",
-   "usePsbltyMdmszStlckCnt": "1",
-   "usePsbltySmlszStlckCnt": "4",
-   "totDt": "20261224162011"
+   "usePsbltyMdmszStlckCnt": "0",
+   "usePsbltySmlszStlckCnt": "5",
+   "totDt": "20261224204014"
   },
   {
    "stdgCd": "1100000000",
@@ -905,7 +905,7 @@
    "usePsbltyLrgszStlckCnt": "2",
    "usePsbltyMdmszStlckCnt": "2",
    "usePsbltySmlszStlckCnt": "9",
-   "totDt": "20261224162011"
+   "totDt": "20261224204014"
   },
   {
    "stdgCd": "1100000000",
@@ -914,7 +914,7 @@
    "usePsbltyLrgszStlckCnt": "1",
    "usePsbltyMdmszStlckCnt": "2",
    "usePsbltySmlszStlckCnt": "6",
-   "totDt": "20261224162011"
+   "totDt": "20261224204014"
   },
   {
    "stdgCd": "1100000000",
@@ -923,34 +923,34 @@
    "usePsbltyLrgszStlckCnt": "1",
    "usePsbltyMdmszStlckCnt": "2",
    "usePsbltySmlszStlckCnt": "6",
-   "totDt": "20261224162011"
+   "totDt": "20261224204014"
   },
   {
    "stdgCd": "1100000000",
    "lclgvNm": "서울특별시",
    "stlckId": "TL2343",
    "usePsbltyLrgszStlckCnt": "1",
-   "usePsbltyMdmszStlckCnt": "2",
-   "usePsbltySmlszStlckCnt": "6",
-   "totDt": "20261224162011"
+   "usePsbltyMdmszStlckCnt": "1",
+   "usePsbltySmlszStlckCnt": "4",
+   "totDt": "20261224204014"
   },
   {
    "stdgCd": "1100000000",
    "lclgvNm": "서울특별시",
    "stlckId": "TL234A",
-   "usePsbltyLrgszStlckCnt": "2",
-   "usePsbltyMdmszStlckCnt": "3",
-   "usePsbltySmlszStlckCnt": "12",
-   "totDt": "20261224162011"
+   "usePsbltyLrgszStlckCnt": "1",
+   "usePsbltyMdmszStlckCnt": "4",
+   "usePsbltySmlszStlckCnt": "10",
+   "totDt": "20261224204014"
   },
   {
    "stdgCd": "1100000000",
    "lclgvNm": "서울특별시",
    "stlckId": "TL234B",
-   "usePsbltyLrgszStlckCnt": "0",
-   "usePsbltyMdmszStlckCnt": "0",
-   "usePsbltySmlszStlckCnt": "9",
-   "totDt": "20261224162011"
+   "usePsbltyLrgszStlckCnt": "4",
+   "usePsbltyMdmszStlckCnt": "2",
+   "usePsbltySmlszStlckCnt": "11",
+   "totDt": "20261224204014"
   },
   {
    "stdgCd": "1100000000",
@@ -958,53 +958,53 @@
    "stlckId": "TL234C",
    "usePsbltyLrgszStlckCnt": "5",
    "usePsbltyMdmszStlckCnt": "3",
-   "usePsbltySmlszStlckCnt": "20",
-   "totDt": "20261224162011"
+   "usePsbltySmlszStlckCnt": "17",
+   "totDt": "20261224204014"
   },
   {
    "stdgCd": "1100000000",
    "lclgvNm": "서울특별시",
    "stlckId": "TL235",
    "usePsbltyLrgszStlckCnt": "0",
-   "usePsbltyMdmszStlckCnt": "2",
-   "usePsbltySmlszStlckCnt": "4",
-   "totDt": "20261224162011"
+   "usePsbltyMdmszStlckCnt": "0",
+   "usePsbltySmlszStlckCnt": "2",
+   "totDt": "20261224204013"
   },
   {
    "stdgCd": "1100000000",
    "lclgvNm": "서울특별시",
    "stlckId": "TL236A",
-   "usePsbltyLrgszStlckCnt": "0",
+   "usePsbltyLrgszStlckCnt": "2",
    "usePsbltyMdmszStlckCnt": "1",
-   "usePsbltySmlszStlckCnt": "5",
-   "totDt": "20261224162011"
+   "usePsbltySmlszStlckCnt": "6",
+   "totDt": "20261224204013"
   },
   {
    "stdgCd": "1100000000",
    "lclgvNm": "서울특별시",
    "stlckId": "TL236B",
    "usePsbltyLrgszStlckCnt": "1",
-   "usePsbltyMdmszStlckCnt": "0",
+   "usePsbltyMdmszStlckCnt": "2",
    "usePsbltySmlszStlckCnt": "6",
-   "totDt": "20261224162011"
+   "totDt": "20261224204013"
   },
   {
    "stdgCd": "1100000000",
    "lclgvNm": "서울특별시",
    "stlckId": "TL237",
-   "usePsbltyLrgszStlckCnt": "2",
-   "usePsbltyMdmszStlckCnt": "0",
-   "usePsbltySmlszStlckCnt": "9",
-   "totDt": "20261224162011"
+   "usePsbltyLrgszStlckCnt": "1",
+   "usePsbltyMdmszStlckCnt": "1",
+   "usePsbltySmlszStlckCnt": "6",
+   "totDt": "20261224204013"
   },
   {
    "stdgCd": "1100000000",
    "lclgvNm": "서울특별시",
    "stlckId": "TL238A",
    "usePsbltyLrgszStlckCnt": "2",
-   "usePsbltyMdmszStlckCnt": "1",
-   "usePsbltySmlszStlckCnt": "5",
-   "totDt": "20261224162011"
+   "usePsbltyMdmszStlckCnt": "0",
+   "usePsbltySmlszStlckCnt": "3",
+   "totDt": "20261224204013"
   },
   {
    "stdgCd": "1100000000",
@@ -1012,8 +1012,8 @@
    "stlckId": "TL238B",
    "usePsbltyLrgszStlckCnt": "0",
    "usePsbltyMdmszStlckCnt": "0",
-   "usePsbltySmlszStlckCnt": "1",
-   "totDt": "20261224162011"
+   "usePsbltySmlszStlckCnt": "0",
+   "totDt": "20261224204013"
   },
   {
    "stdgCd": "1100000000",
@@ -1021,17 +1021,17 @@
    "stlckId": "TL238C",
    "usePsbltyLrgszStlckCnt": "1",
    "usePsbltyMdmszStlckCnt": "0",
-   "usePsbltySmlszStlckCnt": "2",
-   "totDt": "20261224162011"
+   "usePsbltySmlszStlckCnt": "1",
+   "totDt": "20261224204013"
   },
   {
    "stdgCd": "1100000000",
    "lclgvNm": "서울특별시",
    "stlckId": "TL240A",
    "usePsbltyLrgszStlckCnt": "0",
-   "usePsbltyMdmszStlckCnt": "4",
-   "usePsbltySmlszStlckCnt": "10",
-   "totDt": "20261224162011"
+   "usePsbltyMdmszStlckCnt": "0",
+   "usePsbltySmlszStlckCnt": "12",
+   "totDt": "20261224204013"
   },
   {
    "stdgCd": "1100000000",
@@ -1039,8 +1039,8 @@
    "stlckId": "TL240B",
    "usePsbltyLrgszStlckCnt": "0",
    "usePsbltyMdmszStlckCnt": "1",
-   "usePsbltySmlszStlckCnt": "10",
-   "totDt": "20261224162011"
+   "usePsbltySmlszStlckCnt": "3",
+   "totDt": "20261224204013"
   },
   {
    "stdgCd": "1100000000",
@@ -1048,8 +1048,8 @@
    "stlckId": "TL240C",
    "usePsbltyLrgszStlckCnt": "0",
    "usePsbltyMdmszStlckCnt": "0",
-   "usePsbltySmlszStlckCnt": "1",
-   "totDt": "20261224162011"
+   "usePsbltySmlszStlckCnt": "2",
+   "totDt": "20261224204013"
   },
   {
    "stdgCd": "1100000000",
@@ -1057,17 +1057,17 @@
    "stlckId": "TL240D",
    "usePsbltyLrgszStlckCnt": "0",
    "usePsbltyMdmszStlckCnt": "0",
-   "usePsbltySmlszStlckCnt": "4",
-   "totDt": "20261224162011"
+   "usePsbltySmlszStlckCnt": "1",
+   "totDt": "20261224204013"
   },
   {
    "stdgCd": "1100000000",
    "lclgvNm": "서울특별시",
    "stlckId": "TL241",
-   "usePsbltyLrgszStlckCnt": "0",
+   "usePsbltyLrgszStlckCnt": "2",
    "usePsbltyMdmszStlckCnt": "1",
-   "usePsbltySmlszStlckCnt": "11",
-   "totDt": "20261224162011"
+   "usePsbltySmlszStlckCnt": "6",
+   "totDt": "20261224204013"
   },
   {
    "stdgCd": "1100000000",
@@ -1076,16 +1076,16 @@
    "usePsbltyLrgszStlckCnt": "1",
    "usePsbltyMdmszStlckCnt": "2",
    "usePsbltySmlszStlckCnt": "5",
-   "totDt": "20261224162011"
+   "totDt": "20261224204013"
   },
   {
    "stdgCd": "1100000000",
    "lclgvNm": "서울특별시",
    "stlckId": "TL243A",
    "usePsbltyLrgszStlckCnt": "4",
-   "usePsbltyMdmszStlckCnt": "1",
-   "usePsbltySmlszStlckCnt": "9",
-   "totDt": "20261224162011"
+   "usePsbltyMdmszStlckCnt": "2",
+   "usePsbltySmlszStlckCnt": "8",
+   "totDt": "20261224204013"
   },
   {
    "stdgCd": "1100000000",
@@ -1093,35 +1093,35 @@
    "stlckId": "TL243B",
    "usePsbltyLrgszStlckCnt": "0",
    "usePsbltyMdmszStlckCnt": "2",
-   "usePsbltySmlszStlckCnt": "5",
-   "totDt": "20261224162011"
+   "usePsbltySmlszStlckCnt": "6",
+   "totDt": "20261224204013"
   },
   {
    "stdgCd": "1100000000",
    "lclgvNm": "서울특별시",
    "stlckId": "TL320",
-   "usePsbltyLrgszStlckCnt": "0",
-   "usePsbltyMdmszStlckCnt": "2",
-   "usePsbltySmlszStlckCnt": "8",
-   "totDt": "20261224162011"
+   "usePsbltyLrgszStlckCnt": "2",
+   "usePsbltyMdmszStlckCnt": "1",
+   "usePsbltySmlszStlckCnt": "7",
+   "totDt": "20261224204013"
   },
   {
    "stdgCd": "1100000000",
    "lclgvNm": "서울특별시",
    "stlckId": "TL321",
-   "usePsbltyLrgszStlckCnt": "3",
-   "usePsbltyMdmszStlckCnt": "0",
-   "usePsbltySmlszStlckCnt": "9",
-   "totDt": "20261224162011"
+   "usePsbltyLrgszStlckCnt": "4",
+   "usePsbltyMdmszStlckCnt": "1",
+   "usePsbltySmlszStlckCnt": "10",
+   "totDt": "20261224204013"
   },
   {
    "stdgCd": "1100000000",
    "lclgvNm": "서울특별시",
    "stlckId": "TL322A",
    "usePsbltyLrgszStlckCnt": "1",
-   "usePsbltyMdmszStlckCnt": "2",
+   "usePsbltyMdmszStlckCnt": "1",
    "usePsbltySmlszStlckCnt": "5",
-   "totDt": "20261224162011"
+   "totDt": "20261224204013"
   },
   {
    "stdgCd": "1100000000",
@@ -1130,7 +1130,7 @@
    "usePsbltyLrgszStlckCnt": "1",
    "usePsbltyMdmszStlckCnt": "2",
    "usePsbltySmlszStlckCnt": "6",
-   "totDt": "20261224162011"
+   "totDt": "20261224204013"
   },
   {
    "stdgCd": "1100000000",
@@ -1138,8 +1138,8 @@
    "stlckId": "TL323",
    "usePsbltyLrgszStlckCnt": "1",
    "usePsbltyMdmszStlckCnt": "2",
-   "usePsbltySmlszStlckCnt": "6",
-   "totDt": "20261224162011"
+   "usePsbltySmlszStlckCnt": "5",
+   "totDt": "20261224204013"
   },
   {
    "stdgCd": "1100000000",
@@ -1148,7 +1148,7 @@
    "usePsbltyLrgszStlckCnt": "1",
    "usePsbltyMdmszStlckCnt": "2",
    "usePsbltySmlszStlckCnt": "6",
-   "totDt": "20261224162011"
+   "totDt": "20261224204013"
   },
   {
    "stdgCd": "1100000000",
@@ -1156,80 +1156,80 @@
    "stlckId": "TL324B",
    "usePsbltyLrgszStlckCnt": "1",
    "usePsbltyMdmszStlckCnt": "2",
-   "usePsbltySmlszStlckCnt": "5",
-   "totDt": "20261224162011"
+   "usePsbltySmlszStlckCnt": "4",
+   "totDt": "20261224204014"
   },
   {
    "stdgCd": "1100000000",
    "lclgvNm": "서울특별시",
    "stlckId": "TL325",
    "usePsbltyLrgszStlckCnt": "1",
-   "usePsbltyMdmszStlckCnt": "1",
+   "usePsbltyMdmszStlckCnt": "2",
    "usePsbltySmlszStlckCnt": "5",
-   "totDt": "20261224162011"
+   "totDt": "20261224204014"
   },
   {
    "stdgCd": "1100000000",
    "lclgvNm": "서울특별시",
    "stlckId": "TL326",
-   "usePsbltyLrgszStlckCnt": "0",
+   "usePsbltyLrgszStlckCnt": "1",
    "usePsbltyMdmszStlckCnt": "2",
    "usePsbltySmlszStlckCnt": "5",
-   "totDt": "20261224162011"
+   "totDt": "20261224204014"
   },
   {
    "stdgCd": "1100000000",
    "lclgvNm": "서울특별시",
    "stlckId": "TL327A",
-   "usePsbltyLrgszStlckCnt": "1",
+   "usePsbltyLrgszStlckCnt": "3",
    "usePsbltyMdmszStlckCnt": "0",
-   "usePsbltySmlszStlckCnt": "8",
-   "totDt": "20261224162011"
+   "usePsbltySmlszStlckCnt": "14",
+   "totDt": "20261224204014"
   },
   {
    "stdgCd": "1100000000",
    "lclgvNm": "서울특별시",
    "stlckId": "TL327B",
-   "usePsbltyLrgszStlckCnt": "0",
-   "usePsbltyMdmszStlckCnt": "2",
-   "usePsbltySmlszStlckCnt": "19",
-   "totDt": "20261224162011"
+   "usePsbltyLrgszStlckCnt": "4",
+   "usePsbltyMdmszStlckCnt": "1",
+   "usePsbltySmlszStlckCnt": "15",
+   "totDt": "20261224204014"
   },
   {
    "stdgCd": "1100000000",
    "lclgvNm": "서울특별시",
    "stlckId": "TL327C",
-   "usePsbltyLrgszStlckCnt": "0",
-   "usePsbltyMdmszStlckCnt": "0",
-   "usePsbltySmlszStlckCnt": "0",
-   "totDt": "20261224162011"
+   "usePsbltyLrgszStlckCnt": "6",
+   "usePsbltyMdmszStlckCnt": "1",
+   "usePsbltySmlszStlckCnt": "4",
+   "totDt": "20261224204014"
   },
   {
    "stdgCd": "1100000000",
    "lclgvNm": "서울특별시",
    "stlckId": "TL328A",
-   "usePsbltyLrgszStlckCnt": "2",
-   "usePsbltyMdmszStlckCnt": "4",
-   "usePsbltySmlszStlckCnt": "11",
-   "totDt": "20261224162011"
+   "usePsbltyLrgszStlckCnt": "5",
+   "usePsbltyMdmszStlckCnt": "6",
+   "usePsbltySmlszStlckCnt": "22",
+   "totDt": "20261224204014"
   },
   {
    "stdgCd": "1100000000",
    "lclgvNm": "서울특별시",
    "stlckId": "TL328B",
-   "usePsbltyLrgszStlckCnt": "2",
-   "usePsbltyMdmszStlckCnt": "5",
-   "usePsbltySmlszStlckCnt": "17",
-   "totDt": "20261224162011"
+   "usePsbltyLrgszStlckCnt": "7",
+   "usePsbltyMdmszStlckCnt": "6",
+   "usePsbltySmlszStlckCnt": "20",
+   "totDt": "20261224204014"
   },
   {
    "stdgCd": "1100000000",
    "lclgvNm": "서울특별시",
    "stlckId": "TL328C",
-   "usePsbltyLrgszStlckCnt": "4",
-   "usePsbltyMdmszStlckCnt": "1",
+   "usePsbltyLrgszStlckCnt": "5",
+   "usePsbltyMdmszStlckCnt": "2",
    "usePsbltySmlszStlckCnt": "17",
-   "totDt": "20261224162011"
+   "totDt": "20261224204014"
   },
   {
    "stdgCd": "1100000000",
@@ -1238,7 +1238,7 @@
    "usePsbltyLrgszStlckCnt": "1",
    "usePsbltyMdmszStlckCnt": "1",
    "usePsbltySmlszStlckCnt": "7",
-   "totDt": "20261224162011"
+   "totDt": "20261224204014"
   },
   {
    "stdgCd": "1100000000",
@@ -1246,17 +1246,17 @@
    "stlckId": "TL333A",
    "usePsbltyLrgszStlckCnt": "1",
    "usePsbltyMdmszStlckCnt": "1",
-   "usePsbltySmlszStlckCnt": "5",
-   "totDt": "20261224162011"
+   "usePsbltySmlszStlckCnt": "2",
+   "totDt": "20261224204014"
   },
   {
    "stdgCd": "1100000000",
    "lclgvNm": "서울특별시",
    "stlckId": "TL333B",
-   "usePsbltyLrgszStlckCnt": "0",
+   "usePsbltyLrgszStlckCnt": "1",
    "usePsbltyMdmszStlckCnt": "2",
-   "usePsbltySmlszStlckCnt": "5",
-   "totDt": "20261224162011"
+   "usePsbltySmlszStlckCnt": "6",
+   "totDt": "20261224204014"
   },
   {
    "stdgCd": "1100000000",
@@ -1264,98 +1264,98 @@
    "stlckId": "TL334",
    "usePsbltyLrgszStlckCnt": "1",
    "usePsbltyMdmszStlckCnt": "2",
-   "usePsbltySmlszStlckCnt": "5",
-   "totDt": "20261224162011"
+   "usePsbltySmlszStlckCnt": "6",
+   "totDt": "20261224204014"
   },
   {
    "stdgCd": "1100000000",
    "lclgvNm": "서울특별시",
    "stlckId": "TL335",
-   "usePsbltyLrgszStlckCnt": "0",
-   "usePsbltyMdmszStlckCnt": "1",
-   "usePsbltySmlszStlckCnt": "4",
-   "totDt": "20261224162011"
+   "usePsbltyLrgszStlckCnt": "1",
+   "usePsbltyMdmszStlckCnt": "2",
+   "usePsbltySmlszStlckCnt": "1",
+   "totDt": "20261224204014"
   },
   {
    "stdgCd": "1100000000",
    "lclgvNm": "서울특별시",
    "stlckId": "TL336A",
-   "usePsbltyLrgszStlckCnt": "3",
+   "usePsbltyLrgszStlckCnt": "1",
    "usePsbltyMdmszStlckCnt": "1",
-   "usePsbltySmlszStlckCnt": "6",
-   "totDt": "20261224162011"
+   "usePsbltySmlszStlckCnt": "11",
+   "totDt": "20261224204014"
   },
   {
    "stdgCd": "1100000000",
    "lclgvNm": "서울특별시",
    "stlckId": "TL336B",
    "usePsbltyLrgszStlckCnt": "1",
-   "usePsbltyMdmszStlckCnt": "0",
-   "usePsbltySmlszStlckCnt": "3",
-   "totDt": "20261224162011"
+   "usePsbltyMdmszStlckCnt": "1",
+   "usePsbltySmlszStlckCnt": "2",
+   "totDt": "20261224204014"
   },
   {
    "stdgCd": "1100000000",
    "lclgvNm": "서울특별시",
    "stlckId": "TL337A",
    "usePsbltyLrgszStlckCnt": "3",
-   "usePsbltyMdmszStlckCnt": "0",
-   "usePsbltySmlszStlckCnt": "17",
-   "totDt": "20261224162011"
+   "usePsbltyMdmszStlckCnt": "2",
+   "usePsbltySmlszStlckCnt": "14",
+   "totDt": "20261224204014"
   },
   {
    "stdgCd": "1100000000",
    "lclgvNm": "서울특별시",
    "stlckId": "TL337B",
-   "usePsbltyLrgszStlckCnt": "2",
+   "usePsbltyLrgszStlckCnt": "4",
    "usePsbltyMdmszStlckCnt": "1",
-   "usePsbltySmlszStlckCnt": "11",
-   "totDt": "20261224162011"
+   "usePsbltySmlszStlckCnt": "10",
+   "totDt": "20261224204014"
   },
   {
    "stdgCd": "1100000000",
    "lclgvNm": "서울특별시",
    "stlckId": "TL338",
    "usePsbltyLrgszStlckCnt": "1",
-   "usePsbltyMdmszStlckCnt": "2",
-   "usePsbltySmlszStlckCnt": "6",
-   "totDt": "20261224162011"
+   "usePsbltyMdmszStlckCnt": "1",
+   "usePsbltySmlszStlckCnt": "5",
+   "totDt": "20261224204014"
   },
   {
    "stdgCd": "1100000000",
    "lclgvNm": "서울특별시",
    "stlckId": "TL339A",
-   "usePsbltyLrgszStlckCnt": "0",
-   "usePsbltyMdmszStlckCnt": "0",
-   "usePsbltySmlszStlckCnt": "2",
-   "totDt": "20261224162011"
+   "usePsbltyLrgszStlckCnt": "3",
+   "usePsbltyMdmszStlckCnt": "2",
+   "usePsbltySmlszStlckCnt": "6",
+   "totDt": "20261224204014"
   },
   {
    "stdgCd": "1100000000",
    "lclgvNm": "서울특별시",
    "stlckId": "TL339B",
-   "usePsbltyLrgszStlckCnt": "1",
-   "usePsbltyMdmszStlckCnt": "0",
-   "usePsbltySmlszStlckCnt": "1",
-   "totDt": "20261224162011"
+   "usePsbltyLrgszStlckCnt": "3",
+   "usePsbltyMdmszStlckCnt": "5",
+   "usePsbltySmlszStlckCnt": "23",
+   "totDt": "20261224204014"
   },
   {
    "stdgCd": "1100000000",
    "lclgvNm": "서울특별시",
    "stlckId": "TL339E",
-   "usePsbltyLrgszStlckCnt": "0",
+   "usePsbltyLrgszStlckCnt": "2",
    "usePsbltyMdmszStlckCnt": "2",
-   "usePsbltySmlszStlckCnt": "11",
-   "totDt": "20261224162011"
+   "usePsbltySmlszStlckCnt": "14",
+   "totDt": "20261224204014"
   },
   {
    "stdgCd": "1100000000",
    "lclgvNm": "서울특별시",
    "stlckId": "TL341",
-   "usePsbltyLrgszStlckCnt": "0",
+   "usePsbltyLrgszStlckCnt": "1",
    "usePsbltyMdmszStlckCnt": "0",
-   "usePsbltySmlszStlckCnt": "5",
-   "totDt": "20261224162011"
+   "usePsbltySmlszStlckCnt": "6",
+   "totDt": "20261224204014"
   },
   {
    "stdgCd": "1100000000",
@@ -1363,17 +1363,17 @@
    "stlckId": "TL342A",
    "usePsbltyLrgszStlckCnt": "1",
    "usePsbltyMdmszStlckCnt": "0",
-   "usePsbltySmlszStlckCnt": "6",
-   "totDt": "20261224162011"
+   "usePsbltySmlszStlckCnt": "7",
+   "totDt": "20261224204014"
   },
   {
    "stdgCd": "1100000000",
    "lclgvNm": "서울특별시",
    "stlckId": "TL342B",
-   "usePsbltyLrgszStlckCnt": "0",
-   "usePsbltyMdmszStlckCnt": "1",
+   "usePsbltyLrgszStlckCnt": "1",
+   "usePsbltyMdmszStlckCnt": "2",
    "usePsbltySmlszStlckCnt": "7",
-   "totDt": "20261224162011"
+   "totDt": "20261224204014"
   },
   {
    "stdgCd": "1100000000",
@@ -1382,7 +1382,7 @@
    "usePsbltyLrgszStlckCnt": "1",
    "usePsbltyMdmszStlckCnt": "2",
    "usePsbltySmlszStlckCnt": "4",
-   "totDt": "20261224162011"
+   "totDt": "20261224204014"
   },
   {
    "stdgCd": "1100000000",
@@ -1391,7 +1391,7 @@
    "usePsbltyLrgszStlckCnt": "1",
    "usePsbltyMdmszStlckCnt": "2",
    "usePsbltySmlszStlckCnt": "7",
-   "totDt": "20261224162011"
+   "totDt": "20261224204014"
   },
   {
    "stdgCd": "1100000000",
@@ -1400,7 +1400,7 @@
    "usePsbltyLrgszStlckCnt": "0",
    "usePsbltyMdmszStlckCnt": "2",
    "usePsbltySmlszStlckCnt": "6",
-   "totDt": "20261224162011"
+   "totDt": "20261224204014"
   },
   {
    "stdgCd": "1100000000",
@@ -1409,7 +1409,7 @@
    "usePsbltyLrgszStlckCnt": "1",
    "usePsbltyMdmszStlckCnt": "2",
    "usePsbltySmlszStlckCnt": "5",
-   "totDt": "20261224162011"
+   "totDt": "20261224204014"
   },
   {
    "stdgCd": "1100000000",
@@ -1418,43 +1418,43 @@
    "usePsbltyLrgszStlckCnt": "1",
    "usePsbltyMdmszStlckCnt": "2",
    "usePsbltySmlszStlckCnt": "6",
-   "totDt": "20261224162011"
+   "totDt": "20261224204014"
   },
   {
    "stdgCd": "1100000000",
    "lclgvNm": "서울특별시",
    "stlckId": "TL348",
    "usePsbltyLrgszStlckCnt": "1",
-   "usePsbltyMdmszStlckCnt": "0",
-   "usePsbltySmlszStlckCnt": "4",
-   "totDt": "20261224162011"
+   "usePsbltyMdmszStlckCnt": "2",
+   "usePsbltySmlszStlckCnt": "5",
+   "totDt": "20261224204014"
   },
   {
    "stdgCd": "1100000000",
    "lclgvNm": "서울특별시",
    "stlckId": "TL349",
-   "usePsbltyLrgszStlckCnt": "0",
-   "usePsbltyMdmszStlckCnt": "0",
-   "usePsbltySmlszStlckCnt": "12",
-   "totDt": "20261224162011"
+   "usePsbltyLrgszStlckCnt": "1",
+   "usePsbltyMdmszStlckCnt": "1",
+   "usePsbltySmlszStlckCnt": "9",
+   "totDt": "20261224204014"
   },
   {
    "stdgCd": "1100000000",
    "lclgvNm": "서울특별시",
    "stlckId": "TL349B",
-   "usePsbltyLrgszStlckCnt": "2",
-   "usePsbltyMdmszStlckCnt": "0",
-   "usePsbltySmlszStlckCnt": "11",
-   "totDt": "20261224162011"
+   "usePsbltyLrgszStlckCnt": "1",
+   "usePsbltyMdmszStlckCnt": "1",
+   "usePsbltySmlszStlckCnt": "10",
+   "totDt": "20261224204014"
   },
   {
    "stdgCd": "1100000000",
    "lclgvNm": "서울특별시",
    "stlckId": "TL350A",
    "usePsbltyLrgszStlckCnt": "2",
-   "usePsbltyMdmszStlckCnt": "2",
+   "usePsbltyMdmszStlckCnt": "1",
    "usePsbltySmlszStlckCnt": "7",
-   "totDt": "20261224162011"
+   "totDt": "20261224204014"
   },
   {
    "stdgCd": "1100000000",
@@ -1463,7 +1463,7 @@
    "usePsbltyLrgszStlckCnt": "1",
    "usePsbltyMdmszStlckCnt": "2",
    "usePsbltySmlszStlckCnt": "4",
-   "totDt": "20261224162011"
+   "totDt": "20261224204014"
   },
   {
    "stdgCd": "1100000000",
@@ -1472,16 +1472,16 @@
    "usePsbltyLrgszStlckCnt": "1",
    "usePsbltyMdmszStlckCnt": "2",
    "usePsbltySmlszStlckCnt": "6",
-   "totDt": "20261224162011"
+   "totDt": "20261224204014"
   },
   {
    "stdgCd": "1100000000",
    "lclgvNm": "서울특별시",
    "stlckId": "TL352",
-   "usePsbltyLrgszStlckCnt": "0",
+   "usePsbltyLrgszStlckCnt": "1",
    "usePsbltyMdmszStlckCnt": "2",
-   "usePsbltySmlszStlckCnt": "6",
-   "totDt": "20261224162011"
+   "usePsbltySmlszStlckCnt": "5",
+   "totDt": "20261224204014"
   },
   {
    "stdgCd": "1100000000",
@@ -1490,7 +1490,7 @@
    "usePsbltyLrgszStlckCnt": "1",
    "usePsbltyMdmszStlckCnt": "2",
    "usePsbltySmlszStlckCnt": "6",
-   "totDt": "20261224162011"
+   "totDt": "20261224204014"
   },
   {
    "stdgCd": "1100000000",
@@ -1499,16 +1499,16 @@
    "usePsbltyLrgszStlckCnt": "2",
    "usePsbltyMdmszStlckCnt": "2",
    "usePsbltySmlszStlckCnt": "9",
-   "totDt": "20261224162011"
+   "totDt": "20261224204014"
   },
   {
    "stdgCd": "1100000000",
    "lclgvNm": "서울특별시",
    "stlckId": "TL411A",
-   "usePsbltyLrgszStlckCnt": "1",
+   "usePsbltyLrgszStlckCnt": "0",
    "usePsbltyMdmszStlckCnt": "1",
    "usePsbltySmlszStlckCnt": "2",
-   "totDt": "20261224162011"
+   "totDt": "20261224204014"
   },
   {
    "stdgCd": "1100000000",
@@ -1516,35 +1516,35 @@
    "stlckId": "TL411B",
    "usePsbltyLrgszStlckCnt": "0",
    "usePsbltyMdmszStlckCnt": "0",
-   "usePsbltySmlszStlckCnt": "1",
-   "totDt": "20261224162011"
+   "usePsbltySmlszStlckCnt": "0",
+   "totDt": "20261224204014"
   },
   {
    "stdgCd": "1100000000",
    "lclgvNm": "서울특별시",
    "stlckId": "TL413",
-   "usePsbltyLrgszStlckCnt": "0",
-   "usePsbltyMdmszStlckCnt": "1",
-   "usePsbltySmlszStlckCnt": "4",
-   "totDt": "20261224162011"
+   "usePsbltyLrgszStlckCnt": "1",
+   "usePsbltyMdmszStlckCnt": "0",
+   "usePsbltySmlszStlckCnt": "2",
+   "totDt": "20261224204014"
   },
   {
    "stdgCd": "1100000000",
    "lclgvNm": "서울특별시",
    "stlckId": "TL414",
-   "usePsbltyLrgszStlckCnt": "0",
+   "usePsbltyLrgszStlckCnt": "2",
    "usePsbltyMdmszStlckCnt": "1",
-   "usePsbltySmlszStlckCnt": "4",
-   "totDt": "20261224162011"
+   "usePsbltySmlszStlckCnt": "5",
+   "totDt": "20261224204014"
   },
   {
    "stdgCd": "1100000000",
    "lclgvNm": "서울특별시",
    "stlckId": "TL415",
-   "usePsbltyLrgszStlckCnt": "0",
+   "usePsbltyLrgszStlckCnt": "1",
    "usePsbltyMdmszStlckCnt": "2",
-   "usePsbltySmlszStlckCnt": "4",
-   "totDt": "20261224162011"
+   "usePsbltySmlszStlckCnt": "2",
+   "totDt": "20261224204014"
   },
   {
    "stdgCd": "1100000000",
@@ -1552,17 +1552,17 @@
    "stlckId": "TL416A",
    "usePsbltyLrgszStlckCnt": "1",
    "usePsbltyMdmszStlckCnt": "2",
-   "usePsbltySmlszStlckCnt": "4",
-   "totDt": "20261224162011"
+   "usePsbltySmlszStlckCnt": "6",
+   "totDt": "20261224204014"
   },
   {
    "stdgCd": "1100000000",
    "lclgvNm": "서울특별시",
    "stlckId": "TL416B",
    "usePsbltyLrgszStlckCnt": "1",
-   "usePsbltyMdmszStlckCnt": "2",
+   "usePsbltyMdmszStlckCnt": "1",
    "usePsbltySmlszStlckCnt": "6",
-   "totDt": "20261224162011"
+   "totDt": "20261224204014"
   },
   {
    "stdgCd": "1100000000",
@@ -1570,62 +1570,62 @@
    "stlckId": "TL417",
    "usePsbltyLrgszStlckCnt": "1",
    "usePsbltyMdmszStlckCnt": "1",
-   "usePsbltySmlszStlckCnt": "3",
-   "totDt": "20261224162011"
+   "usePsbltySmlszStlckCnt": "1",
+   "totDt": "20261224204014"
   },
   {
    "stdgCd": "1100000000",
    "lclgvNm": "서울특별시",
    "stlckId": "TL418A",
-   "usePsbltyLrgszStlckCnt": "1",
+   "usePsbltyLrgszStlckCnt": "0",
    "usePsbltyMdmszStlckCnt": "1",
-   "usePsbltySmlszStlckCnt": "4",
-   "totDt": "20261224162011"
+   "usePsbltySmlszStlckCnt": "7",
+   "totDt": "20261224204014"
   },
   {
    "stdgCd": "1100000000",
    "lclgvNm": "서울특별시",
    "stlckId": "TL418B",
    "usePsbltyLrgszStlckCnt": "4",
-   "usePsbltyMdmszStlckCnt": "1",
-   "usePsbltySmlszStlckCnt": "16",
-   "totDt": "20261224162011"
+   "usePsbltyMdmszStlckCnt": "2",
+   "usePsbltySmlszStlckCnt": "11",
+   "totDt": "20261224204014"
   },
   {
    "stdgCd": "1100000000",
    "lclgvNm": "서울특별시",
    "stlckId": "TL419",
-   "usePsbltyLrgszStlckCnt": "1",
+   "usePsbltyLrgszStlckCnt": "2",
    "usePsbltyMdmszStlckCnt": "1",
-   "usePsbltySmlszStlckCnt": "6",
-   "totDt": "20261224162011"
+   "usePsbltySmlszStlckCnt": "7",
+   "totDt": "20261224204014"
   },
   {
    "stdgCd": "1100000000",
    "lclgvNm": "서울특별시",
    "stlckId": "TL420A",
-   "usePsbltyLrgszStlckCnt": "1",
+   "usePsbltyLrgszStlckCnt": "0",
    "usePsbltyMdmszStlckCnt": "0",
-   "usePsbltySmlszStlckCnt": "4",
-   "totDt": "20261224162011"
+   "usePsbltySmlszStlckCnt": "13",
+   "totDt": "20261224204014"
   },
   {
    "stdgCd": "1100000000",
    "lclgvNm": "서울특별시",
    "stlckId": "TL420B",
    "usePsbltyLrgszStlckCnt": "3",
-   "usePsbltyMdmszStlckCnt": "0",
-   "usePsbltySmlszStlckCnt": "18",
-   "totDt": "20261224162011"
+   "usePsbltyMdmszStlckCnt": "1",
+   "usePsbltySmlszStlckCnt": "19",
+   "totDt": "20261224204014"
   },
   {
    "stdgCd": "1100000000",
    "lclgvNm": "서울특별시",
    "stlckId": "TL420C",
-   "usePsbltyLrgszStlckCnt": "1",
+   "usePsbltyLrgszStlckCnt": "0",
    "usePsbltyMdmszStlckCnt": "0",
-   "usePsbltySmlszStlckCnt": "0",
-   "totDt": "20261224162011"
+   "usePsbltySmlszStlckCnt": "2",
+   "totDt": "20261224204014"
   },
   {
    "stdgCd": "1100000000",
@@ -1634,79 +1634,79 @@
    "usePsbltyLrgszStlckCnt": "1",
    "usePsbltyMdmszStlckCnt": "1",
    "usePsbltySmlszStlckCnt": "13",
-   "totDt": "20261224162011"
+   "totDt": "20261224204014"
   },
   {
    "stdgCd": "1100000000",
    "lclgvNm": "서울특별시",
    "stlckId": "TL423A",
    "usePsbltyLrgszStlckCnt": "0",
-   "usePsbltyMdmszStlckCnt": "1",
-   "usePsbltySmlszStlckCnt": "10",
-   "totDt": "20261224162011"
+   "usePsbltyMdmszStlckCnt": "0",
+   "usePsbltySmlszStlckCnt": "11",
+   "totDt": "20261224204014"
   },
   {
    "stdgCd": "1100000000",
    "lclgvNm": "서울특별시",
    "stlckId": "TL423B",
    "usePsbltyLrgszStlckCnt": "0",
-   "usePsbltyMdmszStlckCnt": "0",
-   "usePsbltySmlszStlckCnt": "5",
-   "totDt": "20261224162011"
+   "usePsbltyMdmszStlckCnt": "2",
+   "usePsbltySmlszStlckCnt": "3",
+   "totDt": "20261224204014"
   },
   {
    "stdgCd": "1100000000",
    "lclgvNm": "서울특별시",
    "stlckId": "TL424A",
    "usePsbltyLrgszStlckCnt": "0",
-   "usePsbltyMdmszStlckCnt": "0",
-   "usePsbltySmlszStlckCnt": "0",
-   "totDt": "20261224162011"
+   "usePsbltyMdmszStlckCnt": "1",
+   "usePsbltySmlszStlckCnt": "2",
+   "totDt": "20261224204014"
   },
   {
    "stdgCd": "1100000000",
    "lclgvNm": "서울특별시",
    "stlckId": "TL424B",
-   "usePsbltyLrgszStlckCnt": "4",
-   "usePsbltyMdmszStlckCnt": "1",
-   "usePsbltySmlszStlckCnt": "14",
-   "totDt": "20261224162011"
+   "usePsbltyLrgszStlckCnt": "5",
+   "usePsbltyMdmszStlckCnt": "4",
+   "usePsbltySmlszStlckCnt": "17",
+   "totDt": "20261224204014"
   },
   {
    "stdgCd": "1100000000",
    "lclgvNm": "서울특별시",
    "stlckId": "TL424C",
-   "usePsbltyLrgszStlckCnt": "4",
-   "usePsbltyMdmszStlckCnt": "0",
-   "usePsbltySmlszStlckCnt": "16",
-   "totDt": "20261224162011"
+   "usePsbltyLrgszStlckCnt": "5",
+   "usePsbltyMdmszStlckCnt": "1",
+   "usePsbltySmlszStlckCnt": "13",
+   "totDt": "20261224204014"
   },
   {
    "stdgCd": "1100000000",
    "lclgvNm": "서울특별시",
    "stlckId": "TL424D",
-   "usePsbltyLrgszStlckCnt": "3",
-   "usePsbltyMdmszStlckCnt": "6",
-   "usePsbltySmlszStlckCnt": "16",
-   "totDt": "20261224162011"
+   "usePsbltyLrgszStlckCnt": "0",
+   "usePsbltyMdmszStlckCnt": "5",
+   "usePsbltySmlszStlckCnt": "8",
+   "totDt": "20261224204014"
   },
   {
    "stdgCd": "1100000000",
    "lclgvNm": "서울특별시",
    "stlckId": "TL425A",
-   "usePsbltyLrgszStlckCnt": "2",
-   "usePsbltyMdmszStlckCnt": "0",
-   "usePsbltySmlszStlckCnt": "4",
-   "totDt": "20261224162011"
+   "usePsbltyLrgszStlckCnt": "6",
+   "usePsbltyMdmszStlckCnt": "3",
+   "usePsbltySmlszStlckCnt": "6",
+   "totDt": "20261224204014"
   },
   {
    "stdgCd": "1100000000",
    "lclgvNm": "서울특별시",
    "stlckId": "TL425B",
-   "usePsbltyLrgszStlckCnt": "4",
-   "usePsbltyMdmszStlckCnt": "2",
+   "usePsbltyLrgszStlckCnt": "6",
+   "usePsbltyMdmszStlckCnt": "4",
    "usePsbltySmlszStlckCnt": "7",
-   "totDt": "20261224162011"
+   "totDt": "20261224204014"
   },
   {
    "stdgCd": "1100000000",
@@ -1715,7 +1715,7 @@
    "usePsbltyLrgszStlckCnt": "0",
    "usePsbltyMdmszStlckCnt": "0",
    "usePsbltySmlszStlckCnt": "15",
-   "totDt": "20261224162011"
+   "totDt": "20261224204014"
   },
   {
    "stdgCd": "1100000000",
@@ -1723,44 +1723,44 @@
    "stlckId": "TL425D",
    "usePsbltyLrgszStlckCnt": "0",
    "usePsbltyMdmszStlckCnt": "0",
-   "usePsbltySmlszStlckCnt": "12",
-   "totDt": "20261224162011"
+   "usePsbltySmlszStlckCnt": "15",
+   "totDt": "20261224204014"
   },
   {
    "stdgCd": "1100000000",
    "lclgvNm": "서울특별시",
    "stlckId": "TL427",
    "usePsbltyLrgszStlckCnt": "0",
-   "usePsbltyMdmszStlckCnt": "1",
-   "usePsbltySmlszStlckCnt": "7",
-   "totDt": "20261224162011"
+   "usePsbltyMdmszStlckCnt": "0",
+   "usePsbltySmlszStlckCnt": "5",
+   "totDt": "20261224204014"
   },
   {
    "stdgCd": "1100000000",
    "lclgvNm": "서울특별시",
    "stlckId": "TL428A",
-   "usePsbltyLrgszStlckCnt": "0",
-   "usePsbltyMdmszStlckCnt": "2",
-   "usePsbltySmlszStlckCnt": "2",
-   "totDt": "20261224162011"
+   "usePsbltyLrgszStlckCnt": "2",
+   "usePsbltyMdmszStlckCnt": "1",
+   "usePsbltySmlszStlckCnt": "6",
+   "totDt": "20261224204014"
   },
   {
    "stdgCd": "1100000000",
    "lclgvNm": "서울특별시",
    "stlckId": "TL428B",
    "usePsbltyLrgszStlckCnt": "1",
-   "usePsbltyMdmszStlckCnt": "0",
-   "usePsbltySmlszStlckCnt": "3",
-   "totDt": "20261224162011"
+   "usePsbltyMdmszStlckCnt": "2",
+   "usePsbltySmlszStlckCnt": "5",
+   "totDt": "20261224204014"
   },
   {
    "stdgCd": "1100000000",
    "lclgvNm": "서울특별시",
    "stlckId": "TL429",
-   "usePsbltyLrgszStlckCnt": "0",
-   "usePsbltyMdmszStlckCnt": "0",
-   "usePsbltySmlszStlckCnt": "1",
-   "totDt": "20261224162011"
+   "usePsbltyLrgszStlckCnt": "4",
+   "usePsbltyMdmszStlckCnt": "2",
+   "usePsbltySmlszStlckCnt": "5",
+   "totDt": "20261224204014"
   },
   {
    "stdgCd": "1100000000",
@@ -1768,17 +1768,17 @@
    "stlckId": "TL430",
    "usePsbltyLrgszStlckCnt": "2",
    "usePsbltyMdmszStlckCnt": "2",
-   "usePsbltySmlszStlckCnt": "6",
-   "totDt": "20261224162011"
+   "usePsbltySmlszStlckCnt": "8",
+   "totDt": "20261224204014"
   },
   {
    "stdgCd": "1100000000",
    "lclgvNm": "서울특별시",
    "stlckId": "TL430B",
-   "usePsbltyLrgszStlckCnt": "1",
+   "usePsbltyLrgszStlckCnt": "2",
    "usePsbltyMdmszStlckCnt": "0",
-   "usePsbltySmlszStlckCnt": "5",
-   "totDt": "20261224162011"
+   "usePsbltySmlszStlckCnt": "7",
+   "totDt": "20261224204014"
   },
   {
    "stdgCd": "1100000000",
@@ -1786,17 +1786,17 @@
    "stlckId": "TL431",
    "usePsbltyLrgszStlckCnt": "3",
    "usePsbltyMdmszStlckCnt": "2",
-   "usePsbltySmlszStlckCnt": "8",
-   "totDt": "20261224162011"
+   "usePsbltySmlszStlckCnt": "6",
+   "totDt": "20261224204014"
   },
   {
    "stdgCd": "1100000000",
    "lclgvNm": "서울특별시",
    "stlckId": "TL432A",
-   "usePsbltyLrgszStlckCnt": "1",
+   "usePsbltyLrgszStlckCnt": "2",
    "usePsbltyMdmszStlckCnt": "2",
    "usePsbltySmlszStlckCnt": "9",
-   "totDt": "20261224162011"
+   "totDt": "20261224204014"
   },
   {
    "stdgCd": "1100000000",
@@ -1804,8 +1804,8 @@
    "stlckId": "TL432B",
    "usePsbltyLrgszStlckCnt": "2",
    "usePsbltyMdmszStlckCnt": "2",
-   "usePsbltySmlszStlckCnt": "8",
-   "totDt": "20261224162011"
+   "usePsbltySmlszStlckCnt": "9",
+   "totDt": "20261224204014"
   },
   {
    "stdgCd": "1100000000",
@@ -1814,7 +1814,7 @@
    "usePsbltyLrgszStlckCnt": "1",
    "usePsbltyMdmszStlckCnt": "2",
    "usePsbltySmlszStlckCnt": "6",
-   "totDt": "20261224162011"
+   "totDt": "20261224204014"
   },
   {
    "stdgCd": "1100000000",
@@ -1823,7 +1823,7 @@
    "usePsbltyLrgszStlckCnt": "1",
    "usePsbltyMdmszStlckCnt": "2",
    "usePsbltySmlszStlckCnt": "6",
-   "totDt": "20261224162011"
+   "totDt": "20261224204014"
   },
   {
    "stdgCd": "1100000000",
@@ -1832,25 +1832,25 @@
    "usePsbltyLrgszStlckCnt": "1",
    "usePsbltyMdmszStlckCnt": "2",
    "usePsbltySmlszStlckCnt": "6",
-   "totDt": "20261224162011"
+   "totDt": "20261224204014"
   },
   {
    "stdgCd": "1100000000",
    "lclgvNm": "서울특별시",
    "stlckId": "TL512",
-   "usePsbltyLrgszStlckCnt": "2",
-   "usePsbltyMdmszStlckCnt": "3",
-   "usePsbltySmlszStlckCnt": "21",
-   "totDt": "20261224162011"
+   "usePsbltyLrgszStlckCnt": "4",
+   "usePsbltyMdmszStlckCnt": "4",
+   "usePsbltySmlszStlckCnt": "24",
+   "totDt": "20261224204014"
   },
   {
    "stdgCd": "1100000000",
    "lclgvNm": "서울특별시",
    "stlckId": "TL512B",
-   "usePsbltyLrgszStlckCnt": "0",
+   "usePsbltyLrgszStlckCnt": "2",
    "usePsbltyMdmszStlckCnt": "0",
    "usePsbltySmlszStlckCnt": "9",
-   "totDt": "20261224162011"
+   "totDt": "20261224204014"
   },
   {
    "stdgCd": "1100000000",
@@ -1858,35 +1858,35 @@
    "stlckId": "TL513",
    "usePsbltyLrgszStlckCnt": "1",
    "usePsbltyMdmszStlckCnt": "2",
-   "usePsbltySmlszStlckCnt": "5",
-   "totDt": "20261224162011"
+   "usePsbltySmlszStlckCnt": "6",
+   "totDt": "20261224204014"
   },
   {
    "stdgCd": "1100000000",
    "lclgvNm": "서울특별시",
    "stlckId": "TL514",
-   "usePsbltyLrgszStlckCnt": "0",
+   "usePsbltyLrgszStlckCnt": "1",
    "usePsbltyMdmszStlckCnt": "2",
    "usePsbltySmlszStlckCnt": "1",
-   "totDt": "20261224162011"
+   "totDt": "20261224204014"
   },
   {
    "stdgCd": "1100000000",
    "lclgvNm": "서울특별시",
    "stlckId": "TL515",
-   "usePsbltyLrgszStlckCnt": "0",
-   "usePsbltyMdmszStlckCnt": "0",
-   "usePsbltySmlszStlckCnt": "6",
-   "totDt": "20261224162011"
+   "usePsbltyLrgszStlckCnt": "1",
+   "usePsbltyMdmszStlckCnt": "2",
+   "usePsbltySmlszStlckCnt": "4",
+   "totDt": "20261224204014"
   },
   {
    "stdgCd": "1100000000",
    "lclgvNm": "서울특별시",
    "stlckId": "TL516",
    "usePsbltyLrgszStlckCnt": "0",
-   "usePsbltyMdmszStlckCnt": "0",
+   "usePsbltyMdmszStlckCnt": "1",
    "usePsbltySmlszStlckCnt": "6",
-   "totDt": "20261224162011"
+   "totDt": "20261224204014"
   },
   {
    "stdgCd": "1100000000",
@@ -1894,26 +1894,26 @@
    "stlckId": "TL517",
    "usePsbltyLrgszStlckCnt": "2",
    "usePsbltyMdmszStlckCnt": "2",
-   "usePsbltySmlszStlckCnt": "10",
-   "totDt": "20261224162011"
+   "usePsbltySmlszStlckCnt": "8",
+   "totDt": "20261224204014"
   },
   {
    "stdgCd": "1100000000",
    "lclgvNm": "서울특별시",
    "stlckId": "TL518",
    "usePsbltyLrgszStlckCnt": "0",
-   "usePsbltyMdmszStlckCnt": "1",
+   "usePsbltyMdmszStlckCnt": "0",
    "usePsbltySmlszStlckCnt": "3",
-   "totDt": "20261224162011"
+   "totDt": "20261224204014"
   },
   {
    "stdgCd": "1100000000",
    "lclgvNm": "서울특별시",
    "stlckId": "TL519",
    "usePsbltyLrgszStlckCnt": "1",
-   "usePsbltyMdmszStlckCnt": "2",
-   "usePsbltySmlszStlckCnt": "6",
-   "totDt": "20261224162011"
+   "usePsbltyMdmszStlckCnt": "1",
+   "usePsbltySmlszStlckCnt": "5",
+   "totDt": "20261224204014"
   },
   {
    "stdgCd": "1100000000",
@@ -1921,17 +1921,17 @@
    "stlckId": "TL520",
    "usePsbltyLrgszStlckCnt": "2",
    "usePsbltyMdmszStlckCnt": "2",
-   "usePsbltySmlszStlckCnt": "12",
-   "totDt": "20261224162011"
+   "usePsbltySmlszStlckCnt": "9",
+   "totDt": "20261224204014"
   },
   {
    "stdgCd": "1100000000",
    "lclgvNm": "서울특별시",
    "stlckId": "TL521A",
-   "usePsbltyLrgszStlckCnt": "1",
+   "usePsbltyLrgszStlckCnt": "2",
    "usePsbltyMdmszStlckCnt": "0",
-   "usePsbltySmlszStlckCnt": "4",
-   "totDt": "20261224162011"
+   "usePsbltySmlszStlckCnt": "3",
+   "totDt": "20261224204014"
   },
   {
    "stdgCd": "1100000000",
@@ -1939,17 +1939,17 @@
    "stlckId": "TL521B",
    "usePsbltyLrgszStlckCnt": "1",
    "usePsbltyMdmszStlckCnt": "2",
-   "usePsbltySmlszStlckCnt": "3",
-   "totDt": "20261224162011"
+   "usePsbltySmlszStlckCnt": "4",
+   "totDt": "20261224204013"
   },
   {
    "stdgCd": "1100000000",
    "lclgvNm": "서울특별시",
    "stlckId": "TL522",
    "usePsbltyLrgszStlckCnt": "1",
-   "usePsbltyMdmszStlckCnt": "1",
-   "usePsbltySmlszStlckCnt": "4",
-   "totDt": "20261224162011"
+   "usePsbltyMdmszStlckCnt": "2",
+   "usePsbltySmlszStlckCnt": "6",
+   "totDt": "20261224204013"
   },
   {
    "stdgCd": "1100000000",
@@ -1957,8 +1957,8 @@
    "stlckId": "TL524",
    "usePsbltyLrgszStlckCnt": "0",
    "usePsbltyMdmszStlckCnt": "2",
-   "usePsbltySmlszStlckCnt": "4",
-   "totDt": "20261224162011"
+   "usePsbltySmlszStlckCnt": "5",
+   "totDt": "20261224204013"
   },
   {
    "stdgCd": "1100000000",
@@ -1967,70 +1967,70 @@
    "usePsbltyLrgszStlckCnt": "0",
    "usePsbltyMdmszStlckCnt": "1",
    "usePsbltySmlszStlckCnt": "6",
-   "totDt": "20261224162011"
+   "totDt": "20261224204013"
   },
   {
    "stdgCd": "1100000000",
    "lclgvNm": "서울특별시",
    "stlckId": "TL526",
-   "usePsbltyLrgszStlckCnt": "1",
+   "usePsbltyLrgszStlckCnt": "0",
    "usePsbltyMdmszStlckCnt": "0",
-   "usePsbltySmlszStlckCnt": "7",
-   "totDt": "20261224162011"
+   "usePsbltySmlszStlckCnt": "11",
+   "totDt": "20261224204013"
   },
   {
    "stdgCd": "1100000000",
    "lclgvNm": "서울특별시",
    "stlckId": "TL527A",
-   "usePsbltyLrgszStlckCnt": "1",
+   "usePsbltyLrgszStlckCnt": "6",
    "usePsbltyMdmszStlckCnt": "0",
-   "usePsbltySmlszStlckCnt": "24",
-   "totDt": "20261224162011"
+   "usePsbltySmlszStlckCnt": "22",
+   "totDt": "20261224204013"
   },
   {
    "stdgCd": "1100000000",
    "lclgvNm": "서울특별시",
    "stlckId": "TL527B",
-   "usePsbltyLrgszStlckCnt": "3",
+   "usePsbltyLrgszStlckCnt": "4",
    "usePsbltyMdmszStlckCnt": "0",
-   "usePsbltySmlszStlckCnt": "5",
-   "totDt": "20261224162011"
+   "usePsbltySmlszStlckCnt": "10",
+   "totDt": "20261224204013"
   },
   {
    "stdgCd": "1100000000",
    "lclgvNm": "서울특별시",
    "stlckId": "TL528",
-   "usePsbltyLrgszStlckCnt": "2",
-   "usePsbltyMdmszStlckCnt": "1",
-   "usePsbltySmlszStlckCnt": "5",
-   "totDt": "20261224162011"
+   "usePsbltyLrgszStlckCnt": "0",
+   "usePsbltyMdmszStlckCnt": "2",
+   "usePsbltySmlszStlckCnt": "7",
+   "totDt": "20261224204013"
   },
   {
    "stdgCd": "1100000000",
    "lclgvNm": "서울특별시",
    "stlckId": "TL530",
    "usePsbltyLrgszStlckCnt": "1",
-   "usePsbltyMdmszStlckCnt": "1",
-   "usePsbltySmlszStlckCnt": "5",
-   "totDt": "20261224162011"
+   "usePsbltyMdmszStlckCnt": "2",
+   "usePsbltySmlszStlckCnt": "6",
+   "totDt": "20261224204013"
   },
   {
    "stdgCd": "1100000000",
    "lclgvNm": "서울특별시",
    "stlckId": "TL532",
-   "usePsbltyLrgszStlckCnt": "2",
+   "usePsbltyLrgszStlckCnt": "3",
    "usePsbltyMdmszStlckCnt": "1",
-   "usePsbltySmlszStlckCnt": "11",
-   "totDt": "20261224162011"
+   "usePsbltySmlszStlckCnt": "10",
+   "totDt": "20261224204013"
   },
   {
    "stdgCd": "1100000000",
    "lclgvNm": "서울특별시",
    "stlckId": "TL533A",
    "usePsbltyLrgszStlckCnt": "2",
-   "usePsbltyMdmszStlckCnt": "1",
-   "usePsbltySmlszStlckCnt": "12",
-   "totDt": "20261224162011"
+   "usePsbltyMdmszStlckCnt": "2",
+   "usePsbltySmlszStlckCnt": "3",
+   "totDt": "20261224204013"
   },
   {
    "stdgCd": "1100000000",
@@ -2038,17 +2038,17 @@
    "stlckId": "TL533B",
    "usePsbltyLrgszStlckCnt": "0",
    "usePsbltyMdmszStlckCnt": "1",
-   "usePsbltySmlszStlckCnt": "4",
-   "totDt": "20261224162011"
+   "usePsbltySmlszStlckCnt": "0",
+   "totDt": "20261224204013"
   },
   {
    "stdgCd": "1100000000",
    "lclgvNm": "서울특별시",
    "stlckId": "TL533C",
-   "usePsbltyLrgszStlckCnt": "2",
+   "usePsbltyLrgszStlckCnt": "1",
    "usePsbltyMdmszStlckCnt": "1",
-   "usePsbltySmlszStlckCnt": "8",
-   "totDt": "20261224162011"
+   "usePsbltySmlszStlckCnt": "3",
+   "totDt": "20261224204013"
   },
   {
    "stdgCd": "1100000000",
@@ -2056,8 +2056,8 @@
    "stlckId": "TL533D",
    "usePsbltyLrgszStlckCnt": "0",
    "usePsbltyMdmszStlckCnt": "0",
-   "usePsbltySmlszStlckCnt": "15",
-   "totDt": "20261224162011"
+   "usePsbltySmlszStlckCnt": "14",
+   "totDt": "20261224204013"
   },
   {
    "stdgCd": "1100000000",
@@ -2065,8 +2065,8 @@
    "stlckId": "TL533E",
    "usePsbltyLrgszStlckCnt": "0",
    "usePsbltyMdmszStlckCnt": "0",
-   "usePsbltySmlszStlckCnt": "15",
-   "totDt": "20261224162011"
+   "usePsbltySmlszStlckCnt": "14",
+   "totDt": "20261224204013"
   },
   {
    "stdgCd": "1100000000",
@@ -2074,8 +2074,8 @@
    "stlckId": "TL537",
    "usePsbltyLrgszStlckCnt": "1",
    "usePsbltyMdmszStlckCnt": "2",
-   "usePsbltySmlszStlckCnt": "5",
-   "totDt": "20261224162011"
+   "usePsbltySmlszStlckCnt": "4",
+   "totDt": "20261224204013"
   },
   {
    "stdgCd": "1100000000",
@@ -2084,16 +2084,16 @@
    "usePsbltyLrgszStlckCnt": "1",
    "usePsbltyMdmszStlckCnt": "2",
    "usePsbltySmlszStlckCnt": "6",
-   "totDt": "20261224162011"
+   "totDt": "20261224204013"
   },
   {
    "stdgCd": "1100000000",
    "lclgvNm": "서울특별시",
    "stlckId": "TL539",
    "usePsbltyLrgszStlckCnt": "1",
-   "usePsbltyMdmszStlckCnt": "1",
-   "usePsbltySmlszStlckCnt": "6",
-   "totDt": "20261224162011"
+   "usePsbltyMdmszStlckCnt": "2",
+   "usePsbltySmlszStlckCnt": "5",
+   "totDt": "20261224204013"
   },
   {
    "stdgCd": "1100000000",
@@ -2101,17 +2101,17 @@
    "stlckId": "TL541",
    "usePsbltyLrgszStlckCnt": "1",
    "usePsbltyMdmszStlckCnt": "2",
-   "usePsbltySmlszStlckCnt": "6",
-   "totDt": "20261224162011"
+   "usePsbltySmlszStlckCnt": "5",
+   "totDt": "20261224204013"
   },
   {
    "stdgCd": "1100000000",
    "lclgvNm": "서울특별시",
    "stlckId": "TL542",
-   "usePsbltyLrgszStlckCnt": "1",
-   "usePsbltyMdmszStlckCnt": "1",
+   "usePsbltyLrgszStlckCnt": "2",
+   "usePsbltyMdmszStlckCnt": "2",
    "usePsbltySmlszStlckCnt": "6",
-   "totDt": "20261224162011"
+   "totDt": "20261224204013"
   },
   {
    "stdgCd": "1100000000",
@@ -2119,26 +2119,26 @@
    "stlckId": "TL543",
    "usePsbltyLrgszStlckCnt": "2",
    "usePsbltyMdmszStlckCnt": "2",
-   "usePsbltySmlszStlckCnt": "8",
-   "totDt": "20261224162011"
+   "usePsbltySmlszStlckCnt": "9",
+   "totDt": "20261224204013"
   },
   {
    "stdgCd": "1100000000",
    "lclgvNm": "서울특별시",
    "stlckId": "TL544",
    "usePsbltyLrgszStlckCnt": "2",
-   "usePsbltyMdmszStlckCnt": "2",
-   "usePsbltySmlszStlckCnt": "3",
-   "totDt": "20261224162011"
+   "usePsbltyMdmszStlckCnt": "1",
+   "usePsbltySmlszStlckCnt": "2",
+   "totDt": "20261224204013"
   },
   {
    "stdgCd": "1100000000",
    "lclgvNm": "서울특별시",
    "stlckId": "TL545",
-   "usePsbltyLrgszStlckCnt": "0",
+   "usePsbltyLrgszStlckCnt": "1",
    "usePsbltyMdmszStlckCnt": "2",
    "usePsbltySmlszStlckCnt": "8",
-   "totDt": "20261224162011"
+   "totDt": "20261224204013"
   },
   {
    "stdgCd": "1100000000",
@@ -2146,17 +2146,17 @@
    "stlckId": "TL546",
    "usePsbltyLrgszStlckCnt": "2",
    "usePsbltyMdmszStlckCnt": "2",
-   "usePsbltySmlszStlckCnt": "4",
-   "totDt": "20261224162011"
+   "usePsbltySmlszStlckCnt": "3",
+   "totDt": "20261224204013"
   },
   {
    "stdgCd": "1100000000",
    "lclgvNm": "서울특별시",
    "stlckId": "TL547A",
-   "usePsbltyLrgszStlckCnt": "4",
-   "usePsbltyMdmszStlckCnt": "1",
-   "usePsbltySmlszStlckCnt": "10",
-   "totDt": "20261224162011"
+   "usePsbltyLrgszStlckCnt": "1",
+   "usePsbltyMdmszStlckCnt": "2",
+   "usePsbltySmlszStlckCnt": "11",
+   "totDt": "20261224204013"
   },
   {
    "stdgCd": "1100000000",
@@ -2164,44 +2164,44 @@
    "stlckId": "TL547B",
    "usePsbltyLrgszStlckCnt": "0",
    "usePsbltyMdmszStlckCnt": "4",
-   "usePsbltySmlszStlckCnt": "11",
-   "totDt": "20261224162011"
+   "usePsbltySmlszStlckCnt": "9",
+   "totDt": "20261224204013"
   },
   {
    "stdgCd": "1100000000",
    "lclgvNm": "서울특별시",
    "stlckId": "TL548",
-   "usePsbltyLrgszStlckCnt": "1",
+   "usePsbltyLrgszStlckCnt": "2",
    "usePsbltyMdmszStlckCnt": "2",
-   "usePsbltySmlszStlckCnt": "7",
-   "totDt": "20261224162011"
+   "usePsbltySmlszStlckCnt": "6",
+   "totDt": "20261224204013"
   },
   {
    "stdgCd": "1100000000",
    "lclgvNm": "서울특별시",
    "stlckId": "TL549",
-   "usePsbltyLrgszStlckCnt": "2",
+   "usePsbltyLrgszStlckCnt": "1",
    "usePsbltyMdmszStlckCnt": "0",
    "usePsbltySmlszStlckCnt": "9",
-   "totDt": "20261224162011"
+   "totDt": "20261224204013"
   },
   {
    "stdgCd": "1100000000",
    "lclgvNm": "서울특별시",
    "stlckId": "TL550A",
-   "usePsbltyLrgszStlckCnt": "8",
-   "usePsbltyMdmszStlckCnt": "2",
-   "usePsbltySmlszStlckCnt": "29",
-   "totDt": "20261224162011"
+   "usePsbltyLrgszStlckCnt": "0",
+   "usePsbltyMdmszStlckCnt": "0",
+   "usePsbltySmlszStlckCnt": "20",
+   "totDt": "20261224204013"
   },
   {
    "stdgCd": "1100000000",
    "lclgvNm": "서울특별시",
    "stlckId": "TL550C",
-   "usePsbltyLrgszStlckCnt": "0",
+   "usePsbltyLrgszStlckCnt": "1",
    "usePsbltyMdmszStlckCnt": "0",
-   "usePsbltySmlszStlckCnt": "11",
-   "totDt": "20261224162011"
+   "usePsbltySmlszStlckCnt": "6",
+   "totDt": "20261224204013"
   },
   {
    "stdgCd": "1100000000",
@@ -2210,7 +2210,7 @@
    "usePsbltyLrgszStlckCnt": "1",
    "usePsbltyMdmszStlckCnt": "2",
    "usePsbltySmlszStlckCnt": "6",
-   "totDt": "20261224162011"
+   "totDt": "20261224204013"
   },
   {
    "stdgCd": "1100000000",
@@ -2219,7 +2219,7 @@
    "usePsbltyLrgszStlckCnt": "1",
    "usePsbltyMdmszStlckCnt": "2",
    "usePsbltySmlszStlckCnt": "6",
-   "totDt": "20261224162011"
+   "totDt": "20261224204014"
   },
   {
    "stdgCd": "1100000000",
@@ -2227,8 +2227,8 @@
    "stlckId": "TL553",
    "usePsbltyLrgszStlckCnt": "0",
    "usePsbltyMdmszStlckCnt": "2",
-   "usePsbltySmlszStlckCnt": "6",
-   "totDt": "20261224162011"
+   "usePsbltySmlszStlckCnt": "5",
+   "totDt": "20261224204014"
   },
   {
    "stdgCd": "1100000000",
@@ -2236,8 +2236,8 @@
    "stlckId": "TL610",
    "usePsbltyLrgszStlckCnt": "2",
    "usePsbltyMdmszStlckCnt": "2",
-   "usePsbltySmlszStlckCnt": "8",
-   "totDt": "20261224162011"
+   "usePsbltySmlszStlckCnt": "9",
+   "totDt": "20261224204013"
   },
   {
    "stdgCd": "1100000000",
@@ -2246,7 +2246,7 @@
    "usePsbltyLrgszStlckCnt": "1",
    "usePsbltyMdmszStlckCnt": "2",
    "usePsbltySmlszStlckCnt": "6",
-   "totDt": "20261224162011"
+   "totDt": "20261224204013"
   },
   {
    "stdgCd": "1100000000",
@@ -2255,16 +2255,16 @@
    "usePsbltyLrgszStlckCnt": "1",
    "usePsbltyMdmszStlckCnt": "2",
    "usePsbltySmlszStlckCnt": "6",
-   "totDt": "20261224162011"
+   "totDt": "20261224204013"
   },
   {
    "stdgCd": "1100000000",
    "lclgvNm": "서울특별시",
    "stlckId": "TL615",
-   "usePsbltyLrgszStlckCnt": "1",
+   "usePsbltyLrgszStlckCnt": "0",
    "usePsbltyMdmszStlckCnt": "2",
    "usePsbltySmlszStlckCnt": "6",
-   "totDt": "20261224162011"
+   "totDt": "20261224204013"
   },
   {
    "stdgCd": "1100000000",
@@ -2272,26 +2272,26 @@
    "stlckId": "TL616",
    "usePsbltyLrgszStlckCnt": "1",
    "usePsbltyMdmszStlckCnt": "2",
-   "usePsbltySmlszStlckCnt": "5",
-   "totDt": "20261224162011"
+   "usePsbltySmlszStlckCnt": "6",
+   "totDt": "20261224204013"
   },
   {
    "stdgCd": "1100000000",
    "lclgvNm": "서울특별시",
    "stlckId": "TL617",
    "usePsbltyLrgszStlckCnt": "1",
-   "usePsbltyMdmszStlckCnt": "2",
-   "usePsbltySmlszStlckCnt": "5",
-   "totDt": "20261224162011"
+   "usePsbltyMdmszStlckCnt": "1",
+   "usePsbltySmlszStlckCnt": "6",
+   "totDt": "20261224204013"
   },
   {
    "stdgCd": "1100000000",
    "lclgvNm": "서울특별시",
    "stlckId": "TL618",
-   "usePsbltyLrgszStlckCnt": "1",
+   "usePsbltyLrgszStlckCnt": "0",
    "usePsbltyMdmszStlckCnt": "2",
-   "usePsbltySmlszStlckCnt": "9",
-   "totDt": "20261224162011"
+   "usePsbltySmlszStlckCnt": "7",
+   "totDt": "20261224204013"
   },
   {
    "stdgCd": "1100000000",
@@ -2299,8 +2299,8 @@
    "stlckId": "TL619",
    "usePsbltyLrgszStlckCnt": "2",
    "usePsbltyMdmszStlckCnt": "2",
-   "usePsbltySmlszStlckCnt": "8",
-   "totDt": "20261224162011"
+   "usePsbltySmlszStlckCnt": "9",
+   "totDt": "20261224204013"
   },
   {
    "stdgCd": "1100000000",
@@ -2308,8 +2308,8 @@
    "stlckId": "TL619B",
    "usePsbltyLrgszStlckCnt": "0",
    "usePsbltyMdmszStlckCnt": "0",
-   "usePsbltySmlszStlckCnt": "15",
-   "totDt": "20261224162011"
+   "usePsbltySmlszStlckCnt": "14",
+   "totDt": "20261224204013"
   },
   {
    "stdgCd": "1100000000",
@@ -2317,8 +2317,8 @@
    "stlckId": "TL619C",
    "usePsbltyLrgszStlckCnt": "0",
    "usePsbltyMdmszStlckCnt": "0",
-   "usePsbltySmlszStlckCnt": "15",
-   "totDt": "20261224162011"
+   "usePsbltySmlszStlckCnt": "14",
+   "totDt": "20261224204013"
   },
   {
    "stdgCd": "1100000000",
@@ -2326,17 +2326,17 @@
    "stlckId": "TL620",
    "usePsbltyLrgszStlckCnt": "0",
    "usePsbltyMdmszStlckCnt": "2",
-   "usePsbltySmlszStlckCnt": "6",
-   "totDt": "20261224162011"
+   "usePsbltySmlszStlckCnt": "5",
+   "totDt": "20261224204013"
   },
   {
    "stdgCd": "1100000000",
    "lclgvNm": "서울특별시",
    "stlckId": "TL621",
-   "usePsbltyLrgszStlckCnt": "1",
-   "usePsbltyMdmszStlckCnt": "0",
-   "usePsbltySmlszStlckCnt": "2",
-   "totDt": "20261224162011"
+   "usePsbltyLrgszStlckCnt": "0",
+   "usePsbltyMdmszStlckCnt": "2",
+   "usePsbltySmlszStlckCnt": "5",
+   "totDt": "20261224204014"
   },
   {
    "stdgCd": "1100000000",
@@ -2344,17 +2344,17 @@
    "stlckId": "TL623",
    "usePsbltyLrgszStlckCnt": "0",
    "usePsbltyMdmszStlckCnt": "0",
-   "usePsbltySmlszStlckCnt": "4",
-   "totDt": "20261224162011"
+   "usePsbltySmlszStlckCnt": "1",
+   "totDt": "20261224204014"
   },
   {
    "stdgCd": "1100000000",
    "lclgvNm": "서울특별시",
    "stlckId": "TL624",
-   "usePsbltyLrgszStlckCnt": "1",
+   "usePsbltyLrgszStlckCnt": "0",
    "usePsbltyMdmszStlckCnt": "2",
-   "usePsbltySmlszStlckCnt": "6",
-   "totDt": "20261224162011"
+   "usePsbltySmlszStlckCnt": "5",
+   "totDt": "20261224204014"
   },
   {
    "stdgCd": "1100000000",
@@ -2362,71 +2362,71 @@
    "stlckId": "TL625",
    "usePsbltyLrgszStlckCnt": "1",
    "usePsbltyMdmszStlckCnt": "2",
-   "usePsbltySmlszStlckCnt": "5",
-   "totDt": "20261224162011"
+   "usePsbltySmlszStlckCnt": "4",
+   "totDt": "20261224204014"
   },
   {
    "stdgCd": "1100000000",
    "lclgvNm": "서울특별시",
    "stlckId": "TL626A",
    "usePsbltyLrgszStlckCnt": "0",
-   "usePsbltyMdmszStlckCnt": "0",
+   "usePsbltyMdmszStlckCnt": "2",
    "usePsbltySmlszStlckCnt": "13",
-   "totDt": "20261224162011"
+   "totDt": "20261224204014"
   },
   {
    "stdgCd": "1100000000",
    "lclgvNm": "서울특별시",
    "stlckId": "TL626B",
-   "usePsbltyLrgszStlckCnt": "2",
-   "usePsbltyMdmszStlckCnt": "3",
-   "usePsbltySmlszStlckCnt": "12",
-   "totDt": "20261224162011"
+   "usePsbltyLrgszStlckCnt": "3",
+   "usePsbltyMdmszStlckCnt": "4",
+   "usePsbltySmlszStlckCnt": "9",
+   "totDt": "20261224204014"
   },
   {
    "stdgCd": "1100000000",
    "lclgvNm": "서울특별시",
    "stlckId": "TL627",
-   "usePsbltyLrgszStlckCnt": "1",
-   "usePsbltyMdmszStlckCnt": "1",
-   "usePsbltySmlszStlckCnt": "5",
-   "totDt": "20261224162011"
+   "usePsbltyLrgszStlckCnt": "0",
+   "usePsbltyMdmszStlckCnt": "2",
+   "usePsbltySmlszStlckCnt": "4",
+   "totDt": "20261224204014"
   },
   {
    "stdgCd": "1100000000",
    "lclgvNm": "서울특별시",
    "stlckId": "TL629",
-   "usePsbltyLrgszStlckCnt": "0",
-   "usePsbltyMdmszStlckCnt": "0",
-   "usePsbltySmlszStlckCnt": "1",
-   "totDt": "20261224162011"
+   "usePsbltyLrgszStlckCnt": "1",
+   "usePsbltyMdmszStlckCnt": "1",
+   "usePsbltySmlszStlckCnt": "6",
+   "totDt": "20261224204014"
   },
   {
    "stdgCd": "1100000000",
    "lclgvNm": "서울특별시",
    "stlckId": "TL630A",
-   "usePsbltyLrgszStlckCnt": "1",
+   "usePsbltyLrgszStlckCnt": "0",
    "usePsbltyMdmszStlckCnt": "0",
-   "usePsbltySmlszStlckCnt": "8",
-   "totDt": "20261224162011"
+   "usePsbltySmlszStlckCnt": "4",
+   "totDt": "20261224204014"
   },
   {
    "stdgCd": "1100000000",
    "lclgvNm": "서울특별시",
    "stlckId": "TL630B",
    "usePsbltyLrgszStlckCnt": "2",
-   "usePsbltyMdmszStlckCnt": "3",
-   "usePsbltySmlszStlckCnt": "18",
-   "totDt": "20261224162011"
+   "usePsbltyMdmszStlckCnt": "1",
+   "usePsbltySmlszStlckCnt": "8",
+   "totDt": "20261224204014"
   },
   {
    "stdgCd": "1100000000",
    "lclgvNm": "서울특별시",
    "stlckId": "TL631",
-   "usePsbltyLrgszStlckCnt": "0",
-   "usePsbltyMdmszStlckCnt": "0",
-   "usePsbltySmlszStlckCnt": "0",
-   "totDt": "20261224162011"
+   "usePsbltyLrgszStlckCnt": "2",
+   "usePsbltyMdmszStlckCnt": "1",
+   "usePsbltySmlszStlckCnt": "4",
+   "totDt": "20261224204014"
   },
   {
    "stdgCd": "1100000000",
@@ -2435,7 +2435,7 @@
    "usePsbltyLrgszStlckCnt": "1",
    "usePsbltyMdmszStlckCnt": "2",
    "usePsbltySmlszStlckCnt": "6",
-   "totDt": "20261224162011"
+   "totDt": "20261224204014"
   },
   {
    "stdgCd": "1100000000",
@@ -2443,44 +2443,44 @@
    "stlckId": "TL637",
    "usePsbltyLrgszStlckCnt": "1",
    "usePsbltyMdmszStlckCnt": "2",
-   "usePsbltySmlszStlckCnt": "5",
-   "totDt": "20261224162011"
+   "usePsbltySmlszStlckCnt": "6",
+   "totDt": "20261224204014"
   },
   {
    "stdgCd": "1100000000",
    "lclgvNm": "서울특별시",
    "stlckId": "TL638",
-   "usePsbltyLrgszStlckCnt": "0",
+   "usePsbltyLrgszStlckCnt": "1",
    "usePsbltyMdmszStlckCnt": "1",
-   "usePsbltySmlszStlckCnt": "6",
-   "totDt": "20261224162011"
+   "usePsbltySmlszStlckCnt": "5",
+   "totDt": "20261224204014"
   },
   {
    "stdgCd": "1100000000",
    "lclgvNm": "서울특별시",
    "stlckId": "TL639",
    "usePsbltyLrgszStlckCnt": "0",
-   "usePsbltyMdmszStlckCnt": "1",
-   "usePsbltySmlszStlckCnt": "3",
-   "totDt": "20261224162011"
+   "usePsbltyMdmszStlckCnt": "0",
+   "usePsbltySmlszStlckCnt": "1",
+   "totDt": "20261224204014"
   },
   {
    "stdgCd": "1100000000",
    "lclgvNm": "서울특별시",
    "stlckId": "TL640",
-   "usePsbltyLrgszStlckCnt": "2",
-   "usePsbltyMdmszStlckCnt": "2",
-   "usePsbltySmlszStlckCnt": "8",
-   "totDt": "20261224162011"
+   "usePsbltyLrgszStlckCnt": "1",
+   "usePsbltyMdmszStlckCnt": "0",
+   "usePsbltySmlszStlckCnt": "4",
+   "totDt": "20261224204014"
   },
   {
    "stdgCd": "1100000000",
    "lclgvNm": "서울특별시",
    "stlckId": "TL641",
-   "usePsbltyLrgszStlckCnt": "1",
+   "usePsbltyLrgszStlckCnt": "2",
    "usePsbltyMdmszStlckCnt": "2",
    "usePsbltySmlszStlckCnt": "8",
-   "totDt": "20261224162011"
+   "totDt": "20261224204014"
   },
   {
    "stdgCd": "1100000000",
@@ -2489,16 +2489,16 @@
    "usePsbltyLrgszStlckCnt": "1",
    "usePsbltyMdmszStlckCnt": "2",
    "usePsbltySmlszStlckCnt": "6",
-   "totDt": "20261224162011"
+   "totDt": "20261224204014"
   },
   {
    "stdgCd": "1100000000",
    "lclgvNm": "서울특별시",
    "stlckId": "TL643",
-   "usePsbltyLrgszStlckCnt": "0",
+   "usePsbltyLrgszStlckCnt": "1",
    "usePsbltyMdmszStlckCnt": "2",
-   "usePsbltySmlszStlckCnt": "6",
-   "totDt": "20261224162011"
+   "usePsbltySmlszStlckCnt": "5",
+   "totDt": "20261224204014"
   },
   {
    "stdgCd": "1100000000",
@@ -2506,8 +2506,8 @@
    "stlckId": "TL646",
    "usePsbltyLrgszStlckCnt": "2",
    "usePsbltyMdmszStlckCnt": "1",
-   "usePsbltySmlszStlckCnt": "8",
-   "totDt": "20261224162011"
+   "usePsbltySmlszStlckCnt": "9",
+   "totDt": "20261224204014"
   },
   {
    "stdgCd": "1100000000",
@@ -2515,8 +2515,8 @@
    "stlckId": "TL647",
    "usePsbltyLrgszStlckCnt": "1",
    "usePsbltyMdmszStlckCnt": "2",
-   "usePsbltySmlszStlckCnt": "5",
-   "totDt": "20261224162011"
+   "usePsbltySmlszStlckCnt": "6",
+   "totDt": "20261224204014"
   },
   {
    "stdgCd": "1100000000",
@@ -2524,8 +2524,8 @@
    "stlckId": "TL710",
    "usePsbltyLrgszStlckCnt": "0",
    "usePsbltyMdmszStlckCnt": "2",
-   "usePsbltySmlszStlckCnt": "4",
-   "totDt": "20261224162011"
+   "usePsbltySmlszStlckCnt": "5",
+   "totDt": "20261224204014"
   },
   {
    "stdgCd": "1100000000",
@@ -2533,8 +2533,8 @@
    "stlckId": "TL711",
    "usePsbltyLrgszStlckCnt": "1",
    "usePsbltyMdmszStlckCnt": "2",
-   "usePsbltySmlszStlckCnt": "5",
-   "totDt": "20261224162011"
+   "usePsbltySmlszStlckCnt": "4",
+   "totDt": "20261224204014"
   },
   {
    "stdgCd": "1100000000",
@@ -2542,8 +2542,8 @@
    "stlckId": "TL712",
    "usePsbltyLrgszStlckCnt": "2",
    "usePsbltyMdmszStlckCnt": "2",
-   "usePsbltySmlszStlckCnt": "9",
-   "totDt": "20261224162011"
+   "usePsbltySmlszStlckCnt": "7",
+   "totDt": "20261224204014"
   },
   {
    "stdgCd": "1100000000",
@@ -2551,8 +2551,8 @@
    "stlckId": "TL714",
    "usePsbltyLrgszStlckCnt": "1",
    "usePsbltyMdmszStlckCnt": "2",
-   "usePsbltySmlszStlckCnt": "6",
-   "totDt": "20261224162011"
+   "usePsbltySmlszStlckCnt": "5",
+   "totDt": "20261224204014"
   },
   {
    "stdgCd": "1100000000",
@@ -2561,16 +2561,16 @@
    "usePsbltyLrgszStlckCnt": "1",
    "usePsbltyMdmszStlckCnt": "2",
    "usePsbltySmlszStlckCnt": "8",
-   "totDt": "20261224162011"
+   "totDt": "20261224204014"
   },
   {
    "stdgCd": "1100000000",
    "lclgvNm": "서울특별시",
    "stlckId": "TL716",
-   "usePsbltyLrgszStlckCnt": "1",
-   "usePsbltyMdmszStlckCnt": "1",
+   "usePsbltyLrgszStlckCnt": "0",
+   "usePsbltyMdmszStlckCnt": "2",
    "usePsbltySmlszStlckCnt": "6",
-   "totDt": "20261224162011"
+   "totDt": "20261224204014"
   },
   {
    "stdgCd": "1100000000",
@@ -2579,7 +2579,7 @@
    "usePsbltyLrgszStlckCnt": "1",
    "usePsbltyMdmszStlckCnt": "2",
    "usePsbltySmlszStlckCnt": "9",
-   "totDt": "20261224162011"
+   "totDt": "20261224204014"
   },
   {
    "stdgCd": "1100000000",
@@ -2588,7 +2588,7 @@
    "usePsbltyLrgszStlckCnt": "1",
    "usePsbltyMdmszStlckCnt": "2",
    "usePsbltySmlszStlckCnt": "6",
-   "totDt": "20261224162011"
+   "totDt": "20261224204014"
   },
   {
    "stdgCd": "1100000000",
@@ -2597,34 +2597,34 @@
    "usePsbltyLrgszStlckCnt": "1",
    "usePsbltyMdmszStlckCnt": "2",
    "usePsbltySmlszStlckCnt": "6",
-   "totDt": "20261224162011"
+   "totDt": "20261224204014"
   },
   {
    "stdgCd": "1100000000",
    "lclgvNm": "서울특별시",
    "stlckId": "TL720",
    "usePsbltyLrgszStlckCnt": "2",
-   "usePsbltyMdmszStlckCnt": "0",
-   "usePsbltySmlszStlckCnt": "13",
-   "totDt": "20261224162011"
+   "usePsbltyMdmszStlckCnt": "2",
+   "usePsbltySmlszStlckCnt": "10",
+   "totDt": "20261224204014"
   },
   {
    "stdgCd": "1100000000",
    "lclgvNm": "서울특별시",
    "stlckId": "TL721",
-   "usePsbltyLrgszStlckCnt": "2",
+   "usePsbltyLrgszStlckCnt": "1",
    "usePsbltyMdmszStlckCnt": "2",
    "usePsbltySmlszStlckCnt": "9",
-   "totDt": "20261224162011"
+   "totDt": "20261224204014"
   },
   {
    "stdgCd": "1100000000",
    "lclgvNm": "서울특별시",
    "stlckId": "TL722",
-   "usePsbltyLrgszStlckCnt": "2",
-   "usePsbltyMdmszStlckCnt": "2",
-   "usePsbltySmlszStlckCnt": "8",
-   "totDt": "20261224162011"
+   "usePsbltyLrgszStlckCnt": "0",
+   "usePsbltyMdmszStlckCnt": "1",
+   "usePsbltySmlszStlckCnt": "6",
+   "totDt": "20261224204014"
   },
   {
    "stdgCd": "1100000000",
@@ -2632,8 +2632,8 @@
    "stlckId": "TL723",
    "usePsbltyLrgszStlckCnt": "1",
    "usePsbltyMdmszStlckCnt": "2",
-   "usePsbltySmlszStlckCnt": "5",
-   "totDt": "20261224162011"
+   "usePsbltySmlszStlckCnt": "6",
+   "totDt": "20261224204014"
   },
   {
    "stdgCd": "1100000000",
@@ -2642,25 +2642,25 @@
    "usePsbltyLrgszStlckCnt": "1",
    "usePsbltyMdmszStlckCnt": "2",
    "usePsbltySmlszStlckCnt": "6",
-   "totDt": "20261224162011"
+   "totDt": "20261224204014"
   },
   {
    "stdgCd": "1100000000",
    "lclgvNm": "서울특별시",
    "stlckId": "TL726",
-   "usePsbltyLrgszStlckCnt": "1",
-   "usePsbltyMdmszStlckCnt": "0",
-   "usePsbltySmlszStlckCnt": "6",
-   "totDt": "20261224162011"
+   "usePsbltyLrgszStlckCnt": "2",
+   "usePsbltyMdmszStlckCnt": "1",
+   "usePsbltySmlszStlckCnt": "8",
+   "totDt": "20261224204014"
   },
   {
    "stdgCd": "1100000000",
    "lclgvNm": "서울특별시",
    "stlckId": "TL728",
-   "usePsbltyLrgszStlckCnt": "2",
-   "usePsbltyMdmszStlckCnt": "2",
-   "usePsbltySmlszStlckCnt": "8",
-   "totDt": "20261224162011"
+   "usePsbltyLrgszStlckCnt": "1",
+   "usePsbltyMdmszStlckCnt": "0",
+   "usePsbltySmlszStlckCnt": "3",
+   "totDt": "20261224204014"
   },
   {
    "stdgCd": "1100000000",
@@ -2669,7 +2669,7 @@
    "usePsbltyLrgszStlckCnt": "2",
    "usePsbltyMdmszStlckCnt": "2",
    "usePsbltySmlszStlckCnt": "9",
-   "totDt": "20261224162011"
+   "totDt": "20261224204014"
   },
   {
    "stdgCd": "1100000000",
@@ -2677,35 +2677,35 @@
    "stlckId": "TL729B",
    "usePsbltyLrgszStlckCnt": "2",
    "usePsbltyMdmszStlckCnt": "2",
-   "usePsbltySmlszStlckCnt": "8",
-   "totDt": "20261224162011"
+   "usePsbltySmlszStlckCnt": "9",
+   "totDt": "20261224204014"
   },
   {
    "stdgCd": "1100000000",
    "lclgvNm": "서울특별시",
    "stlckId": "TL730",
    "usePsbltyLrgszStlckCnt": "0",
-   "usePsbltyMdmszStlckCnt": "0",
+   "usePsbltyMdmszStlckCnt": "2",
    "usePsbltySmlszStlckCnt": "8",
-   "totDt": "20261224162011"
+   "totDt": "20261224204014"
   },
   {
    "stdgCd": "1100000000",
    "lclgvNm": "서울특별시",
    "stlckId": "TL731",
-   "usePsbltyLrgszStlckCnt": "2",
-   "usePsbltyMdmszStlckCnt": "1",
-   "usePsbltySmlszStlckCnt": "10",
-   "totDt": "20261224162011"
+   "usePsbltyLrgszStlckCnt": "3",
+   "usePsbltyMdmszStlckCnt": "2",
+   "usePsbltySmlszStlckCnt": "11",
+   "totDt": "20261224204014"
   },
   {
    "stdgCd": "1100000000",
    "lclgvNm": "서울특별시",
    "stlckId": "TL732",
-   "usePsbltyLrgszStlckCnt": "0",
-   "usePsbltyMdmszStlckCnt": "1",
-   "usePsbltySmlszStlckCnt": "6",
-   "totDt": "20261224162011"
+   "usePsbltyLrgszStlckCnt": "3",
+   "usePsbltyMdmszStlckCnt": "2",
+   "usePsbltySmlszStlckCnt": "10",
+   "totDt": "20261224204014"
   },
   {
    "stdgCd": "1100000000",
@@ -2714,7 +2714,7 @@
    "usePsbltyLrgszStlckCnt": "1",
    "usePsbltyMdmszStlckCnt": "2",
    "usePsbltySmlszStlckCnt": "5",
-   "totDt": "20261224162011"
+   "totDt": "20261224204014"
   },
   {
    "stdgCd": "1100000000",
@@ -2723,7 +2723,7 @@
    "usePsbltyLrgszStlckCnt": "2",
    "usePsbltyMdmszStlckCnt": "2",
    "usePsbltySmlszStlckCnt": "9",
-   "totDt": "20261224162011"
+   "totDt": "20261224204014"
   },
   {
    "stdgCd": "1100000000",
@@ -2731,8 +2731,8 @@
    "stlckId": "TL736",
    "usePsbltyLrgszStlckCnt": "3",
    "usePsbltyMdmszStlckCnt": "2",
-   "usePsbltySmlszStlckCnt": "11",
-   "totDt": "20261224162011"
+   "usePsbltySmlszStlckCnt": "8",
+   "totDt": "20261224204014"
   },
   {
    "stdgCd": "1100000000",
@@ -2741,7 +2741,7 @@
    "usePsbltyLrgszStlckCnt": "1",
    "usePsbltyMdmszStlckCnt": "2",
    "usePsbltySmlszStlckCnt": "6",
-   "totDt": "20261224162011"
+   "totDt": "20261224204014"
   },
   {
    "stdgCd": "1100000000",
@@ -2749,8 +2749,8 @@
    "stlckId": "TL738",
    "usePsbltyLrgszStlckCnt": "2",
    "usePsbltyMdmszStlckCnt": "2",
-   "usePsbltySmlszStlckCnt": "9",
-   "totDt": "20261224162011"
+   "usePsbltySmlszStlckCnt": "8",
+   "totDt": "20261224204014"
   },
   {
    "stdgCd": "1100000000",
@@ -2758,17 +2758,17 @@
    "stlckId": "TL739",
    "usePsbltyLrgszStlckCnt": "1",
    "usePsbltyMdmszStlckCnt": "2",
-   "usePsbltySmlszStlckCnt": "5",
-   "totDt": "20261224162011"
+   "usePsbltySmlszStlckCnt": "6",
+   "totDt": "20261224204014"
   },
   {
    "stdgCd": "1100000000",
    "lclgvNm": "서울특별시",
    "stlckId": "TL740",
    "usePsbltyLrgszStlckCnt": "1",
-   "usePsbltyMdmszStlckCnt": "1",
-   "usePsbltySmlszStlckCnt": "4",
-   "totDt": "20261224162011"
+   "usePsbltyMdmszStlckCnt": "2",
+   "usePsbltySmlszStlckCnt": "6",
+   "totDt": "20261224204014"
   },
   {
    "stdgCd": "1100000000",
@@ -2776,8 +2776,8 @@
    "stlckId": "TL741",
    "usePsbltyLrgszStlckCnt": "2",
    "usePsbltyMdmszStlckCnt": "2",
-   "usePsbltySmlszStlckCnt": "9",
-   "totDt": "20261224162011"
+   "usePsbltySmlszStlckCnt": "7",
+   "totDt": "20261224204014"
   },
   {
    "stdgCd": "1100000000",
@@ -2786,7 +2786,7 @@
    "usePsbltyLrgszStlckCnt": "2",
    "usePsbltyMdmszStlckCnt": "1",
    "usePsbltySmlszStlckCnt": "9",
-   "totDt": "20261224162011"
+   "totDt": "20261224204014"
   },
   {
    "stdgCd": "1100000000",
@@ -2795,7 +2795,7 @@
    "usePsbltyLrgszStlckCnt": "2",
    "usePsbltyMdmszStlckCnt": "1",
    "usePsbltySmlszStlckCnt": "9",
-   "totDt": "20261224162011"
+   "totDt": "20261224204014"
   },
   {
    "stdgCd": "1100000000",
@@ -2804,7 +2804,7 @@
    "usePsbltyLrgszStlckCnt": "2",
    "usePsbltyMdmszStlckCnt": "2",
    "usePsbltySmlszStlckCnt": "9",
-   "totDt": "20261224162011"
+   "totDt": "20261224204014"
   },
   {
    "stdgCd": "1100000000",
@@ -2813,7 +2813,7 @@
    "usePsbltyLrgszStlckCnt": "1",
    "usePsbltyMdmszStlckCnt": "1",
    "usePsbltySmlszStlckCnt": "6",
-   "totDt": "20261224162011"
+   "totDt": "20261224204014"
   },
   {
    "stdgCd": "1100000000",
@@ -2821,8 +2821,8 @@
    "stlckId": "TL810",
    "usePsbltyLrgszStlckCnt": "1",
    "usePsbltyMdmszStlckCnt": "2",
-   "usePsbltySmlszStlckCnt": "6",
-   "totDt": "20261224162011"
+   "usePsbltySmlszStlckCnt": "5",
+   "totDt": "20261224204014"
   },
   {
    "stdgCd": "1100000000",
@@ -2831,7 +2831,7 @@
    "usePsbltyLrgszStlckCnt": "0",
    "usePsbltyMdmszStlckCnt": "2",
    "usePsbltySmlszStlckCnt": "5",
-   "totDt": "20261224162011"
+   "totDt": "20261224204014"
   },
   {
    "stdgCd": "1100000000",
@@ -2839,8 +2839,8 @@
    "stlckId": "TL813",
    "usePsbltyLrgszStlckCnt": "1",
    "usePsbltyMdmszStlckCnt": "1",
-   "usePsbltySmlszStlckCnt": "4",
-   "totDt": "20261224162011"
+   "usePsbltySmlszStlckCnt": "3",
+   "totDt": "20261224204014"
   },
   {
    "stdgCd": "1100000000",
@@ -2848,17 +2848,17 @@
    "stlckId": "TL815A",
    "usePsbltyLrgszStlckCnt": "0",
    "usePsbltyMdmszStlckCnt": "0",
-   "usePsbltySmlszStlckCnt": "2",
-   "totDt": "20261224162011"
+   "usePsbltySmlszStlckCnt": "0",
+   "totDt": "20261224204014"
   },
   {
    "stdgCd": "1100000000",
    "lclgvNm": "서울특별시",
    "stlckId": "TL815B",
    "usePsbltyLrgszStlckCnt": "0",
-   "usePsbltyMdmszStlckCnt": "2",
-   "usePsbltySmlszStlckCnt": "4",
-   "totDt": "20261224162011"
+   "usePsbltyMdmszStlckCnt": "0",
+   "usePsbltySmlszStlckCnt": "5",
+   "totDt": "20261224204014"
   },
   {
    "stdgCd": "1100000000",
@@ -2866,8 +2866,8 @@
    "stlckId": "TL816",
    "usePsbltyLrgszStlckCnt": "0",
    "usePsbltyMdmszStlckCnt": "2",
-   "usePsbltySmlszStlckCnt": "5",
-   "totDt": "20261224162011"
+   "usePsbltySmlszStlckCnt": "3",
+   "totDt": "20261224204014"
   },
   {
    "stdgCd": "1100000000",
@@ -2875,17 +2875,17 @@
    "stlckId": "TL818",
    "usePsbltyLrgszStlckCnt": "1",
    "usePsbltyMdmszStlckCnt": "2",
-   "usePsbltySmlszStlckCnt": "5",
-   "totDt": "20261224162011"
+   "usePsbltySmlszStlckCnt": "6",
+   "totDt": "20261224204014"
   },
   {
    "stdgCd": "1100000000",
    "lclgvNm": "서울특별시",
    "stlckId": "TL819",
-   "usePsbltyLrgszStlckCnt": "2",
+   "usePsbltyLrgszStlckCnt": "1",
    "usePsbltyMdmszStlckCnt": "2",
    "usePsbltySmlszStlckCnt": "8",
-   "totDt": "20261224162011"
+   "totDt": "20261224204014"
   },
   {
    "stdgCd": "1100000000",
@@ -2894,7 +2894,7 @@
    "usePsbltyLrgszStlckCnt": "2",
    "usePsbltyMdmszStlckCnt": "2",
    "usePsbltySmlszStlckCnt": "9",
-   "totDt": "20261224162011"
+   "totDt": "20261224204014"
   },
   {
    "stdgCd": "1100000000",
@@ -2902,26 +2902,26 @@
    "stlckId": "TL926",
    "usePsbltyLrgszStlckCnt": "1",
    "usePsbltyMdmszStlckCnt": "1",
-   "usePsbltySmlszStlckCnt": "4",
-   "totDt": "20261224162011"
+   "usePsbltySmlszStlckCnt": "5",
+   "totDt": "20261224204014"
   },
   {
    "stdgCd": "1100000000",
    "lclgvNm": "서울특별시",
    "stlckId": "TL928",
-   "usePsbltyLrgszStlckCnt": "0",
-   "usePsbltyMdmszStlckCnt": "0",
-   "usePsbltySmlszStlckCnt": "6",
-   "totDt": "20261224162011"
+   "usePsbltyLrgszStlckCnt": "1",
+   "usePsbltyMdmszStlckCnt": "2",
+   "usePsbltySmlszStlckCnt": "3",
+   "totDt": "20261224204014"
   },
   {
    "stdgCd": "1100000000",
    "lclgvNm": "서울특별시",
    "stlckId": "TL929",
-   "usePsbltyLrgszStlckCnt": "0",
-   "usePsbltyMdmszStlckCnt": "0",
-   "usePsbltySmlszStlckCnt": "0",
-   "totDt": "20261224162011"
+   "usePsbltyLrgszStlckCnt": "1",
+   "usePsbltyMdmszStlckCnt": "1",
+   "usePsbltySmlszStlckCnt": "1",
+   "totDt": "20261224204014"
   },
   {
    "stdgCd": "1100000000",
@@ -2929,8 +2929,8 @@
    "stlckId": "TL931",
    "usePsbltyLrgszStlckCnt": "0",
    "usePsbltyMdmszStlckCnt": "2",
-   "usePsbltySmlszStlckCnt": "5",
-   "totDt": "20261224162011"
+   "usePsbltySmlszStlckCnt": "6",
+   "totDt": "20261224204014"
   },
   {
    "stdgCd": "1100000000",
@@ -2938,17 +2938,17 @@
    "stlckId": "TL932",
    "usePsbltyLrgszStlckCnt": "1",
    "usePsbltyMdmszStlckCnt": "2",
-   "usePsbltySmlszStlckCnt": "6",
-   "totDt": "20261224162011"
+   "usePsbltySmlszStlckCnt": "5",
+   "totDt": "20261224204014"
   },
   {
    "stdgCd": "1100000000",
    "lclgvNm": "서울특별시",
    "stlckId": "TL934",
    "usePsbltyLrgszStlckCnt": "0",
-   "usePsbltyMdmszStlckCnt": "0",
-   "usePsbltySmlszStlckCnt": "1",
-   "totDt": "20261224162011"
+   "usePsbltyMdmszStlckCnt": "1",
+   "usePsbltySmlszStlckCnt": "4",
+   "totDt": "20261224204014"
   },
   {
    "stdgCd": "1100000000",
@@ -2956,8 +2956,8 @@
    "stlckId": "TL935",
    "usePsbltyLrgszStlckCnt": "1",
    "usePsbltyMdmszStlckCnt": "2",
-   "usePsbltySmlszStlckCnt": "5",
-   "totDt": "20261224162011"
+   "usePsbltySmlszStlckCnt": "6",
+   "totDt": "20261224204014"
   },
   {
    "stdgCd": "1100000000",
@@ -2966,61 +2966,61 @@
    "usePsbltyLrgszStlckCnt": "1",
    "usePsbltyMdmszStlckCnt": "2",
    "usePsbltySmlszStlckCnt": "6",
-   "totDt": "20261224162011"
+   "totDt": "20261224204014"
   },
   {
    "stdgCd": "1100000000",
    "lclgvNm": "서울특별시",
    "stlckId": "TL938",
-   "usePsbltyLrgszStlckCnt": "0",
+   "usePsbltyLrgszStlckCnt": "1",
    "usePsbltyMdmszStlckCnt": "2",
-   "usePsbltySmlszStlckCnt": "5",
-   "totDt": "20261224162011"
+   "usePsbltySmlszStlckCnt": "6",
+   "totDt": "20261224204014"
   },
   {
    "stdgCd": "1100000000",
    "lclgvNm": "서울특별시",
    "stlckId": "TLP142",
-   "usePsbltyLrgszStlckCnt": "0",
-   "usePsbltyMdmszStlckCnt": "1",
-   "usePsbltySmlszStlckCnt": "11",
-   "totDt": "20261224162011"
+   "usePsbltyLrgszStlckCnt": "2",
+   "usePsbltyMdmszStlckCnt": "2",
+   "usePsbltySmlszStlckCnt": "15",
+   "totDt": "20261224204014"
   },
   {
    "stdgCd": "1100000000",
    "lclgvNm": "서울특별시",
    "stlckId": "TLP549",
-   "usePsbltyLrgszStlckCnt": "0",
+   "usePsbltyLrgszStlckCnt": "1",
    "usePsbltyMdmszStlckCnt": "1",
    "usePsbltySmlszStlckCnt": "5",
-   "totDt": "20261224162011"
+   "totDt": "20261224204014"
   },
   {
    "stdgCd": "1100000000",
    "lclgvNm": "서울특별시",
    "stlckId": "TLP550",
-   "usePsbltyLrgszStlckCnt": "1",
+   "usePsbltyLrgszStlckCnt": "2",
    "usePsbltyMdmszStlckCnt": "2",
    "usePsbltySmlszStlckCnt": "8",
-   "totDt": "20261224162011"
+   "totDt": "20261224204014"
   },
   {
    "stdgCd": "1100000000",
    "lclgvNm": "서울특별시",
    "stlckId": "TLP551",
-   "usePsbltyLrgszStlckCnt": "1",
-   "usePsbltyMdmszStlckCnt": "2",
-   "usePsbltySmlszStlckCnt": "5",
-   "totDt": "20261224162011"
+   "usePsbltyLrgszStlckCnt": "0",
+   "usePsbltyMdmszStlckCnt": "0",
+   "usePsbltySmlszStlckCnt": "4",
+   "totDt": "20261224204014"
   },
   {
    "stdgCd": "1100000000",
    "lclgvNm": "서울특별시",
    "stlckId": "TLP553",
-   "usePsbltyLrgszStlckCnt": "0",
+   "usePsbltyLrgszStlckCnt": "1",
    "usePsbltyMdmszStlckCnt": "0",
    "usePsbltySmlszStlckCnt": "6",
-   "totDt": "20261224162011"
+   "totDt": "20261224204014"
   },
   {
    "stdgCd": "1100000000",
@@ -3028,8 +3028,8 @@
    "stlckId": "TLP554",
    "usePsbltyLrgszStlckCnt": "1",
    "usePsbltyMdmszStlckCnt": "2",
-   "usePsbltySmlszStlckCnt": "5",
-   "totDt": "20261224162011"
+   "usePsbltySmlszStlckCnt": "6",
+   "totDt": "20261224204014"
   },
   {
    "stdgCd": "1100000000",
@@ -3038,7 +3038,7 @@
    "usePsbltyLrgszStlckCnt": "1",
    "usePsbltyMdmszStlckCnt": "2",
    "usePsbltySmlszStlckCnt": "6",
-   "totDt": "20261224162011"
+   "totDt": "20261224204014"
   },
   {
    "stdgCd": "4111000000",
@@ -3047,7 +3047,7 @@
    "usePsbltyLrgszStlckCnt": "0",
    "usePsbltyMdmszStlckCnt": "0",
    "usePsbltySmlszStlckCnt": "0",
-   "totDt": "20261224162202"
+   "totDt": "20261224204502"
   },
   {
    "stdgCd": "4111000000",
@@ -3056,7 +3056,7 @@
    "usePsbltyLrgszStlckCnt": "0",
    "usePsbltyMdmszStlckCnt": "0",
    "usePsbltySmlszStlckCnt": "0",
-   "totDt": "20261224162204"
+   "totDt": "20261224204504"
   },
   {
    "stdgCd": "4113000000",
@@ -3065,16 +3065,16 @@
    "usePsbltyLrgszStlckCnt": "1",
    "usePsbltyMdmszStlckCnt": "2",
    "usePsbltySmlszStlckCnt": "6",
-   "totDt": "20261224162011"
+   "totDt": "20261224204013"
   },
   {
    "stdgCd": "4113000000",
    "lclgvNm": "경기도 성남시",
    "stlckId": "TL822",
    "usePsbltyLrgszStlckCnt": "2",
-   "usePsbltyMdmszStlckCnt": "1",
+   "usePsbltyMdmszStlckCnt": "2",
    "usePsbltySmlszStlckCnt": "9",
-   "totDt": "20261224162011"
+   "totDt": "20261224204013"
   },
   {
    "stdgCd": "4113000000",
@@ -3083,7 +3083,7 @@
    "usePsbltyLrgszStlckCnt": "2",
    "usePsbltyMdmszStlckCnt": "2",
    "usePsbltySmlszStlckCnt": "8",
-   "totDt": "20261224162011"
+   "totDt": "20261224204013"
   },
   {
    "stdgCd": "4113000000",
@@ -3091,8 +3091,8 @@
    "stlckId": "TL824",
    "usePsbltyLrgszStlckCnt": "0",
    "usePsbltyMdmszStlckCnt": "2",
-   "usePsbltySmlszStlckCnt": "4",
-   "totDt": "20261224162011"
+   "usePsbltySmlszStlckCnt": "3",
+   "totDt": "20261224204013"
   },
   {
    "stdgCd": "4113000000",
@@ -3101,25 +3101,25 @@
    "usePsbltyLrgszStlckCnt": "1",
    "usePsbltyMdmszStlckCnt": "2",
    "usePsbltySmlszStlckCnt": "5",
-   "totDt": "20261224162011"
+   "totDt": "20261224204013"
   },
   {
    "stdgCd": "4113000000",
    "lclgvNm": "경기도 성남시",
    "stlckId": "TL827",
-   "usePsbltyLrgszStlckCnt": "0",
-   "usePsbltyMdmszStlckCnt": "2",
+   "usePsbltyLrgszStlckCnt": "1",
+   "usePsbltyMdmszStlckCnt": "1",
    "usePsbltySmlszStlckCnt": "6",
-   "totDt": "20261224162011"
+   "totDt": "20261224204013"
   },
   {
    "stdgCd": "4121000000",
    "lclgvNm": "경기도 광명시",
    "stlckId": "TL747",
    "usePsbltyLrgszStlckCnt": "0",
-   "usePsbltyMdmszStlckCnt": "2",
-   "usePsbltySmlszStlckCnt": "0",
-   "totDt": "20261224162007"
+   "usePsbltyMdmszStlckCnt": "1",
+   "usePsbltySmlszStlckCnt": "3",
+   "totDt": "20261224204007"
   },
   {
    "stdgCd": "4121000000",
@@ -3128,7 +3128,7 @@
    "usePsbltyLrgszStlckCnt": "1",
    "usePsbltyMdmszStlckCnt": "2",
    "usePsbltySmlszStlckCnt": "5",
-   "totDt": "20261224162007"
+   "totDt": "20261224204007"
   },
   {
    "stdgCd": "4128000000",
@@ -3137,7 +3137,7 @@
    "usePsbltyLrgszStlckCnt": "1",
    "usePsbltyMdmszStlckCnt": "2",
    "usePsbltySmlszStlckCnt": "6",
-   "totDt": "20261224162011"
+   "totDt": "20261224204013"
   },
   {
    "stdgCd": "4822000000",
@@ -3146,7 +3146,7 @@
    "usePsbltyLrgszStlckCnt": "1",
    "usePsbltyMdmszStlckCnt": "13",
    "usePsbltySmlszStlckCnt": "1",
-   "totDt": "20261224162003"
+   "totDt": "20261224204003"
   },
   {
    "stdgCd": "4822000000",
@@ -3155,7 +3155,7 @@
    "usePsbltyLrgszStlckCnt": "1",
    "usePsbltyMdmszStlckCnt": "9",
    "usePsbltySmlszStlckCnt": "1",
-   "totDt": "20261224162003"
+   "totDt": "20261224204003"
   },
   {
    "stdgCd": "4822000000",
@@ -3164,16 +3164,16 @@
    "usePsbltyLrgszStlckCnt": "1",
    "usePsbltyMdmszStlckCnt": "11",
    "usePsbltySmlszStlckCnt": "1",
-   "totDt": "20261224162003"
+   "totDt": "20261224204003"
   },
   {
    "stdgCd": "4822000000",
    "lclgvNm": "경상남도 통영시",
    "stlckId": "tys00020002",
    "usePsbltyLrgszStlckCnt": "1",
-   "usePsbltyMdmszStlckCnt": "13",
+   "usePsbltyMdmszStlckCnt": "14",
    "usePsbltySmlszStlckCnt": "1",
-   "totDt": "20261224162003"
+   "totDt": "20261224204003"
   },
   {
    "stdgCd": "5183000000",
@@ -3182,7 +3182,7 @@
    "usePsbltyLrgszStlckCnt": "11",
    "usePsbltyMdmszStlckCnt": "22",
    "usePsbltySmlszStlckCnt": "0",
-   "totDt": "20261224162007"
+   "totDt": "20261224204007"
   },
   {
    "stdgCd": "5183000000",
@@ -3191,7 +3191,7 @@
    "usePsbltyLrgszStlckCnt": "6",
    "usePsbltyMdmszStlckCnt": "12",
    "usePsbltySmlszStlckCnt": "0",
-   "totDt": "20261224162003"
+   "totDt": "20261224204005"
   }
  ]
 }
