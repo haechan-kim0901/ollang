@@ -11,8 +11,8 @@
   "message": "사람이 몰려있을 가능성이 낮고 붐빔은 거의 느껴지지 않아요. 도보 이동이 자유로워요.",
   "population_min": 3500,
   "population_max": 4000,
-  "non_resident_rate": 40.1,
-  "time": "2026-12-26 02:00",
+  "non_resident_rate": 40.0,
+  "time": "2026-12-26 02:15",
   "forecast": [
    {
     "time": "2026-12-26 03:00",
@@ -101,7 +101,7 @@
   ]
  },
  "weather": {
-  "time": "2026-12-26 02:20",
+  "time": "2026-12-26 02:40",
   "temp": -8.0,
   "humidity": 36,
   "wind": 3.4,
@@ -116,27 +116,6 @@
   "uv_level": "낮음",
   "sunset": "17:20",
   "forecast": [
-   {
-    "time": "2026-12-26 00:00",
-    "temp": -8.0,
-    "rain_chance": 0,
-    "precip_type": "없음",
-    "sky": "맑음"
-   },
-   {
-    "time": "2026-12-26 01:00",
-    "temp": -9.0,
-    "rain_chance": 0,
-    "precip_type": "없음",
-    "sky": "맑음"
-   },
-   {
-    "time": "2026-12-26 02:00",
-    "temp": -8.0,
-    "rain_chance": 0,
-    "precip_type": "없음",
-    "sky": "맑음"
-   },
    {
     "time": "2026-12-26 03:00",
     "temp": -9.0,
@@ -283,6 +262,27 @@
     "rain_chance": 0,
     "precip_type": "없음",
     "sky": "맑음"
+   },
+   {
+    "time": "2026-12-27 00:00",
+    "temp": -9.0,
+    "rain_chance": 0,
+    "precip_type": "없음",
+    "sky": "맑음"
+   },
+   {
+    "time": "2026-12-27 01:00",
+    "temp": -9.0,
+    "rain_chance": 0,
+    "precip_type": "없음",
+    "sky": "맑음"
+   },
+   {
+    "time": "2026-12-27 02:00",
+    "temp": -9.0,
+    "rain_chance": 0,
+    "precip_type": "없음",
+    "sky": "맑음"
    }
   ]
  },
@@ -296,21 +296,9 @@
    "next_by_direction": {},
    "elevators": [
     {
-     "type": "elevator",
-     "location": "잠실 방면3-4",
-     "section": "B3-B2",
-     "available": true
-    },
-    {
-     "type": "elevator",
-     "location": "대합실(B1, 4번 출입구 화장실 앞)",
-     "section": "B1-1F",
-     "available": true
-    },
-    {
      "type": "escalator",
-     "location": "5번 출입구",
-     "section": "1F-BM1",
+     "location": "2,3번 출입구 사이",
+     "section": "B1-BM1",
      "available": true
     },
     {
@@ -321,8 +309,14 @@
     },
     {
      "type": "escalator",
-     "location": "대합실(B2, E/L 앞)",
-     "section": "B2-B1",
+     "location": "5번 출입구",
+     "section": "1F-BM1",
+     "available": true
+    },
+    {
+     "type": "escalator",
+     "location": "대합실(개찰구 측)",
+     "section": "B1-B2",
      "available": true
     },
     {
@@ -340,13 +334,25 @@
     {
      "type": "escalator",
      "location": "2,3번 출입구 사이",
-     "section": "B1-BM1",
+     "section": "BM1-B1",
      "available": true
     },
     {
      "type": "escalator",
-     "location": "2,3번 출입구 사이",
-     "section": "BM1-B1",
+     "location": "대합실(B2, E/L 앞)",
+     "section": "B2-B1",
+     "available": true
+    },
+    {
+     "type": "escalator",
+     "location": "1번 출입구",
+     "section": "B1-BM1",
+     "available": true
+    },
+    {
+     "type": "elevator",
+     "location": "대합실(B1, 4번 출입구 화장실 앞)",
+     "section": "B1-1F",
      "available": true
     },
     {
@@ -356,15 +362,9 @@
      "available": true
     },
     {
-     "type": "escalator",
-     "location": "대합실(개찰구 측)",
-     "section": "B1-B2",
-     "available": true
-    },
-    {
-     "type": "escalator",
-     "location": "1번 출입구",
-     "section": "B1-BM1",
+     "type": "elevator",
+     "location": "잠실 방면3-4",
+     "section": "B3-B2",
      "available": true
     }
    ],
@@ -406,6 +406,12 @@
     },
     {
      "type": "escalator",
+     "location": "둔촌동 방면6-1",
+     "section": "B3-B2",
+     "available": true
+    },
+    {
+     "type": "escalator",
      "location": "방이 방면3-4",
      "section": "B2-B3",
      "available": true
@@ -420,24 +426,18 @@
      "type": "escalator",
      "location": "방이 방면3-4",
      "section": "B3-B2",
-     "available": true
-    },
-    {
-     "type": "escalator",
-     "location": "둔촌동 방면6-1",
-     "section": "B3-B2",
-     "available": true
-    },
-    {
-     "type": "elevator",
-     "location": "2번 출입구",
-     "section": "B2-1F",
      "available": true
     },
     {
      "type": "elevator",
      "location": "방이 방면6-3",
      "section": "B2-B3",
+     "available": true
+    },
+    {
+     "type": "elevator",
+     "location": "2번 출입구",
+     "section": "B2-1F",
      "available": true
     }
    ],
@@ -773,13 +773,13 @@
  ],
  "alerts": [],
  "data_time": {
-  "crowd": "2026-12-26 02:00",
-  "weather": "2026-12-26 02:20"
+  "crowd": "2026-12-26 02:15",
+  "weather": "2026-12-26 02:40"
  },
  "area": {
   "name": "올림픽공원",
   "code": "POI127"
  },
- "updated_at": "2026-12-26 02:29",
+ "updated_at": "2026-12-26 02:45",
  "stale": false
 }
