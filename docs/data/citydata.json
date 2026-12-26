@@ -101,7 +101,7 @@
   ]
  },
  "weather": {
-  "time": "2026-12-27 03:30",
+  "time": "2026-12-27 03:40",
   "temp": -9.2,
   "humidity": 30,
   "wind": 2.1,
@@ -296,33 +296,9 @@
    "next_by_direction": {},
    "elevators": [
     {
-     "type": "elevator",
-     "location": "대합실(B1, 4번 출입구 화장실 앞)",
-     "section": "B1-1F",
-     "available": true
-    },
-    {
-     "type": "escalator",
-     "location": "2,3번 출입구 사이",
-     "section": "B1-BM1",
-     "available": true
-    },
-    {
-     "type": "elevator",
-     "location": "강동구청 방면3-4",
-     "section": "B3-B2",
-     "available": true
-    },
-    {
      "type": "escalator",
      "location": "5번 출입구",
-     "section": "BM1-1F",
-     "available": true
-    },
-    {
-     "type": "elevator",
-     "location": "잠실 방면3-4",
-     "section": "B3-B2",
+     "section": "1F-BM1",
      "available": true
     },
     {
@@ -333,8 +309,50 @@
     },
     {
      "type": "escalator",
+     "location": "1번 출입구",
+     "section": "B1-BM1",
+     "available": true
+    },
+    {
+     "type": "elevator",
+     "location": "대합실(B1, 4번 출입구 화장실 앞)",
+     "section": "B1-1F",
+     "available": true
+    },
+    {
+     "type": "escalator",
      "location": "5번 출입구",
-     "section": "1F-BM1",
+     "section": "BM1-1F",
+     "available": true
+    },
+    {
+     "type": "escalator",
+     "location": "1번 출입구",
+     "section": "BM1-B1",
+     "available": true
+    },
+    {
+     "type": "escalator",
+     "location": "2,3번 출입구 사이",
+     "section": "BM1-B1",
+     "available": true
+    },
+    {
+     "type": "elevator",
+     "location": "강동구청 방면3-4",
+     "section": "B3-B2",
+     "available": true
+    },
+    {
+     "type": "escalator",
+     "location": "2,3번 출입구 사이",
+     "section": "B1-BM1",
+     "available": true
+    },
+    {
+     "type": "elevator",
+     "location": "잠실 방면3-4",
+     "section": "B3-B2",
      "available": true
     },
     {
@@ -347,24 +365,6 @@
      "type": "escalator",
      "location": "대합실(개찰구 측)",
      "section": "B1-B2",
-     "available": true
-    },
-    {
-     "type": "escalator",
-     "location": "1번 출입구",
-     "section": "BM1-B1",
-     "available": true
-    },
-    {
-     "type": "escalator",
-     "location": "1번 출입구",
-     "section": "B1-BM1",
-     "available": true
-    },
-    {
-     "type": "escalator",
-     "location": "2,3번 출입구 사이",
-     "section": "BM1-B1",
      "available": true
     }
    ],
@@ -399,32 +399,26 @@
    "next_by_direction": {},
    "elevators": [
     {
-     "type": "elevator",
-     "location": "둔촌동 방면3-2",
+     "type": "escalator",
+     "location": "방이 방면3-4",
      "section": "B2-B3",
      "available": true
     },
     {
      "type": "escalator",
-     "location": "방이 방면3-4",
+     "location": "둔촌동 방면6-1",
+     "section": "B2-B3",
+     "available": true
+    },
+    {
+     "type": "escalator",
+     "location": "둔촌동 방면6-1",
      "section": "B3-B2",
      "available": true
     },
     {
      "type": "escalator",
      "location": "방이 방면3-4",
-     "section": "B2-B3",
-     "available": true
-    },
-    {
-     "type": "escalator",
-     "location": "둔촌동 방면6-1",
-     "section": "B2-B3",
-     "available": true
-    },
-    {
-     "type": "escalator",
-     "location": "둔촌동 방면6-1",
      "section": "B3-B2",
      "available": true
     },
@@ -438,6 +432,12 @@
      "type": "elevator",
      "location": "2번 출입구",
      "section": "B2-1F",
+     "available": true
+    },
+    {
+     "type": "elevator",
+     "location": "둔촌동 방면3-2",
+     "section": "B2-B3",
      "available": true
     }
    ],
@@ -624,7 +624,7 @@
    "spot": "송파여성축구장",
    "spot_no": "5751",
    "spot_id": "ST-3069",
-   "bikes": 5,
+   "bikes": 6,
    "racks": 10,
    "status": "여유",
    "lat": 37.52471542,
@@ -774,12 +774,12 @@
  "alerts": [],
  "data_time": {
   "crowd": "2026-12-27 03:10",
-  "weather": "2026-12-27 03:30"
+  "weather": "2026-12-27 03:40"
  },
  "area": {
   "name": "올림픽공원",
   "code": "POI127"
  },
- "updated_at": "2026-12-27 03:39",
+ "updated_at": "2026-12-27 03:42",
  "stale": false
 }
