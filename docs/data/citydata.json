@@ -11,8 +11,8 @@
   "message": "사람이 몰려있을 가능성이 낮고 붐빔은 거의 느껴지지 않아요. 도보 이동이 자유로워요.",
   "population_min": 4000,
   "population_max": 4500,
-  "non_resident_rate": 48.0,
-  "time": "2027-01-02 06:45",
+  "non_resident_rate": 49.0,
+  "time": "2027-01-02 07:00",
   "forecast": [
    {
     "time": "2027-01-02 08:00",
@@ -25,22 +25,22 @@
     "time": "2027-01-02 09:00",
     "level": "여유",
     "level_rank": 1,
-    "population_min": 5000,
-    "population_max": 5500
+    "population_min": 5500,
+    "population_max": 6000
    },
    {
     "time": "2027-01-02 10:00",
     "level": "여유",
     "level_rank": 1,
-    "population_min": 6000,
-    "population_max": 6500
+    "population_min": 6500,
+    "population_max": 7000
    },
    {
     "time": "2027-01-02 11:00",
     "level": "여유",
     "level_rank": 1,
-    "population_min": 6500,
-    "population_max": 7000
+    "population_min": 7000,
+    "population_max": 7500
    },
    {
     "time": "2027-01-02 12:00",
@@ -67,8 +67,8 @@
     "time": "2027-01-02 15:00",
     "level": "보통",
     "level_rank": 2,
-    "population_min": 9500,
-    "population_max": 10000
+    "population_min": 10000,
+    "population_max": 12000
    },
    {
     "time": "2027-01-02 16:00",
@@ -81,8 +81,8 @@
     "time": "2027-01-02 17:00",
     "level": "붐빔",
     "level_rank": 4,
-    "population_min": 14000,
-    "population_max": 16000
+    "population_min": 16000,
+    "population_max": 18000
    },
    {
     "time": "2027-01-02 18:00",
@@ -101,7 +101,7 @@
   ]
  },
  "weather": {
-  "time": "2027-01-02 07:10",
+  "time": "2027-01-02 07:20",
   "temp": -7.2,
   "humidity": 44,
   "wind": 1.2,
@@ -295,12 +295,21 @@
    "arrivals": [
     {
      "line": "8호선",
+     "direction": "하행",
+     "route": "모란행 - 잠실방면",
+     "terminal": "모란",
+     "eta_min": null,
+     "status": "도착",
+     "message": "몽촌토성(평화의문) 도착"
+    },
+    {
+     "line": "8호선",
      "direction": "상행",
      "route": "별내행 - 강동구청방면",
      "terminal": "별내",
      "eta_min": null,
      "status": "도착",
-     "message": "[2]번째 전역 (석촌)"
+     "message": "[3]번째 전역 (송파)"
     },
     {
      "line": "8호선",
@@ -313,44 +322,15 @@
     },
     {
      "line": "8호선",
-     "direction": "하행",
-     "route": "모란행 - 잠실방면",
-     "terminal": "모란",
-     "eta_min": null,
-     "status": "도착",
-     "message": "[3]번째 전역 (암사)"
-    },
-    {
-     "line": "8호선",
      "direction": "상행",
      "route": "별내행 - 강동구청방면",
      "terminal": "별내",
      "eta_min": null,
      "status": "도착",
-     "message": "[7]번째 전역 (복정)"
+     "message": "[9]번째 전역 (산성)"
     }
    ],
    "next_by_direction": {
-    "상행": [
-     {
-      "line": "8호선",
-      "direction": "상행",
-      "route": "별내행 - 강동구청방면",
-      "terminal": "별내",
-      "eta_min": null,
-      "status": "도착",
-      "message": "[2]번째 전역 (석촌)"
-     },
-     {
-      "line": "8호선",
-      "direction": "상행",
-      "route": "별내행 - 강동구청방면",
-      "terminal": "별내",
-      "eta_min": null,
-      "status": "도착",
-      "message": "[7]번째 전역 (복정)"
-     }
-    ],
     "하행": [
      {
       "line": "8호선",
@@ -359,7 +339,7 @@
       "terminal": "모란",
       "eta_min": null,
       "status": "도착",
-      "message": "[3]번째 전역 (암사)"
+      "message": "몽촌토성(평화의문) 도착"
      },
      {
       "line": "8호선",
@@ -370,48 +350,32 @@
       "status": "도착",
       "message": "[3]번째 전역 (암사)"
      }
+    ],
+    "상행": [
+     {
+      "line": "8호선",
+      "direction": "상행",
+      "route": "별내행 - 강동구청방면",
+      "terminal": "별내",
+      "eta_min": null,
+      "status": "도착",
+      "message": "[3]번째 전역 (송파)"
+     },
+     {
+      "line": "8호선",
+      "direction": "상행",
+      "route": "별내행 - 강동구청방면",
+      "terminal": "별내",
+      "eta_min": null,
+      "status": "도착",
+      "message": "[9]번째 전역 (산성)"
+     }
     ]
    },
    "elevators": [
     {
      "type": "elevator",
-     "location": "대합실",
-     "section": "B2-B1",
-     "available": true
-    },
-    {
-     "type": "escalator",
-     "location": "2,3번 출입구 사이",
-     "section": "B1-BM1",
-     "available": true
-    },
-    {
-     "type": "escalator",
-     "location": "2,3번 출입구 사이",
-     "section": "BM1-B1",
-     "available": true
-    },
-    {
-     "type": "elevator",
      "location": "강동구청 방면3-4",
-     "section": "B3-B2",
-     "available": true
-    },
-    {
-     "type": "escalator",
-     "location": "5번 출입구",
-     "section": "1F-BM1",
-     "available": true
-    },
-    {
-     "type": "escalator",
-     "location": "대합실(개찰구 측)",
-     "section": "B1-B2",
-     "available": true
-    },
-    {
-     "type": "elevator",
-     "location": "잠실 방면3-4",
      "section": "B3-B2",
      "available": true
     },
@@ -423,14 +387,50 @@
     },
     {
      "type": "escalator",
-     "location": "1번 출입구",
+     "location": "2,3번 출입구 사이",
      "section": "BM1-B1",
+     "available": true
+    },
+    {
+     "type": "elevator",
+     "location": "대합실",
+     "section": "B2-B1",
+     "available": true
+    },
+    {
+     "type": "escalator",
+     "location": "대합실(개찰구 측)",
+     "section": "B1-B2",
+     "available": true
+    },
+    {
+     "type": "escalator",
+     "location": "2,3번 출입구 사이",
+     "section": "B1-BM1",
+     "available": true
+    },
+    {
+     "type": "elevator",
+     "location": "잠실 방면3-4",
+     "section": "B3-B2",
+     "available": true
+    },
+    {
+     "type": "escalator",
+     "location": "5번 출입구",
+     "section": "1F-BM1",
      "available": true
     },
     {
      "type": "escalator",
      "location": "5번 출입구",
      "section": "BM1-1F",
+     "available": true
+    },
+    {
+     "type": "escalator",
+     "location": "1번 출입구",
+     "section": "BM1-B1",
      "available": true
     },
     {
@@ -456,15 +456,6 @@
    "arrivals": [
     {
      "line": "9호선",
-     "direction": "상행",
-     "route": "중앙보훈병원행 - 올림픽공원방면",
-     "terminal": "중앙보훈병원",
-     "eta_min": 1.6,
-     "status": "전역도착",
-     "message": "전역 도착"
-    },
-    {
-     "line": "9호선",
      "direction": "하행",
      "route": "개화행 - 송파나루방면",
      "terminal": "개화",
@@ -477,32 +468,21 @@
      "direction": "상행",
      "route": "중앙보훈병원행 - 올림픽공원방면",
      "terminal": "중앙보훈병원",
-     "eta_min": 15.7,
+     "eta_min": 10.2,
      "status": "운행중",
-     "message": "15분 40초 후 (봉은사)"
+     "message": "10분 10초 후 (삼전)"
+    },
+    {
+     "line": "9호선",
+     "direction": "상행",
+     "route": "중앙보훈병원행 - 올림픽공원방면",
+     "terminal": "중앙보훈병원",
+     "eta_min": 25.6,
+     "status": "운행중",
+     "message": "25분 35초 후 (사평)"
     }
    ],
    "next_by_direction": {
-    "상행": [
-     {
-      "line": "9호선",
-      "direction": "상행",
-      "route": "중앙보훈병원행 - 올림픽공원방면",
-      "terminal": "중앙보훈병원",
-      "eta_min": 1.6,
-      "status": "전역도착",
-      "message": "전역 도착"
-     },
-     {
-      "line": "9호선",
-      "direction": "상행",
-      "route": "중앙보훈병원행 - 올림픽공원방면",
-      "terminal": "중앙보훈병원",
-      "eta_min": 15.7,
-      "status": "운행중",
-      "message": "15분 40초 후 (봉은사)"
-     }
-    ],
     "하행": [
      {
       "line": "9호선",
@@ -512,6 +492,26 @@
       "eta_min": 7.5,
       "status": "운행중",
       "message": "7분 30초 후 (중앙보훈병원)"
+     }
+    ],
+    "상행": [
+     {
+      "line": "9호선",
+      "direction": "상행",
+      "route": "중앙보훈병원행 - 올림픽공원방면",
+      "terminal": "중앙보훈병원",
+      "eta_min": 10.2,
+      "status": "운행중",
+      "message": "10분 10초 후 (삼전)"
+     },
+     {
+      "line": "9호선",
+      "direction": "상행",
+      "route": "중앙보훈병원행 - 올림픽공원방면",
+      "terminal": "중앙보훈병원",
+      "eta_min": 25.6,
+      "status": "운행중",
+      "message": "25분 35초 후 (사평)"
      }
     ]
    },
@@ -526,30 +526,12 @@
    "arrivals": [
     {
      "line": "9호선",
-     "direction": "하행",
-     "route": "김포공항행 - 한성백제방면 (급행)",
-     "terminal": "김포공항",
-     "eta_min": 1.6,
-     "status": "전역출발",
-     "message": "전역 출발"
-    },
-    {
-     "line": "9호선",
-     "direction": "상행",
-     "route": "중앙보훈병원행 - 둔촌오륜방면 (급행)",
-     "terminal": "중앙보훈병원",
-     "eta_min": 2.9,
-     "status": "운행중",
-     "message": "2분 55초 후 (송파나루)"
-    },
-    {
-     "line": "9호선",
      "direction": "상행",
      "route": "중앙보훈병원행 - 둔촌오륜방면",
      "terminal": "중앙보훈병원",
-     "eta_min": 4.3,
-     "status": "운행중",
-     "message": "4분 20초 후 (송파나루)"
+     "eta_min": 2.3,
+     "status": "전역도착",
+     "message": "전역 도착"
     },
     {
      "line": "9호선",
@@ -559,19 +541,39 @@
      "eta_min": 4.7,
      "status": "운행중",
      "message": "4분 40초 후 (중앙보훈병원)"
+    },
+    {
+     "line": "9호선",
+     "direction": "상행",
+     "route": "중앙보훈병원행 - 둔촌오륜방면 (급행)",
+     "terminal": "중앙보훈병원",
+     "eta_min": 10.9,
+     "status": "운행중",
+     "message": "10분 55초 후 (봉은사)"
     }
    ],
    "next_by_direction": {
-    "하행": [
+    "상행": [
      {
       "line": "9호선",
-      "direction": "하행",
-      "route": "김포공항행 - 한성백제방면 (급행)",
-      "terminal": "김포공항",
-      "eta_min": 1.6,
-      "status": "전역출발",
-      "message": "전역 출발"
+      "direction": "상행",
+      "route": "중앙보훈병원행 - 둔촌오륜방면",
+      "terminal": "중앙보훈병원",
+      "eta_min": 2.3,
+      "status": "전역도착",
+      "message": "전역 도착"
      },
+     {
+      "line": "9호선",
+      "direction": "상행",
+      "route": "중앙보훈병원행 - 둔촌오륜방면 (급행)",
+      "terminal": "중앙보훈병원",
+      "eta_min": 10.9,
+      "status": "운행중",
+      "message": "10분 55초 후 (봉은사)"
+     }
+    ],
+    "하행": [
      {
       "line": "9호선",
       "direction": "하행",
@@ -580,26 +582,6 @@
       "eta_min": 4.7,
       "status": "운행중",
       "message": "4분 40초 후 (중앙보훈병원)"
-     }
-    ],
-    "상행": [
-     {
-      "line": "9호선",
-      "direction": "상행",
-      "route": "중앙보훈병원행 - 둔촌오륜방면 (급행)",
-      "terminal": "중앙보훈병원",
-      "eta_min": 2.9,
-      "status": "운행중",
-      "message": "2분 55초 후 (송파나루)"
-     },
-     {
-      "line": "9호선",
-      "direction": "상행",
-      "route": "중앙보훈병원행 - 둔촌오륜방면",
-      "terminal": "중앙보훈병원",
-      "eta_min": 4.3,
-      "status": "운행중",
-      "message": "4분 20초 후 (송파나루)"
      }
     ]
    },
@@ -617,27 +599,27 @@
      "direction": "상행",
      "route": "방화행 - 둔촌동방면",
      "terminal": "방화",
-     "eta_min": 7.0,
+     "eta_min": 4.0,
      "status": "운행중",
-     "message": "7분 후 (거여)"
+     "message": "4분 후 (오금)"
     },
     {
      "line": "5호선",
      "direction": "하행",
      "route": "마천행 - 방이방면",
      "terminal": "마천",
-     "eta_min": 13.0,
+     "eta_min": 10.0,
      "status": "운행중",
-     "message": "13분 후 (군자(능동))"
+     "message": "10분 후 (광나루(장신대))"
     },
     {
      "line": "5호선",
      "direction": "상행",
      "route": "방화행 - 둔촌동방면",
      "terminal": "방화",
-     "eta_min": 19.0,
+     "eta_min": 17.0,
      "status": "운행중",
-     "message": "19분 후 (마천)"
+     "message": "17분 후 (마천)"
     },
     {
      "line": "5호선",
@@ -656,18 +638,18 @@
       "direction": "상행",
       "route": "방화행 - 둔촌동방면",
       "terminal": "방화",
-      "eta_min": 7.0,
+      "eta_min": 4.0,
       "status": "운행중",
-      "message": "7분 후 (거여)"
+      "message": "4분 후 (오금)"
      },
      {
       "line": "5호선",
       "direction": "상행",
       "route": "방화행 - 둔촌동방면",
       "terminal": "방화",
-      "eta_min": 19.0,
+      "eta_min": 17.0,
       "status": "운행중",
-      "message": "19분 후 (마천)"
+      "message": "17분 후 (마천)"
      }
     ],
     "하행": [
@@ -676,9 +658,9 @@
       "direction": "하행",
       "route": "마천행 - 방이방면",
       "terminal": "마천",
-      "eta_min": 13.0,
+      "eta_min": 10.0,
       "status": "운행중",
-      "message": "13분 후 (군자(능동))"
+      "message": "10분 후 (광나루(장신대))"
      },
      {
       "line": "5호선",
@@ -695,25 +677,7 @@
     {
      "type": "escalator",
      "location": "둔촌동 방면6-1",
-     "section": "B2-B3",
-     "available": true
-    },
-    {
-     "type": "escalator",
-     "location": "둔촌동 방면6-1",
      "section": "B3-B2",
-     "available": true
-    },
-    {
-     "type": "elevator",
-     "location": "2번 출입구",
-     "section": "B2-1F",
-     "available": true
-    },
-    {
-     "type": "escalator",
-     "location": "방이 방면3-4",
-     "section": "B2-B3",
      "available": true
     },
     {
@@ -724,8 +688,26 @@
     },
     {
      "type": "escalator",
+     "location": "둔촌동 방면6-1",
+     "section": "B2-B3",
+     "available": true
+    },
+    {
+     "type": "escalator",
+     "location": "방이 방면3-4",
+     "section": "B2-B3",
+     "available": true
+    },
+    {
+     "type": "escalator",
      "location": "방이 방면3-4",
      "section": "B3-B2",
+     "available": true
+    },
+    {
+     "type": "elevator",
+     "location": "2번 출입구",
+     "section": "B2-1F",
      "available": true
     },
     {
@@ -850,8 +832,8 @@
    },
    "last_30min": {
     "board": {
-     "min": 30,
-     "max": 40
+     "min": 20,
+     "max": 30
     },
     "alight": {
      "min": 30,
@@ -860,8 +842,8 @@
    },
    "today": {
     "board": {
-     "min": 70,
-     "max": 80
+     "min": 80,
+     "max": 90
     },
     "alight": {
      "min": 100,
@@ -906,7 +888,7 @@
    "spot": "한성백제역 2번 출구",
    "spot_no": "2621",
    "spot_id": "ST-1719",
-   "bikes": 35,
+   "bikes": 34,
    "racks": 15,
    "status": "여유",
    "lat": 37.51665878,
@@ -1085,13 +1067,13 @@
  ],
  "alerts": [],
  "data_time": {
-  "crowd": "2027-01-02 06:45",
-  "weather": "2027-01-02 07:10"
+  "crowd": "2027-01-02 07:00",
+  "weather": "2027-01-02 07:20"
  },
  "area": {
   "name": "올림픽공원",
   "code": "POI127"
  },
- "updated_at": "2027-01-02 07:14",
+ "updated_at": "2027-01-02 07:29",
  "stale": false
 }
