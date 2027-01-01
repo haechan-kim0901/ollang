@@ -11,8 +11,8 @@
   "message": "사람이 몰려있을 가능성이 낮고 붐빔은 거의 느껴지지 않아요. 도보 이동이 자유로워요.",
   "population_min": 3500,
   "population_max": 4000,
-  "non_resident_rate": 38.9,
-  "time": "2027-01-02 04:10",
+  "non_resident_rate": 39.1,
+  "time": "2027-01-02 04:25",
   "forecast": [
    {
     "time": "2027-01-02 05:00",
@@ -101,15 +101,15 @@
   ]
  },
  "weather": {
-  "time": "2027-01-02 04:30",
-  "temp": -6.4,
-  "humidity": 51,
-  "wind": 2.3,
+  "time": "2027-01-02 04:50",
+  "temp": -6.8,
+  "humidity": 48,
+  "wind": 2.2,
   "precip_type": "없음",
   "precip_message": "비 또는 눈 소식이 없어요.",
   "pm10": 14,
   "pm10_level": "좋음",
-  "pm25": 11,
+  "pm25": 7,
   "pm25_level": "좋음",
   "air_level": "좋음",
   "air_message": "대기질에 이상이 없어요.",
@@ -132,7 +132,7 @@
    },
    {
     "time": "2027-01-02 07:00",
-    "temp": -9.0,
+    "temp": -8.0,
     "rain_chance": 20,
     "precip_type": "없음",
     "sky": "맑음"
@@ -318,27 +318,27 @@
    },
    "elevators": [
     {
-     "type": "elevator",
-     "location": "대합실(B1, 4번 출입구 화장실 앞)",
-     "section": "B1-1F",
-     "available": true
-    },
-    {
-     "type": "elevator",
-     "location": "강동구청 방면3-4",
-     "section": "B3-B2",
-     "available": true
-    },
-    {
      "type": "escalator",
-     "location": "2,3번 출입구 사이",
-     "section": "BM1-B1",
+     "location": "1번 출입구",
+     "section": "B1-BM1",
+     "available": true
+    },
+    {
+     "type": "elevator",
+     "location": "잠실 방면3-4",
+     "section": "B3-B2",
      "available": true
     },
     {
      "type": "escalator",
      "location": "5번 출입구",
      "section": "1F-BM1",
+     "available": true
+    },
+    {
+     "type": "escalator",
+     "location": "2,3번 출입구 사이",
+     "section": "B1-BM1",
      "available": true
     },
     {
@@ -354,27 +354,15 @@
      "available": true
     },
     {
-     "type": "escalator",
-     "location": "1번 출입구",
-     "section": "BM1-B1",
+     "type": "elevator",
+     "location": "강동구청 방면3-4",
+     "section": "B3-B2",
      "available": true
     },
     {
      "type": "escalator",
      "location": "2,3번 출입구 사이",
-     "section": "B1-BM1",
-     "available": true
-    },
-    {
-     "type": "escalator",
-     "location": "1번 출입구",
-     "section": "B1-BM1",
-     "available": true
-    },
-    {
-     "type": "elevator",
-     "location": "잠실 방면3-4",
-     "section": "B3-B2",
+     "section": "BM1-B1",
      "available": true
     },
     {
@@ -384,9 +372,21 @@
      "available": true
     },
     {
+     "type": "elevator",
+     "location": "대합실(B1, 4번 출입구 화장실 앞)",
+     "section": "B1-1F",
+     "available": true
+    },
+    {
      "type": "escalator",
      "location": "대합실(B2, E/L 앞)",
      "section": "B2-B1",
+     "available": true
+    },
+    {
+     "type": "escalator",
+     "location": "1번 출입구",
+     "section": "BM1-B1",
      "available": true
     }
    ],
@@ -423,9 +423,27 @@
      "direction": "하행",
      "route": "마천행 - 방이방면",
      "terminal": "마천",
-     "eta_min": 54.0,
+     "eta_min": 39.0,
      "status": "운행중",
-     "message": "54분 후 (강동)"
+     "message": "39분 후 (강동)"
+    },
+    {
+     "line": "5호선",
+     "direction": "상행",
+     "route": "방화행 - 둔촌동방면",
+     "terminal": "방화",
+     "eta_min": 47.0,
+     "status": "운행중",
+     "message": "47분 후 (마천)"
+    },
+    {
+     "line": "5호선",
+     "direction": "하행",
+     "route": "마천행 - 방이방면",
+     "terminal": "마천",
+     "eta_min": 56.0,
+     "status": "운행중",
+     "message": "56분 후 (강동)"
     }
    ],
    "next_by_direction": {
@@ -435,9 +453,29 @@
       "direction": "하행",
       "route": "마천행 - 방이방면",
       "terminal": "마천",
-      "eta_min": 54.0,
+      "eta_min": 39.0,
       "status": "운행중",
-      "message": "54분 후 (강동)"
+      "message": "39분 후 (강동)"
+     },
+     {
+      "line": "5호선",
+      "direction": "하행",
+      "route": "마천행 - 방이방면",
+      "terminal": "마천",
+      "eta_min": 56.0,
+      "status": "운행중",
+      "message": "56분 후 (강동)"
+     }
+    ],
+    "상행": [
+     {
+      "line": "5호선",
+      "direction": "상행",
+      "route": "방화행 - 둔촌동방면",
+      "terminal": "방화",
+      "eta_min": 47.0,
+      "status": "운행중",
+      "message": "47분 후 (마천)"
      }
     ]
    },
@@ -461,18 +499,6 @@
      "available": true
     },
     {
-     "type": "elevator",
-     "location": "둔촌동 방면3-2",
-     "section": "B2-B3",
-     "available": true
-    },
-    {
-     "type": "escalator",
-     "location": "방이 방면3-4",
-     "section": "B3-B2",
-     "available": true
-    },
-    {
      "type": "escalator",
      "location": "둔촌동 방면6-1",
      "section": "B2-B3",
@@ -482,6 +508,18 @@
      "type": "escalator",
      "location": "방이 방면3-4",
      "section": "B2-B3",
+     "available": true
+    },
+    {
+     "type": "elevator",
+     "location": "둔촌동 방면3-2",
+     "section": "B2-B3",
+     "available": true
+    },
+    {
+     "type": "escalator",
+     "location": "방이 방면3-4",
+     "section": "B3-B2",
      "available": true
     }
    ],
@@ -645,16 +683,6 @@
    "lon": 127.13059235
   },
   {
-   "spot": "올림픽공원 북2문 B",
-   "spot_no": "4481",
-   "spot_id": "ST-2592",
-   "bikes": 18,
-   "racks": 25,
-   "status": "여유",
-   "lat": 37.52397537,
-   "lon": 127.12751007
-  },
-  {
    "spot": "한성백제역 1번출구 뒤",
    "spot_no": "4865",
    "spot_id": "ST-2797",
@@ -693,6 +721,16 @@
    "status": "여유",
    "lat": 37.52471542,
    "lon": 127.11743927
+  },
+  {
+   "spot": "올림픽공원 북2문 B",
+   "spot_no": "4481",
+   "spot_id": "ST-2592",
+   "bikes": 17,
+   "racks": 25,
+   "status": "여유",
+   "lat": 37.52397537,
+   "lon": 127.12751007
   },
   {
    "spot": "올림픽공원 북2문 A",
@@ -817,13 +855,13 @@
  ],
  "alerts": [],
  "data_time": {
-  "crowd": "2027-01-02 04:10",
-  "weather": "2027-01-02 04:30"
+  "crowd": "2027-01-02 04:25",
+  "weather": "2027-01-02 04:50"
  },
  "area": {
   "name": "올림픽공원",
   "code": "POI127"
  },
- "updated_at": "2027-01-02 04:39",
+ "updated_at": "2027-01-02 04:55",
  "stale": false
 }
